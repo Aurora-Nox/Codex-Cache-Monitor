@@ -1,0 +1,22 @@
+# Keep machine-specific notes and runtime data out of the repository.
+/使用说明.md
+/.codex/
+/sessions/
+/archived_sessions/
+/config.toml*
+/auth.json
+.env
+.env.*
+*.jsonl
+*.log
+*.bak
+*.sqlite*
+*.db
+*.lnk
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
