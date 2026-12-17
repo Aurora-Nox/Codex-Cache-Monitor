@@ -98,7 +98,65 @@ class Store:
         sessions.sort(key=lambda x:x['time'],reverse=True)
         if not key or not any(s['id']==key for s in sessions):key=sessions[0]['id'] if sessions else None
         sel=self.logs.get(key)
-        return dict(sessions=sessions,selected=key,rows=sel.rows if sel else [],cuts=sel.cuts if sel else [],config=self.cfg,errors=self.errors)
+        return dict(sessions=sessions,selected=key,rows=sel.rows if sel else [],cuts=sel.cuts if sel else [],config=self.cfg,systemLanguage=system_language(),errors=self.errors)
+
+LANGUAGES = 'zh-CN zh-TW en de fr es pt it ja ko ru nl pl tr uk sv id ms vi th ar fa he ur hi bn ta fi nb da cs ro hu el fil sw af bg hr sr sk sl et lv lt ca kk uz my km'.split()
+
+
+def unique_fields(items):
+    result = {}
+    for key, value in items:
+        if key in result:
+            raise ValueError(f'duplicate field: {key}')
+        result[key] = value
+    return result
+
+
+def load_languages(folder):
+    files = {p.stem: p for p in folder.glob('*.json')}
+    if set(files) != set(LANGUAGES):
+        raise ValueError(f'language list mismatch: {sorted(set(files) ^ set(LANGUAGES))}')
+    packs = {}
+    for code in LANGUAGES:
+        try:
+            fields = json.loads(files[code].read_text('utf-8'), object_pairs_hook=unique_fields)
+            if not isinstance(fields, dict):
+                raise ValueError('expected an object')
+            for key, value in fields.items():
+                if not isinstance(value, str) or not value.strip():
+                    raise ValueError(f'empty or invalid: {key}')
+            packs[code] = fields
+        except (OSError, ValueError) as exc:
+            raise ValueError(f'{code}: {exc}') from exc
+    reference = packs['en']
+    for code, fields in packs.items():
+        if fields.keys() != reference.keys():
+            raise ValueError(f'{code}: missing or extra keys: {sorted(fields.keys() ^ reference.keys())}')
+        for key, value in fields.items():
+            expected = sorted(re.findall(r'\{\d+\}', reference[key]))
+            if sorted(re.findall(r'\{\d+\}', value)) != expected or re.search(r'[{}]', re.sub(r'\{\d+\}', '', value)):
+                raise ValueError(f'{code}: invalid placeholders: {key}')
+    return packs
+
+
+def dashboard():
+    template = (DIR / 'dashboard.html').read_text('utf-8')
+    packs = load_languages(DIR / 'locales')
+    payload = json.dumps(packs, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+    return template.replace('/*LANGUAGE_PACKS*/{}', payload, 1).encode('utf-8')
+
+
+def system_language():
+    """Prefer the display language over regional date and number formats."""
+    if sys.platform == 'win32':
+        import ctypes, locale
+        lang_id = ctypes.windll.kernel32.GetUserDefaultUILanguage()
+        return locale.windows_locale.get(lang_id, '').replace('_', '-')
+    for key in ('LC_ALL', 'LC_MESSAGES', 'LANGUAGE', 'LANG'):
+        value = os.environ.get(key, '').split(':')[0].split('.')[0]
+        if value and value not in ('C', 'POSIX'):
+            return value.replace('_', '-')
+    return ''
 
 class Handler(BaseHTTPRequestHandler):
     lock=Lock()
@@ -107,7 +165,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get('Host')!=f'{HOST}:{PORT}' or self.headers.get('Origin',ORIGIN)!=ORIGIN or self.headers.get('Sec-Fetch-Site','none') not in ('same-origin','none'):
             self.send_error(403);return
         path=urlsplit(self.path).path
-        if path=='/':body=(DIR/'index.html').read_bytes();kind='text/html'
+        if path=='/':body=dashboard();kind='text/html'
         elif path=='/api' or (path.startswith('/api/') and ID.fullmatch(path[5:])):
             if self.headers.get('X-Local-Monitor')!='1':self.send_error(403);return
             with self.lock:
@@ -123,6 +181,14 @@ class Handler(BaseHTTPRequestHandler):
         super().setup();self.connection.settimeout(4)
 
 if __name__=='__main__':
+    if '--build-static' in sys.argv:
+        (DIR / 'index.html').write_bytes(dashboard())
+        print('Built index.html for legacy local servers')
+        sys.exit(0)
+    if '--check-locales' in sys.argv:
+        packs = load_languages(DIR / 'locales')
+        print(f'OK: {len(packs)} languages, {len(packs["en"])-1} messages each')
+        sys.exit(0)
     url=ORIGIN+'/'
     try:server=ThreadingHTTPServer((HOST,PORT),Handler)
     except OSError:
