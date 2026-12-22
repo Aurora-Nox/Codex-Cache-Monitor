@@ -90,5 +90,9 @@
   "childrenOnly": "Vain aliagentit",
   "mainAgent": "Pääagentti",
   "subagents": "Aliagentit",
-  "agent": "Agentti"
+  "agent": "Agentti",
+  "theme": "Teema",
+  "light": "Vaalea",
+  "dark": "Tumma",
+  "resizeSidebar": "Muuta sivupalkin leveyttä"
 }

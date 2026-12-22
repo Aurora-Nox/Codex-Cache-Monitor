@@ -90,5 +90,9 @@
   "childrenOnly": "Subejen sahaja",
   "mainAgent": "Ejen utama",
   "subagents": "Subejen",
-  "agent": "Ejen"
+  "agent": "Ejen",
+  "theme": "Tema",
+  "light": "Cerah",
+  "dark": "Gelap",
+  "resizeSidebar": "Ubah lebar bar sisi"
 }

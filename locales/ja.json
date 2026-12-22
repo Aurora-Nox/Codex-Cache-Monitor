@@ -90,5 +90,9 @@
   "childrenOnly": "サブエージェントのみ",
   "mainAgent": "メインエージェント",
   "subagents": "サブエージェント",
-  "agent": "エージェント"
+  "agent": "エージェント",
+  "theme": "テーマ",
+  "light": "ライト",
+  "dark": "ダーク",
+  "resizeSidebar": "サイドバーの幅を変更"
 }

@@ -90,5 +90,9 @@
   "childrenOnly": "Nur Unteragenten",
   "mainAgent": "Hauptagent",
   "subagents": "Unteragenten",
-  "agent": "Agent"
+  "agent": "Agent",
+  "theme": "Design",
+  "light": "Hell",
+  "dark": "Dunkel",
+  "resizeSidebar": "Seitenleiste anpassen"
 }

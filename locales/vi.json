@@ -90,5 +90,9 @@
   "childrenOnly": "Chỉ tác nhân phụ",
   "mainAgent": "Tác nhân chính",
   "subagents": "Tác nhân phụ",
-  "agent": "Tác nhân"
+  "agent": "Tác nhân",
+  "theme": "Giao diện",
+  "light": "Sáng",
+  "dark": "Tối",
+  "resizeSidebar": "Đổi chiều rộng thanh bên"
 }

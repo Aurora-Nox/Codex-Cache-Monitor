@@ -90,5 +90,9 @@
   "childrenOnly": "শুধু উপ-এজেন্ট",
   "mainAgent": "প্রধান এজেন্ট",
   "subagents": "উপ-এজেন্ট",
-  "agent": "এজেন্ট"
+  "agent": "এজেন্ট",
+  "theme": "থিম",
+  "light": "হালকা",
+  "dark": "গাঢ়",
+  "resizeSidebar": "সাইডবারের প্রস্থ বদলান"
 }

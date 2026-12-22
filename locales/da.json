@@ -90,5 +90,9 @@
   "childrenOnly": "Kun underagenter",
   "mainAgent": "Hovedagent",
   "subagents": "Underagenter",
-  "agent": "Agent"
+  "agent": "Agent",
+  "theme": "Tema",
+  "light": "Lys",
+  "dark": "Mørk",
+  "resizeSidebar": "Tilpas sidepanelets bredde"
 }

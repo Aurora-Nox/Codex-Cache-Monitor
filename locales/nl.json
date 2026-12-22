@@ -90,5 +90,9 @@
   "childrenOnly": "Alleen subagenten",
   "mainAgent": "Hoofdagent",
   "subagents": "Subagenten",
-  "agent": "Agent"
+  "agent": "Agent",
+  "theme": "Thema",
+  "light": "Licht",
+  "dark": "Donker",
+  "resizeSidebar": "Zijbalk aanpassen"
 }

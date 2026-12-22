@@ -90,5 +90,9 @@
   "childrenOnly": "하위 에이전트만",
   "mainAgent": "기본 에이전트",
   "subagents": "하위 에이전트",
-  "agent": "에이전트"
+  "agent": "에이전트",
+  "theme": "테마",
+  "light": "밝게",
+  "dark": "어둡게",
+  "resizeSidebar": "사이드바 너비 조절"
 }

@@ -90,5 +90,9 @@
   "childrenOnly": "តែភ្នាក់ងាររង",
   "mainAgent": "ភ្នាក់ងារមេ",
   "subagents": "ភ្នាក់ងាររង",
-  "agent": "ភ្នាក់ងារ"
+  "agent": "ភ្នាក់ងារ",
+  "theme": "រូបរាង",
+  "light": "ភ្លឺ",
+  "dark": "ងងឹត",
+  "resizeSidebar": "កែទទឹងរបារចំហៀង"
 }

@@ -90,5 +90,9 @@
   "childrenOnly": "Apenas subagentes",
   "mainAgent": "Agente principal",
   "subagents": "Subagentes",
-  "agent": "Agente"
+  "agent": "Agente",
+  "theme": "Tema",
+  "light": "Claro",
+  "dark": "Escuro",
+  "resizeSidebar": "Redimensionar barra lateral"
 }

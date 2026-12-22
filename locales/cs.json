@@ -90,5 +90,9 @@
   "childrenOnly": "Pouze podagenti",
   "mainAgent": "Hlavní agent",
   "subagents": "Podagenti",
-  "agent": "Agent"
+  "agent": "Agent",
+  "theme": "Motiv",
+  "light": "Světlý",
+  "dark": "Tmavý",
+  "resizeSidebar": "Upravit šířku postranního panelu"
 }

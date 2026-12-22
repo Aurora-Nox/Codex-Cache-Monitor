@@ -90,5 +90,9 @@
   "childrenOnly": "Tylko podagenci",
   "mainAgent": "Główny agent",
   "subagents": "Podagenci",
-  "agent": "Agent"
+  "agent": "Agent",
+  "theme": "Motyw",
+  "light": "Jasny",
+  "dark": "Ciemny",
+  "resizeSidebar": "Zmień szerokość panelu"
 }

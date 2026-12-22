@@ -90,5 +90,9 @@
   "childrenOnly": "Mga subagent lang",
   "mainAgent": "Pangunahing ahente",
   "subagents": "Mga subagent",
-  "agent": "Ahente"
+  "agent": "Ahente",
+  "theme": "Tema",
+  "light": "Maliwanag",
+  "dark": "Madilim",
+  "resizeSidebar": "Baguhin ang lapad ng sidebar"
 }

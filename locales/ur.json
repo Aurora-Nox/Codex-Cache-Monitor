@@ -90,5 +90,9 @@
   "childrenOnly": "صرف ذیلی ایجنٹس",
   "mainAgent": "مرکزی ایجنٹ",
   "subagents": "ذیلی ایجنٹس",
-  "agent": "ایجنٹ"
+  "agent": "ایجنٹ",
+  "theme": "تھیم",
+  "light": "روشن",
+  "dark": "گہرا",
+  "resizeSidebar": "سائیڈ بار کی چوڑائی بدلیں"
 }

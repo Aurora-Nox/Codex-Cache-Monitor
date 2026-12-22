@@ -90,5 +90,9 @@
   "childrenOnly": "Faqat yordamchi agentlar",
   "mainAgent": "Asosiy agent",
   "subagents": "Yordamchi agentlar",
-  "agent": "Agent"
+  "agent": "Agent",
+  "theme": "Mavzu",
+  "light": "Yorugʻ",
+  "dark": "Qorongʻi",
+  "resizeSidebar": "Yon panel kengligini oʻzgartirish"
 }

@@ -90,5 +90,9 @@
   "childrenOnly": "Tik antriniai agentai",
   "mainAgent": "Pagrindinis agentas",
   "subagents": "Antriniai agentai",
-  "agent": "Agentas"
+  "agent": "Agentas",
+  "theme": "Tema",
+  "light": "Šviesi",
+  "dark": "Tamsi",
+  "resizeSidebar": "Keisti šoninės juostos plotį"
 }

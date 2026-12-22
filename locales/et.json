@@ -90,5 +90,9 @@
   "childrenOnly": "Ainult alamagendid",
   "mainAgent": "Põhiagent",
   "subagents": "Alamagendid",
-  "agent": "Agent"
+  "agent": "Agent",
+  "theme": "Teema",
+  "light": "Hele",
+  "dark": "Tume",
+  "resizeSidebar": "Muuda külgriba laiust"
 }

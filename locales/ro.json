@@ -90,5 +90,9 @@
   "childrenOnly": "Doar subagenții",
   "mainAgent": "Agent principal",
   "subagents": "Subagenți",
-  "agent": "Agent"
+  "agent": "Agent",
+  "theme": "Temă",
+  "light": "Luminoasă",
+  "dark": "Întunecată",
+  "resizeSidebar": "Ajustează bara laterală"
 }

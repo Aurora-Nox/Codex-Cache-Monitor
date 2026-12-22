@@ -90,5 +90,9 @@
   "childrenOnly": "סוכני משנה בלבד",
   "mainAgent": "סוכן ראשי",
   "subagents": "סוכני משנה",
-  "agent": "סוכן"
+  "agent": "סוכן",
+  "theme": "ערכת נושא",
+  "light": "בהיר",
+  "dark": "כהה",
+  "resizeSidebar": "שינוי רוחב סרגל הצד"
 }

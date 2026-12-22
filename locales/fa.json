@@ -90,5 +90,9 @@
   "childrenOnly": "فقط زیرعامل‌ها",
   "mainAgent": "عامل اصلی",
   "subagents": "زیرعامل‌ها",
-  "agent": "عامل"
+  "agent": "عامل",
+  "theme": "پوسته",
+  "light": "روشن",
+  "dark": "تیره",
+  "resizeSidebar": "تغییر عرض نوار کناری"
 }

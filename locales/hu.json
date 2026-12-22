@@ -90,5 +90,9 @@
   "childrenOnly": "Csak az alügynökök",
   "mainAgent": "Főügynök",
   "subagents": "Alügynökök",
-  "agent": "Ügynök"
+  "agent": "Ügynök",
+  "theme": "Téma",
+  "light": "Világos",
+  "dark": "Sötét",
+  "resizeSidebar": "Az oldalsáv átméretezése"
 }

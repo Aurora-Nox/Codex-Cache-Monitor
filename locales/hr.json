@@ -90,5 +90,9 @@
   "childrenOnly": "Samo podagenti",
   "mainAgent": "Glavni agent",
   "subagents": "Podagenti",
-  "agent": "Agent"
+  "agent": "Agent",
+  "theme": "Tema",
+  "light": "Svijetla",
+  "dark": "Tamna",
+  "resizeSidebar": "Promijeni širinu bočne trake"
 }

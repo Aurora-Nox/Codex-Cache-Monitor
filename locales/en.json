@@ -90,5 +90,9 @@
   "childrenOnly": "Subagents only",
   "mainAgent": "Main agent",
   "subagents": "Subagents",
-  "agent": "Agent"
+  "agent": "Agent",
+  "theme": "Theme",
+  "light": "Light",
+  "dark": "Dark",
+  "resizeSidebar": "Resize sidebar"
 }

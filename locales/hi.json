@@ -90,5 +90,9 @@
   "childrenOnly": "केवल उप-एजेंट",
   "mainAgent": "मुख्य एजेंट",
   "subagents": "उप-एजेंट",
-  "agent": "एजेंट"
+  "agent": "एजेंट",
+  "theme": "थीम",
+  "light": "हल्की",
+  "dark": "गहरी",
+  "resizeSidebar": "साइडबार की चौड़ाई बदलें"
 }

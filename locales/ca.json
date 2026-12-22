@@ -90,5 +90,9 @@
   "childrenOnly": "Només subagents",
   "mainAgent": "Agent principal",
   "subagents": "Subagents",
-  "agent": "Agent"
+  "agent": "Agent",
+  "theme": "Tema",
+  "light": "Clar",
+  "dark": "Fosc",
+  "resizeSidebar": "Ajusta l’amplada de la barra lateral"
 }

@@ -90,5 +90,9 @@
   "childrenOnly": "Mawakala wasaidizi pekee",
   "mainAgent": "Wakala mkuu",
   "subagents": "Mawakala wasaidizi",
-  "agent": "Wakala"
+  "agent": "Wakala",
+  "theme": "Mandhari",
+  "light": "Angavu",
+  "dark": "Nyeusi",
+  "resizeSidebar": "Badilisha upana wa upau wa pembeni"
 }

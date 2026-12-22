@@ -90,5 +90,9 @@
   "childrenOnly": "Yalnızca alt ajanlar",
   "mainAgent": "Ana ajan",
   "subagents": "Alt ajanlar",
-  "agent": "Ajan"
+  "agent": "Ajan",
+  "theme": "Tema",
+  "light": "Açık",
+  "dark": "Koyu",
+  "resizeSidebar": "Kenar çubuğunu boyutlandır"
 }

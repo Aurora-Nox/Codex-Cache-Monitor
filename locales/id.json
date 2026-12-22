@@ -90,5 +90,9 @@
   "childrenOnly": "Hanya subagen",
   "mainAgent": "Agen utama",
   "subagents": "Subagen",
-  "agent": "Agen"
+  "agent": "Agen",
+  "theme": "Tema",
+  "light": "Terang",
+  "dark": "Gelap",
+  "resizeSidebar": "Atur lebar bilah sisi"
 }

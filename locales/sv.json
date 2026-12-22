@@ -90,5 +90,9 @@
   "childrenOnly": "Endast underagenter",
   "mainAgent": "Huvudagent",
   "subagents": "Underagenter",
-  "agent": "Agent"
+  "agent": "Agent",
+  "theme": "Tema",
+  "light": "Ljust",
+  "dark": "Mörkt",
+  "resizeSidebar": "Ändra sidofältets bredd"
 }

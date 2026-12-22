@@ -90,5 +90,9 @@
   "childrenOnly": "僅子代理",
   "mainAgent": "主代理",
   "subagents": "子代理",
-  "agent": "代理"
+  "agent": "代理",
+  "theme": "主題",
+  "light": "淺色",
+  "dark": "深色",
+  "resizeSidebar": "調整側欄寬度"
 }

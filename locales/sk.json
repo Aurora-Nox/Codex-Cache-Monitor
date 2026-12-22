@@ -90,5 +90,9 @@
   "childrenOnly": "Iba podagenti",
   "mainAgent": "Hlavný agent",
   "subagents": "Podagenti",
-  "agent": "Agent"
+  "agent": "Agent",
+  "theme": "Motív",
+  "light": "Svetlý",
+  "dark": "Tmavý",
+  "resizeSidebar": "Zmeniť šírku bočného panela"
 }

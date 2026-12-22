@@ -90,5 +90,9 @@
   "childrenOnly": "Само подагенти",
   "mainAgent": "Главни агент",
   "subagents": "Подагенти",
-  "agent": "Агент"
+  "agent": "Агент",
+  "theme": "Тема",
+  "light": "Светла",
+  "dark": "Тамна",
+  "resizeSidebar": "Промени ширину бочне траке"
 }

@@ -90,5 +90,9 @@
   "childrenOnly": "Tikai apakšaģenti",
   "mainAgent": "Galvenais aģents",
   "subagents": "Apakšaģenti",
-  "agent": "Aģents"
+  "agent": "Aģents",
+  "theme": "Dizains",
+  "light": "Gaišs",
+  "dark": "Tumšs",
+  "resizeSidebar": "Mainīt sānjoslas platumu"
 }

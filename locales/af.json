@@ -90,5 +90,9 @@
   "childrenOnly": "Slegs subagente",
   "mainAgent": "Hoofagent",
   "subagents": "Subagente",
-  "agent": "Agent"
+  "agent": "Agent",
+  "theme": "Tema",
+  "light": "Lig",
+  "dark": "Donker",
+  "resizeSidebar": "Verstel sybalkbreedte"
 }
