@@ -84,5 +84,11 @@
   "noMatch": "Hakuna kipindi kinacholingana",
   "note": "Hadi 10 kila upande. Tofauti si kipimo cha fedha zilizookolewa.",
   "tokenUnit": "tokeni",
-  "languageSearch": "Tafuta lugha au msimbo"
+  "languageSearch": "Tafuta lugha au msimbo",
+  "combined": "Jumla",
+  "mainOnly": "Wakala mkuu pekee",
+  "childrenOnly": "Mawakala wasaidizi pekee",
+  "mainAgent": "Wakala mkuu",
+  "subagents": "Mawakala wasaidizi",
+  "agent": "Wakala"
 }

@@ -84,5 +84,11 @@
   "noMatch": "Geen passende sessies",
   "note": "Tot 10 verzoeken per kant. Taken kunnen verschillen. Het verschil is geen werkelijke kostenbesparing.",
   "tokenUnit": "tokens",
-  "languageSearch": "Zoek taal of code"
+  "languageSearch": "Zoek taal of code",
+  "combined": "Totaal",
+  "mainOnly": "Alleen hoofdagent",
+  "childrenOnly": "Alleen subagenten",
+  "mainAgent": "Hoofdagent",
+  "subagents": "Subagenten",
+  "agent": "Agent"
 }

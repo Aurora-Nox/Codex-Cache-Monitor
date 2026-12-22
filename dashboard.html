@@ -34,6 +34,29 @@ html[dir=rtl] #timezone{direction:ltr}html[dir=rtl] .bar{line-height:1.8}
 #languageChoices button[aria-pressed=true] bdi:before{content:'✓ '}
 #languageChoices button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 #noLanguage{padding:20px;text-align:center;color:var(--mut)}
+
+[hidden]{display:none!important}
+@media(min-width:1101px){main{grid-template-columns:270px minmax(0,1fr)}}
+#list{display:block;overflow-x:hidden;scrollbar-width:thin}
+#list .session{width:100%;min-width:0}
+.family{padding:3px 0 7px;border-bottom:1px solid var(--line)}
+.family:last-child{border:0}
+.branch{margin-inline-start:11px;padding-inline-start:7px;border-inline-start:1px solid var(--line)}
+.branch .session{padding:6px 9px;margin:2px 0}
+.branch .session strong{font-size:13px}
+.branch .session small{margin-top:1px}
+.disclosure{display:flex;align-items:center;gap:6px;width:100%;padding:5px 8px;font-size:12px;text-align:start;color:var(--mut);border-color:transparent;background:none}
+.disclosure::before{content:'›';font-size:18px;line-height:1}
+[dir=rtl] .disclosure::before{transform:rotate(180deg)}
+.disclosure[aria-expanded=true]::before{transform:rotate(90deg)}
+.disclosure b{margin-inline-start:auto;border-radius:6px;padding:0 7px;background:var(--sub);color:var(--blue)}
+#scope{display:flex;gap:5px;flex-wrap:wrap;margin-top:14px}
+#scope button{padding:5px 12px;font-size:13px}
+#scope button[aria-pressed=true],.disclosure.selected{background:var(--sub);color:var(--blue);border-color:var(--blue);font-weight:600}
+#scope .back{color:var(--blue);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rows .owner{direction:inherit;unicode-bidi:plaintext;color:var(--mut);max-width:180px;text-overflow:ellipsis;overflow:hidden}
+@media(max-width:920px){#list{max-height:28vh}.family{padding-block:0}#list .session{display:flex;align-items:center;justify-content:space-between;gap:8px}#list .session small{margin:0;gap:10px;flex:none}.branch .session{padding-block:4px}}
+@media(max-width:500px){#scope button{padding:5px 8px;font-size:12px}#list .session small{white-space:nowrap}#list .session strong{min-width:65px}}
 </style>
 <header><div class="bar"><div class="brand"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l3-8 5 14 3-9 2 3h3"/></svg></div><strong data-i18n="title">Codex 缓存监控</strong><span class="local" data-i18n="local">本机只读</span>
 <label class="zone"><span data-i18n="zone">时区</span><select id="timezone">
@@ -49,12 +72,12 @@ html[dir=rtl] #timezone{direction:ltr}html[dir=rtl] .bar{line-height:1.8}
 <div id="languageChoices"></div><p id="noLanguage" hidden></p></dialog>
 <span id="status">正在读取</span><button id="refresh" data-i18n="refresh">刷新</button></div></header>
 <div id="notice" hidden></div><main><aside><div class="row"><h2><span data-i18n="sessions">会话</span> <small id="count"></small></h2><input id="search" type="search" placeholder="搜索会话" data-placeholder="search" aria-label="搜索会话" data-aria-label="search"><select id="sort" aria-label="排列会话" data-aria-label="sort"><option value="time" data-i18n="recent">最近活跃</option><option value="unc" data-i18n="mostUncached">未缓存输入最多</option><option value="inp" data-i18n="mostInput">总输入最多</option><option value="rate" data-i18n="highest">命中率最高</option></select></div><div id="list"></div></aside>
-<div id="detail" hidden><div class="intro"><h1 id="title"></h1><div class="flex note" id="meta"></div></div>
+<div id="detail" hidden><div class="intro"><h1 id="title"></h1><div class="flex note" id="meta"></div><div id="scope" hidden></div></div>
 <div class="row"><div class="filters" id="period"><button data-n="0" data-i18n="all">全会话</button><button data-n="10" data-i18n="ten">近 10 次</button><button data-n="50" data-i18n="fifty">近 50 次</button><button data-n="100" data-i18n="hundred">近 100 次</button><button data-n="-1" data-i18n="since">最近压缩后</button></div><small id="range"></small></div>
 <div class="cards"><div class="card"><span data-i18n="hit">缓存命中率</span><strong id="hit"></strong><small id="ratio"></small></div><div class="card"><span data-i18n="total">总输入 Token</span><strong id="input"></strong><small id="output"></small></div><div class="card"><span data-i18n="cached">缓存输入 Token</span><strong id="cache"></strong><small id="low"></small></div><div class="card"><span data-i18n="uncached">未缓存输入 Token</span><strong id="unc"></strong><small id="average"></small></div></div>
 <section class="box"><div class="row"><h2 data-i18n="chart">请求命中率</h2><small><span class="low">●</span> <span data-i18n="below">低于 5%</span>　 <span class="green">┊</span> <span data-i18n="compaction">上下文压缩</span></small></div><div class="chart"><canvas id="plot" aria-label="按请求顺序绘制的缓存命中率折线图" data-aria-label="chartAlt"></canvas><div id="tip" hidden></div></div><div class="flex info note" id="latest"></div></section>
 <section id="compact" class="box"><div class="row"><h2 data-i18n="comparison">最近一次压缩前后</h2><small id="cutlabel"></small></div><div id="compare" class="scroll"></div><div class="note" id="cutNote"></div></section>
-<section class="box"><div class="row"><h2><span data-i18n="details">请求明细</span> <small id="size"></small></h2><button id="filter" data-i18n="filter">只看命中率低于 5%</button></div><div class="scroll"><table><thead><tr><th data-i18n="time">时间 ↓</th><th data-i18n="input">输入</th><th data-i18n="cache">缓存</th><th data-i18n="miss">未缓存</th><th data-i18n="output">输出</th><th data-i18n="rate">命中率</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button id="prev" data-i18n="prev">上一页</button><small id="page"></small><button id="next" data-i18n="next">下一页</button></div></section>
+<section class="box"><div class="row"><h2><span data-i18n="details">请求明细</span> <small id="size"></small></h2><button id="filter" data-i18n="filter">只看命中率低于 5%</button></div><div class="scroll"><table><thead><tr><th data-i18n="time">时间 ↓</th><th id="owner" data-i18n="agent" hidden></th><th data-i18n="input">输入</th><th data-i18n="cache">缓存</th><th data-i18n="miss">未缓存</th><th data-i18n="output">输出</th><th data-i18n="rate">命中率</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button id="prev" data-i18n="prev">上一页</button><small id="page"></small><button id="next" data-i18n="next">下一页</button></div></section>
 <details><summary data-i18n="help">如何看这些数字？</summary><p data-i18n="helpRate">命中率 = 区间缓存输入之和 ÷ 总输入之和。侧栏显示各会话累计值。低于 5% 只是标记，不等于故障。图表横轴为请求顺序。</p><p data-i18n="helpWindow">最近输入是模型上报的请求量，不是实时上下文占用。压缩设定读自全局配置，不表示运行中的客户端已加载。压缩前后对比独立于上方区间筛选。</p><p data-i18n="helpUsage">只显示本机 sessions 中有用量记录的会话，优先使用 token_usage_record，旧日志按去重的 token_count 估算。没有中转站扣费数据，不估算余额。</p><p data-i18n="helpLocal">仅监听本机 127.0.0.1。前台每 10 秒检查日志，约 30 分钟无访问后服务自动退出。之后可双击「打开监控面板.cmd」重新打开。</p></details></div></main>
 <script>
 'use strict';
@@ -212,17 +235,162 @@ zoneSelect.onchange=()=>{
   if(lastUpdate!==null)showState();
 };
 const stats=a=>{let i=0,c=0,o=0,low=0;for(let r of a){i+=r[1];c+=r[2];o+=r[3];if(r[2]/r[1]<.05)low++}return {i,c,o,low,n:a.length,u:i-c}};
-function sessions(){if(!data)return;let sort=$('sort').value,order=x=>sort==='rate'?x.cache/x.inp:sort==='unc'?x.inp-x.cache:x[sort],needle=$('search').value.trim().toLowerCase(),items=data.sessions.filter(x=>x.name.toLowerCase().includes(needle)).sort((a,b)=>order(b)-order(a));text('count',data.sessions.length);let list=$('list'),left=list.scrollLeft,top=list.scrollTop;list.replaceChildren();for(let x of items){let b=el('button',null,'session'+(x.id===key?' active':''));b.title=x.name;b.append(el('strong',x.name));let sub=el('small');sub.append(el('span',short(sort==='unc'?x.inp-x.cache:x.inp)+(sort==='unc'?' '+translate('miss'):' '+translate('input'))),el('b',pct(x.cache,x.inp)));b.append(sub);b.onclick=()=>{if(x.id!==key){page=0;filtered=false;load(x.id)}};list.append(b)}if(!items.length)list.append(el('small',translate('noMatch')));list.scrollLeft=left;list.scrollTop=top}
-function render(){let s=data.sessions.find(x=>x.id===key);$('detail').hidden=!s;if(!s)return;let r=data.rows,last=r.at(-1),cut=data.cuts.at(-1);view=period===-1?r.filter(x=>x[0]>cut):period?r.slice(-period):r;let a=stats(view);text('title',s.name);$('meta').replaceChildren(el('span',s.model||translate('model'),'badge'),el('span',translate('meta',num(s.count),data.cuts.length,fmt(s.time))));for(let b of $('period').children){b.classList.toggle('on',Number(b.dataset.n)===period);b.disabled=b.dataset.n==='-1'&&!cut}text('range',translate('range',a.n,pct(s.cache,s.inp)));text('hit',pct(a.c,a.i));text('ratio',`${translate('last')} ${pct(last[2],last[1])}`);text('input',num(a.i));text('cache',num(a.c));text('unc',num(a.u));text('output',translate('output')+' '+num(a.o));text('low',translate('low',a.low));text('average',translate('average')+' '+(a.n?num(Math.round(a.u/a.n)):'—'));$('latest').replaceChildren(el('span',`${translate('latest')} ${num(last[1])} ${translate('tokenUnit')}`),el('span',`${translate('window')} ${s.window?num(s.window):'—'}`),el('span',translate('threshold')+' '+(data.config.threshold?num(data.config.threshold):translate('unset'))));$('compact').hidden=!cut;
-if(cut){text('cutlabel',fmt(cut)+' · '+translate('all'));let before=r.filter(x=>x[0]<=cut),after=r.filter(x=>x[0]>cut),n=Math.min(10,before.length,after.length);$('compare').replaceChildren();if(n){let t=el('table');for(let [idx,row] of [[translate('sample'),translate('avgInput'),translate('avgMiss'),translate('rate')],...[before.slice(-n),after.slice(0,n)].map((v,j)=>{let b=stats(v);return [translate(j?'after':'before',n),num(Math.round(b.i/n)),num(Math.round(b.u/n)),pct(b.c,b.i)]})].entries()){let tr=el('tr');for(let x of row)tr.append(el(idx?'td':'th',x));t.append(tr)}$('compare').append(t)}text('cutNote',n?translate('note'):translate('insufficient'))}
+const expanded=new Map(),searchExpanded=new Map();
+let byId=new Map(), families=new Map(), scope='all';
+function groupSessions(){
+  byId=new Map(data.sessions.map(s=>[s.id,s]));
+  families=new Map();
+  for(const s of data.sessions){
+    const root=s.root||s.id;
+    if(!families.has(root))families.set(root,[]);
+    families.get(root).push(s);
+  }
+  for(const members of families.values()){
+    const counts=new Map();
+    for(const s of members)counts.set(s.name,(counts.get(s.name)||0)+1);
+    for(const s of members){
+      if(s.root!==s.id&&counts.get(s.name)>1)byId.set(s.id,{...s,label:s.name+' · '+s.id.slice(-6)});
+    }
+  }
+}
+function ownerName(id){
+  const s=byId.get(id);
+  return s?.root===id?translate('mainAgent'):s?.label||s?.name||'—';
+}
+function selectSession(id,mode){
+  page=0;filtered=false;
+  expanded.set(byId.get(id)?.root||id,true);
+  load(id,mode);
+}
+function sessions(){
+  if(!data)return;
+  const sort=$('sort').value, needle=normalize($('search').value);
+  const order=x=>sort==='rate'?x.cache/x.inp:sort==='unc'?x.inp-x.cache:x[sort];
+  const compare=(a,b)=>order(b)-order(a);
+  const matches=x=>normalize(x.name+' '+x.id).includes(needle);
+  const list=$('list'),top=list.scrollTop;
+  list.replaceChildren();
+  text('count',families.size);
+  function entry(s,label,mode,active){
+    const b=el('button',null,'session'+(active?' active':''));
+    b.title=label+' · '+s.id;
+    if(active)b.setAttribute('aria-current','true');
+    const sub=el('small');
+    sub.append(el('span',short(sort==='unc'?s.inp-s.cache:s.inp)+' '+translate(sort==='unc'?'miss':'input')),el('b',pct(s.cache,s.inp)));
+    b.append(el('strong',label),sub);
+    b.onclick=()=>selectSession(s.id,mode);
+    return b;
+  }
+  const groups=[];
+  for(const [id,members] of families){
+    const root=byId.get(id);
+    if(!root||!members.some(matches))continue;
+    const sum={id,time:members[0].time,inp:0,cache:0};
+    for(const s of members){sum.inp+=s.inp;sum.cache+=s.cache}
+    groups.push({...sum,root,children:members.filter(s=>s.id!==id).sort(compare)});
+  }
+  for(const g of groups.sort(compare)){
+    const {root,children,id}=g, box=el('div',null,'family');
+    const selected=key===id;
+    box.append(entry(g,root.name,'all',selected&&(!children.length||data.scope==='all')));
+    list.append(box);
+    if(!children.length)continue;
+    const searchChild=Boolean(needle&&!matches(root));
+    const open=searchChild?(searchExpanded.get(id)??true):(expanded.get(id)??(byId.get(key)?.root===id));
+    const toggle=el('button',translate('subagents'),'disclosure');
+    toggle.append(el('b',num(children.length)));
+    toggle.classList.toggle('selected',selected&&data.scope==='children');
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.onclick=()=>{
+      (searchChild?searchExpanded:expanded).set(id,!open);
+      sessions();
+      $('toggle-'+id)?.focus({preventScroll:true});
+    };
+    toggle.id='toggle-'+id;
+    if(!searchChild){
+      const main=el('div',null,'branch');
+      main.append(entry(root,translate('mainAgent'),'main',selected&&data.scope==='main'));
+      box.append(main);
+    }
+    box.append(toggle);
+    if(!open)continue;
+    const branch=el('div',null,'branch');
+    for(const c of children){
+      if(searchChild&&!matches(c))continue;
+      const label=ownerName(c.id);
+      const child=entry(c,label,'main',key===c.id);
+      if(c.depth>1)child.title=(byId.get(c.parent)?.name||root.name)+' › '+child.title;
+      branch.append(child);
+    }
+    box.append(branch);
+  }
+  if(!list.childElementCount)list.append(el('small',translate('noMatch')));
+  list.scrollTop=top;
+}
+function renderScope(s){
+  const panel=$('scope'),root=byId.get(s.root||s.id),members=families.get(root.id);
+  panel.replaceChildren();
+  panel.hidden=members.length<2;
+  $('owner').hidden=!data.rows[0]?.[5];
+  if(panel.hidden)return;
+  if(s.id!==root.id){
+    const back=el('button','↩ '+root.name,'back');
+    back.onclick=()=>selectSession(root.id,'all');
+    panel.append(back);
+  }
+  for(const [mode,label] of [['all','combined'],['main','mainOnly'],['children','childrenOnly']]){
+    const b=el('button',translate(label)+(mode==='children'?' ('+(members.length-1)+')':''));
+    b.dataset.scope=mode;
+    b.setAttribute('aria-pressed',String(s.id===root.id&&data.scope===mode));
+    b.onclick=()=>selectSession(root.id,mode);
+    panel.append(b);
+  }
+}
+function render(){let s=data.sessions.find(x=>x.id===key);$('detail').hidden=!s;if(!s)return;
+  renderScope(s);
+  const r=data.rows,last=r.at(-1),cut=data.cuts.at(-1),total=stats(r);
+  const models=[...new Set(r.map(row=>row[4]).filter(Boolean))];
+  const source=byId.get(last[5])||s;
+  view=period===-1?r.filter(x=>x[0]>cut):period?r.slice(-period):r;let a=stats(view);text('title',s.label||s.name);$('meta').replaceChildren(el('span',models.join(' · ')||s.model||translate('model'),'badge'),el('span',translate('meta',num(total.n),data.cuts.length,fmt(last[0]))));for(let b of $('period').children){b.classList.toggle('on',Number(b.dataset.n)===period);b.disabled=b.dataset.n==='-1'&&!cut}text('range',translate('range',a.n,pct(total.c,total.i)));text('hit',pct(a.c,a.i));text('ratio',`${translate('last')} ${pct(last[2],last[1])}`);text('input',num(a.i));text('cache',num(a.c));text('unc',num(a.u));text('output',translate('output')+' '+num(a.o));text('low',translate('low',a.low));text('average',translate('average')+' '+(a.n?num(Math.round(a.u/a.n)):'—'));$('latest').replaceChildren(el('span',(last[5]?ownerName(last[5])+' · ':'')+`${translate('latest')} ${num(last[1])} ${translate('tokenUnit')}`),el('span',`${translate('window')} ${source.window?num(source.window):'—'}`),el('span',translate('threshold')+' '+(data.config.threshold?num(data.config.threshold):translate('unset'))));$('compact').hidden=!cut;
+if(cut){
+  const owner=data.cutOwners?.at(-1);
+  const sample=last[5]?r.filter(x=>x[5]===owner):r;
+  text('cutlabel',fmt(cut)+' · '+(last[5]?ownerName(owner):translate('all')));
+  let before=sample.filter(x=>x[0]<=cut),after=sample.filter(x=>x[0]>cut),n=Math.min(10,before.length,after.length);$('compare').replaceChildren();if(n){let t=el('table');for(let [idx,row] of [[translate('sample'),translate('avgInput'),translate('avgMiss'),translate('rate')],...[before.slice(-n),after.slice(0,n)].map((v,j)=>{let b=stats(v);return [translate(j?'after':'before',n),num(Math.round(b.i/n)),num(Math.round(b.u/n)),pct(b.c,b.i)]})].entries()){let tr=el('tr');for(let x of row)tr.append(el(idx?'td':'th',x));t.append(tr)}$('compare').append(t)}text('cutNote',n?translate('note'):translate('insufficient'))}
 hover=-1;$('tip').hidden=true;draw();table()}
-function table(){const rows=(filtered?view.filter(x=>x[2]/x[1]<.05):view.slice()).reverse();let max=Math.max(1,Math.ceil(rows.length/10));page=Math.min(page,max-1);text('filter',filtered?translate('showAll'):translate('filter'));text('size',translate('records',rows.length));$('rows').replaceChildren();for(let r of rows.slice(page*10,page*10+10)){let tr=el('tr');tr.title=r[4];for(let v of [fmt(r[0]),num(r[1]),num(r[2]),num(r[1]-r[2]),num(r[3]),pct(r[2],r[1])])tr.append(el('td',v));tr.lastChild.className=r[2]/r[1]<.05?'low':r[2]/r[1]>=.9?'green':'';$('rows').append(tr)}if(!rows.length){let tr=el('tr'),td=el('td',translate('empty'),'note');td.colSpan=6;tr.append(td);$('rows').append(tr)}text('page',`${page+1} / ${max}`);$('prev').disabled=page<=0;$('next').disabled=page>=max-1}
+function table(){const rows=(filtered?view.filter(x=>x[2]/x[1]<.05):view.slice()).reverse();let max=Math.max(1,Math.ceil(rows.length/10));page=Math.min(page,max-1);text('filter',filtered?translate('showAll'):translate('filter'));text('size',translate('records',rows.length));$('rows').replaceChildren();for(let r of rows.slice(page*10,page*10+10)){let tr=el('tr');tr.title=r[4];tr.append(el('td',fmt(r[0])));
+if(r[5]){const td=el('td',ownerName(r[5]),'owner');td.title=td.textContent;tr.append(td)}
+for(let v of [num(r[1]),num(r[2]),num(r[1]-r[2]),num(r[3]),pct(r[2],r[1])])tr.append(el('td',v));tr.lastChild.className=r[2]/r[1]<.05?'low':r[2]/r[1]>=.9?'green':'';$('rows').append(tr)}if(!rows.length){let tr=el('tr'),td=el('td',translate('empty'),'note');td.colSpan=$('owner').hidden?6:7;tr.append(td);$('rows').append(tr)}text('page',`${page+1} / ${max}`);$('prev').disabled=page<=0;$('next').disabled=page>=max-1}
 const plot=$('plot'),tip=$('tip');function draw(){let w=plot.clientWidth,h=plot.clientHeight;if(!w||!h)return;let d=devicePixelRatio||1;plot.width=w*d;plot.height=h*d;let c=plot.getContext('2d');c.scale(d,d);let style=getComputedStyle(document.body),color=k=>style.getPropertyValue('--'+k).trim(),N=view.length,x=j=>N==1?w/2:42+(w-54)*j/(N-1),y=v=>12+(h-43)*(1-v),Y=j=>y(view[j][2]/view[j][1]);c.font='11px Segoe UI, sans-serif';c.fillStyle=color('mut');for(let v of [0,.25,.5,.75,1]){c.strokeStyle=color('line');c.beginPath();c.moveTo(42,y(v));c.lineTo(w-12,y(v));c.stroke();c.fillText(v*100+'%',3,y(v)+4)}if(!N)return;
 let labels=Math.min(w>650?5:w>450?3:2,N);for(let j=0;j<labels;j++){let i=Math.round((N-1)*j/Math.max(labels-1,1));c.textAlign=N===1?'center':!j?'left':j===labels-1?'right':'center';c.fillText(fmt(view[i][0],false),x(i),h-7)}
 for(let t of data.cuts){let i=view.findIndex(a=>a[0]>t);if(i<=0)continue;c.beginPath();c.strokeStyle=color('green');c.setLineDash([4,4]);let x0=(x(i-1)+x(i))/2;c.moveTo(x0,8);c.lineTo(x0,y(0));c.stroke();c.setLineDash([])}
 let grad=c.createLinearGradient(0,0,0,h);grad.addColorStop(0,color('blue')+'33');grad.addColorStop(1,color('blue')+'00');c.fillStyle=grad;c.strokeStyle=color('blue');c.lineWidth=N>250?1:2;c.lineJoin='round';c.beginPath();for(let j=0;j<N;j++)c.lineTo(x(j),Y(j));c.stroke();c.lineTo(x(N-1),y(0));c.lineTo(x(0),y(0));c.closePath();c.fill();for(let j=0;j<N;j++){let bad=view[j][2]/view[j][1]<.05;if(!bad&&N>70&&j!==hover)continue;c.beginPath();c.fillStyle=color(bad?'low':'blue');c.arc(x(j),Y(j),j===hover?5:N>200?1.6:3,0,7);c.fill()}
-if(hover>=0&&hover<N){let r=view[hover];c.lineWidth=1;c.strokeStyle=color('mut');c.beginPath();c.moveTo(x(hover),8);c.lineTo(x(hover),y(0));c.stroke();tip.hidden=false;tip.textContent=`${fmt(r[0])}   ·   ${pct(r[2],r[1])}\n${translate('input')} ${num(r[1])}　${translate('cache')} ${num(r[2])}\n${translate('miss')} ${num(r[1]-r[2])}`;tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(hover)+(x(hover)>w/2?-tip.offsetWidth-12:12)))+'px'}}
+if(hover>=0&&hover<N){let r=view[hover];c.lineWidth=1;c.strokeStyle=color('mut');c.beginPath();c.moveTo(x(hover),8);c.lineTo(x(hover),y(0));c.stroke();tip.hidden=false;tip.textContent=(r[5]?ownerName(r[5])+'\n':'')+`${fmt(r[0])}   ·   ${pct(r[2],r[1])}\n${translate('input')} ${num(r[1])}　${translate('cache')} ${num(r[2])}\n${translate('miss')} ${num(r[1]-r[2])}`;tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(hover)+(x(hover)>w/2?-tip.offsetWidth-12:12)))+'px'}}
 plot.onpointermove=e=>{if(!view.length)return;hover=Math.max(0,Math.min(view.length-1,Math.round((e.offsetX-42)/(plot.clientWidth-54)*(view.length-1))));draw()};plot.onpointerleave=()=>{hover=-1;tip.hidden=true;draw()};new ResizeObserver(draw).observe(plot);matchMedia('(prefers-color-scheme: dark)').onchange=draw;
-async function load(target=key){let id=++seq;try{let res=await fetch('/api'+(target?'/'+target:''),{headers:{'X-Local-Monitor':'1'},cache:'no-store'});if(!res.ok)throw Error();let d=await res.json();if(id!==seq)return;const languageChanged=syncLanguage(d.systemLanguage);let changed=syncZone()||languageChanged||!data||key!==d.selected||JSON.stringify(data.sessions)!==JSON.stringify(d.sessions)||data.cuts.length!==d.cuts.length||data.config.threshold!==d.config.threshold;data=d;key=d.selected||'';if(changed){if(key)history.replaceState(null,'','#'+key);if(period===-1&&!d.cuts.length)period=50;sessions();render();let active=document.querySelector('.session.active');if(active&&$('list').scrollWidth>$('list').clientWidth)$('list').scrollLeft=active.offsetLeft-$('list').offsetLeft-12}lastUpdate=Date.now();showState()}catch{if(id!==seq)return;lastUpdate=null;showState()}}
-$('search').oninput=sessions;$('sort').onchange=sessions;$('refresh').onclick=()=>load();$('period').onclick=e=>{if(e.target.dataset.n!=null){period=Number(e.target.dataset.n);page=0;render()}};$('filter').onclick=()=>{filtered=!filtered;page=0;table()};$('prev').onclick=()=>{page--;table()};$('next').onclick=()=>{page++;table()};setInterval(()=>{if(!document.hidden)load()},10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});load();
+async function load(target=key,mode=scope){
+  const id=++seq;
+  try{
+    const path='/api'+(target?'/'+target:'')+'?scope='+mode;
+    const res=await fetch(path,{headers:{'X-Local-Monitor':'1'},cache:'no-store'});
+    if(!res.ok)throw Error();
+    const d=await res.json();
+    if(id!==seq)return;
+    const languageChanged=syncLanguage(d.systemLanguage);
+    const changed=syncZone()||languageChanged||!data||key!==d.selected||data.scope!==d.scope||
+      JSON.stringify(data.sessions)!==JSON.stringify(d.sessions)||data.cuts.length!==d.cuts.length||
+      data.config.threshold!==d.config.threshold;
+    data=d;key=d.selected||'';scope=mode;
+    if(changed){
+      if(key)history.replaceState(null,'','#'+key);
+      if(period===-1&&!d.cuts.length)period=50;
+      groupSessions();sessions();render();
+    }
+    lastUpdate=Date.now();showState();
+  }catch(error){
+    if(id!==seq)return;
+    console.error(error);
+    lastUpdate=null;showState();
+  }
+}
+$('search').oninput=()=>{searchExpanded.clear();sessions()};$('sort').onchange=sessions;$('refresh').onclick=()=>load();$('period').onclick=e=>{if(e.target.dataset.n!=null){period=Number(e.target.dataset.n);page=0;render()}};$('filter').onclick=()=>{filtered=!filtered;page=0;table()};$('prev').onclick=()=>{page--;table()};$('next').onclick=()=>{page++;table()};setInterval(()=>{if(!document.hidden)load()},10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});load();
 </script></html>

@@ -84,5 +84,11 @@
   "noMatch": "Ingen sessioner fundet",
   "note": "Højst 10 på hver side. Forskellen viser ikke besparelsen.",
   "tokenUnit": "tokens",
-  "languageSearch": "Søg efter sprog eller kode"
+  "languageSearch": "Søg efter sprog eller kode",
+  "combined": "I alt",
+  "mainOnly": "Kun hovedagent",
+  "childrenOnly": "Kun underagenter",
+  "mainAgent": "Hovedagent",
+  "subagents": "Underagenter",
+  "agent": "Agent"
 }

@@ -84,5 +84,11 @@
   "noMatch": "Nenašli sa relácie",
   "note": "Najviac 10 požiadaviek na každej strane. Rozdiel nevyjadruje úsporu.",
   "tokenUnit": "tokenov",
-  "languageSearch": "Hľadať jazyk alebo kód"
+  "languageSearch": "Hľadať jazyk alebo kód",
+  "combined": "Spolu",
+  "mainOnly": "Iba hlavný agent",
+  "childrenOnly": "Iba podagenti",
+  "mainAgent": "Hlavný agent",
+  "subagents": "Podagenti",
+  "agent": "Agent"
 }

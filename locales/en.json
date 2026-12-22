@@ -84,5 +84,11 @@
   "noMatch": "No matching sessions",
   "note": "Up to 10 requests on each side. Tasks may differ, so the difference does not measure cost savings.",
   "tokenUnit": "tokens",
-  "languageSearch": "Search languages or codes"
+  "languageSearch": "Search languages or codes",
+  "combined": "Combined",
+  "mainOnly": "Main only",
+  "childrenOnly": "Subagents only",
+  "mainAgent": "Main agent",
+  "subagents": "Subagents",
+  "agent": "Agent"
 }

@@ -84,5 +84,11 @@
   "noMatch": "Ingen økter funnet",
   "note": "Opptil 10 på hver side. Forskjellen måler ikke besparelser.",
   "tokenUnit": "tokener",
-  "languageSearch": "Søk etter språk eller kode"
+  "languageSearch": "Søk etter språk eller kode",
+  "combined": "Totalt",
+  "mainOnly": "Kun hovedagent",
+  "childrenOnly": "Kun underagenter",
+  "mainAgent": "Hovedagent",
+  "subagents": "Underagenter",
+  "agent": "Agent"
 }

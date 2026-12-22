@@ -84,5 +84,11 @@
   "noMatch": "Keine passende Sitzung",
   "note": "Bis zu 10 Anfragen je Seite. Die Aufgaben können abweichen. Die Differenz zeigt keine tatsächliche Kostenersparnis.",
   "tokenUnit": "Tokens",
-  "languageSearch": "Sprache oder Kürzel suchen"
+  "languageSearch": "Sprache oder Kürzel suchen",
+  "combined": "Gesamt",
+  "mainOnly": "Nur Hauptagent",
+  "childrenOnly": "Nur Unteragenten",
+  "mainAgent": "Hauptagent",
+  "subagents": "Unteragenten",
+  "agent": "Agent"
 }

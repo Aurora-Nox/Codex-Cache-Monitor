@@ -84,5 +84,11 @@
   "noMatch": "Seans topilmadi",
   "note": "Har tomonda 10 tagacha soʻrov. Farq haqiqiy tejamni bildirmaydi.",
   "tokenUnit": "token",
-  "languageSearch": "Til yoki kodni qidirish"
+  "languageSearch": "Til yoki kodni qidirish",
+  "combined": "Jami",
+  "mainOnly": "Faqat asosiy agent",
+  "childrenOnly": "Faqat yordamchi agentlar",
+  "mainAgent": "Asosiy agent",
+  "subagents": "Yordamchi agentlar",
+  "agent": "Agent"
 }

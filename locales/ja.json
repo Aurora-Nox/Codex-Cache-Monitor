@@ -84,5 +84,11 @@
   "noMatch": "該当するセッションなし",
   "note": "前後それぞれ最大 10 件です。タスクが異なる場合があり、差は実際の節約額を示しません。",
   "tokenUnit": "トークン",
-  "languageSearch": "言語名・コードで検索"
+  "languageSearch": "言語名・コードで検索",
+  "combined": "全体集計",
+  "mainOnly": "メインのみ",
+  "childrenOnly": "サブエージェントのみ",
+  "mainAgent": "メインエージェント",
+  "subagents": "サブエージェント",
+  "agent": "エージェント"
 }

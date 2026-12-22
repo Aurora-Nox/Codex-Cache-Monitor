@@ -84,5 +84,11 @@
   "noMatch": "Geen passende sessies nie",
   "note": "Tot 10 per kant. Die verskil meet nie werklike besparing nie.",
   "tokenUnit": "tokens",
-  "languageSearch": "Soek taal of kode"
+  "languageSearch": "Soek taal of kode",
+  "combined": "Totaal",
+  "mainOnly": "Slegs hoofagent",
+  "childrenOnly": "Slegs subagente",
+  "mainAgent": "Hoofagent",
+  "subagents": "Subagente",
+  "agent": "Agent"
 }

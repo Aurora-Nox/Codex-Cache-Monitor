@@ -84,5 +84,11 @@
   "noMatch": "Nessuna sessione trovata",
   "note": "Fino a 10 richieste per lato. Le attività possono variare. La differenza non indica il risparmio reale.",
   "tokenUnit": "token",
-  "languageSearch": "Cerca lingua o codice"
+  "languageSearch": "Cerca lingua o codice",
+  "combined": "Totale",
+  "mainOnly": "Solo principale",
+  "childrenOnly": "Solo sottoagenti",
+  "mainAgent": "Agente principale",
+  "subagents": "Sottoagenti",
+  "agent": "Agente"
 }

@@ -84,5 +84,11 @@
   "noMatch": "Žádné odpovídající relace",
   "note": "Nejvýše 10 z každé strany. Rozdíl není skutečná úspora.",
   "tokenUnit": "tokenů",
-  "languageSearch": "Hledat jazyk nebo kód"
+  "languageSearch": "Hledat jazyk nebo kód",
+  "combined": "Celkem",
+  "mainOnly": "Pouze hlavní agent",
+  "childrenOnly": "Pouze podagenti",
+  "mainAgent": "Hlavní agent",
+  "subagents": "Podagenti",
+  "agent": "Agent"
 }

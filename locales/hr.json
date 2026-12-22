@@ -84,5 +84,11 @@
   "noMatch": "Nema odgovarajućih sesija",
   "note": "Do 10 zahtjeva sa svake strane. Razlika ne mjeri stvarnu uštedu.",
   "tokenUnit": "tokena",
-  "languageSearch": "Traži jezik ili kod"
+  "languageSearch": "Traži jezik ili kod",
+  "combined": "Ukupno",
+  "mainOnly": "Samo glavni agent",
+  "childrenOnly": "Samo podagenti",
+  "mainAgent": "Glavni agent",
+  "subagents": "Podagenti",
+  "agent": "Agent"
 }

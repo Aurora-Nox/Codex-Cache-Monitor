@@ -84,5 +84,11 @@
   "noMatch": "沒有符合的對話",
   "note": "壓縮前後各取最多 10 次請求。任務內容可能不同，差值不代表實際省下的費用。",
   "tokenUnit": "Token",
-  "languageSearch": "搜尋語言或代碼"
+  "languageSearch": "搜尋語言或代碼",
+  "combined": "全部彙總",
+  "mainOnly": "僅主代理",
+  "childrenOnly": "僅子代理",
+  "mainAgent": "主代理",
+  "subagents": "子代理",
+  "agent": "代理"
 }

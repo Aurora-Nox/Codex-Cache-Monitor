@@ -84,5 +84,11 @@
   "noMatch": "Nincs találat",
   "note": "Oldalanként legfeljebb 10 kérés. Az eltérés nem tényleges megtakarítás.",
   "tokenUnit": "token",
-  "languageSearch": "Nyelv vagy kód keresése"
+  "languageSearch": "Nyelv vagy kód keresése",
+  "combined": "Összesen",
+  "mainOnly": "Csak a főügynök",
+  "childrenOnly": "Csak az alügynökök",
+  "mainAgent": "Főügynök",
+  "subagents": "Alügynökök",
+  "agent": "Ügynök"
 }

@@ -84,5 +84,11 @@
   "noMatch": "Atitinkančių seansų nėra",
   "note": "Iki 10 užklausų kiekvienoje pusėje. Skirtumas nerodo sutaupytų lėšų.",
   "tokenUnit": "žetonai",
-  "languageSearch": "Ieškoti kalbos arba kodo"
+  "languageSearch": "Ieškoti kalbos arba kodo",
+  "combined": "Iš viso",
+  "mainOnly": "Tik pagrindinis agentas",
+  "childrenOnly": "Tik antriniai agentai",
+  "mainAgent": "Pagrindinis agentas",
+  "subagents": "Antriniai agentai",
+  "agent": "Agentas"
 }

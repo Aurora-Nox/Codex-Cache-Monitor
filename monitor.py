@@ -3,7 +3,7 @@ from pathlib import Path
 import json, os, sys, time, webbrowser, tomllib, re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Lock
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, parse_qs
 from datetime import datetime
 
 DIR = Path(__file__).resolve().parent
@@ -11,7 +11,7 @@ HOME = Path(os.environ.get('CODEX_HOME') or (Path.home()/'.codex'))
 HOST,PORT='127.0.0.1',18741
 ORIGIN=f'http://{HOST}:{PORT}'
 ID=re.compile(r'[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}')
-TAGS=(b'"token_usage_record"', b'"token_count"', b'"compacted"', b'"turn_context"')
+TAGS=(b'"session_meta"', b'"token_usage_record"', b'"token_count"', b'"compacted"', b'"turn_context"')
 
 def number(v): return v if isinstance(v,int) and v>=0 else 0
 
@@ -23,6 +23,7 @@ def usage(u):
 class Rollout:
     def __init__(self,path):
         self.path=path; self.id=path.stem[-36:]; self.pos=0; self.stamp=None; self.records=[]; self.legacy=[];self.seen=set()
+        self.parent=None; self.nickname=''; self.response_ids=[]
         self.model='';self.prev=None;self.window=0;self.cuts=[];self.bad=0;self.legacy_only=True
 
     def read(self):
@@ -41,6 +42,23 @@ class Rollout:
 
     def event(self,e):
         k=e['type'];p=e.get('payload') or {}
+        if k=='session_meta':
+            # A fork can contain metadata from an earlier session.
+            if p.get('id') != self.id:
+                return
+            source = p.get('source')
+            agent = source.get('subagent') if isinstance(source, dict) else None
+            spawn = agent.get('thread_spawn') if isinstance(agent, dict) else None
+            if isinstance(spawn, dict):
+                parent = spawn.get('parent_thread_id')
+                if isinstance(parent, str) and ID.fullmatch(parent) and parent != self.id:
+                    self.parent = parent
+                for name in (p.get('agent_nickname'), spawn.get('agent_nickname'),
+                             p.get('agent_role'), spawn.get('agent_role')):
+                    if isinstance(name, str) and name.strip():
+                        self.nickname = name.strip()[:96]
+                        break
+            return
         if k=='turn_context': self.model=str(p.get('model') or '')[:96];return
         if k=='event_msg' and p.get('type')=='token_count':
             info=p.get('info') or {}; self.window=number(info.get('model_context_window')) or self.window
@@ -56,6 +74,7 @@ class Rollout:
         ts=int(datetime.fromisoformat(e['timestamp']).timestamp()*1000)
         if rid:self.seen.add(rid)
         self.legacy_only=False; self.legacy.clear()
+        self.response_ids.append(rid)
         self.records.append([ts,*u,str(p.get('model') or self.model or '')[:96]])
 
     @property
@@ -89,16 +108,66 @@ class Store:
             self.cfg['threshold']=number(c.get('model_auto_compact_token_limit'))
         except (ValueError,OSError):pass
         self.last=time.monotonic()
-    def report(self,key):
-        self.update(); sessions=[]
-        for id,log in self.logs.items():
-            rows=log.rows
-            if not rows:continue
-            sessions.append(dict(id=id,name=self.names.get(id) or ('会话 '+id[:8]),time=rows[-1][0],count=len(rows),inp=sum(r[1] for r in rows),cache=sum(r[2] for r in rows),out=sum(r[3] for r in rows),model=rows[-1][4],window=log.window,bad=log.bad,legacy=log.legacy_only))
-        sessions.sort(key=lambda x:x['time'],reverse=True)
-        if not key or not any(s['id']==key for s in sessions):key=sessions[0]['id'] if sessions else None
-        sel=self.logs.get(key)
-        return dict(sessions=sessions,selected=key,rows=sel.rows if sel else [],cuts=sel.cuts if sel else [],config=self.cfg,systemLanguage=system_language(),errors=self.errors)
+    def ancestry(self, key):
+        """Follow explicit spawn links, skipping empty intermediate logs."""
+        seen = {key}
+        parents = []
+        while (parent := self.logs[key].parent) in self.logs:
+            if parent in seen:
+                return []  # Keep malformed cycles accessible independently.
+            seen.add(parent)
+            if self.logs[parent].rows:
+                parents.append(parent)
+            key = parent
+        return parents
+
+    def report(self, key, scope='main'):
+        self.update()
+        sessions, rows_by_id, groups = [], {}, {}
+        order = {}
+        for uid, log in self.logs.items():
+            if log.rows:
+                parents = self.ancestry(uid)
+                order[uid] = (len(parents), parents[-1] if parents else uid, uid)
+
+        # Prefer the original response over copies inherited by descendants.
+        seen = {}
+        for depth, root, uid in sorted(order.values()):
+            log = self.logs[uid]
+            used = seen.setdefault(root, set())
+            rows = log.rows
+            if not log.legacy_only:
+                rows = [row for rid, row in zip(log.response_ids, rows) if not rid or rid not in used]
+                used.update(log.seen)
+            if not rows:
+                continue
+            rows_by_id[uid] = rows
+            name = log.nickname or self.names.get(uid) or ('会话 ' + uid[:8] + '…' + uid[-6:])
+            item = dict(id=uid, name=name, root=root, parent=log.parent, depth=depth,
+                        time=rows[-1][0], count=len(rows), inp=sum(r[1] for r in rows),
+                        cache=sum(r[2] for r in rows), out=sum(r[3] for r in rows),
+                        model=rows[-1][4], window=log.window, bad=log.bad, legacy=log.legacy_only)
+            groups.setdefault(root, []).append(item)
+            sessions.append(item)
+
+        sessions.sort(key=lambda x: x['time'], reverse=True)
+        if key not in rows_by_id:
+            key = sessions[0]['root'] if sessions else None
+        members = groups.get(key, [])
+        if scope not in ('all', 'children') or len(members) < 2:
+            scope = 'main'
+            rows = rows_by_id.get(key, [])
+            cuts = self.logs[key].cuts if key else []
+            owners = [key] * len(cuts)
+        else:
+            ids = [item['id'] for item in members if scope == 'all' or item['id'] != key]
+            rows = sorted(([*row, uid] for uid in ids for row in rows_by_id[uid]), key=lambda r: r[0])
+            events = sorted((t, uid) for uid in ids for t in self.logs[uid].cuts)
+            cuts = [t for t, uid in events]
+            owners = [uid for t, uid in events]
+        return dict(sessions=sessions, selected=key, scope=scope, rows=rows,
+                    cuts=cuts, cutOwners=owners, config=self.cfg,
+                    systemLanguage=system_language(), errors=self.errors)
 
 LANGUAGES = 'zh-CN zh-TW en de fr es pt it ja ko ru nl pl tr uk sv id ms vi th ar fa he ur hi bn ta fi nb da cs ro hu el fil sw af bg hr sr sk sl et lv lt ca kk uz my km'.split()
 
@@ -164,12 +233,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get('Host')!=f'{HOST}:{PORT}' or self.headers.get('Origin',ORIGIN)!=ORIGIN or self.headers.get('Sec-Fetch-Site','none') not in ('same-origin','none'):
             self.send_error(403);return
-        path=urlsplit(self.path).path
+        request=urlsplit(self.path)
+        path=request.path
         if path=='/':body=dashboard();kind='text/html'
         elif path=='/api' or (path.startswith('/api/') and ID.fullmatch(path[5:])):
             if self.headers.get('X-Local-Monitor')!='1':self.send_error(403);return
             with self.lock:
-                body=json.dumps(self.server.store.report(path[5:]),ensure_ascii=False,separators=(',',':')).encode('utf-8');kind='application/json'
+                body=json.dumps(self.server.store.report(path[5:], parse_qs(request.query).get('scope', ['main'])[0]),ensure_ascii=False,separators=(',',':')).encode('utf-8');kind='application/json'
         elif path=='/health':body=b'codex-local-monitor-v1';kind='text/plain'
         else:self.send_error(404);return
         self.server.last=time.monotonic();self.send_response(200)

@@ -84,5 +84,11 @@
   "noMatch": "Walang tugmang sesyon",
   "note": "Hanggang 10 sa bawat panig. Hindi aktuwal na tipid ang diperensya.",
   "tokenUnit": "token",
-  "languageSearch": "Hanapin ang wika o code"
+  "languageSearch": "Hanapin ang wika o code",
+  "combined": "Kabuuan",
+  "mainOnly": "Pangunahing ahente lang",
+  "childrenOnly": "Mga subagent lang",
+  "mainAgent": "Pangunahing ahente",
+  "subagents": "Mga subagent",
+  "agent": "Ahente"
 }

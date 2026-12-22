@@ -84,5 +84,11 @@
   "noMatch": "Aucune session trouvée",
   "note": "Jusqu’à 10 requêtes de chaque côté. Les tâches peuvent varier. L’écart ne mesure pas les économies réelles.",
   "tokenUnit": "tokens",
-  "languageSearch": "Rechercher une langue ou un code"
+  "languageSearch": "Rechercher une langue ou un code",
+  "combined": "Ensemble",
+  "mainOnly": "Agent principal seul",
+  "childrenOnly": "Sous-agents seuls",
+  "mainAgent": "Agent principal",
+  "subagents": "Sous-agents",
+  "agent": "Agent"
 }

@@ -84,5 +84,11 @@
   "noMatch": "Nav atbilstošu sesiju",
   "note": "Līdz 10 pieprasījumiem katrā pusē. Starpība nerāda ietaupījumu.",
   "tokenUnit": "marķieri",
-  "languageSearch": "Meklēt valodu vai kodu"
+  "languageSearch": "Meklēt valodu vai kodu",
+  "combined": "Kopā",
+  "mainOnly": "Tikai galvenais aģents",
+  "childrenOnly": "Tikai apakšaģenti",
+  "mainAgent": "Galvenais aģents",
+  "subagents": "Apakšaģenti",
+  "agent": "Aģents"
 }

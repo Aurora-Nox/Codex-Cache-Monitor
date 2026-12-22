@@ -84,5 +84,11 @@
   "noMatch": "Ei sopivia istuntoja",
   "note": "Enintään 10 pyyntöä kummaltakin puolelta. Ero ei mittaa säästöä.",
   "tokenUnit": "tokenia",
-  "languageSearch": "Hae kieltä tai koodia"
+  "languageSearch": "Hae kieltä tai koodia",
+  "combined": "Yhteensä",
+  "mainOnly": "Vain pääagentti",
+  "childrenOnly": "Vain aliagentit",
+  "mainAgent": "Pääagentti",
+  "subagents": "Aliagentit",
+  "agent": "Agentti"
 }

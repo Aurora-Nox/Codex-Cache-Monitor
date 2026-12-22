@@ -84,5 +84,11 @@
   "noMatch": "Ni ustreznih sej",
   "note": "Do 10 zahtev na vsaki strani. Razlika ne meri prihranka.",
   "tokenUnit": "žetonov",
-  "languageSearch": "Poišči jezik ali kodo"
+  "languageSearch": "Poišči jezik ali kodo",
+  "combined": "Skupaj",
+  "mainOnly": "Samo glavni agent",
+  "childrenOnly": "Samo podagenti",
+  "mainAgent": "Glavni agent",
+  "subagents": "Podagenti",
+  "agent": "Agent"
 }

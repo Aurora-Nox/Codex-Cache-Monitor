@@ -84,5 +84,11 @@
   "noMatch": "Eşleşen oturum yok",
   "note": "Her iki tarafta en fazla 10 istek. Görevler farklı olabilir. Fark gerçek maliyet tasarrufunu göstermez.",
   "tokenUnit": "token",
-  "languageSearch": "Dil veya kod ara"
+  "languageSearch": "Dil veya kod ara",
+  "combined": "Toplam",
+  "mainOnly": "Yalnızca ana ajan",
+  "childrenOnly": "Yalnızca alt ajanlar",
+  "mainAgent": "Ana ajan",
+  "subagents": "Alt ajanlar",
+  "agent": "Ajan"
 }

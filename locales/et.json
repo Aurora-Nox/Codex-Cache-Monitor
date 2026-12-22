@@ -84,5 +84,11 @@
   "noMatch": "Sobivaid seansse pole",
   "note": "Kuni 10 päringut kummalgi pool. Erinevus ei näita rahalist säästu.",
   "tokenUnit": "tokenit",
-  "languageSearch": "Otsi keelt või koodi"
+  "languageSearch": "Otsi keelt või koodi",
+  "combined": "Kokku",
+  "mainOnly": "Ainult põhiagent",
+  "childrenOnly": "Ainult alamagendid",
+  "mainAgent": "Põhiagent",
+  "subagents": "Alamagendid",
+  "agent": "Agent"
 }

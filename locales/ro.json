@@ -84,5 +84,11 @@
   "noMatch": "Nicio sesiune găsită",
   "note": "Cel mult 10 de fiecare parte. Diferența nu măsoară economia reală.",
   "tokenUnit": "tokenuri",
-  "languageSearch": "Caută limba sau codul"
+  "languageSearch": "Caută limba sau codul",
+  "combined": "Total",
+  "mainOnly": "Doar agentul principal",
+  "childrenOnly": "Doar subagenții",
+  "mainAgent": "Agent principal",
+  "subagents": "Subagenți",
+  "agent": "Agent"
 }

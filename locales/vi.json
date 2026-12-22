@@ -84,5 +84,11 @@
   "noMatch": "Không có phiên phù hợp",
   "note": "Tối đa 10 yêu cầu mỗi bên. Tác vụ có thể khác nhau. Chênh lệch không phản ánh chi phí thực sự tiết kiệm.",
   "tokenUnit": "token",
-  "languageSearch": "Tìm ngôn ngữ hoặc mã"
+  "languageSearch": "Tìm ngôn ngữ hoặc mã",
+  "combined": "Tổng hợp",
+  "mainOnly": "Chỉ tác nhân chính",
+  "childrenOnly": "Chỉ tác nhân phụ",
+  "mainAgent": "Tác nhân chính",
+  "subagents": "Tác nhân phụ",
+  "agent": "Tác nhân"
 }

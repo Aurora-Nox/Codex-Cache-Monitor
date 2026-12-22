@@ -84,5 +84,11 @@
   "noMatch": "Inga matchande sessioner",
   "note": "Högst 10 anrop på varje sida. Uppgifterna kan variera. Skillnaden visar ingen faktisk besparing.",
   "tokenUnit": "token",
-  "languageSearch": "Sök språk eller kod"
+  "languageSearch": "Sök språk eller kod",
+  "combined": "Totalt",
+  "mainOnly": "Endast huvudagent",
+  "childrenOnly": "Endast underagenter",
+  "mainAgent": "Huvudagent",
+  "subagents": "Underagenter",
+  "agent": "Agent"
 }

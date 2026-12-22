@@ -84,5 +84,11 @@
   "noMatch": "Cap sessió coincident",
   "note": "Fins a 10 peticions a cada costat. La diferència no mesura l’estalvi real.",
   "tokenUnit": "tòkens",
-  "languageSearch": "Cerca un idioma o codi"
+  "languageSearch": "Cerca un idioma o codi",
+  "combined": "Total",
+  "mainOnly": "Només el principal",
+  "childrenOnly": "Només subagents",
+  "mainAgent": "Agent principal",
+  "subagents": "Subagents",
+  "agent": "Agent"
 }

@@ -84,5 +84,11 @@
   "noMatch": "Brak pasujących sesji",
   "note": "Do 10 żądań z każdej strony. Zadania mogą się różnić. Różnica nie oznacza rzeczywistych oszczędności.",
   "tokenUnit": "tok.",
-  "languageSearch": "Szukaj języka lub kodu"
+  "languageSearch": "Szukaj języka lub kodu",
+  "combined": "Razem",
+  "mainOnly": "Tylko główny agent",
+  "childrenOnly": "Tylko podagenci",
+  "mainAgent": "Główny agent",
+  "subagents": "Podagenci",
+  "agent": "Agent"
 }

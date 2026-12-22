@@ -84,5 +84,11 @@
   "noMatch": "일치하는 세션 없음",
   "note": "전후 각각 최대 10건입니다. 작업이 다를 수 있으며 차이는 실제 절감액이 아닙니다.",
   "tokenUnit": "토큰",
-  "languageSearch": "언어 또는 코드 검색"
+  "languageSearch": "언어 또는 코드 검색",
+  "combined": "전체 합계",
+  "mainOnly": "기본 에이전트만",
+  "childrenOnly": "하위 에이전트만",
+  "mainAgent": "기본 에이전트",
+  "subagents": "하위 에이전트",
+  "agent": "에이전트"
 }

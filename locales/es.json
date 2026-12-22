@@ -84,5 +84,11 @@
   "noMatch": "No hay sesiones coincidentes",
   "note": "Hasta 10 solicitudes por lado. Las tareas pueden variar. La diferencia no indica el ahorro real.",
   "tokenUnit": "tokens",
-  "languageSearch": "Buscar idioma o código"
+  "languageSearch": "Buscar idioma o código",
+  "combined": "Total",
+  "mainOnly": "Solo principal",
+  "childrenOnly": "Solo subagentes",
+  "mainAgent": "Agente principal",
+  "subagents": "Subagentes",
+  "agent": "Agente"
 }

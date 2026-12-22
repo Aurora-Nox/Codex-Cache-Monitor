@@ -84,5 +84,11 @@
   "noMatch": "Sesi tidak ditemukan",
   "note": "Maksimal 10 permintaan di tiap sisi. Tugas dapat berbeda. Selisih tidak menunjukkan penghematan aktual.",
   "tokenUnit": "token",
-  "languageSearch": "Cari bahasa atau kode"
+  "languageSearch": "Cari bahasa atau kode",
+  "combined": "Gabungan",
+  "mainOnly": "Hanya agen utama",
+  "childrenOnly": "Hanya subagen",
+  "mainAgent": "Agen utama",
+  "subagents": "Subagen",
+  "agent": "Agen"
 }

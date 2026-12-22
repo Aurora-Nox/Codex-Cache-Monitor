@@ -84,5 +84,11 @@
   "noMatch": "没有匹配的会话",
   "note": "取压缩点两侧各最多 10 次请求。任务内容可能不同，差值不代表实际节省费用。",
   "tokenUnit": "Token",
-  "languageSearch": "搜索语言或代码"
+  "languageSearch": "搜索语言或代码",
+  "combined": "全部汇总",
+  "mainOnly": "仅主智能体",
+  "childrenOnly": "仅子智能体",
+  "mainAgent": "主智能体",
+  "subagents": "子智能体",
+  "agent": "智能体"
 }

@@ -84,5 +84,11 @@
   "noMatch": "Tiada sesi sepadan",
   "note": "Sehingga 10 permintaan di setiap sisi. Tugas mungkin berbeza. Perbezaan tidak menunjukkan penjimatan sebenar.",
   "tokenUnit": "token",
-  "languageSearch": "Cari bahasa atau kod"
+  "languageSearch": "Cari bahasa atau kod",
+  "combined": "Gabungan",
+  "mainOnly": "Ejen utama sahaja",
+  "childrenOnly": "Subejen sahaja",
+  "mainAgent": "Ejen utama",
+  "subagents": "Subejen",
+  "agent": "Ejen"
 }
