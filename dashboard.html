@@ -262,6 +262,58 @@ body:has(#splitter.dragging){cursor:col-resize;user-select:none}
   .session.active,#scope [aria-pressed=true],#period .on{outline:1px solid Highlight}
   #splitter::before{background:ButtonText}
 }
+
+#period{flex:1;gap:5px}
+#period button{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center}
+#period button b{font-size:13px;font-weight:600;direction:ltr}
+#period button.on{box-shadow:inset 0 0 0 1px var(--edge)}
+#period button span{font-size:12px}
+#signals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#signals button{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px;text-align:start;background:var(--soft);color:var(--mut);overflow-wrap:anywhere}
+#signals button b{font-size:17px;color:var(--ink);font-weight:600}
+#signals button b.low{color:var(--low)}
+#signals button:is(:hover,[aria-pressed=true]){border-color:var(--blue);color:var(--blue);background:var(--sub)}
+#impact,#groupHint{display:flex;gap:5px 15px;flex-wrap:wrap;margin-top:10px}
+#impact b{color:var(--ink)}
+#groupBlock{margin-top:15px;border-top:1px solid var(--line);padding-top:15px}
+#groupRows td:first-child{font-weight:500;white-space:normal;min-width:118px;max-width:250px;overflow-wrap:anywhere}
+#groupRows td:nth-child(3){font-weight:600}
+#groupRows td:last-child{color:var(--mut);font-weight:500}
+#groupRows tr.unknown{color:var(--mut)}
+#rules{width:min(810px,95vw);max-height:90dvh;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:15px;padding:22px;box-shadow:0 16px 65px #00133444}
+#rules::backdrop{background:#08152995}
+#rules p{margin:12px 0;overflow-wrap:anywhere}
+#rulesScope{width:fit-content}
+#ruleRows>div{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)) minmax(0,1.6fr) auto;align-items:end;gap:9px;margin-bottom:12px}
+#ruleRows input{display:block;margin-top:4px;width:100%;font-size:13px;color:var(--ink)}
+#ruleRows label{font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+#ruleRows button{height:34px}
+#ruleForm [type=submit]{background:var(--sub);color:var(--active);border-color:var(--edge);padding-inline:22px}
+#details{scroll-margin-top:15px}
+#details select{max-width:100%;font-size:12px}
+#rows .flags{direction:inherit;font-weight:400;text-align:start;white-space:normal;min-width:110px}
+.flags span{display:inline-block;margin:2px;padding:2px 6px;font-size:11px;border-radius:5px;color:var(--mut);background:var(--soft)}
+.flags span.low{color:var(--low);background:color-mix(in srgb,var(--low) 10%,transparent)}
+#rows td:first-child small{display:block}
+#rows .rateCell{font-weight:600}
+#rows td,#details th{padding:9px 10px}
+#rows .delta{font-size:12px;color:var(--mut)}
+#rows .delta.low{color:var(--low)}
+#rows td.groupName{direction:inherit;font-size:12px;color:var(--mut);white-space:normal;min-width:100px;max-width:145px;overflow-wrap:anywhere}
+@container (max-width:770px){
+  #signals{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #signals button{padding:6px 9px}
+  #period{flex-basis:100%}
+  #period button{padding:5px 8px;gap:4px}
+}
+@media(max-width:640px){
+  #rules{padding:14px}
+  #ruleRows>div{grid-template-columns:1fr 1fr auto;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  #ruleRows label:first-child,#ruleRows label:nth-child(4){grid-column:1/3}
+  #ruleRows button{grid-row:1;grid-column:3}
+}
+
+#ruleOwner{max-width:100%}
 </style>
 <header><div class="bar"><div class="brand"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l3-8 5 14 3-9 2 3h3"/></svg></div><strong data-i18n="title">Codex 缓存监控</strong><span class="local" data-i18n="local">本机只读</span>
 <label class="zone"><span data-i18n="zone">时区</span><select id="timezone">
@@ -289,14 +341,46 @@ body:has(#splitter.dragging){cursor:col-resize;user-select:none}
 <div id="detail" hidden><div class="intro"><h1 id="title"></h1><div class="flex note" id="meta"></div><div id="scope" hidden></div></div>
 <div class="row"><div class="filters" id="period"><button data-n="0" data-i18n="all">全会话</button><button data-n="10" data-i18n="ten">近 10 次</button><button data-n="50" data-i18n="fifty">近 50 次</button><button data-n="100" data-i18n="hundred">近 100 次</button><button data-n="-1" data-i18n="since">最近压缩后</button></div><small id="range"></small></div>
 <div class="cards"><div class="card"><span data-i18n="hit">缓存命中率</span><strong id="hit"></strong><small id="ratio"></small></div><div class="card"><span data-i18n="total">总输入 Token</span><strong id="input"></strong><small id="output"></small></div><div class="card"><span data-i18n="cached">缓存输入 Token</span><strong id="cache"></strong><small id="low"></small></div><div class="card"><span data-i18n="uncached">未缓存输入 Token</span><strong id="unc"></strong><small id="average"></small></div></div>
-<section class="box"><div class="row"><h2 data-i18n="chart">请求命中率</h2><small><span class="low">●</span> <span data-i18n="below">低于 5%</span>　 <span class="green">┊</span> <span data-i18n="compaction">上下文压缩</span></small></div><div class="chart"><canvas id="plot" aria-label="按请求顺序绘制的缓存命中率折线图" data-aria-label="chartAlt"></canvas><div id="tip" hidden></div></div><div class="flex info note" id="latest"></div></section>
+<section class="box"><div class="row"><h2 data-i18n="chart">请求命中率</h2><small><span class="low">●</span> <span id="chartSignal"></span>　 <span class="green">┊</span> <span data-i18n="compaction">上下文压缩</span></small></div><div class="chart"><canvas id="plot" aria-label="按请求顺序绘制的缓存命中率折线图" data-aria-label="chartAlt"></canvas><div id="tip" hidden></div></div><div class="flex info note" id="latest"></div></section>
+<section id="diagnosis" class="box">
+  <div class="row">
+    <h2 data-i18n="signals"></h2>
+    <button id="editGroups" aria-haspopup="dialog" data-i18n="editGroups"></button>
+  </div>
+  <div id="signals"></div>
+  <div class="note" id="impact"></div>
+  <div id="groupBlock" hidden>
+    <div class="row"><h2 data-i18n="groups"></h2><small id="groupInfo"></small></div>
+    <div class="scroll"><table>
+      <thead><tr><th data-i18n="group"></th><th data-i18n="sample"></th><th data-i18n="rate"></th><th>0%</th><th>&lt; 50%</th><th data-i18n="miss"></th><th data-i18n="estimate"></th></tr></thead>
+      <tbody id="groupRows"></tbody>
+    </table></div>
+    <small id="groupHint"></small>
+  </div>
+</section>
+<dialog id="rules" aria-labelledby="rulesTitle">
+  <form id="ruleForm">
+    <div class="row"><h2 id="rulesTitle" data-i18n="editGroups"></h2><button type="button" id="cancelRules" aria-label="Esc">×</button></div>
+    <select id="ruleOwner" data-aria-label="agent"></select>
+    <p id="rulesScope" class="badge"></p>
+    <p class="note" id="ruleHelp"></p>
+    <div id="ruleRows"></div>
+    <button type="button" id="addRange" data-i18n="add"></button>
+    <p class="note" id="priceHelp"></p>
+    <p id="ruleError" role="alert" class="low"></p>
+    <div class="pager"><button type="submit" data-i18n="save"></button></div>
+  </form>
+</dialog>
 <section id="compact" class="box"><div class="row"><h2 data-i18n="comparison">最近一次压缩前后</h2><small id="cutlabel"></small></div><div id="compare" class="scroll"></div><div class="note" id="cutNote"></div></section>
-<section class="box"><div class="row"><h2><span data-i18n="details">请求明细</span> <small id="size"></small></h2><button id="filter" data-i18n="filter">只看命中率低于 5%</button></div><div class="scroll"><table><thead><tr><th data-i18n="time">时间 ↓</th><th id="owner" data-i18n="agent" hidden></th><th data-i18n="input">输入</th><th data-i18n="cache">缓存</th><th data-i18n="miss">未缓存</th><th data-i18n="output">输出</th><th data-i18n="rate">命中率</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button id="prev" data-i18n="prev">上一页</button><small id="page"></small><button id="next" data-i18n="next">下一页</button></div></section>
+<section id="details" class="box"><div class="row"><h2><span data-i18n="details">请求明细</span> <small id="size"></small></h2><div class="flex">
+<select id="filter" data-aria-label="signals"></select>
+<select id="rowSort" data-aria-label="details"><option value="time" data-i18n="time"></option><option value="miss" data-i18n="mostUncached"></option></select>
+</div></div><div class="scroll"><table><thead><tr><th id="timeLabel"></th><th id="owner" data-i18n="agent" hidden></th><th data-i18n="input">输入</th><th>Δ <span data-i18n="input"></span></th><th data-i18n="cache">缓存</th><th data-i18n="miss">未缓存</th><th data-i18n="output">输出</th><th data-i18n="rate">命中率</th><th data-i18n="signals"></th><th id="detailsGroup" data-i18n="group"></th><th id="detailsExtra" data-i18n="estimate"></th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button id="prev" data-i18n="prev">上一页</button><small id="page"></small><button id="next" data-i18n="next">下一页</button></div></section>
 <details><summary data-i18n="help">如何看这些数字？</summary><p data-i18n="helpRate">命中率 = 区间缓存输入之和 ÷ 总输入之和。侧栏显示各会话累计值。低于 5% 只是标记，不等于故障。图表横轴为请求顺序。</p><p data-i18n="helpWindow">最近输入是模型上报的请求量，不是实时上下文占用。压缩设定读自全局配置，不表示运行中的客户端已加载。压缩前后对比独立于上方区间筛选。</p><p data-i18n="helpUsage">只显示本机 sessions 中有用量记录的会话，优先使用 token_usage_record，旧日志按去重的 token_count 估算。没有中转站扣费数据，不估算余额。</p><p data-i18n="helpLocal">仅监听本机 127.0.0.1。前台每 10 秒检查日志，约 30 分钟无访问后服务自动退出。之后可双击「打开监控面板.cmd」重新打开。</p></details></div></main>
 <script>
 'use strict';
 const $=s=>document.getElementById(s), num=n=>n.toLocaleString('en-US'),short=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':num(n),pct=(c,i)=>i?(100*c/i).toFixed(2)+'%':'—', el=(name,text,cls)=>{let e=document.createElement(name);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e},text=(id,v)=>$(id).textContent=v;
-let key=location.hash.slice(1).match(/^[0-9a-f-]{36}$/)?.[0]||'',data=null,period=50,filtered=false,page=0,view=[],hover=-1,seq=0;
+let key=location.hash.slice(1).match(/^[0-9a-f-]{36}$/)?.[0]||'',data=null,period=50,filtered="showAll",page=0,view=[],hover=-1,seq=0;
 const packs=/*LANGUAGE_PACKS*/{};
 const locales=Object.keys(packs);
 if(!locales.length){$('notice').hidden=false;text('notice','请重新启动监控服务以加载语言包。Restart the monitor to load language packs.');throw Error('Monitor restart required')}
@@ -472,7 +556,7 @@ function ownerName(id){
   return s?.root===id?translate('mainAgent'):s?.label||s?.name||'—';
 }
 function selectSession(id,mode){
-  page=0;filtered=false;
+  page=0;filtered="showAll";$('rowSort').value='time';
   expanded.set(byId.get(id)?.root||id,true);
   load(id,mode);
 }
@@ -578,15 +662,239 @@ if(cut){
   const sample=last[5]?r.filter(x=>x[5]===owner):r;
   text('cutlabel',fmt(cut)+' · '+(last[5]?ownerName(owner):translate('all')));
   let before=sample.filter(x=>x[0]<=cut),after=sample.filter(x=>x[0]>cut),n=Math.min(10,before.length,after.length);$('compare').replaceChildren();if(n){let t=el('table');for(let [idx,row] of [[translate('sample'),translate('avgInput'),translate('avgMiss'),translate('rate')],...[before.slice(-n),after.slice(0,n)].map((v,j)=>{let b=stats(v);return [translate(j?'after':'before',n),num(Math.round(b.i/n)),num(Math.round(b.u/n)),pct(b.c,b.i)]})].entries()){let tr=el('tr');for(let x of row)tr.append(el(idx?'td':'th',x));t.append(tr)}$('compare').append(t)}text('cutNote',n?translate('note'):translate('insufficient'))}
-hover=-1;$('tip').hidden=true;draw();table()}
-function table(){const rows=(filtered?view.filter(x=>x[2]/x[1]<.05):view.slice()).reverse();let max=Math.max(1,Math.ceil(rows.length/10));page=Math.min(page,max-1);text('filter',filtered?translate('showAll'):translate('filter'));text('size',translate('records',rows.length));$('rows').replaceChildren();for(let r of rows.slice(page*10,page*10+10)){let tr=el('tr');tr.title=r[4];tr.append(el('td',fmt(r[0])));
-if(r[5]){const td=el('td',ownerName(r[5]),'owner');td.title=td.textContent;tr.append(td)}
-for(let v of [num(r[1]),num(r[2]),num(r[1]-r[2]),num(r[3]),pct(r[2],r[1])])tr.append(el('td',v));tr.lastChild.className=r[2]/r[1]<.05?'low':r[2]/r[1]>=.9?'green':'';$('rows').append(tr)}if(!rows.length){let tr=el('tr'),td=el('td',translate('empty'),'note');td.colSpan=$('owner').hidden?6:7;tr.append(td);$('rows').append(tr)}text('page',`${page+1} / ${max}`);$('prev').disabled=page<=0;$('next').disabled=page>=max-1}
+hover=-1;$('tip').hidden=true;renderDiagnostics();draw();table()}
+// Metrics are always compared with the same agent's preceding request,
+// even when that request falls just outside the selected range.
+const targetHit=.90, minInputDrop=4000, minRateDrop=.30;
+const signalIds=['weak','zero','fall','shrink'];
+const ruleKey=id=>'codex-cache-monitor.groups.v1.'+id;
+function readRules(id){
+  try{
+    const rules=JSON.parse(localStorage.getItem(ruleKey(id))||'[]');
+    return Array.isArray(rules)?rules.filter(x=>x&&typeof x.name==='string'&&x.name.trim()&&
+      Number.isSafeInteger(x.from)&&x.from>0&&(x.to===null||Number.isSafeInteger(x.to)&&x.to>=x.from)&&
+      (x.gap===null||Number.isFinite(x.gap)&&x.gap>=0)):[];
+  }catch{return []}
+}
+function analyze(rows,selected,cuts,cutOwners,lookup){
+  const agents=new Map(),metrics=new Map(),events=new Map();
+  cuts.forEach((t,j)=>{
+    const id=cutOwners?.[j]||selected;
+    if(!events.has(id))events.set(id,[]);
+    events.get(id).push(t);
+  });
+  for(const r of rows){
+    const id=r[5]||selected;
+    if(!agents.has(id))agents.set(id,{rows:[],cuts:events.get(id)||[],cut:0,rules:lookup(id),pos:0});
+    const a=agents.get(id),prev=a.rows.at(-1),n=a.rows.push(r);
+    let compact=false;
+    while(a.cut<a.cuts.length&&a.cuts[a.cut]<r[0]){a.cut++;compact=true}
+    const delta=prev?r[1]-prev[1]:null;
+    const rate=r[2]/r[1],change=prev?rate-prev[2]/prev[1]:null;
+    const comparable=prev&&!compact&&prev[4]===r[4];
+    let rule=a.rules[a.pos];
+    while(rule&&rule.to!==null&&n>rule.to)rule=a.rules[++a.pos];
+    if(rule&&(n<rule.from||a.rows[rule.from-1]?.[0]!==rule.start))rule=null;
+    const extra=rule?.gap==null?null:Math.max(0,targetHit*r[1]-r[2])*rule.gap/1e6;
+    metrics.set(r,{n,compact,delta,rate,change,rule,extra,
+      zero:r[2]===0,weak:rate<.5,below:rate<.05,
+      shrink:!!comparable&&delta<=-minInputDrop,fall:!!comparable&&change<=-minRateDrop+1e-10});
+  }
+  return {agents,metrics};
+}
+function summarizeGroups(rows,metrics){
+  const groups=new Map();
+  for(const row of rows){
+    const m=metrics.get(row),name=m.rule?.name||'';
+    if(!groups.has(name))groups.set(name,{name,i:0,c:0,n:0,zero:0,weak:0,extra:0,priced:0});
+    const g=groups.get(name);
+    g.i+=row[1];g.c+=row[2];g.n++;g.zero+=Number(m.zero);g.weak+=Number(m.weak);
+    if(m.extra!==null){g.priced++;g.extra+=m.extra}
+  }
+  return [...groups.values()].sort((a,b)=>Number(!a.name)-Number(!b.name));
+}
+function checkRules(rules,rows){
+  let end=0;
+  rules.sort((a,b)=>a.from-b.from);
+  for(const r of rules){
+    if(!r.name||!Number.isSafeInteger(r.from)||r.from<=end||r.from>rows.length||
+        (r.to!==null&&(!Number.isSafeInteger(r.to)||r.to<r.from||r.to>rows.length))||
+        (r.gap!==null&&(!Number.isFinite(r.gap)||r.gap<0)))return false;
+    r.start=rows[r.from-1][0];
+    end=r.to??Infinity;
+  }
+  return true;
+}
+let diagnostics;
+const dollars=n=>n===null?'—':n>0&&n<.0001?'< $0.0001':'$'+n.toFixed(4);
+function signalLabel(id){
+  if(id==='weak')return translate('rate')+' < 50%';
+  if(id==='zero')return translate('rate')+' = 0%';
+  if(id==='shrink')return translate('input')+' ↓ ≥ '+num(minInputDrop);
+  if(id==='fall')return translate('rate')+' ↓ ≥ 30 '+translate('points');
+  return translate(id);
+}
+function diagnosticTitle(m){
+  const labels=[];
+  if(m.compact)labels.push(translate('compaction'));
+  if(m.zero||m.weak)labels.push(signalLabel(m.zero?'zero':'weak'));
+  if(m.fall)labels.push(translate('rate')+' ↓ '+(-100*m.change).toFixed(1)+' '+translate('points'));
+  if(m.shrink)labels.push(translate('input')+' ↓ '+num(-m.delta));
+  return labels.join(' · ');
+}
+function renderDiagnostics(){
+  diagnostics=analyze(data.rows,key,data.cuts,data.cutOwners,readRules);
+  const {metrics,agents}=diagnostics;
+  for(const b of $('period').children){
+    const n=Number(b.dataset.n);
+    const s=stats(n===-1?data.rows.filter(r=>r[0]>data.cuts.at(-1)):n?data.rows.slice(-n):data.rows);
+    b.replaceChildren(el('span',translate(b.dataset.i18n)),el('b',pct(s.c,s.i)));
+    b.setAttribute('aria-pressed',String(n===period));
+    b.title=translate('records',num(s.n));
+  }
+  text('chartSignal',signalLabel('weak')+' / '+signalLabel('fall'));
+  const opts=$('filter');
+  opts.replaceChildren();
+  for(const id of ['showAll',...signalIds,'below','compaction']){
+    opts.add(new Option(signalLabel(id),id));
+  }
+  opts.value=filtered;
+  $('signals').replaceChildren();
+  for(const id of signalIds){
+    const count=view.filter(r=>metrics.get(r)[id]).length,b=el('button');
+    b.dataset.signal=id;
+    b.append(el('span',signalLabel(id)),el('b',num(count),count?'low':''));
+    b.onclick=()=>{
+      filterRows(filtered===id?'showAll':id);
+      $('details').scrollIntoView({block:'start'});
+      opts.focus({preventScroll:true});
+    };
+    $('signals').append(b);
+  }
+  const weak=stats(view.filter(r=>metrics.get(r).weak)),totalMiss=stats(view).u;
+  const impact=el('span',signalLabel('weak')+' · '+translate('miss')+' ');
+  impact.append(el('b',num(weak.u)+' / '+num(totalMiss)+'  ('+pct(weak.u,totalMiss)+')'));
+  $('impact').replaceChildren(impact,el('span',translate('comparisonRule')));
+  const grouped=summarizeGroups(data.rows,metrics);
+  $('groupBlock').hidden=!grouped.some(g=>g.name);
+  $('groupRows').replaceChildren();
+  for(const g of grouped){
+    const tr=el('tr',null,g.name?'':'unknown');
+    const values=[g.name||translate('unknown'),num(g.n),pct(g.c,g.i),num(g.zero),num(g.weak),num(g.i-g.c),
+      g.priced===g.n?dollars(g.extra):'—'];
+    for(const v of values)tr.append(el('td',v));
+    $('groupRows').append(tr);
+  }
+  text('groupInfo',translate('all')+' · '+translate('manual'));
+  text('groupHint',translate('costNote'));
+  $('detailsGroup').hidden=$('groupBlock').hidden;
+  $('detailsExtra').hidden=!data.rows.some(r=>metrics.get(r).extra!==null);
+  $('editGroups').disabled=!agents.size;
+}
+function addRule(rule={}){
+  const row=el('div');
+  for(const [field,title] of [['name','group'],['from','from'],['to','to'],['gap','gap']]){
+    const label=el('label',translate(title)),input=el('input');
+    input.name=field;input.autocomplete='off';
+    if(field==='name'){input.maxLength=64;input.required=true}
+    else{
+      input.type='number';input.min=field==='gap'?0:1;
+      if(field==='gap'){input.step='any';input.placeholder='USD / 1M'}
+      else{input.max=editor.rows.length;input.required=field==='from'}
+    }
+    input.value=rule[field]??'';
+    label.append(input);row.append(label);
+  }
+  const remove=el('button','×');
+  remove.type='button';remove.setAttribute('aria-label',translate('remove'));
+  remove.onclick=()=>row.remove();row.append(remove);$('ruleRows').append(row);
+}
+let editor;
+function selectRules(){
+  const id=$('ruleOwner').value;
+  editor={id,rows:diagnostics.agents.get(id).rows};
+  const existing=readRules(id);
+  text('rulesScope',translate('all')+' · #1 – #'+editor.rows.length+' · '+fmt(editor.rows[0][0])+' – '+fmt(editor.rows.at(-1)[0]));
+  text('ruleError','');
+  $('ruleRows').replaceChildren();
+  if(existing.length)existing.forEach(addRule);else addRule({from:1});
+}
+$('editGroups').onclick=()=>{
+  const owner=$('ruleOwner');
+  owner.replaceChildren();
+  for(const id of diagnostics.agents.keys())owner.add(new Option(ownerName(id)+' · '+byId.get(id).name,id));
+  if(diagnostics.agents.has(key))owner.value=key;
+  owner.hidden=owner.options.length===1;
+  text('ruleHelp',translate('ruleHelp'));
+  text('priceHelp',translate('costNote'));
+  selectRules();$('rules').showModal();
+};
+$('ruleOwner').onchange=selectRules;
+$('cancelRules').onclick=()=>$('rules').close();
+$('addRange').onclick=()=>addRule();
+$('ruleForm').onsubmit=e=>{
+  e.preventDefault();
+  const list=Array.from($('ruleRows').children,row=>{
+    const [name,from,to,gap]=row.querySelectorAll('input');
+    return {name:name.value.trim(),from:from.valueAsNumber,to:to.value?to.valueAsNumber:null,gap:gap.value?gap.valueAsNumber:null};
+  });
+  if(!checkRules(list,editor.rows)){text('ruleError',translate('invalid'));return}
+  try{
+    if(list.length)localStorage.setItem(ruleKey(editor.id),JSON.stringify(list));
+    else localStorage.removeItem(ruleKey(editor.id));
+  }catch{text('ruleError',translate('saveError'));return}
+  $('rules').close();render();
+};
+window.addEventListener('storage',e=>{
+  if(key&&(!e.key||e.key.startsWith(ruleKey('')))&&!$('rules').open)render();
+});
+function filterRows(id){
+  filtered=id;page=0;table();
+}
+function table(){
+  const {metrics}=diagnostics;
+  const rows=view.filter(r=>filtered==='showAll'||metrics.get(r)[filtered==='compaction'?'compact':filtered]).reverse();
+  if($('rowSort').value==='miss')rows.sort((a,b)=>(b[1]-b[2])-(a[1]-a[2]));
+  const max=Math.max(1,Math.ceil(rows.length/10));
+  page=Math.min(page,max-1);
+  $('filter').value=filtered;
+  for(const b of $('signals').children)b.setAttribute('aria-pressed',String(b.dataset.signal===filtered));
+  text('timeLabel',translate('time').replace('↓',$('rowSort').value==='time'?'↓':'').trim());
+  text('size',translate('records',rows.length));$('rows').replaceChildren();
+  const showGroups=!$('detailsGroup').hidden,showExtra=!$('detailsExtra').hidden;
+  for(const r of rows.slice(page*10,page*10+10)){
+    const m=metrics.get(r),tr=el('tr'),time=el('td',fmt(r[0]));
+    tr.title=r[4];
+    time.append(el('small','#'+m.n));
+    tr.append(time);
+    if(r[5]){const td=el('td',ownerName(r[5]),'owner');td.title=td.textContent;tr.append(td)}
+    const delta=m.delta===null?'—':(m.delta>0?'+':'')+num(m.delta);
+    tr.append(el('td',num(r[1])),el('td',delta,m.shrink?'delta low':'delta'),el('td',num(r[2])),
+      el('td',num(r[1]-r[2])),el('td',num(r[3])),el('td',pct(r[2],r[1]),'rateCell '+(m.weak?'low':m.rate>=.9?'green':'')));
+    const flags=el('td',null,'flags');
+    if(m.compact)flags.append(el('span',translate('compaction')));
+    if(m.zero||m.weak)flags.append(el('span',m.zero?'0%':'< 50%','low'));
+    if(m.fall)flags.append(el('span','↓ '+(-m.change*100).toFixed(1)+' '+translate('points'),'low'));
+    if(m.shrink)flags.append(el('span',translate('input')+' ↓','low'));
+    if(!flags.children.length)flags.textContent='—';
+    tr.append(flags);
+    if(showGroups)tr.append(el('td',m.rule?.name||'—','groupName'));
+    if(showExtra)tr.append(el('td',dollars(m.extra)));
+    $('rows').append(tr);
+  }
+  if(!rows.length){
+    const tr=el('tr'),td=el('td',translate('empty'),'note');
+    td.colSpan=$('details').querySelectorAll('th:not([hidden])').length;
+    tr.append(td);$('rows').append(tr);
+  }
+  text('page',`${page+1} / ${max}`);$('prev').disabled=page<=0;$('next').disabled=page>=max-1;
+}
+
 const plot=$('plot'),tip=$('tip');function draw(){let w=plot.clientWidth,h=plot.clientHeight;if(!w||!h)return;let d=devicePixelRatio||1;plot.width=w*d;plot.height=h*d;let c=plot.getContext('2d');c.scale(d,d);let style=getComputedStyle(document.body),color=k=>style.getPropertyValue('--'+k).trim(),N=view.length,x=j=>N==1?w/2:42+(w-54)*j/(N-1),y=v=>12+(h-43)*(1-v),Y=j=>y(view[j][2]/view[j][1]);c.font='11px Segoe UI, sans-serif';c.fillStyle=color('mut');for(let v of [0,.25,.5,.75,1]){c.strokeStyle=color('line');c.beginPath();c.moveTo(42,y(v));c.lineTo(w-12,y(v));c.stroke();c.fillText(v*100+'%',3,y(v)+4)}if(!N)return;
 let labels=Math.min(w>650?5:w>450?3:2,N);for(let j=0;j<labels;j++){let i=Math.round((N-1)*j/Math.max(labels-1,1));c.textAlign=N===1?'center':!j?'left':j===labels-1?'right':'center';c.fillText(fmt(view[i][0],false),x(i),h-7)}
 for(let t of data.cuts){let i=view.findIndex(a=>a[0]>t);if(i<=0)continue;c.beginPath();c.strokeStyle=color('green');c.setLineDash([4,4]);let x0=(x(i-1)+x(i))/2;c.moveTo(x0,8);c.lineTo(x0,y(0));c.stroke();c.setLineDash([])}
-let grad=c.createLinearGradient(0,0,0,h);grad.addColorStop(0,color('blue')+'40');grad.addColorStop(1,color('blue')+'00');c.fillStyle=grad;c.strokeStyle=color('blue');c.lineWidth=N>250?1:2;c.lineJoin='round';c.beginPath();for(let j=0;j<N;j++)c.lineTo(x(j),Y(j));c.stroke();c.lineTo(x(N-1),y(0));c.lineTo(x(0),y(0));c.closePath();c.fill();for(let j=0;j<N;j++){let bad=view[j][2]/view[j][1]<.05;if(!bad&&N>12&&j!==hover&&j!==N-1)continue;c.beginPath();c.fillStyle=color(bad?'low':'blue');c.arc(x(j),Y(j),j===hover?5:N>200?1.6:3.6,0,7);c.fill()}
-if(hover>=0&&hover<N){let r=view[hover];c.lineWidth=1;c.strokeStyle=color('mut');c.beginPath();c.moveTo(x(hover),8);c.lineTo(x(hover),y(0));c.stroke();tip.hidden=false;tip.textContent=(r[5]?ownerName(r[5])+'\n':'')+`${fmt(r[0])}   ·   ${pct(r[2],r[1])}\n${translate('input')} ${num(r[1])}　${translate('cache')} ${num(r[2])}\n${translate('miss')} ${num(r[1]-r[2])}`;tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(hover)+(x(hover)>w/2?-tip.offsetWidth-12:12)))+'px'}}
+let grad=c.createLinearGradient(0,0,0,h);grad.addColorStop(0,color('blue')+'40');grad.addColorStop(1,color('blue')+'00');c.fillStyle=grad;c.strokeStyle=color('blue');c.lineWidth=N>250?1:2;c.lineJoin='round';c.beginPath();for(let j=0;j<N;j++)c.lineTo(x(j),Y(j));c.stroke();c.lineTo(x(N-1),y(0));c.lineTo(x(0),y(0));c.closePath();c.fill();for(let j=0;j<N;j++){const m=diagnostics.metrics.get(view[j]),bad=m.weak||m.fall;if(!bad&&N>12&&j!==hover&&j!==N-1)continue;c.beginPath();c.fillStyle=color(bad?'low':'blue');c.arc(x(j),Y(j),j===hover?5:N>200?1.6:3.6,0,7);c.fill()}
+if(hover>=0&&hover<N){let r=view[hover];c.lineWidth=1;c.strokeStyle=color('mut');c.beginPath();c.moveTo(x(hover),8);c.lineTo(x(hover),y(0));c.stroke();tip.hidden=false;tip.textContent=(r[5]?ownerName(r[5])+'\n':'')+`${fmt(r[0])}   ·   ${pct(r[2],r[1])}\n${translate('input')} ${num(r[1])}　${translate('cache')} ${num(r[2])}\n${translate('miss')} ${num(r[1]-r[2])}`+('\n'+diagnosticTitle(diagnostics.metrics.get(r))).trimEnd();tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(hover)+(x(hover)>w/2?-tip.offsetWidth-12:12)))+'px'}}
 plot.onpointermove=e=>{if(!view.length)return;hover=Math.max(0,Math.min(view.length-1,Math.round((e.offsetX-42)/(plot.clientWidth-54)*(view.length-1))));draw()};plot.onpointerleave=()=>{hover=-1;tip.hidden=true;draw()};new ResizeObserver(draw).observe(plot);
 const systemDark=matchMedia('(prefers-color-scheme: dark)');
 const theme=$('theme'), themeKey='codex-cache-monitor.theme';
@@ -680,5 +988,13 @@ async function load(target=key,mode=scope){
     lastUpdate=null;showState();
   }
 }
-$('search').oninput=()=>{searchExpanded.clear();sessions()};$('sort').onchange=sessions;$('refresh').onclick=()=>load();$('period').onclick=e=>{if(e.target.dataset.n!=null){period=Number(e.target.dataset.n);page=0;render()}};$('filter').onclick=()=>{filtered=!filtered;page=0;table()};$('prev').onclick=()=>{page--;table()};$('next').onclick=()=>{page++;table()};setInterval(()=>{if(!document.hidden)load()},10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});load();
+$('search').oninput=()=>{searchExpanded.clear();sessions()};$('sort').onchange=sessions;$('refresh').onclick=()=>load();
+$('period').onclick=e=>{
+  const button=e.target.closest('button[data-n]');
+  if(!button||button.disabled)return;
+  period=Number(button.dataset.n);
+  page=0;
+  render();
+};
+$('filter').onchange=e=>filterRows(e.target.value);$('rowSort').onchange=()=>{page=0;table()};$('prev').onclick=()=>{page--;table()};$('next').onclick=()=>{page++;table()};setInterval(()=>{if(!document.hidden)load()},10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});load();
 </script></html>
