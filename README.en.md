@@ -2,14 +2,17 @@
 
 English | [简体中文](README.md)
 
+> The Chinese README is the primary reference; this English file is a concise translation — keep both in sync when features change.
+
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)
 ![License MIT](https://img.shields.io/badge/license-MIT-blue)
 ![UI languages 50](https://img.shields.io/badge/UI%20languages-50-6f42c1)
+![Latest release](https://img.shields.io/github/v/release/Aurora-Nox/Codex-Cache-Monitor)
 
 A local-only dashboard for Codex session cache hit rates, uncached input and context compaction records, shown in your own browser. 50 UI languages, Python standard library only, no extra dependencies and no API key. It reads local logs only — nothing is sent over the network.
 
-![Codex Cache Monitor dashboard (sample data)](docs/screenshot.png)
+![Codex Cache Monitor dashboard, English UI (sample data)](docs/screenshot-en.png)
 
 ## Quick start
 
@@ -79,6 +82,38 @@ Reads `~/.codex` by default; point `CODEX_HOME` elsewhere to use another local d
 
 The dashboard sends no session data anywhere and never returns conversation text. It shows session titles, identifiers and statistics locally; the local API has no account authentication, so do not expose or forward the port publicly, and mask private information before sharing screenshots.
 
+## CLI and API reference
+
+| Command / environment variable | Purpose |
+|---|---|
+| `python -I -B monitor.py` (or double-click `打开监控面板.cmd` on Windows) | Start the local server at `http://127.0.0.1:18741/` without opening a browser |
+| `python -I -B monitor.py --open` | Start the server and open the default browser |
+| `python -I -B monitor.py --build-static` | Rebuild `index.html` from `dashboard.html` + `locales/` and exit |
+| `python -I -B monitor.py --check-locales` | Validate language list, fields and placeholders in `locales/` and exit |
+| `CODEX_HOME` (environment variable) | Override the Codex data directory (default `~/.codex`) |
+
+The Windows launcher tries uv-managed Python ≥ 3.11, then `py -3`, `uv python find --system ">=3.11"`, then `python` on PATH.
+
+The HTTP server listens on `127.0.0.1:18741` only and checks `Host`, `Origin` and `Sec-Fetch-Site`:
+
+| Request | Description |
+|---|---|
+| `GET /` | Serves `dashboard.html` with language packs embedded, plus CSP, `nosniff`, `no-referrer` and `no-store` headers |
+| `GET /health` | Returns `codex-local-monitor-v1`; used to detect an existing instance on second launch |
+| `GET /api` or `GET /api/<session-uuid>?scope=main\|all\|children` | Requires header `X-Local-Monitor: 1`; returns dashboard data |
+
+`/api` JSON fields:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `sessions` | array of objects | `id`, `name`, `fallback`, `root`, `parent`, `depth`, `time` (ms), `count`, `inp`, `cache`, `out`, `model`, `window`, `bad`, `legacy` |
+| `selected` | string or `null` | Selected session ID |
+| `scope` | string | `main` (main agent only), `all` (combined), `children` (subagents only) |
+| `rows` | array | `[timestamp_ms, input_tokens, cached_input_tokens, output_tokens, model, owner_id?]` ascending by time; `owner_id` present only for `all`/`children` |
+| `cuts` / `cutOwners` | arrays | Compaction timestamps (ms) and the owning agent ID for each compaction; same length |
+| `config` | object | `threshold`: global compaction threshold, `0` when unset |
+| `systemLanguage` / `errors` | string / int | System display language / number of unreadable log files |
+
 ## Maintaining translations
 
 Each language is one UTF-8 JSON file in `locales/`; `name` is the language's own name. To add a language, append its code to `LANGUAGES` in `monitor.py`, use `en.json` as the field reference and keep placeholders like `{0}`. Run `python -I -B monitor.py --check-locales` to validate file list, duplicate keys, missing fields, empty values and placeholders. It only reads language packs, never session data. The new server reads `dashboard.html` and language packs on each request, so translated text appears after a refresh. `index.html` is a generated file for older local servers — do not edit it directly; run `python -I -B monitor.py --build-static` after changing the template or translations.
@@ -89,4 +124,4 @@ Run `python -B -m unittest` to check log processing and the static page. During 
 
 ## License
 
-[MIT License](LICENSE)
+[MIT License](LICENSE). Current version: [Releases](https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases).

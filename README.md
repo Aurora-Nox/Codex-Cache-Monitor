@@ -2,14 +2,21 @@
 
 [English](README.en.md) | 简体中文
 
+> 中文版为主要参考文档；英文版为精简翻译，功能或口径变化时请同步更新两份文档。
+
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)
 ![License MIT](https://img.shields.io/badge/license-MIT-blue)
 ![UI languages 50](https://img.shields.io/badge/UI%20languages-50-6f42c1)
+![Latest release](https://img.shields.io/github/v/release/Aurora-Nox/Codex-Cache-Monitor)
 
 在本机浏览器中查看 Codex 会话的缓存命中率、未缓存输入量和上下文压缩记录。支持 50 种界面语言，使用 Python 标准库，无需额外依赖或 API Key。只读本机日志，不联网、不上传数据。
 
-![Codex Cache Monitor 界面截图（示意数据）](docs/screenshot.png)
+![Codex Cache Monitor 中文界面截图（示意数据）](docs/screenshot.png)
+
+英文界面（示意数据）：
+
+<img src="docs/screenshot-en.png" alt="Codex Cache Monitor 英文界面截图（示意数据）" width="760">
 
 ## 快速启动
 
@@ -79,6 +86,38 @@ Codex 用量日志没有中转分组。可以对照自己的账单，在「标�
 
 面板不向外部服务发送会话数据，不返回对话正文。它会在本机显示会话标题、标识和统计数据；本机接口不设账户认证，请勿将端口公开或转发到公网。分享截图前请遮挡私人信息。
 
+## 命令行与接口
+
+| 命令行 / 环境变量 | 作用 |
+|---|---|
+| `python -I -B monitor.py`（或 Windows 双击 `打开监控面板.cmd`） | 仅启动本机服务 `http://127.0.0.1:18741/`，不自动打开浏览器 |
+| `python -I -B monitor.py --open` | 启动服务并打开默认浏览器 |
+| `python -I -B monitor.py --build-static` | 用 `dashboard.html` 与 `locales/` 重建 `index.html` 后退出 |
+| `python -I -B monitor.py --check-locales` | 校验 `locales/` 的语言清单、字段与占位符后退出 |
+| `CODEX_HOME`（环境变量） | 覆盖 Codex 数据目录，默认 `~/.codex` |
+
+Windows 启动脚本依次尝试 uv 托管的 Python ≥ 3.11、`py -3`、`uv python find --system ">=3.11"`、PATH 中的 `python`。
+
+HTTP 接口仅监听 `127.0.0.1:18741`，并校验 `Host`、`Origin` 与 `Sec-Fetch-Site`：
+
+| 请求 | 说明 |
+|---|---|
+| `GET /` | 返回内嵌语言包的 `dashboard.html`；带 CSP、`nosniff`、`no-referrer`、`no-store` 响应头 |
+| `GET /health` | 返回 `codex-local-monitor-v1`，用于二次启动探测已有实例 |
+| `GET /api` 或 `GET /api/<session-uuid>?scope=main\|all\|children` | 需要请求头 `X-Local-Monitor: 1`；返回当前会话数据 |
+
+`/api` 返回 JSON 字段：
+
+| 字段 | 类型 | 含义 |
+|---|---|---|
+| `sessions` | 对象数组 | `id`、`name`、`fallback`、`root`、`parent`、`depth`、`time`（毫秒）、`count`、`inp`、`cache`、`out`、`model`、`window`、`bad`、`legacy` |
+| `selected` | 字符串或 `null` | 当前选中的会话 ID |
+| `scope` | 字符串 | `main`（仅主智能体）、`all`（全部汇总）、`children`（仅子智能体） |
+| `rows` | 数组 | `[timestamp_ms, input_tokens, cached_input_tokens, output_tokens, model, owner_id?]`，按时间升序；`owner_id` 仅在 `all`/`children` 下出现 |
+| `cuts` / `cutOwners` | 数组 | 上下文压缩时间戳（毫秒）及每次压缩所属智能体 ID，两数组等长 |
+| `config` | 对象 | `threshold`：全局压缩阈值，未设置时为 `0` |
+| `systemLanguage` / `errors` | 字符串 / 整数 | 系统显示语言 / 无法读取的日志文件数 |
+
 ## 维护翻译
 
 每种语言对应 `locales/` 中一个 UTF-8 JSON 文件，`name` 是该语言的本地名称。新增语言时将语言代码加入 `monitor.py` 的 `LANGUAGES`，以 `en.json` 为字段参考，保留 `{0}` 等占位符。运行 `python -I -B monitor.py --check-locales` 检查文件清单、重复键、缺失字段、空值和占位符。校验只读语言包，不读取会话数据。新版服务读取 `dashboard.html` 模板和语言包，修改译文后刷新即可。`index.html` 是供旧版本机服务使用的生成文件，请勿直接编辑。修改模板或翻译后执行 `python -I -B monitor.py --build-static` 同步该文件。
@@ -89,4 +128,4 @@ Codex 用量日志没有中转分组。可以对照自己的账单，在「标�
 
 ## 许可证
 
-[MIT License](LICENSE)
+[MIT License](LICENSE)。当前版本见 [Releases](https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases)。
