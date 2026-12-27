@@ -957,7 +957,7 @@ function table(){
   if($('rowSort').value==='miss')rows.sort((a,b)=>(b[1]-b[2])-(a[1]-a[2]));
   const max=Math.max(1,Math.ceil(rows.length/10));
   page=Math.min(page,max-1);
-  const showOwner=new Set(view.map(r=>r[5]).filter(Boolean)).size>1;
+  const showOwner=view.some(r=>r[5]);
   const showFlags=rows.some(r=>rowFlags(metrics.get(r)).length);
   $('owner').hidden=!showOwner;
   $('flagsHead').hidden=!showFlags;
