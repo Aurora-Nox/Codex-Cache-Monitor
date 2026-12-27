@@ -211,8 +211,11 @@ def load_languages(folder):
 
 def dashboard():
     template = (DIR / 'dashboard.html').read_text('utf-8')
+    css = (DIR / 'dashboard.css').read_text('utf-8')
+    js = (DIR / 'dashboard.js').read_text('utf-8')
     packs = load_languages(DIR / 'locales')
     payload = json.dumps(packs, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+    template = template.replace('/*__CSS__*/', css, 1).replace('/*__JS__*/', js, 1)
     return template.replace('/*LANGUAGE_PACKS*/{}', payload, 1).encode('utf-8')
 
 

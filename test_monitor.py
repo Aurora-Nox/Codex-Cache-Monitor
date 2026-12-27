@@ -7,6 +7,45 @@ from pathlib import Path
 from monitor import Store, dashboard
 
 
+def validate_schema(schema, value, path='$'):
+    """Small JSON Schema subset validator for docs/api-schema.json (stdlib only)."""
+    expected = schema.get('type')
+    if expected:
+        types = expected if isinstance(expected, list) else [expected]
+        checks = {
+            'object': lambda v: isinstance(v, dict),
+            'array': lambda v: isinstance(v, list),
+            'string': lambda v: isinstance(v, str),
+            'boolean': lambda v: isinstance(v, bool),
+            'null': lambda v: v is None,
+            'integer': lambda v: isinstance(v, int) and not isinstance(v, bool),
+            'number': lambda v: isinstance(v, (int, float)) and not isinstance(v, bool),
+        }
+        if not any(checks[t](value) for t in types):
+            raise AssertionError(f'{path}: expected {types}, got {type(value).__name__}')
+    if 'enum' in schema and value not in schema['enum']:
+        raise AssertionError(f'{path}: {value!r} not in {schema["enum"]}')
+    if 'minimum' in schema and value < schema['minimum']:
+        raise AssertionError(f'{path}: {value} < {schema["minimum"]}')
+    if isinstance(value, dict):
+        for key in schema.get('required', []):
+            if key not in value:
+                raise AssertionError(f'{path}: missing required key {key!r}')
+        for key, sub in schema.get('properties', {}).items():
+            if key in value:
+                validate_schema(sub, value[key], f'{path}.{key}')
+    if isinstance(value, list):
+        if len(value) < schema.get('minItems', 0) or len(value) > schema.get('maxItems', len(value)):
+            raise AssertionError(f'{path}: array length {len(value)} out of bounds')
+        prefix = schema.get('prefixItems', [])
+        for i, sub in enumerate(prefix):
+            if i < len(value):
+                validate_schema(sub, value[i], f'{path}[{i}]')
+        if 'items' in schema:
+            for i in range(len(prefix), len(value)):
+                validate_schema(schema['items'], value[i], f'{path}[{i}]')
+
+
 class Groups(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
@@ -69,6 +108,15 @@ class Groups(unittest.TestCase):
 
     def test_generated_dashboard(self):
         self.assertEqual(Path(__file__).with_name('index.html').read_bytes(), dashboard())
+
+    def test_api_schema_matches_report(self):
+        schema = json.loads(Path(__file__).with_name('docs').joinpath('api-schema.json').read_text('utf-8'))
+        self.log(self.main, requests=[(1, 'r1', 100), (4, 'r4', 60)], cut=2)
+        self.log(self.a, self.main, 'North', [(3, 'r3', 20)])
+        for key, scope in (('', 'all'), (self.main, 'main'), (self.main, 'children')):
+            validate_schema(schema, self.store.report(key, scope))
+        with self.assertRaises(AssertionError):
+            validate_schema(schema, {'sessions': []})
 
 
 if __name__ == '__main__':

@@ -292,6 +292,7 @@ dialog .row>button:hover{color:var(--ink);background:var(--hover)}
   #sidebar.collapsed .row{margin-bottom:0;grid-template-columns:1fr}
   #sidebar.collapsed{padding-bottom:10px}
 }
+
 </style>
 <header><div class="bar"><div class="brand"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l3-8 5 14 3-9 2 3h3"/></svg></div><strong data-i18n="title">Codex 缓存监控</strong>
 <span id="status" role="status">正在读取</span>
@@ -1249,4 +1250,5 @@ $('pause').onclick=()=>{
   if(!paused)load();
 };
 setInterval(()=>{if(!document.hidden&&!paused)load()},10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!paused)load()});load();
+
 </script></html>

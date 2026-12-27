@@ -34,34 +34,17 @@ The server listens on `http://127.0.0.1:18741/` only. Drop `--open` to start the
 4. The chart switches between **Hit rate** and **Input tokens**. The input view draws input tokens per request with the global compaction threshold (orange dashed line) and the model context window (grey dotted line); the tooltip shows the percentage of the compaction threshold.
 5. **Compaction before/after** is collapsed into one summary line (compaction time and hit rates); expand it for average input, average uncached input and hit rate over up to 10 requests on each side. Tasks on the two sides may differ.
 
-### Diagnosing cache dips
+### Rules and methodology
 
-**Drop diagnosis** follows the selected range and is the only filter entry for request details. Requests below 50% and zero-hit requests may overlap; the card line below shows how much uncached input the below-50% requests contributed. The filter threshold is unified at 50%.
+**Drop diagnosis** follows the selected range and is the only filter entry for request details: below 50% is a low hit, a drop of ≥ 30 percentage points against the same agent's previous request is a fall, and an input drop of ≥ 4,000 tokens is an input drop. Low-hit or falling requests list likely causes (first after compaction, model switch, first request of the agent, input jump). Thresholds, comparison rules and cause details: [docs/methodology.en.md](docs/methodology.en.md).
 
-- Drops of at least 30 percentage points or input decreases of at least 4,000 tokens are flagged. Both thresholds are investigation hints; the numbers alone cannot prove provider routing or cache invalidation.
-- Requests below 50% or flagged as drops show likely causes in the **Flags** column and chart tooltip: first request after compaction, model switch, first request of this agent, input jump (≥ 4,000 tokens). Causes are hints only. When the current page has no flags, the Flags column is hidden to avoid a wide empty column; the Agent column appears when source records exist.
-- Comparisons use the previous request of the same agent and may reach before the selected range. The first request after compaction and model changes do not trigger drop warnings. The **vs prev** column keeps the raw delta; hover its header for details.
-- The `#` serial is the 1-based request index of that agent across its full history, unaffected by filters, time zone or display order. The main details table does not show it; it appears on row hover next to the model name and in the lookup list of the **Groups & price** dialog for entering ranges.
+### Groups and price
 
-### Groups & price
-
-Codex usage logs have no relay group. To label requests, open **Groups & price**, pick an agent and enter a name, start/end serial and an optional price gap. A lookup list of `#serial · time · input · hit rate` is shown in the dialog for reference. Ranges include both ends and must not overlap for the same agent. An empty end covers all following requests; close the old range before switching groups. Remove a label with the row × and save.
-
-Group comparison always uses the full history of the selected agent scope; groups with the same name are merged. Unlabelled requests are listed separately. Labels and price gaps live in this browser's local storage and are lost when site data is cleared. Re-check labels after replacing, trimming or reordering logs.
-
-Enter the price gap as actual uncached price minus cached price per million input tokens in USD, including discounts or multipliers. Per-request estimate: `max(0, input × 90% − cached) × gap ÷ 1,000,000`, summed per group. If any request lacks a gap, the total shows —. 90% is only a comparison baseline. New content may be uncacheable; estimates are neither billed amounts nor guaranteed savings and exclude output, fixed or other fees.
+Use **Groups & price** to label an agent with group names, start/end `#` serials and optional price gaps; the dialog includes a `#serial · time · input · hit rate` lookup list, and labels stay in this browser only. The per-request estimate is `max(0, input × 90% − cached) × gap ÷ 1,000,000`; 90% is a comparison baseline, not a bill or guaranteed saving. Full rules: [docs/methodology.en.md](docs/methodology.en.md).
 
 ### Main sessions and subagents
 
-Use `?` next to the session title to open the methodology dialog at any time.
-
-The sidebar groups sessions under their main session; the heading totals include the main agent and all linked subagents. **Subagents** expands or collapses the list; click a nickname to view one agent. Duplicate nicknames get an ID suffix. Records whose parent session is missing stay separate.
-
-Opening a main session with subagents defaults to **All combined**; **Main only** and **Subagents only** are also available. Range filters apply after scope selection — e.g. last 50 under subagents only picks the 50 most recent requests across all subagents. Chart tooltips and details mark the source. Aggregates weight hit rate by input and count each response ID once per group. Old logs without response IDs are estimated.
-
-**Since last compaction** uses the last compaction point in the current scope. The before/after comparison uses only requests from the agent that compacted. The model context window belongs to the source of the latest request.
-
-Restart the local monitor service and reload the page after upgrading from an older version.
+The sidebar groups sessions under the main session; totals include the main agent and all linked subagents. Sessions with subagents default to **All combined**, with **Main only** and **Subagents only** available. Aggregates weight by input and count each response ID once per group. Scope, compaction and legacy-log details: [docs/methodology.en.md](docs/methodology.en.md). Use `?` next to the title for the methodology dialog; restart the local service and reload the page after upgrading.
 
 ### Theme and sidebar
 
@@ -91,7 +74,7 @@ Common commands: `python -I -B monitor.py --open` to start and open a browser, `
 
 ## Maintaining translations
 
-Each language is one UTF-8 JSON file in `locales/`; `name` is the language's own name. To add a language, append its code to `LANGUAGES` in `monitor.py`, use `en.json` as the field reference and keep placeholders like `{0}`. Run `python -I -B monitor.py --check-locales` to validate file list, duplicate keys, missing fields, empty values and placeholders. It only reads language packs, never session data. The new server reads `dashboard.html` and language packs on each request, so translated text appears after a refresh. `index.html` is a generated file for older local servers — do not edit it directly; run `python -I -B monitor.py --build-static` after changing the template or translations.
+Each language is one UTF-8 JSON file in `locales/`; `name` is the language's own name. To add a language, append its code to `LANGUAGES` in `monitor.py`, use `en.json` as the field reference and keep placeholders like `{0}`. Run `python -I -B monitor.py --check-locales` to validate file list, duplicate keys, missing fields, empty values and placeholders. It only reads language packs, never session data. The server assembles `dashboard.html`, `dashboard.css`, `dashboard.js` and the language packs into one page on each request, so edits appear after a refresh. `index.html` is a generated file for older local servers — do not edit it directly; run `python -I -B monitor.py --build-static` after changing the template or translations.
 
 ### Validation
 

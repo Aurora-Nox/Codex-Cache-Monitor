@@ -1,0 +1,62 @@
+name: Bug report
+description: Something in the dashboard, server, CLI or a translation is wrong
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Do not paste real Codex logs, conversation text or private session titles — redact them first.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open http://127.0.0.1:18741/
+        2. Select ...
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release tag or commit SHA
+      placeholder: v1.0.0
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "3.11"
+  - type: dropdown
+    id: language
+    attributes:
+      label: UI language
+      options:
+        - 简体中文 (zh-CN)
+        - 繁體中文 (zh-TW)
+        - English (en)
+        - Other
+  - type: textarea
+    id: extra
+    attributes:
+      label: Extra context
+      description: Screenshots with private names masked, browser console errors, relevant lines from `python -B -m unittest -v`.

@@ -9,6 +9,10 @@
 - [CLI and HTTP API reference (简体中文)](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/docs/cli-api.md)
 - [CLI and HTTP API reference (English)](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/docs/cli-api.en.md)
 - [API response JSON Schema](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/docs/api-schema.json)
+- [Rules and methodology (简体中文)](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/docs/methodology.md)
+- [Rules and methodology (English)](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/docs/methodology.en.md)
+- [Contributing](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/CONTRIBUTING.md)
+- [Security policy](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/SECURITY.md)
 - [Releases](https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases) — latest v1.0.0
 - [License: MIT](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/LICENSE)
 
@@ -19,4 +23,4 @@
 - Data: reads `sessions/*/*/*/rollout-*.jsonl`, `session_index.jsonl` and `config.toml` under `CODEX_HOME` (default `~/.codex`).
 - API: `GET /api` or `GET /api/<session-uuid>?scope=main|all|children`, header `X-Local-Monitor: 1`, JSON described by `docs/api-schema.json`.
 - Tests: `python -B -m unittest`, `node --test test_diagnostics.cjs`, `python -I -B monitor.py --check-locales`.
-- Build static page: `python -I -B monitor.py --build-static` regenerates `index.html` from `dashboard.html` + `locales/`.
+- Build static page: `python -I -B monitor.py --build-static` regenerates single-file `index.html` from `dashboard.html` + `dashboard.css` + `dashboard.js` + `locales/`.

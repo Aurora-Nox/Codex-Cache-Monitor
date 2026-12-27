@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 
-const source = readFileSync(join(__dirname,'dashboard.html'),'utf8');
+const source = readFileSync(join(__dirname,'dashboard.js'),'utf8');
 const logic = source.slice(source.indexOf('const targetHit='),source.indexOf('let diagnostics;'));
 const { analyze, summarizeGroups, checkRules, selectRows, timeRange, csvCell } = new Function(
   logic + '\nreturn {analyze,summarizeGroups,checkRules,selectRows,timeRange,csvCell};'

@@ -8,7 +8,7 @@ English | [简体中文](cli-api.md) | [Back to README](../README.en.md)
 |---|---|
 | `python -I -B monitor.py` (or double-click `打开监控面板.cmd` on Windows) | Start the local server at `http://127.0.0.1:18741/` without opening a browser |
 | `python -I -B monitor.py --open` | Start the server and open the default browser |
-| `python -I -B monitor.py --build-static` | Rebuild `index.html` from `dashboard.html` + `locales/` and exit |
+| `python -I -B monitor.py --build-static` | Rebuild the single-file `index.html` from `dashboard.html`, `dashboard.css`, `dashboard.js` + `locales/` and exit |
 | `python -I -B monitor.py --check-locales` | Validate language list, fields and placeholders in `locales/` and exit |
 | `CODEX_HOME` (environment variable) | Override the Codex data directory (default `~/.codex`) |
 
@@ -22,7 +22,7 @@ The server listens on `127.0.0.1:18741` only and checks `Host`, `Origin` and `Se
 
 | Request | Description |
 |---|---|
-| `GET /` | Serves `dashboard.html` with language packs embedded, plus CSP, `nosniff`, `no-referrer` and `no-store` headers |
+| `GET /` | Serves `dashboard.html` with CSS, JS and language packs inlined, plus CSP, `nosniff`, `no-referrer` and `no-store` headers |
 | `GET /health` | Returns `codex-local-monitor-v1`; used to detect an existing instance on second launch |
 | `GET /api` or `GET /api/<session-uuid>?scope=main\|all\|children` | Requires header `X-Local-Monitor: 1`; returns dashboard data; invalid paths return 404 |
 
@@ -37,6 +37,6 @@ Full JSON Schema: [api-schema.json](api-schema.json).
 | `scope` | string | `main` (main agent only), `all` (combined), `children` (subagents only) |
 | `rows` | array | `[timestamp_ms, input_tokens, cached_input_tokens, output_tokens, model, owner_id?]` ascending by time; `owner_id` present only for `all`/`children` |
 | `cuts` / `cutOwners` | arrays | Compaction timestamps (ms) and the owning agent ID for each compaction; same length |
-| `config` | object | `threshold`: global compaction threshold, `0` when unset |
+| `config` | object | `threshold`: global compaction threshold, absent or `0` when unset |
 | `systemLanguage` | string | System display language used for automatic locale selection |
 | `errors` | integer | Number of unreadable log files |
