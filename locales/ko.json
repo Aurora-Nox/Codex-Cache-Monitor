@@ -145,5 +145,6 @@
   "sigDrop": "입력 {0} 이상 감소",
   "legLow": "저적중",
   "legFall": "급락",
-  "ofTotal": "입력의 {0}"
+  "ofTotal": "입력의 {0}",
+  "sessionFallback": "세션 {0}…{1}"
 }

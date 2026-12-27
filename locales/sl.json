@@ -145,5 +145,6 @@
   "sigDrop": "Vhod pade ≥ {0}",
   "legLow": "Nizek zadetek",
   "legFall": "Padec",
-  "ofTotal": "{0} vhoda"
+  "ofTotal": "{0} vhoda",
+  "sessionFallback": "Seja {0}…{1}"
 }

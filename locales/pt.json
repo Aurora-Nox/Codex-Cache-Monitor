@@ -145,5 +145,6 @@
   "sigDrop": "Entrada cai ≥ {0}",
   "legLow": "Baixo",
   "legFall": "Queda",
-  "ofTotal": "{0} da entrada"
+  "ofTotal": "{0} da entrada",
+  "sessionFallback": "Sessão {0}…{1}"
 }

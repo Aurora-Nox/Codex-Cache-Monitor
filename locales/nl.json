@@ -145,5 +145,6 @@
   "sigDrop": "Invoer daalt ≥ {0}",
   "legLow": "Lage treffer",
   "legFall": "Daling",
-  "ofTotal": "{0} van invoer"
+  "ofTotal": "{0} van invoer",
+  "sessionFallback": "Sessie {0}…{1}"
 }

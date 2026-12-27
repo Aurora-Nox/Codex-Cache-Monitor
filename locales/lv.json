@@ -145,5 +145,6 @@
   "sigDrop": "Ievade krīt ≥ {0}",
   "legLow": "Zems trāpījums",
   "legFall": "Kritums",
-  "ofTotal": "{0} no ievades"
+  "ofTotal": "{0} no ievades",
+  "sessionFallback": "Sesija {0}…{1}"
 }

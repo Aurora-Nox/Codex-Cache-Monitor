@@ -186,6 +186,12 @@ dialog[open]::backdrop{animation:fade var(--t-fast) var(--ease)}
 #ruleRows button{height:34px;padding:6px 10px;font-size:13px}
 #ruleForm [type=submit]{background:var(--sub);color:var(--active);border-color:var(--edge);padding-inline:22px;font-size:13px}
 #ruleOwner{max-width:100%}
+.rule-index{max-height:150px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--soft);margin:0 0 14px;font-size:12px;scrollbar-width:thin}
+.rule-index .ri{display:grid;grid-template-columns:56px 110px minmax(80px,1fr) 60px;gap:8px;padding:4px 10px;color:var(--mut);border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 25px}
+.rule-index .ri:last-child{border-bottom:0}
+.rule-index .ri span:nth-child(2),.rule-index .ri span:nth-child(3),.rule-index .ri span:nth-child(4){text-align:right;font-variant-numeric:tabular-nums}
+.rule-index .ri.head{position:sticky;top:0;z-index:1;background:var(--panel);font-weight:500}
+.rule-index .ri span:first-child{color:var(--ink)}
 
 html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first-child{text-align:right}
 #rows td,.card strong,.session b,#page,#plot,#tip,.seg button b{direction:ltr;unicode-bidi:isolate}
@@ -355,6 +361,7 @@ dialog .row>button:hover{color:var(--ink);background:var(--hover)}
     <select id="ruleOwner" data-aria-label="agent"></select>
     <p id="rulesScope" class="badge"></p>
     <p class="note" id="ruleHelp"></p>
+    <div id="ruleIndex" class="rule-index scroll"></div>
     <div id="ruleRows"></div>
     <button type="button" id="addRange" data-i18n="add"></button>
     <p class="note" id="priceHelp"></p>
@@ -558,9 +565,11 @@ function groupSessions(){
     }
   }
 }
+function sessionName(s){return s?.fallback?translate('sessionFallback',s.id.slice(0,8),s.id.slice(-6)):(s?.label||s?.name||'—')}
 function ownerName(id){
   const s=byId.get(id);
-  return s?.root===id?translate('mainAgent'):s?.label||s?.name||'—';
+  if(!s)return '—';
+  return s.root===id?translate('mainAgent'):sessionName(s);
 }
 function selectSession(id,mode){
   page=0;filtered="showAll";$('rowSort').value='time';
@@ -572,7 +581,7 @@ function sessions(){
   const sort=$('sort').value, needle=normalize($('search').value);
   const order=x=>sort==='rate'?x.cache/x.inp:sort==='unc'?x.inp-x.cache:x[sort];
   const compare=(a,b)=>order(b)-order(a);
-  const matches=x=>normalize(x.name+' '+x.id).includes(needle);
+  const matches=x=>normalize(x.name+' '+x.id+' '+sessionName(x)).includes(needle);
   const list=$('list'),top=list.scrollTop;
   list.replaceChildren();
   text('count',families.size);
@@ -605,7 +614,7 @@ function sessions(){
   for(const g of groups.sort(compare)){
     const {root,children,id}=g, box=el('div',null,'family');
     const selected=key===id;
-    box.append(entry(g,root.name,'all',selected));
+    box.append(entry(g,sessionName(root),'all',selected));
     list.append(box);
     if(!children.length)continue;
     const searchChild=Boolean(needle&&!matches(root));
@@ -642,9 +651,9 @@ function renderScope(s){
   $('scopeWrap').hidden=panel.hidden;
   if(panel.hidden)return;
   if(s.id!==root.id){
-    const back=el('button','↩ '+root.name,'back');
+    const back=el('button','↩ '+sessionName(root),'back');
     back.type='button';
-    back.title=root.name;
+    back.title=sessionName(root);
     back.onclick=()=>selectSession(root.id,'all');
     panel.append(back);
   }
@@ -668,7 +677,7 @@ function render(){
   const source=byId.get(last[5])||s;
   view=selectRows(r,data.cuts,period,customRange);
   let a=stats(view);
-  text('title',s.label||s.name);
+  text('title',sessionName(s));
   $('meta').replaceChildren(el('span',models.join(' · ')||s.model||translate('model'),'badge'),el('span',translate('meta',num(total.n),data.cuts.length,fmt(last[0]))));
   const periodKey=period==='today'?'today':period==='week'?'week7':period==='custom'?'custom':period===-1?'since':period===0?'all':period===10?'ten':period===50?'fifty':period===100?'hundred':'all';
   text('hit',pct(a.c,a.i));
@@ -797,7 +806,7 @@ function checkRules(rules,rows){
   }
   return true;
 }
-function csvCell(v){const str=String(v??'');return /[",\r\n]/.test(str)?'"'+str.replaceAll('"','""')+'"':str}
+function csvCell(v){let str=String(v??'');if(typeof v==='string'&&/^[=+\-@\t\r]/.test(str))str="'"+str;return /[",\r\n]/.test(str)?'"'+str.replaceAll('"','""')+'"':str}
 function timeRange(preset,custom,now=new Date()){
   if(preset==='custom')return [custom?.from??0,custom?.to??Infinity];
   if(preset==='today'||preset==='week'){
@@ -914,15 +923,21 @@ function selectRules(){
   const id=$('ruleOwner').value;
   editor={id,rows:diagnostics.agents.get(id).rows};
   const existing=readRules(id);
-  text('rulesScope',translate('all')+' · #1 – #'+editor.rows.length+' · '+fmt(editor.rows[0][0])+' – '+fmt(editor.rows.at(-1)[0]));
+  text('rulesScope',translate('all')+' · '+translate('records',num(editor.rows.length))+' · '+fmt(editor.rows[0][0])+' – '+fmt(editor.rows.at(-1)[0]));
   text('ruleError','');
+  const index=$('ruleIndex');
+  const head=el('div',null,'ri head');
+  head.append(el('span','#'),el('span',translate('time')),el('span',translate('input')),el('span',translate('rate')));
+  const body=editor.rows.map((r,j)=>`<div class="ri"><span>#${j+1}</span><span>${fmt(r[0])}</span><span>${num(r[1])}</span><span>${pct(r[2],r[1])}</span></div>`).join('');
+  index.replaceChildren(head);
+  index.insertAdjacentHTML('beforeend',body);
   $('ruleRows').replaceChildren();
   if(existing.length)existing.forEach(addRule);else addRule({from:1});
 }
 $('editGroups').onclick=()=>{
   const owner=$('ruleOwner');
   owner.replaceChildren();
-  for(const id of diagnostics.agents.keys())owner.add(new Option(ownerName(id)+' · '+byId.get(id).name,id));
+  for(const id of diagnostics.agents.keys())owner.add(new Option(ownerName(id)+' · '+sessionName(byId.get(id)),id));
   if(diagnostics.agents.has(key))owner.value=key;
   owner.hidden=owner.options.length===1;
   text('ruleHelp',translate('ruleHelp'));

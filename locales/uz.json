@@ -145,5 +145,6 @@
   "sigDrop": "Kirish ≥ {0} kamaydi",
   "legLow": "Past urish",
   "legFall": "Keskin pasayish",
-  "ofTotal": "Kirishning {0}"
+  "ofTotal": "Kirishning {0}",
+  "sessionFallback": "Seans {0}…{1}"
 }

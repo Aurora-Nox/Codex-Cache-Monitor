@@ -145,5 +145,6 @@
   "sigDrop": "Input turun ≥ {0}",
   "legLow": "Hit rendah",
   "legFall": "Turun",
-  "ofTotal": "{0} dari input"
+  "ofTotal": "{0} dari input",
+  "sessionFallback": "Sesi {0}…{1}"
 }

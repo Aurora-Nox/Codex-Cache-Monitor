@@ -145,5 +145,6 @@
   "sigDrop": "Eingabe fällt ≥ {0}",
   "legLow": "Wenig Treffer",
   "legFall": "Abfall",
-  "ofTotal": "{0} der Eingabe"
+  "ofTotal": "{0} der Eingabe",
+  "sessionFallback": "Sitzung {0}…{1}"
 }

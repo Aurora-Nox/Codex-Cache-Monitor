@@ -145,5 +145,6 @@
   "sigDrop": "Inset daal ≥ {0}",
   "legLow": "Lae treffer",
   "legFall": "Daling",
-  "ofTotal": "{0} van inset"
+  "ofTotal": "{0} van inset",
+  "sessionFallback": "Sessie {0}…{1}"
 }

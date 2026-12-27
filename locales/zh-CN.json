@@ -145,5 +145,6 @@
   "sigDrop": "输入骤减 ≥ {0}",
   "legLow": "低命中",
   "legFall": "骤降",
-  "ofTotal": "占总输入 {0}"
+  "ofTotal": "占总输入 {0}",
+  "sessionFallback": "会话 {0}…{1}"
 }

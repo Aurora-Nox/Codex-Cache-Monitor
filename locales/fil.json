@@ -145,5 +145,6 @@
   "sigDrop": "Bumaba ang input ≥ {0}",
   "legLow": "Mababang hit",
   "legFall": "Pagbagsak",
-  "ofTotal": "{0} ng input"
+  "ofTotal": "{0} ng input",
+  "sessionFallback": "Sesyon {0}…{1}"
 }

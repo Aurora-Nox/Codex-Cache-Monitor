@@ -145,5 +145,6 @@
   "sigDrop": "輸入驟減 ≥ {0}",
   "legLow": "低命中",
   "legFall": "驟降",
-  "ofTotal": "占總輸入 {0}"
+  "ofTotal": "占總輸入 {0}",
+  "sessionFallback": "對話 {0}…{1}"
 }

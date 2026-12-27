@@ -145,5 +145,6 @@
   "sigDrop": "ان پٹ ≥ {0} کم ہوا",
   "legLow": "کم ہٹ",
   "legFall": "گراوٹ",
-  "ofTotal": "ان پٹ کا {0}"
+  "ofTotal": "ان پٹ کا {0}",
+  "sessionFallback": "سیشن {0}…{1}"
 }

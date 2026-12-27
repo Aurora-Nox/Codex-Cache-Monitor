@@ -145,5 +145,6 @@
   "sigDrop": "อินพุตลด ≥ {0}",
   "legLow": "แคชต่ำ",
   "legFall": "ลดลง",
-  "ofTotal": "{0} ของอินพุต"
+  "ofTotal": "{0} ของอินพุต",
+  "sessionFallback": "เซสชัน {0}…{1}"
 }

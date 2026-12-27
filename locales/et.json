@@ -145,5 +145,6 @@
   "sigDrop": "Sisend langeb ≥ {0}",
   "legLow": "Madal tabamus",
   "legFall": "Langus",
-  "ofTotal": "{0} sisendist"
+  "ofTotal": "{0} sisendist",
+  "sessionFallback": "Seans {0}…{1}"
 }

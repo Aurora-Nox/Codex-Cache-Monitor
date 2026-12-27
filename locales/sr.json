@@ -145,5 +145,6 @@
   "sigDrop": "Улаз пада ≥ {0}",
   "legLow": "Низак погодак",
   "legFall": "Пад",
-  "ofTotal": "{0} улаза"
+  "ofTotal": "{0} улаза",
+  "sessionFallback": "Сесија {0}…{1}"
 }

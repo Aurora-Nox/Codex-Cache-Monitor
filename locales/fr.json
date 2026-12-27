@@ -145,5 +145,6 @@
   "sigDrop": "Entrée en chute ≥ {0}",
   "legLow": "Faible",
   "legFall": "Chute",
-  "ofTotal": "{0} de l'entrée"
+  "ofTotal": "{0} de l'entrée",
+  "sessionFallback": "Session {0}…{1}"
 }

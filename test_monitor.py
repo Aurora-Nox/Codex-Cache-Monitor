@@ -46,6 +46,10 @@ class Groups(unittest.TestCase):
         self.assertEqual(len(self.store.report(self.main)['rows']), 2)
         self.assertEqual(len(self.store.report(self.a,'all')['rows']), 1)
         self.assertEqual({s['name'] for s in result['sessions'] if s['depth']}, {'North','South'})
+        by_id = {s['id']: s for s in result['sessions']}
+        self.assertTrue(by_id[self.main]['fallback'])
+        self.assertFalse(by_id[self.a]['fallback'])
+        self.assertFalse(by_id[self.b]['fallback'])
 
     def test_missing_parent_and_cycle(self):
         self.log(self.a, self.b, 'North', [(1,'a',10)])

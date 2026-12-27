@@ -145,5 +145,6 @@
   "sigDrop": "ইনপুট ≥ {0} কমেছে",
   "legLow": "কম হিট",
   "legFall": "পতন",
-  "ofTotal": "ইনপুটের {0}"
+  "ofTotal": "ইনপুটের {0}",
+  "sessionFallback": "সেশন {0}…{1}"
 }

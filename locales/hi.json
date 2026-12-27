@@ -145,5 +145,6 @@
   "sigDrop": "इनपुट ≥ {0} घटा",
   "legLow": "कम हिट",
   "legFall": "गिरावट",
-  "ofTotal": "इनपुट का {0}"
+  "ofTotal": "इनपुट का {0}",
+  "sessionFallback": "सत्र {0}…{1}"
 }

@@ -145,5 +145,6 @@
   "sigDrop": "Input drop ≥ {0}",
   "legLow": "Low hit",
   "legFall": "Drop",
-  "ofTotal": "{0} of input"
+  "ofTotal": "{0} of input",
+  "sessionFallback": "Session {0}…{1}"
 }

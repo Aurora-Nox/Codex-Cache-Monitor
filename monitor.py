@@ -142,8 +142,9 @@ class Store:
             if not rows:
                 continue
             rows_by_id[uid] = rows
-            name = log.nickname or self.names.get(uid) or ('会话 ' + uid[:8] + '…' + uid[-6:])
-            item = dict(id=uid, name=name, root=root, parent=log.parent, depth=depth,
+            named = log.nickname or self.names.get(uid)
+            name = named or ('会话 ' + uid[:8] + '…' + uid[-6:])
+            item = dict(id=uid, name=name, fallback=not named, root=root, parent=log.parent, depth=depth,
                         time=rows[-1][0], count=len(rows), inp=sum(r[1] for r in rows),
                         cache=sum(r[2] for r in rows), out=sum(r[3] for r in rows),
                         model=rows[-1][4], window=log.window, bad=log.bad, legacy=log.legacy_only)

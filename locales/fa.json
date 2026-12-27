@@ -145,5 +145,6 @@
   "sigDrop": "ورودی ≥ {0} کاهش",
   "legLow": "برخورد کم",
   "legFall": "افت",
-  "ofTotal": "{0} ورودی"
+  "ofTotal": "{0} ورودی",
+  "sessionFallback": "نشست {0}…{1}"
 }

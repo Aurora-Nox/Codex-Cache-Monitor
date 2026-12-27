@@ -93,4 +93,8 @@ test('csv cell quoting',()=>{
   assert.equal(csvCell('line1\nline2'),'"line1\nline2"');
   assert.equal(csvCell(null),'');
   assert.equal(csvCell(42),'42');
+  assert.equal(csvCell('=1+1'),"'=1+1");
+  assert.equal(csvCell('+cmd'),"'+cmd");
+  assert.equal(csvCell('-2'),"'-2");
+  assert.equal(csvCell('@SUM(A1)'),"'@SUM(A1)");
 });

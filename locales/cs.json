@@ -145,5 +145,6 @@
   "sigDrop": "Vstup klesá ≥ {0}",
   "legLow": "Nízký zásah",
   "legFall": "Pokles",
-  "ofTotal": "{0} vstupu"
+  "ofTotal": "{0} vstupu",
+  "sessionFallback": "Relace {0}…{1}"
 }

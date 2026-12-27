@@ -145,5 +145,6 @@
   "sigDrop": "L'entrada cau ≥ {0}",
   "legLow": "Encert baix",
   "legFall": "Caiguda",
-  "ofTotal": "{0} de l'entrada"
+  "ofTotal": "{0} de l'entrada",
+  "sessionFallback": "Sessió {0}…{1}"
 }

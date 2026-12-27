@@ -145,5 +145,6 @@
   "sigDrop": "הקלט יורד ≥ {0}",
   "legLow": "פגיעה נמוכה",
   "legFall": "צניחה",
-  "ofTotal": "{0} מהקלט"
+  "ofTotal": "{0} מהקלט",
+  "sessionFallback": "הפעלה {0}…{1}"
 }

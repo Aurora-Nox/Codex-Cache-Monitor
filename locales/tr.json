@@ -145,5 +145,6 @@
   "sigDrop": "Girdi ≥ {0} düştü",
   "legLow": "Düşük isabet",
   "legFall": "Düşüş",
-  "ofTotal": "Girdinin {0}'i"
+  "ofTotal": "Girdinin {0}'i",
+  "sessionFallback": "Oturum {0}…{1}"
 }

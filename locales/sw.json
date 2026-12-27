@@ -145,5 +145,6 @@
   "sigDrop": "Ingizo linashuka ≥ {0}",
   "legLow": "Hit ndogo",
   "legFall": "Kushuka",
-  "ofTotal": "{0} ya ingizo"
+  "ofTotal": "{0} ya ingizo",
+  "sessionFallback": "Kipindi {0}…{1}"
 }

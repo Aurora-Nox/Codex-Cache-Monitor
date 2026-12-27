@@ -145,5 +145,6 @@
   "sigDrop": "Syöte laskee ≥ {0}",
   "legLow": "Matala osuma",
   "legFall": "Pudotus",
-  "ofTotal": "{0} syötteestä"
+  "ofTotal": "{0} syötteestä",
+  "sessionFallback": "Istunto {0}…{1}"
 }

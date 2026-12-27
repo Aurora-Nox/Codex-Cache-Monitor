@@ -145,5 +145,6 @@
   "sigDrop": "Вхід падає ≥ {0}",
   "legLow": "Мало влучань",
   "legFall": "Падіння",
-  "ofTotal": "{0} входу"
+  "ofTotal": "{0} входу",
+  "sessionFallback": "Сеанс {0}…{1}"
 }

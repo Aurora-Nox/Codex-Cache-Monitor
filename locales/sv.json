@@ -145,5 +145,6 @@
   "sigDrop": "Indata faller ≥ {0}",
   "legLow": "Låg träff",
   "legFall": "Fall",
-  "ofTotal": "{0} av indata"
+  "ofTotal": "{0} av indata",
+  "sessionFallback": "Session {0}…{1}"
 }

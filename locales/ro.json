@@ -145,5 +145,6 @@
   "sigDrop": "Intrarea scade ≥ {0}",
   "legLow": "Potrivire slabă",
   "legFall": "Scădere",
-  "ofTotal": "{0} din intrare"
+  "ofTotal": "{0} din intrare",
+  "sessionFallback": "Sesiune {0}…{1}"
 }

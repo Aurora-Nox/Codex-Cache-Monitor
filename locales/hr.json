@@ -145,5 +145,6 @@
   "sigDrop": "Ulaz pada ≥ {0}",
   "legLow": "Nizak pogodak",
   "legFall": "Pad",
-  "ofTotal": "{0} ulaza"
+  "ofTotal": "{0} ulaza",
+  "sessionFallback": "Sesija {0}…{1}"
 }

@@ -145,5 +145,6 @@
   "sigDrop": "Įvestis krinta ≥ {0}",
   "legLow": "Žemas pataikymas",
   "legFall": "Kritimas",
-  "ofTotal": "{0} įvesties"
+  "ofTotal": "{0} įvesties",
+  "sessionFallback": "Seansas {0}…{1}"
 }
