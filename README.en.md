@@ -17,6 +17,10 @@ A local-only dashboard for Codex session cache hit rates, uncached input and con
 
 ![Codex Cache Monitor dashboard, English UI (sample data)](docs/screenshot-en.png)
 
+Light theme (sample data):
+
+<img src="docs/screenshot-light.png" alt="Codex Cache Monitor light theme (sample data)" width="760">
+
 ## Quick start
 
 Requires Python 3.11 or newer and existing Codex session usage logs on the machine.
@@ -79,6 +83,10 @@ Each language is one UTF-8 JSON file in `locales/`; `name` is the language's own
 ### Validation
 
 Run `python -B -m unittest` to check log processing and the static page. During development, `node --test test_diagnostics.cjs` covers drop rules, grouping, estimates and compaction boundaries. Node.js is not needed to run the dashboard. GitHub Actions (`.github/workflows/ci.yml`) runs these checks and `--check-locales` on every push.
+
+## Contributing
+
+Issues and pull requests are welcome: use the issue templates under [Issues](https://github.com/Aurora-Nox/Codex-Cache-Monitor/issues/new/choose), see [CONTRIBUTING.md](CONTRIBUTING.md) for dev/checks/commit rules, [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community expectations, report vulnerabilities privately per [SECURITY.md](SECURITY.md), and track changes in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

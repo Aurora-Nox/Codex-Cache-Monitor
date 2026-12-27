@@ -13,6 +13,8 @@
 - [Rules and methodology (English)](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/docs/methodology.en.md)
 - [Contributing](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/CONTRIBUTING.md)
 - [Security policy](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/SECURITY.md)
+- [Code of Conduct](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/CODE_OF_CONDUCT.md)
+- [Changelog](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/CHANGELOG.md)
 - [Releases](https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases) — latest v1.0.0
 - [License: MIT](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/LICENSE)
 

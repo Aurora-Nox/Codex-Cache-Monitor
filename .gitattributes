@@ -2,6 +2,11 @@
 *.py text eol=lf
 *.md text eol=lf
 *.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
 *.cmd text eol=crlf
 *.ico binary
 index.html linguist-generated=true linguist-vendored=true

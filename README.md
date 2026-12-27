@@ -21,6 +21,10 @@
 
 <img src="docs/screenshot-en.png" alt="Codex Cache Monitor 英文界面截图（示意数据）" width="760">
 
+浅色主题（示意数据）：
+
+<img src="docs/screenshot-light.png" alt="Codex Cache Monitor 浅色主题截图（示意数据）" width="760">
+
 ## 快速启动
 
 需要 Python 3.11 或更高版本，以及本机已有的 Codex 会话用量日志。
@@ -83,6 +87,10 @@
 ### 验证
 
 执行 `python -B -m unittest` 检查日志处理和静态页面。开发时可使用 `node --test test_diagnostics.cjs` 验证降幅、分组、估算及压缩边界。日常运行监控无需 Node.js。上述检查与 `--check-locales` 由 GitHub Actions（`.github/workflows/ci.yml`）在每次推送时自动执行。
+
+## 参与贡献
+
+欢迎提交 Issue 与 PR：缺陷/功能模板见 [Issues](https://github.com/Aurora-Nox/Codex-Cache-Monitor/issues/new/choose)，开发、校验与提交约定见 [CONTRIBUTING.md](CONTRIBUTING.md)，社区准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)，安全问题请走私密渠道（[SECURITY.md](SECURITY.md)），版本变化见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 许可证
 
