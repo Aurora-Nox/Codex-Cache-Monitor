@@ -134,7 +134,6 @@ tr:last-child td{border:0}
 tr:hover td{background:var(--hover)}
 td:last-child{font-weight:600}
 #rows td,#details th{padding:9px 10px}
-#rows td:first-child small{display:block}
 #rows .rateCell{font-weight:600}
 #rows .delta{font-size:12px;color:var(--mut)}
 #rows .delta.low{color:var(--low)}
@@ -976,8 +975,7 @@ function table(){
   const showGroups=!$('detailsGroup').hidden,showExtra=!$('detailsExtra').hidden;
   for(const r of pageRows){
     const m=metrics.get(r),tr=el('tr'),time=el('td',fmt(r[0]));
-    tr.title=r[4];
-    time.append(el('small','#'+m.n));
+    tr.title=(r[4]?r[4]+' · ':'')+'#'+m.n;
     tr.append(time);
     if(showOwner&&r[5]){const td=el('td',ownerName(r[5]),'owner');td.title=td.textContent;tr.append(td)}
     const delta=m.delta===null?'—':(m.delta>0?'+':'')+num(m.delta);
