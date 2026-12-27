@@ -7,13 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-28
+
 ### Added
 
 - GitHub Actions CI on Ubuntu and Windows with Python 3.11 and 3.13: `--check-locales`, Python unit tests and Node diagnostics tests.
 - `docs/api-schema.json` (JSON Schema 2020-12) for the `/api` response, validated against real reports in `test_monitor.py`.
 - `docs/cli-api.md` / `docs/cli-api.en.md` (command line, HTTP routes and JSON fields), `docs/methodology.md` / `docs/methodology.en.md` (metric rules and price formula).
 - `llms.txt`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, issue forms and a pull request template.
-- Centered SVG logo, light-theme screenshot, social preview image, and README/Release/CI/language badges.
+- Centered SVG logo, light-theme and pseudo-light screenshots, a three-theme demo GIF, social preview image, and README/Release/CI/language badges.
 
 ### Changed
 
@@ -43,5 +45,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Guard against rendering before the first API response arrives (e.g. `storage` events firing while `data` is still `null`).
 - Custom date panel re-opens with empty bounds for an open-ended range instead of showing a stale end date.
 
-[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.0.0

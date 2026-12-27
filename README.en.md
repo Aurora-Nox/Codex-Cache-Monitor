@@ -21,6 +21,10 @@ Light theme (sample data):
 
 <img src="docs/screenshot-light.png" alt="Codex Cache Monitor light theme (sample data)" width="760">
 
+Theme loop (dark → light → pseudo-light, sample data):
+
+<img src="docs/theme-demo.gif" alt="Three-theme demo" width="760">
+
 ## Quick start
 
 Requires Python 3.11 or newer and existing Codex session usage logs on the machine.
@@ -86,7 +90,7 @@ Run `python -B -m unittest` to check log processing and the static page. During 
 
 ## Contributing
 
-Issues and pull requests are welcome: use the issue templates under [Issues](https://github.com/Aurora-Nox/Codex-Cache-Monitor/issues/new/choose), see [CONTRIBUTING.md](CONTRIBUTING.md) for dev/checks/commit rules, [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community expectations, report vulnerabilities privately per [SECURITY.md](SECURITY.md), and track changes in [CHANGELOG.md](CHANGELOG.md).
+Issues and pull requests are welcome: use the issue templates under [Issues](https://github.com/Aurora-Nox/Codex-Cache-Monitor/issues/new/choose), see [CONTRIBUTING.md](CONTRIBUTING.md) for dev/checks/commit rules, [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community expectations, report vulnerabilities privately per [SECURITY.md](SECURITY.md), and track changes in [CHANGELOG.md](CHANGELOG.md). If this dashboard helps you, a GitHub star is appreciated.
 
 ## License
 

@@ -25,6 +25,10 @@
 
 <img src="docs/screenshot-light.png" alt="Codex Cache Monitor 浅色主题截图（示意数据）" width="760">
 
+三种主题循环演示（深色 → 浅色 → 伪浅色，示意数据）：
+
+<img src="docs/theme-demo.gif" alt="三种主题切换演示" width="760">
+
 ## 快速启动
 
 需要 Python 3.11 或更高版本，以及本机已有的 Codex 会话用量日志。
@@ -90,7 +94,7 @@
 
 ## 参与贡献
 
-欢迎提交 Issue 与 PR：缺陷/功能模板见 [Issues](https://github.com/Aurora-Nox/Codex-Cache-Monitor/issues/new/choose)，开发、校验与提交约定见 [CONTRIBUTING.md](CONTRIBUTING.md)，社区准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)，安全问题请走私密渠道（[SECURITY.md](SECURITY.md)），版本变化见 [CHANGELOG.md](CHANGELOG.md)。
+欢迎提交 Issue 与 PR：缺陷/功能模板见 [Issues](https://github.com/Aurora-Nox/Codex-Cache-Monitor/issues/new/choose)，开发、校验与提交约定见 [CONTRIBUTING.md](CONTRIBUTING.md)，社区准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)，安全问题请走私密渠道（[SECURITY.md](SECURITY.md)），版本变化见 [CHANGELOG.md](CHANGELOG.md)。如果这个面板对你有帮助，欢迎点一个 Star 支持。
 
 ## 许可证
 
