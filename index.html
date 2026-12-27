@@ -658,6 +658,7 @@ function renderScope(s){
   }
 }
 function render(){
+  if(!data)return;
   let s=data.sessions.find(x=>x.id===key);
   $('detail').hidden=!s;
   if(!s)return;
@@ -1195,8 +1196,8 @@ $('period').onclick=e=>{
     $('customRange').hidden=!$('customRange').hidden;
     if(!$('customRange').hidden){
       if(customRange){
-        if(customRange.from>0)$('rangeFrom').value=new Date(customRange.from).toLocaleDateString('sv-SE');
-        if(Number.isFinite(customRange.to))$('rangeTo').value=new Date(customRange.to).toLocaleDateString('sv-SE');
+        $('rangeFrom').value=customRange.from>0?new Date(customRange.from).toLocaleDateString('sv-SE'):'';
+        $('rangeTo').value=Number.isFinite(customRange.to)?new Date(customRange.to).toLocaleDateString('sv-SE'):'';
       }
       $('rangeFrom').focus();
     }
