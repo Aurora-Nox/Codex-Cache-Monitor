@@ -137,5 +137,8 @@
   "pause": "Pristabdyti atnaujinimą",
   "resume": "Tęsti atnaujinimą",
   "paused": "Pristabdyta",
-  "export": "Eksportuoti CSV"
+  "export": "Eksportuoti CSV",
+  "viewRate": "Pataikymų rodiklis",
+  "viewTokens": "Žetonai",
+  "chartTokens": "Įvesties žetonai užklausai"
 }

@@ -137,5 +137,8 @@
   "pause": "Sæt opdatering på pause",
   "resume": "Fortsæt opdatering",
   "paused": "Sat på pause",
-  "export": "Eksportér CSV"
+  "export": "Eksportér CSV",
+  "viewRate": "Træfrate",
+  "viewTokens": "Tokens",
+  "chartTokens": "Inputtokens pr. anmodning"
 }

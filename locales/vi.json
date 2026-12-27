@@ -137,5 +137,8 @@
   "pause": "Tạm dừng làm mới",
   "resume": "Tiếp tục làm mới",
   "paused": "Đã tạm dừng",
-  "export": "Xuất CSV"
+  "export": "Xuất CSV",
+  "viewRate": "Tỷ lệ trúng",
+  "viewTokens": "Token",
+  "chartTokens": "Token đầu vào mỗi yêu cầu"
 }

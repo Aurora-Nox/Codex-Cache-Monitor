@@ -137,5 +137,8 @@
   "pause": "Frissítés szüneteltetése",
   "resume": "Frissítés folytatása",
   "paused": "Szüneteltetve",
-  "export": "CSV exportálása"
+  "export": "CSV exportálása",
+  "viewRate": "Találati arány",
+  "viewTokens": "Tokenek",
+  "chartTokens": "Bemeneti tokenek kérésenként"
 }

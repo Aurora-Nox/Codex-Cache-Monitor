@@ -137,5 +137,8 @@
   "pause": "Pozastavit obnovování",
   "resume": "Obnovit obnovování",
   "paused": "Pozastaveno",
-  "export": "Exportovat CSV"
+  "export": "Exportovat CSV",
+  "viewRate": "Míra zásahu",
+  "viewTokens": "Tokeny",
+  "chartTokens": "Vstupní tokeny na požadavek"
 }

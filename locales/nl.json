@@ -137,5 +137,8 @@
   "pause": "Vernieuwen pauzeren",
   "resume": "Vernieuwen hervatten",
   "paused": "Gepauzeerd",
-  "export": "CSV exporteren"
+  "export": "CSV exporteren",
+  "viewRate": "Trefferpercentage",
+  "viewTokens": "Tokens",
+  "chartTokens": "Invoertokens per verzoek"
 }

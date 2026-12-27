@@ -137,5 +137,8 @@
   "pause": "새로 고침 일시 중지",
   "resume": "새로 고침 재개",
   "paused": "일시 중지됨",
-  "export": "CSV 내보내기"
+  "export": "CSV 내보내기",
+  "viewRate": "적중률",
+  "viewTokens": "토큰",
+  "chartTokens": "요청당 입력 토큰"
 }

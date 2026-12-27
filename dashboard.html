@@ -231,6 +231,23 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
 #status.paused:before{background:var(--mut)}
 #pause{font-size:12px;padding:5px 9px;color:var(--mut)}
 #exportCsv{font-size:12px;padding:4px 9px}
+
+.title-row{display:flex;align-items:center;gap:10px;min-width:0}
+.title-row h1{min-width:0}
+#helpButton{flex:none;width:26px;height:26px;border-radius:50%;padding:0;font-size:13px;font-weight:600;color:var(--mut);background:var(--panel);line-height:1}
+#helpButton:hover{color:var(--blue);border-color:var(--blue)}
+.chart-tools{gap:12px;justify-content:flex-end}
+.seg.seg-sm{gap:2px;padding:2px}
+.seg.seg-sm button{font-size:12px;padding:3px 9px}
+.muted-dash{color:var(--mut)}
+#compact{padding:0}
+#compactDetails>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:16px 20px}
+.sum-title{font-weight:600;font-size:15px}
+#compactDetails[open]>summary{border-bottom:1px solid var(--line)}
+.compact-body{padding:14px 20px 16px}
+.help-body p{margin:0 0 12px;font-size:13px;line-height:1.7;color:var(--ink)}
+.help-body p:last-child{margin-bottom:0}
+#helpDialog{width:min(620px,94vw)}
 </style>
 <header><div class="bar"><div class="brand"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l3-8 5 14 3-9 2 3h3"/></svg></div><strong data-i18n="title">Codex 缓存监控</strong>
 <span id="status" role="status">正在读取</span>
@@ -255,11 +272,20 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
 <input id="languageSearch" type="search" data-placeholder="languageSearch" data-aria-label="languageSearch" autocomplete="off">
 <div id="languageChoices"></div><p id="noLanguage" hidden></p>
 </dialog>
+<dialog id="helpDialog" aria-labelledby="helpHeading">
+<div class="row"><h2 id="helpHeading" data-i18n="help">如何看这些数字？</h2><button type="button" id="closeHelp" aria-label="Esc">×</button></div>
+<div class="help-body">
+<p data-i18n="helpRate">命中率 = 区间缓存输入之和 ÷ 总输入之和。侧栏显示各会话累计值。低于 50% 会标为低命中，但不一定代表故障。图表横轴为请求顺序。</p>
+<p data-i18n="helpWindow">最后一次请求输入是模型上报的请求量，不是实时上下文占用。压缩设定读自全局配置，不表示运行中的客户端已加载。压缩前后对比独立于上方区间筛选。</p>
+<p data-i18n="helpUsage">只显示本机 sessions 中有用量记录的会话，优先使用 token_usage_record，旧日志按去重的 token_count 估算。没有中转站扣费数据，不估算余额。</p>
+<p data-i18n="helpLocal">仅监听本机 127.0.0.1。前台每 10 秒检查日志，约 30 分钟无访问后服务自动退出。之后可双击「打开监控面板.cmd」重新打开。</p>
+</div>
+</dialog>
 <div id="notice" hidden></div><main><aside id="sidebar"><div class="row"><h2><span data-i18n="sessions">会话</span> <small id="count"></small></h2><svg class="searchicon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="搜索会话" data-placeholder="search" aria-label="搜索会话" data-aria-label="search"><select id="sort" aria-label="排列会话" data-aria-label="sort"><option value="time" data-i18n="recent">最近活跃</option><option value="unc" data-i18n="mostUncached">未缓存输入最多</option><option value="inp" data-i18n="mostInput">总输入最多</option><option value="rate" data-i18n="highest">命中率最高</option></select></div><div id="list"></div>
 <div id="splitter" role="separator" tabindex="0" aria-orientation="vertical"
      aria-controls="sidebar" data-aria-label="resizeSidebar" aria-valuemin="270"
      aria-valuemax="480" aria-valuenow="306"></div></aside>
-<div id="detail" hidden><div class="intro"><h1 id="title"></h1><div class="flex note" id="meta"></div></div>
+<div id="detail" hidden><div class="intro"><div class="title-row"><h1 id="title"></h1><button type="button" id="helpButton" aria-haspopup="dialog" aria-controls="helpDialog" data-aria-label="help" data-title="help">?</button></div><div class="flex note" id="meta"></div></div>
 <div class="controls">
 <div class="control" id="scopeWrap" hidden><span class="glabel" data-i18n="scopeLabel">范围</span><div class="seg" id="scope"></div></div>
 <div class="control"><span class="glabel" data-i18n="periodLabel">区间</span><div class="seg" id="period"><button type="button" data-n="0" data-i18n="all" aria-pressed="false">全会话</button><button type="button" data-n="10" data-i18n="ten" aria-pressed="false">近 10 次</button><button type="button" data-n="50" data-i18n="fifty" aria-pressed="false">近 50 次</button><button type="button" data-n="100" data-i18n="hundred" aria-pressed="false">近 100 次</button><button type="button" data-n="-1" data-i18n="since" aria-pressed="false">最近压缩后</button><button type="button" data-n="today" data-i18n="today" aria-pressed="false">今天</button><button type="button" data-n="week" data-i18n="week7" aria-pressed="false">近 7 天</button><button type="button" data-n="custom" data-i18n="custom" aria-pressed="false">自选日期</button></div></div>
@@ -270,7 +296,7 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
 <button type="button" id="applyRange" data-i18n="apply">应用</button>
 </div>
 <div class="cards"><div class="card"><span data-i18n="hit">缓存命中率</span><strong id="hit"></strong><small id="ratio"></small></div><div class="card"><span data-i18n="total">总输入 Token</span><strong id="input"></strong><small id="output"></small></div><div class="card"><span data-i18n="cached">已缓存输入 Token</span><strong id="cache"></strong></div><div class="card"><span data-i18n="uncached">未缓存输入 Token</span><strong id="unc"></strong><small id="average"></small></div></div>
-<section class="box"><div class="row"><h2 data-i18n="chart">请求命中率</h2><small><span class="low">●</span> <span id="chartSignal"></span>　 <span class="green">┊</span> <span data-i18n="compaction">上下文压缩</span></small></div><div class="chart"><canvas id="plot" aria-label="按请求顺序绘制的缓存命中率折线图" data-aria-label="chartAlt"></canvas><div id="tip" hidden></div></div><div class="flex info note" id="latest"></div></section>
+<section class="box"><div class="row"><h2 id="chartHeading">请求命中率</h2><div class="flex tools chart-tools"><div class="seg seg-sm" id="chartView"><button type="button" data-view="rate" data-i18n="viewRate" aria-pressed="true">命中率</button><button type="button" data-view="tokens" data-i18n="viewTokens" aria-pressed="false">输入量</button></div><small id="legendRate"><span class="low">●</span> <span id="chartSignal"></span>　 <span class="green">┊</span> <span data-i18n="compaction">上下文压缩</span></small><small id="legendTokens" hidden><span class="low">┈</span> <span id="legendThreshold"></span>　 <span class="muted-dash">┈</span> <span id="legendWindow"></span></small></div></div><div class="chart"><canvas id="plot" aria-label="按请求顺序绘制的缓存命中率折线图" data-aria-label="chartAlt"></canvas><div id="tip" hidden></div></div><div class="flex info note" id="latest"></div></section>
 <section id="diagnosis" class="box">
   <div class="row">
     <h2 data-i18n="signals"></h2>
@@ -300,7 +326,7 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
     <div class="pager"><button type="submit" data-i18n="save"></button></div>
   </form>
 </dialog>
-<section id="compact" class="box"><div class="row"><h2 data-i18n="comparison">最近一次压缩前后</h2><small id="cutlabel"></small></div><div id="compare" class="scroll"></div><div class="note" id="cutNote"></div></section>
+<section id="compact" class="box"><details id="compactDetails"><summary><strong class="sum-title" data-i18n="comparison">最近一次压缩前后</strong><small id="cutSummary"></small></summary><div class="compact-body"><div class="row"><small id="cutlabel"></small></div><div id="compare" class="scroll"></div><div class="note" id="cutNote"></div></div></details></section>
 <section id="details" class="box"><div class="row"><h2><span data-i18n="details">请求明细</span> <small id="size"></small></h2><div class="flex tools">
 <button type="button" id="filterChip" hidden></button>
 <button type="button" id="exportCsv" data-i18n="export">导出 CSV</button>
@@ -311,7 +337,7 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
 <script>
 'use strict';
 const $=s=>document.getElementById(s), num=n=>n.toLocaleString('en-US'),short=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':num(n),pct=(c,i)=>i?(100*c/i).toFixed(1)+'%':'—',pct2=(c,i)=>i?(100*c/i).toFixed(2)+'%':'—', el=(name,text,cls)=>{let e=document.createElement(name);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e},text=(id,v)=>$(id).textContent=v;
-let key=location.hash.slice(1).match(/^[0-9a-f-]{36}$/)?.[0]||'',data=null,period=50,filtered="showAll",page=0,view=[],hover=-1,seq=0,customRange=null,paused=false;
+let key=location.hash.slice(1).match(/^[0-9a-f-]{36}$/)?.[0]||'',data=null,period=50,filtered="showAll",page=0,view=[],hover=-1,seq=0,customRange=null,paused=false,chartView='rate',shownCut=null;
 const pauseKey='codex-cache-monitor.paused';
 try{paused=localStorage.getItem(pauseKey)==='1'}catch{}
 const packs=/*LANGUAGE_PACKS*/{};
@@ -344,6 +370,7 @@ function translatePage(){
   }
   for(const e of document.querySelectorAll('[data-title]'))e.title=translate(e.dataset.title);
   updatePause();
+  updateChartUI();
 }
 function syncLanguage(tag){
   systemLanguage=tag||'';
@@ -626,7 +653,26 @@ function render(){
     const owner=data.cutOwners?.at(-1);
     const sample=last[5]?r.filter(x=>x[5]===owner):r;
     text('cutlabel',fmt(cut)+' · '+(last[5]?ownerName(owner):translate('all')));
-    let before=sample.filter(x=>x[0]<=cut),after=sample.filter(x=>x[0]>cut),n=Math.min(10,before.length,after.length);$('compare').replaceChildren();if(n){let t=el('table');for(let [idx,row] of [[translate('sample'),translate('avgInput'),translate('avgMiss'),translate('rate')],...[before.slice(-n),after.slice(0,n)].map((v,j)=>{let b=stats(v);return [translate(j?'after':'before',n),num(Math.round(b.i/n)),num(Math.round(b.u/n)),pct(b.c,b.i)]})].entries()){let tr=el('tr');for(let x of row)tr.append(el(idx?'td':'th',x));t.append(tr)}$('compare').append(t)}text('cutNote',n?translate('note'):translate('insufficient'))
+    const before=sample.filter(x=>x[0]<=cut),after=sample.filter(x=>x[0]>cut);
+    const n=Math.min(10,before.length,after.length);
+    if(cut!==shownCut){$('compactDetails').open=false;shownCut=cut}
+    $('compare').replaceChildren();
+    if(n){
+      const sb=stats(before.slice(-n)),sa=stats(after.slice(0,n));
+      text('cutSummary',fmt(cut)+' · '+translate('rate')+' '+pct(sb.c,sb.i)+' → '+pct(sa.c,sa.i));
+      const t=el('table');
+      const rows=[[translate('sample'),translate('avgInput'),translate('avgMiss'),translate('rate')],
+        ...[before.slice(-n),after.slice(0,n)].map((v,j)=>{const b=stats(v);return [translate(j?'after':'before',n),num(Math.round(b.i/n)),num(Math.round(b.u/n)),pct(b.c,b.i)]})];
+      for(const [idx,row] of rows.entries()){
+        const tr=el('tr');
+        for(const x of row)tr.append(el(idx?'td':'th',x));
+        t.append(tr);
+      }
+      $('compare').append(t);
+    }else{
+      text('cutSummary',fmt(cut)+' · '+translate('insufficient'));
+    }
+    text('cutNote',n?translate('note'):translate('insufficient'));
   }
   hover=-1;$('tip').hidden=true;renderDiagnostics();draw();table();
 }
@@ -793,6 +839,7 @@ function renderDiagnostics(){
   $('detailsGroup').hidden=$('groupBlock').hidden;
   $('detailsExtra').hidden=!data.rows.some(r=>metrics.get(r).extra!==null);
   $('editGroups').disabled=!agents.size;
+  updateChartUI();
 }
 function addRule(rule={}){
   const row=el('div');
@@ -896,12 +943,85 @@ function table(){
   text('page',`${page+1} / ${max}`);$('prev').disabled=page<=0;$('next').disabled=page>=max-1;
 }
 
-const plot=$('plot'),tip=$('tip');function draw(){let w=plot.clientWidth,h=plot.clientHeight;if(!w||!h)return;let d=devicePixelRatio||1;plot.width=w*d;plot.height=h*d;let c=plot.getContext('2d');c.scale(d,d);let style=getComputedStyle(document.body),color=k=>style.getPropertyValue('--'+k).trim(),N=view.length,x=j=>N==1?w/2:42+(w-54)*j/(N-1),y=v=>12+(h-43)*(1-v),Y=j=>y(view[j][2]/view[j][1]);c.font='12px Segoe UI, sans-serif';c.fillStyle=color('mut');for(let v of [0,.25,.5,.75,1]){c.strokeStyle=color('line');c.beginPath();c.moveTo(42,y(v));c.lineTo(w-12,y(v));c.stroke();c.fillText(v*100+'%',3,y(v)+4)}if(!N)return;
-let labels=Math.min(w>650?5:w>450?3:2,N);for(let j=0;j<labels;j++){let i=Math.round((N-1)*j/Math.max(labels-1,1));c.textAlign=N===1?'center':!j?'left':j===labels-1?'right':'center';c.fillText(fmt(view[i][0],false),x(i),h-7)}
-for(let t of data.cuts){let i=view.findIndex(a=>a[0]>t);if(i<=0)continue;c.beginPath();c.strokeStyle=color('green');c.setLineDash([4,4]);let x0=(x(i-1)+x(i))/2;c.moveTo(x0,8);c.lineTo(x0,y(0));c.stroke();c.setLineDash([])}
-let grad=c.createLinearGradient(0,0,0,h);grad.addColorStop(0,color('blue')+'40');grad.addColorStop(1,color('blue')+'00');c.fillStyle=grad;c.strokeStyle=color('blue');c.lineWidth=N>250?1:2;c.lineJoin='round';c.beginPath();for(let j=0;j<N;j++)c.lineTo(x(j),Y(j));c.stroke();c.lineTo(x(N-1),y(0));c.lineTo(x(0),y(0));c.closePath();c.fill();for(let j=0;j<N;j++){const m=diagnostics.metrics.get(view[j]),bad=m.weak||m.fall;if(!bad&&N>12&&j!==hover&&j!==N-1)continue;c.beginPath();c.fillStyle=color(bad?'low':'blue');c.arc(x(j),Y(j),j===hover?5:N>200?1.6:3.6,0,7);c.fill()}
-if(hover>=0&&hover<N){let r=view[hover];c.lineWidth=1;c.strokeStyle=color('mut');c.beginPath();c.moveTo(x(hover),8);c.lineTo(x(hover),y(0));c.stroke();tip.hidden=false;const m0=diagnostics.metrics.get(r);tip.textContent=(r[5]?ownerName(r[5])+'\n':'')+`${fmt(r[0])}   ·   ${pct2(r[2],r[1])}\n${translate('input')} ${num(r[1])}　${translate('cache')} ${num(r[2])}\n${translate('miss')} ${num(r[1]-r[2])}`+('\n'+diagnosticTitle(m0)).trimEnd()+(m0&&(m0.weak||m0.fall)&&m0.reasons.length?'\n'+causeLine(r,m0):'');tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(hover)+(x(hover)>w/2?-tip.offsetWidth-12:12)))+'px'}}
-plot.onpointermove=e=>{if(!view.length)return;hover=Math.max(0,Math.min(view.length-1,Math.round((e.offsetX-42)/(plot.clientWidth-54)*(view.length-1))));draw()};plot.onpointerleave=()=>{hover=-1;tip.hidden=true;draw()};new ResizeObserver(draw).observe(plot);
+const plot=$('plot'),tip=$('tip');
+function chartWindow(){const lastRow=view.at(-1);const s=byId.get(lastRow?.[5]||key);return s?.window||0}
+function updateChartUI(){
+  const tokens=chartView==='tokens';
+  text('chartHeading',translate(tokens?'chartTokens':'chart'));
+  $('legendRate').hidden=tokens;
+  $('legendTokens').hidden=!tokens;
+  for(const b of $('chartView').children)b.setAttribute('aria-pressed',String(b.dataset.view===chartView));
+  const thr=data?.config?.threshold,win=data?chartWindow():0;
+  text('legendThreshold',translate('threshold')+' '+(thr?num(thr):translate('unset')));
+  text('legendWindow',translate('window')+' '+(win?num(win):'—'));
+}
+function tipText(r){
+  const m=diagnostics.metrics.get(r);
+  let out=(r[5]?ownerName(r[5])+'\n':'')+`${fmt(r[0])}   ·   ${pct2(r[2],r[1])}\n${translate('input')} ${num(r[1])}　${translate('cache')} ${num(r[2])}\n${translate('miss')} ${num(r[1]-r[2])}`;
+  if(chartView==='tokens'&&data.config.threshold)out+='\n'+translate('shareThreshold',(100*r[1]/data.config.threshold).toFixed(0)+'%');
+  const dt=diagnosticTitle(m);if(dt)out+='\n'+dt;
+  if((m.weak||m.fall)&&m.reasons.length)out+='\n'+causeLine(r,m);
+  return out;
+}
+function draw(){
+  const w=plot.clientWidth,h=plot.clientHeight;
+  if(!w||!h)return;
+  const d=devicePixelRatio||1;
+  plot.width=w*d;plot.height=h*d;
+  const c=plot.getContext('2d');c.scale(d,d);
+  const style=getComputedStyle(document.body),color=k=>style.getPropertyValue('--'+k).trim();
+  const N=view.length,tokens=chartView==='tokens';
+  const thr=data?.config?.threshold||0,win=chartWindow();
+  const maxInput=N?Math.max(...view.map(r=>r[1])):0;
+  const top=tokens?((Math.max(maxInput,thr,win)*1.06)||1):1;
+  const x=j=>N==1?w/2:42+(w-54)*j/(N-1);
+  const yv=v=>tokens?12+(h-43)*(1-v/top):12+(h-43)*(1-v);
+  const Y=j=>tokens?yv(view[j][1]):yv(view[j][2]/view[j][1]);
+  c.font='12px Segoe UI, sans-serif';c.fillStyle=color('mut');
+  for(const f of [0,.25,.5,.75,1]){
+    const v=tokens?top*f:f;
+    c.strokeStyle=color('line');c.beginPath();c.moveTo(42,yv(v));c.lineTo(w-12,yv(v));c.stroke();
+    c.fillText(tokens?short(Math.round(v)):(v*100)+'%',3,yv(v)+4);
+  }
+  if(!N)return;
+  const labels=Math.min(w>650?5:w>450?3:2,N);
+  for(let j=0;j<labels;j++){
+    const i=Math.round((N-1)*j/Math.max(labels-1,1));
+    c.textAlign=N===1?'center':!j?'left':j===labels-1?'right':'center';
+    c.fillText(fmt(view[i][0],false),x(i),h-7);
+  }
+  for(const t of data.cuts){
+    const i=view.findIndex(a=>a[0]>t);if(i<=0)continue;
+    c.beginPath();c.strokeStyle=color('green');c.setLineDash([4,4]);
+    const x0=(x(i-1)+x(i))/2;c.moveTo(x0,8);c.lineTo(x0,yv(0));c.stroke();c.setLineDash([]);
+  }
+  const grad=c.createLinearGradient(0,0,0,h);
+  grad.addColorStop(0,color('blue')+(tokens?'33':'40'));grad.addColorStop(1,color('blue')+'00');
+  c.fillStyle=grad;c.strokeStyle=color('blue');c.lineWidth=N>250?1:2;c.lineJoin='round';
+  if(tokens){
+    if(thr){c.beginPath();c.strokeStyle=color('low');c.setLineDash([6,4]);c.lineWidth=1;c.moveTo(42,yv(thr));c.lineTo(w-12,yv(thr));c.stroke();c.setLineDash([])}
+    if(win){c.beginPath();c.strokeStyle=color('mut');c.setLineDash([2,4]);c.lineWidth=1;c.moveTo(42,yv(win));c.lineTo(w-12,yv(win));c.stroke();c.setLineDash([])}
+  }
+  c.strokeStyle=color('blue');c.lineWidth=N>250?1:2;c.beginPath();
+  for(let j=0;j<N;j++)c.lineTo(x(j),Y(j));
+  c.stroke();
+  c.lineTo(x(N-1),yv(0));c.lineTo(x(0),yv(0));c.closePath();c.fill();
+  for(let j=0;j<N;j++){
+    const m=diagnostics.metrics.get(view[j]),bad=m.weak||m.fall;
+    if(!bad&&N>12&&j!==hover&&j!==N-1)continue;
+    c.beginPath();c.fillStyle=color(bad?'low':'blue');
+    c.arc(x(j),Y(j),j===hover?5:N>200?1.6:3.6,0,7);c.fill();
+  }
+  if(hover>=0&&hover<N){
+    const r=view[hover];
+    c.lineWidth=1;c.strokeStyle=color('mut');c.beginPath();c.moveTo(x(hover),8);c.lineTo(x(hover),yv(0));c.stroke();
+    tip.hidden=false;tip.textContent=tipText(r);
+    tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(hover)+(x(hover)>w/2?-tip.offsetWidth-12:12)))+'px';
+  }
+}
+plot.onpointermove=e=>{if(!view.length)return;hover=Math.max(0,Math.min(view.length-1,Math.round((e.offsetX-42)/(plot.clientWidth-54)*(view.length-1))));draw()};
+plot.onpointerleave=()=>{hover=-1;tip.hidden=true;draw()};
+new ResizeObserver(draw).observe(plot);
 const systemDark=matchMedia('(prefers-color-scheme: dark)');
 const theme=$('theme'), themeKey='codex-cache-monitor.theme';
 function applyTheme(){
@@ -1042,6 +1162,9 @@ $('applyRange').onclick=()=>{
 };
 $('filterChip').onclick=()=>filterRows('showAll');$('rowSort').onchange=()=>{page=0;table()};$('prev').onclick=()=>{page--;table()};$('next').onclick=()=>{page++;table()};
 $('exportCsv').onclick=exportCsv;
+$('chartView').onclick=e=>{const b=e.target.closest('button[data-view]');if(!b)return;chartView=b.dataset.view;hover=-1;tip.hidden=true;updateChartUI();draw()};
+$('helpButton').onclick=()=>$('helpDialog').showModal();
+$('closeHelp').onclick=()=>$('helpDialog').close();
 $('pause').onclick=()=>{
   paused=!paused;
   try{localStorage.setItem(pauseKey,paused?'1':'0')}catch{}

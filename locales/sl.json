@@ -137,5 +137,8 @@
   "pause": "Zaustavi osveževanje",
   "resume": "Nadaljuj osveževanje",
   "paused": "Zaustavljeno",
-  "export": "Izvozi CSV"
+  "export": "Izvozi CSV",
+  "viewRate": "Stopnja zadetkov",
+  "viewTokens": "Žetoni",
+  "chartTokens": "Vhodni žetoni na zahtevo"
 }

@@ -137,5 +137,8 @@
   "pause": "Simamisha kusasisha",
   "resume": "Endelea kusasisha",
   "paused": "Imesimamishwa",
-  "export": "Hamisha CSV"
+  "export": "Hamisha CSV",
+  "viewRate": "Kiwango cha hit",
+  "viewTokens": "Tokeni",
+  "chartTokens": "Tokeni za ingizo kwa ombi"
 }

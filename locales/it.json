@@ -137,5 +137,8 @@
   "pause": "Sospendi aggiornamento",
   "resume": "Riprendi aggiornamento",
   "paused": "In pausa",
-  "export": "Esporta CSV"
+  "export": "Esporta CSV",
+  "viewRate": "Tasso di cache",
+  "viewTokens": "Token",
+  "chartTokens": "Token di input per richiesta"
 }

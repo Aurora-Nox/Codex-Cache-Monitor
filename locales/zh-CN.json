@@ -137,5 +137,8 @@
   "pause": "暂停刷新",
   "resume": "继续刷新",
   "paused": "已暂停",
-  "export": "导出 CSV"
+  "export": "导出 CSV",
+  "viewRate": "命中率",
+  "viewTokens": "输入量",
+  "chartTokens": "每次请求输入量"
 }

@@ -137,5 +137,8 @@
   "pause": "Jeda muat semula",
   "resume": "Sambung muat semula",
   "paused": "Dijeda",
-  "export": "Eksport CSV"
+  "export": "Eksport CSV",
+  "viewRate": "Kadar hit",
+  "viewTokens": "Token",
+  "chartTokens": "Token input setiap permintaan"
 }

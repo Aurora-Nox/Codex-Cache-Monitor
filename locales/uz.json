@@ -137,5 +137,8 @@
   "pause": "Yangilashni to‘xtatish",
   "resume": "Yangilashni davom ettirish",
   "paused": "To‘xtatilgan",
-  "export": "CSV eksporti"
+  "export": "CSV eksporti",
+  "viewRate": "Urish darajasi",
+  "viewTokens": "Tokenlar",
+  "chartTokens": "So‘rov uchun kirish tokenlari"
 }

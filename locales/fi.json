@@ -137,5 +137,8 @@
   "pause": "Keskeytä päivitys",
   "resume": "Jatka päivitystä",
   "paused": "Keskeytetty",
-  "export": "Vie CSV"
+  "export": "Vie CSV",
+  "viewRate": "Osumaprosentti",
+  "viewTokens": "Tokenit",
+  "chartTokens": "Syötetokenit pyyntöä kohti"
 }

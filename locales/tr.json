@@ -137,5 +137,8 @@
   "pause": "Yenilemeyi duraklat",
   "resume": "Yenilemeyi sürdür",
   "paused": "Duraklatıldı",
-  "export": "CSV dışa aktar"
+  "export": "CSV dışa aktar",
+  "viewRate": "İsabet oranı",
+  "viewTokens": "Token",
+  "chartTokens": "İstek başına giriş tokeni"
 }

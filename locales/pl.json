@@ -137,5 +137,8 @@
   "pause": "Wstrzymaj odświeżanie",
   "resume": "Wznów odświeżanie",
   "paused": "Wstrzymano",
-  "export": "Eksportuj CSV"
+  "export": "Eksportuj CSV",
+  "viewRate": "Trafienia",
+  "viewTokens": "Tokeny",
+  "chartTokens": "Tokeny wejściowe na żądanie"
 }

@@ -137,5 +137,8 @@
   "pause": "Pauză reîmprospătare",
   "resume": "Reia reîmprospătarea",
   "paused": "În pauză",
-  "export": "Exportă CSV"
+  "export": "Exportă CSV",
+  "viewRate": "Rată de potrivire",
+  "viewTokens": "Tokeni",
+  "chartTokens": "Tokeni de intrare pe cerere"
 }

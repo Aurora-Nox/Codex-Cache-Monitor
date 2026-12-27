@@ -137,5 +137,8 @@
   "pause": "השהה רענון",
   "resume": "המשך רענון",
   "paused": "מושהה",
-  "export": "ייצא CSV"
+  "export": "ייצא CSV",
+  "viewRate": "שיעור פגיעה",
+  "viewTokens": "טוקנים",
+  "chartTokens": "טוקני קלט לבקשה"
 }

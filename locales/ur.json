@@ -137,5 +137,8 @@
   "pause": "ریفریش روکیں",
   "resume": "ریفریش جاری رکھیں",
   "paused": "روکا گیا",
-  "export": "CSV برآمد کریں"
+  "export": "CSV برآمد کریں",
+  "viewRate": "ہٹ ریٹ",
+  "viewTokens": "ٹوکنز",
+  "chartTokens": "فی درخواست ان پٹ ٹوکنز"
 }

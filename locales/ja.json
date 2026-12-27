@@ -137,5 +137,8 @@
   "pause": "自動更新を一時停止",
   "resume": "自動更新を再開",
   "paused": "一時停止中",
-  "export": "CSV を書き出す"
+  "export": "CSV を書き出す",
+  "viewRate": "命中率",
+  "viewTokens": "トークン",
+  "chartTokens": "リクエストごとの入力トークン"
 }

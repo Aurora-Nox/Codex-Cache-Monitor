@@ -137,5 +137,8 @@
   "pause": "Pause refresh",
   "resume": "Resume refresh",
   "paused": "Paused",
-  "export": "Export CSV"
+  "export": "Export CSV",
+  "viewRate": "Hit rate",
+  "viewTokens": "Tokens",
+  "chartTokens": "Input tokens per request"
 }

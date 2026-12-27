@@ -137,5 +137,8 @@
   "pause": "Pauziraj osvježavanje",
   "resume": "Nastavi osvježavanje",
   "paused": "Pauzirano",
-  "export": "Izvezi CSV"
+  "export": "Izvezi CSV",
+  "viewRate": "Stopa pogodaka",
+  "viewTokens": "Tokeni",
+  "chartTokens": "Ulazni tokeni po zahtjevu"
 }

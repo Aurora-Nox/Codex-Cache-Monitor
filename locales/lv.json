@@ -137,5 +137,8 @@
   "pause": "Apturēt atjaunošanu",
   "resume": "Turpināt atjaunošanu",
   "paused": "Apturēts",
-  "export": "Eksportēt CSV"
+  "export": "Eksportēt CSV",
+  "viewRate": "Trāpījumu līmenis",
+  "viewTokens": "Tokeni",
+  "chartTokens": "Ievades tokeni uz pieprasījumu"
 }

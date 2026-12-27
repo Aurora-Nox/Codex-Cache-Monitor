@@ -137,5 +137,8 @@
   "pause": "Pausa uppdatering",
   "resume": "Återuppta uppdatering",
   "paused": "Pausad",
-  "export": "Exportera CSV"
+  "export": "Exportera CSV",
+  "viewRate": "Träffrekvens",
+  "viewTokens": "Tokens",
+  "chartTokens": "Indatatoken per begäran"
 }

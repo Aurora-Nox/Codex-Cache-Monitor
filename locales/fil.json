@@ -137,5 +137,8 @@
   "pause": "I-pause ang pag-refresh",
   "resume": "Ituloy ang pag-refresh",
   "paused": "Naka-pause",
-  "export": "I-export ang CSV"
+  "export": "I-export ang CSV",
+  "viewRate": "Rate ng hit",
+  "viewTokens": "Mga token",
+  "chartTokens": "Mga input token bawat kahilingan"
 }

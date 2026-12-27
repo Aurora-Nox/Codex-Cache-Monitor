@@ -137,5 +137,8 @@
   "pause": "暫停重新整理",
   "resume": "繼續重新整理",
   "paused": "已暫停",
-  "export": "匯出 CSV"
+  "export": "匯出 CSV",
+  "viewRate": "命中率",
+  "viewTokens": "輸入量",
+  "chartTokens": "每次請求輸入量"
 }

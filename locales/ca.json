@@ -137,5 +137,8 @@
   "pause": "Pausa l'actualització",
   "resume": "Reprèn l'actualització",
   "paused": "En pausa",
-  "export": "Exporta CSV"
+  "export": "Exporta CSV",
+  "viewRate": "Taxa d'encert",
+  "viewTokens": "Tokens",
+  "chartTokens": "Tokens d'entrada per sol·licitud"
 }
