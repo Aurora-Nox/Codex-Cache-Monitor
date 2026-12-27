@@ -4,3 +4,4 @@
 *.html text eol=lf
 *.cmd text eol=crlf
 *.ico binary
+index.html linguist-generated=true
