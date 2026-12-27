@@ -958,9 +958,8 @@ function table(){
   const max=Math.max(1,Math.ceil(rows.length/10));
   page=Math.min(page,max-1);
   const showOwner=view.some(r=>r[5]);
-  const showFlags=rows.some(r=>rowFlags(metrics.get(r)).length);
   $('owner').hidden=!showOwner;
-  $('flagsHead').hidden=!showFlags;
+  $('flagsHead').hidden=false;
   for(const b of $('signals').children)b.setAttribute('aria-pressed',String(b.dataset.signal===filtered));
   const chip=$('filterChip');
   chip.hidden=filtered==='showAll';
@@ -982,11 +981,9 @@ function table(){
     const delta=m.delta===null?'—':(m.delta>0?'+':'')+num(m.delta);
     tr.append(el('td',num(r[1])),el('td',delta,m.shrink?'delta low':'delta'),el('td',num(r[2])),
       el('td',num(r[1]-r[2])),el('td',num(r[3])),el('td',pct(r[2],r[1]),'rateCell '+(m.weak?'low':m.rate>=.9?'green':'')));
-    if(showFlags){
-      const flags=el('td',null,'flags');
-      for(const [label,cls] of rowFlags(m))flags.append(el('span',label,cls));
-      tr.append(flags);
-    }
+    const flags=el('td',null,'flags');
+    for(const [label,cls] of rowFlags(m))flags.append(el('span',label,cls));
+    tr.append(flags);
     if(showGroups)tr.append(el('td',m.rule?.name||'—','groupName'));
     if(showExtra)tr.append(el('td',dollars(m.extra)));
     $('rows').append(tr);
