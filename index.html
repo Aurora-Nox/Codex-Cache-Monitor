@@ -132,8 +132,6 @@ th{font-size:12px;font-weight:500;background:var(--soft);color:var(--mut)}
 tr:last-child td{border:0}
 tr:hover td{background:var(--hover)}
 td:last-child{font-weight:600}
-#details .scroll{max-height:min(70vh,520px)}
-#details thead th{position:sticky;top:0;z-index:1}
 #rows td,#details th{padding:9px 10px}
 #rows td:first-child small{display:block}
 #rows .rateCell{font-weight:600}
@@ -241,7 +239,10 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
 .seg.seg-sm button{font-size:12px;padding:3px 9px}
 .muted-dash{color:var(--mut)}
 #compact{padding:0}
-#compactDetails>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:16px 20px}
+#compactDetails{margin:0}
+#compactDetails>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:14px 20px}
+#compactDetails>summary::before{content:'▸';font-size:13px;line-height:1;color:var(--mut);transition:transform var(--t-fast) var(--ease)}
+#compactDetails[open]>summary::before{transform:rotate(90deg)}
 .sum-title{font-weight:600;font-size:15px}
 #compactDetails[open]>summary{border-bottom:1px solid var(--line)}
 .compact-body{padding:14px 20px 16px}
