@@ -246,6 +246,8 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
 .sum-title{font-weight:600;font-size:15px}
 #compactDetails[open]>summary{border-bottom:1px solid var(--line)}
 .compact-body{padding:14px 20px 16px}
+#cutSummary b{font-weight:600}
+.cmp-after td:first-child{color:var(--ink)}
 .help-body{counter-reset:help;padding-top:2px}
 .help-body p{position:relative;counter-increment:help;margin:0 0 16px;padding-inline-start:32px;font-size:13px;line-height:1.85;color:var(--ink)}
 .help-body p:last-child{margin-bottom:0}
@@ -679,13 +681,21 @@ function render(){
     $('compare').replaceChildren();
     if(n){
       const sb=stats(before.slice(-n)),sa=stats(after.slice(0,n));
-      text('cutSummary',fmt(cut)+' · '+translate('rate')+' '+pct(sb.c,sb.i)+' → '+pct(sa.c,sa.i));
+      const rateBefore=sb.c/sb.i,rateAfter=sa.c/sa.i;
+      const rateCls=rateAfter<rateBefore?'low':rateAfter>rateBefore?'green':'';
+      const missBefore=sb.u/n,missAfter=sa.u/n;
+      const missCls=missAfter>missBefore?'low':missAfter<missBefore?'green':'';
+      $('cutSummary').replaceChildren(document.createTextNode(fmt(cut)+' · '+translate('rate')+' '+pct(sb.c,sb.i)+' → '),el('b',pct(sa.c,sa.i),rateCls));
       const t=el('table');
-      const rows=[[translate('sample'),translate('avgInput'),translate('avgMiss'),translate('rate')],
-        ...[before.slice(-n),after.slice(0,n)].map((v,j)=>{const b=stats(v);return [translate(j?'after':'before',n),num(Math.round(b.i/n)),num(Math.round(b.u/n)),pct(b.c,b.i)]})];
-      for(const [idx,row] of rows.entries()){
-        const tr=el('tr');
-        for(const x of row)tr.append(el(idx?'td':'th',x));
+      const htr=el('tr');
+      for(const x of [translate('sample'),translate('avgInput'),translate('avgMiss'),translate('rate')])htr.append(el('th',x));
+      t.append(htr);
+      for(const [name,b] of [['before',sb],['after',sa]]){
+        const isAfter=name==='after',tr=el('tr',null,isAfter?'cmp-after':'');
+        tr.append(el('td',translate(isAfter?'after':'before',n)));
+        tr.append(el('td',num(Math.round(b.i/n))));
+        tr.append(el('td',num(Math.round(b.u/n)),isAfter?missCls:''));
+        tr.append(el('td',pct(b.c,b.i),isAfter?rateCls:''));
         t.append(tr);
       }
       $('compare').append(t);
