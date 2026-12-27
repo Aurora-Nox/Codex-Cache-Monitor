@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-28
+
 ### Added
 
 - Ten new UI languages, taken from the highest Ethnologue 2025 total-speaker ranks not yet supported: Nigerian Pidgin (`pcm`), Egyptian Arabic (`arz`), Marathi (`mr`), Telugu (`te`), Hausa (`ha`), Punjabi (`pa`), Cantonese (`yue`), Javanese (`jv`), Gujarati (`gu`) and Amharic (`am`); 60 languages × 150 messages now.
@@ -80,7 +82,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Guard against rendering before the first API response arrives (e.g. `storage` events firing while `data` is still `null`).
 - Custom date panel re-opens with empty bounds for an open-ended range instead of showing a stale end date.
 
-[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.3.0
 [1.2.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.2.0
 [1.1.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.0.0

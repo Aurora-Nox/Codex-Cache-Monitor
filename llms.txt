@@ -18,7 +18,7 @@
 - [Language list and ordering](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/docs/languages.md)
 - [Translations status](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/docs/translations.md)
 - [Terminology glossary](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/docs/glossary.md)
-- [Releases](https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases) — latest v1.2.0 (standalone Windows/Linux/macOS binaries + SHA256SUMS)
+- [Releases](https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases) — latest v1.3.0 (standalone Windows/Linux/macOS binaries + SHA256SUMS)
 - [License: MIT](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/LICENSE)
 
 ## Quick facts
