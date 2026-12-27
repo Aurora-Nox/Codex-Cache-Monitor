@@ -158,7 +158,7 @@ details{margin:16px 0 0}
 summary{cursor:pointer;font-weight:500}
 details p{margin-top:8px}
 
-dialog{border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--ink);background:var(--panel);box-shadow:0 16px 65px #00133444}
+dialog{position:fixed;inset:0;margin:auto;width:fit-content;height:fit-content;max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--ink);background:var(--panel);box-shadow:0 16px 65px #00133444}
 dialog::backdrop{background:#08152995}
 dialog[open]{animation:pop var(--t-fast) var(--ease)}
 dialog[open]::backdrop{animation:fade var(--t-fast) var(--ease)}
