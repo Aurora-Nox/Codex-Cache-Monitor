@@ -247,18 +247,23 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
 #compactDetails[open]>summary{border-bottom:1px solid var(--line)}
 .compact-body{padding:16px 20px 18px}
 #cutSummary b{font-weight:600}
-.compact-body .row{margin-bottom:12px}
-#cutlabel{display:inline-block;padding:2px 9px;border-radius:6px;background:var(--hover);color:var(--mut);font-size:12px}
-#cutNote{margin-top:12px;line-height:1.65}
-.cmp-table{width:auto;min-width:min(100%,500px);border-collapse:collapse}
-.cmp-table th,.cmp-table td{padding:9px 30px 9px 0;border:0;background:none;text-align:left;font-size:13px;white-space:nowrap}
-.cmp-table thead th{padding-top:0;font-size:12px;font-weight:500;color:var(--mut);border-bottom:1px solid var(--line)}
-.cmp-table tbody th{width:140px;font-weight:400;color:var(--mut)}
-.cmp-table td{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
-.cmp-table td.low{color:var(--low)}
-.cmp-table td.green{color:var(--green)}
-.cmp-table tr:hover td{background:none}
-.cmp-table th:last-child,.cmp-table td:last-child{padding-inline-end:0}
+#compare{max-width:920px;margin-inline:auto}
+#cutNote{max-width:920px;margin:12px auto 0;line-height:1.65}
+.cmp-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:14px}
+.cmp-col{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px 9px;min-width:0}
+.cmp-head{font-size:12px;font-weight:500;color:var(--mut);margin-bottom:6px}
+.cmp-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid var(--line)}
+.cmp-head+.cmp-row{border-top:0}
+.cmp-row span{font-size:13px;color:var(--mut)}
+.cmp-row b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cmp-row b.low{color:var(--low)}
+.cmp-row b.green{color:var(--green)}
+.cmp-arrow{align-self:center;color:var(--mut);font-size:18px;line-height:1}
+[dir=rtl] .cmp-arrow{transform:scaleX(-1)}
+@container (max-width:620px){
+  .cmp-grid{grid-template-columns:1fr;gap:8px}
+  .cmp-arrow{transform:rotate(90deg);justify-self:center;padding:2px 0}
+}
 .help-body{counter-reset:help;padding-top:2px}
 .help-body p{position:relative;counter-increment:help;margin:0 0 16px;padding-inline-start:32px;font-size:13px;line-height:1.85;color:var(--ink)}
 .help-body p:last-child{margin-bottom:0}
@@ -358,7 +363,7 @@ dialog .row>button:hover{color:var(--ink);background:var(--hover)}
     <div class="pager"><button type="submit" data-i18n="save"></button></div>
   </form>
 </dialog>
-<section id="compact" class="box"><details id="compactDetails"><summary><strong class="sum-title" data-i18n="comparison">最近一次压缩前后</strong><small id="cutSummary"></small></summary><div class="compact-body"><div class="row"><small id="cutlabel"></small></div><div id="compare" class="scroll"></div><div class="note" id="cutNote"></div></div></details></section>
+<section id="compact" class="box"><details id="compactDetails"><summary><strong class="sum-title" data-i18n="comparison">最近一次压缩前后</strong><small id="cutSummary"></small></summary><div class="compact-body"><div id="compare" class="scroll"></div><div class="note" id="cutNote"></div></div></details></section>
 <section id="details" class="box"><div class="row"><h2><span data-i18n="details">请求明细</span> <small id="size"></small></h2><div class="flex tools">
 <button type="button" id="editGroups" aria-haspopup="dialog" data-i18n="editGroups"></button>
 <button type="button" id="filterChip" hidden></button>
@@ -685,7 +690,6 @@ function render(){
   if(cut){
     const owner=data.cutOwners?.at(-1);
     const sample=last[5]?r.filter(x=>x[5]===owner):r;
-    text('cutlabel',translate('sample')+' · '+(last[5]?ownerName(owner):translate('all')));
     const before=sample.filter(x=>x[0]<=cut),after=sample.filter(x=>x[0]>cut);
     const n=Math.min(10,before.length,after.length);
     if(cut!==shownCut){$('compactDetails').open=false;shownCut=cut}
@@ -696,22 +700,25 @@ function render(){
       const rateCls=rateAfter<rateBefore?'low':rateAfter>rateBefore?'green':'';
       const missBefore=sb.u/n,missAfter=sa.u/n;
       const missCls=missAfter>missBefore?'low':missAfter<missBefore?'green':'';
-      $('cutSummary').replaceChildren(document.createTextNode(fmt(cut)+' · '+translate('rate')+' '+pct(sb.c,sb.i)+' → '),el('b',pct(sa.c,sa.i),rateCls));
-      const t=el('table',null,'cmp-table');
-      const htr=el('tr');
-      htr.append(el('th',''),el('th',translate('before',n)),el('th',translate('after',n)));
-      t.append(htr);
-      const cmpRows=[
-        [translate('avgInput'),num(Math.round(sb.i/n)),num(Math.round(sa.i/n)),''],
-        [translate('avgMiss'),num(Math.round(sb.u/n)),num(Math.round(sa.u/n)),missCls],
-        [translate('rate'),pct(sb.c,sb.i),pct(sa.c,sa.i),rateCls]
-      ];
-      for(const [label,bv,av,cls] of cmpRows){
-        const tr=el('tr');
-        tr.append(el('th',label),el('td',bv),el('td',av,cls));
-        t.append(tr);
-      }
-      $('compare').append(t);
+      $('cutSummary').replaceChildren(document.createTextNode(fmt(cut)+(last[5]?' · '+ownerName(owner):'')+' · '+translate('rate')+' '+pct(sb.c,sb.i)+' → '),el('b',pct(sa.c,sa.i),rateCls));
+      const makeCol=(cls,head,b,isAfter)=>{
+        const col=el('div',null,'cmp-col '+cls);
+        col.append(el('div',head,'cmp-head'));
+        const rows=[
+          [translate('avgInput'),num(Math.round(b.i/n)),''],
+          [translate('avgMiss'),num(Math.round(b.u/n)),isAfter?missCls:''],
+          [translate('rate'),pct(b.c,b.i),isAfter?rateCls:'']
+        ];
+        for(const [label,val,c] of rows){
+          const row=el('div',null,'cmp-row');
+          row.append(el('span',label),el('b',val,c));
+          col.append(row);
+        }
+        return col;
+      };
+      const grid=el('div',null,'cmp-grid');
+      grid.append(makeCol('cmp-before',translate('before',n),sb,false),el('div','→','cmp-arrow'),makeCol('cmp-after',translate('after',n),sa,true));
+      $('compare').append(grid);
     }else{
       text('cutSummary',fmt(cut)+' · '+translate('insufficient'));
     }
