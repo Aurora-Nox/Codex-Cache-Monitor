@@ -180,7 +180,7 @@ class Store:
                     cuts=cuts, cutOwners=owners, config=self.cfg,
                     systemLanguage=system_language(), errors=self.errors)
 
-LANGUAGES = 'zh-CN zh-TW en de fr es pt it ja ko ru nl pl tr uk sv id ms vi th ar fa he ur hi bn ta fi nb da cs ro hu el fil sw af bg hr sr sk sl et lv lt ca kk uz my km'.split()
+LANGUAGES = 'en zh-CN zh-TW hi es ar fr bn pt ru id ur de ja pcm arz mr vi te ha tr pa sw fil ta yue fa ko th jv it gu am pl my uk uz ms nl ro kk km af el sv cs hu he ca sr bg hr da fi nb sk lt sl lv et'.split()
 
 
 def unique_fields(items):

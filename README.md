@@ -9,11 +9,11 @@
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)
 ![License MIT](https://img.shields.io/badge/license-MIT-blue)
-![UI languages 50](https://img.shields.io/badge/UI%20languages-50-6f42c1)
+![UI languages 50](https://img.shields.io/badge/UI%20languages-60-6f42c1)
 ![Latest release](https://img.shields.io/github/v/release/Aurora-Nox/Codex-Cache-Monitor)
 ![CI](https://github.com/Aurora-Nox/Codex-Cache-Monitor/actions/workflows/ci.yml/badge.svg)
 
-在本机浏览器中查看 Codex 会话的缓存命中率、未缓存输入量和上下文压缩记录。支持 50 种界面语言，使用 Python 标准库，无需额外依赖或 API Key。只读本机日志，不联网、不上传数据。
+在本机浏览器中查看 Codex 会话的缓存命中率、未缓存输入量和上下文压缩记录。支持 60 种界面语言，使用 Python 标准库，无需额外依赖或 API Key。只读本机日志，不联网、不上传数据。
 
 ![Codex Cache Monitor 中文界面截图（示意数据）](docs/screenshot.png)
 
@@ -71,7 +71,7 @@
 
 ### 语言和时区
 
-点顶部「设置」，在语言框中按名称或代码搜索 50 种界面语言，例如输入“德语”、Deutsch、German 或 de。按 Enter 选择第一项，按 Esc 取消。选「跟随系统」可恢复自动识别。Windows 优先使用系统显示语言，其他系统读取语言环境，无法获取时参考浏览器语言。未支持的语言回退到英语。阿拉伯语、波斯语、希伯来语和乌尔都语使用从右到左的布局。
+点顶部「设置」，在语言框中按名称或代码搜索 60 种界面语言，例如输入“德语”、Deutsch、German 或 de。按 Enter 选择第一项，按 Esc 取消。选「跟随系统」可恢复自动识别。Windows 优先使用系统显示语言，其他系统读取语言环境，无法获取时参考浏览器语言。未支持的语言回退到英语。阿拉伯语、波斯语、希伯来语和乌尔都语使用从右到左的布局（埃及阿拉伯语 `arz` 同样从右到左）。语言选择列表按 Ethnologue 2025 全球总使用人数从多到少排列，完整顺序与数据见 [docs/languages.md](docs/languages.md)。
 
 时区在「设置」中选择，默认跟随系统。可选北京时间、UTC、常用城市或浏览器支持的其他时区。浏览器会记住选择，并按每条记录发生时的夏令时规则显示时间。手动选择优先，任一菜单选回「跟随系统」即可恢复自动更新。切换时区不影响请求顺序、Token 数量或命中率。
 

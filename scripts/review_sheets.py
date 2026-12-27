@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PRIORITY = ['ja', 'ko', 'de', 'fr', 'es', 'pt', 'it', 'ru', 'id', 'vi', 'th', 'tr', 'ar']
+PRIORITY = ['pcm', 'arz', 'mr', 'te', 'ha', 'pa', 'yue', 'jv', 'gu', 'am', 'ja', 'ko', 'de', 'fr', 'es', 'pt', 'it', 'ru', 'id', 'vi', 'th', 'tr', 'ar']
 
 
 def audit_notes():

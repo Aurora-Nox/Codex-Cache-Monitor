@@ -1,0 +1,151 @@
+key	en	current	check
+title	Codex Cache Monitor	مراقب كاش Codex	
+local	Local · Read-only	على الجهاز · قراءة بس	
+zone	Time zone	المنطقة الزمنية	
+system	System	النظام	
+beijing	Beijing (UTC+8)	بكين (UTC+8)	
+utc	UTC	UTC	
+language	Language	اللغة	
+auto	System default	افتراضي النظام	
+loading	Loading…	بيحمّل…	
+refresh	Refresh	حدّث	
+sessions	Sessions	الجلسات	
+search	Search sessions	دوّر على الجلسات	
+sort	Sort sessions	رتّب الجلسات	
+recent	Recent activity	آخر نشاط	
+mostUncached	Most uncached input	أكتر إدخال من غير كاش	
+mostInput	Most input	أكتر إدخال	
+highest	Highest hit rate	أعلى نسبة إصابة	
+all	Entire session	الجلسة كلها	
+ten	Last 10	آخر 10	
+fifty	Last 50	آخر 50	
+hundred	Last 100	آخر 100	
+since	Since last compaction	من آخر ضغط	
+hit	Cache hit rate	نسبة إصابة الكاش	
+total	Input tokens	توكنز الإدخال	
+cached	Cached input tokens	توكنز الإدخال اللي في الكاش	
+uncached	Uncached input tokens	توكنز الإدخال اللي برة الكاش	
+chart	Hit rate by request	نسبة الإصابة لكل طلب	
+below	Below 5%	تحت 5%	
+compaction	Context compaction	ضغط السياق	
+chartAlt	Line chart of cache hit rates in request order	رسم خطي لنسب إصابة الكاش بترتيب الطلبات	
+comparison	Before and after the last compaction	قبل وبعد آخر ضغط	
+details	Request details	تفاصيل الطلبات	
+filter	Show only rates below 5%	اعرض بس النسب اللي تحت 5%	
+time	Time ↓	الوقت ↓	
+input	Input	الإدخال	
+cache	Cached	في الكاش	
+miss	Uncached	برة الكاش	
+output	Output	الإخراج	
+rate	Hit rate	نسبة الإصابة	
+prev	Previous	السابق	
+next	Next	التالي	
+help	How to read these numbers	إزاي تقرا الأرقام دي	
+helpRate	Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 50% are highlighted, but do not necessarily indicate a problem. The chart follows request order.	نسبة الإصابة هي الإدخال اللي في الكاش مقسوم على إجمالي الإدخال في المدى المختار. القايمة الجانبية بتعرض إجمالي كل جلسة. النسب اللي تحت 50% بتتعلّم، بس ده مش معناه إن فيه مشكلة أكيد. الرسم بيمشي بترتيب الطلبات.	
+helpWindow	Latest input is the size of the last reported request, not live context usage. The client may not have loaded the global compaction threshold. The comparison ignores the range filter.	آخر إدخال هو حجم آخر طلب اتسجل، مش استهلاك السياق في الوقت الحالي. ممكن العميل ما يكونش حمّل حد الضغط العام. المقارنة بتتجاهل فلتر المدى.	
+helpUsage	Only local sessions with usage records appear. The monitor prefers token_usage_record and estimates older usage from deduplicated token_count events. It has no billing data and does not estimate your balance.	الجلسات المحلية اللي فيها سجلات استخدام بس هي اللي بتظهر. المراقب بيفضّل token_usage_record وبيقدّر الاستخدام القديم من أحداث token_count بعد إزالة التكرار. مفيش بيانات فواتير ومفيش تقدير لرصيدك.	
+helpLocal	The service listens only on 127.0.0.1. It checks logs every 10 seconds while visible and exits after about 30 minutes without visitors. Run monitor.py --open to restart it.	الخدمة بتسمع على 127.0.0.1 بس. بتراجع السجلات كل 10 ثواني وهي ظاهرة، وبتقفل بعد حوالي 30 دقيقة من غير زيارات. شغّل ⁦monitor.py --open⁩ عشان ترجع تشغّلها.	
+common	Common time zones	المناطق الزمنية الشائعة	
+other	Other time zones	مناطق زمنية تانية	
+ny	New York	نيويورك	
+la	Los Angeles	لوس أنجلوس	
+berlin	Berlin	برلين	
+london	London	لندن	
+tokyo	Tokyo	طوكيو	
+hk	Hong Kong	هونج كونج	
+taipei	Taipei	تايبيه	
+sg	Singapore	سنغافورة	
+sydney	Sydney	سيدني	
+updated	Updated	اتحدّث	
+model	Unknown model	موديل مش معروف	
+meta	Requests: {0} · Compactions: {1} · Last record: {2}	الطلبات: {0} · الضغوط: {1} · آخر سجل: {2}	
+range	Requests: {0} · Session: {1}	الطلبات: {0} · الجلسة: {1}	
+last	Latest	الأحدث	
+low	Below 5%: {0}	تحت 5%: {0}	
+average	Avg. per request	المتوسط لكل طلب	
+latest	Latest input	آخر إدخال	
+window	Context window	نافذة السياق	
+threshold	Global compaction threshold	حد الضغط العام	
+unset	Not set	مش متحدد	
+sample	Sample	عينة	
+avgInput	Avg. input	متوسط الإدخال	
+avgMiss	Avg. uncached input	متوسط الإدخال اللي برة الكاش	
+before	Before ({0})	قبل ({0})	
+after	After ({0})	بعد ({0})	
+records	Records: {0}	السجلات: {0}	
+insufficient	Not enough usage records on both sides of the compaction yet.	سجلات الاستخدام على الناحيتين لسه مش كفاية.	
+showAll	Show all requests	اعرض كل الطلبات	
+empty	No matching requests in this range.	مفيش طلبات مطابقة في المدى ده.	
+noData	No valid local Codex usage records yet.	لسه مفيش سجلات استخدام محلية صالحة لـ Codex.	
+partial	Some records were unavailable and skipped.	بعض السجلات مكانتش متاحة واتخطت.	
+offline	Disconnected	الاتصال اتقطع	
+restart	Updates paused. Restart the monitor with monitor.py --open, then refresh this page.	التحديثات اتوقفت. شغّل المراقب تاني بـ ⁦monitor.py --open⁩ وبعدين حدّث الصفحة دي.	
+noMatch	No matching sessions	مفيش جلسات مطابقة	
+note	Up to 10 requests on each side. Tasks may differ, so the difference does not measure cost savings.	لحد 10 طلبات على كل ناحية. المهام ممكن تختلف، فالفارق مش مقياس لتوفير التكلفة.	
+tokenUnit	tokens	توكنز	
+languageSearch	Search languages or codes	دوّر على لغة أو كود	
+combined	Combined	مجمع	
+mainOnly	Main only	الرئيسي بس	
+childrenOnly	Subagents only	الفرعيين بس	
+mainAgent	Main agent	الوكيل الرئيسي	
+subagents	Subagents	الوكلاء الفرعيين	
+agent	Agent	وكيل	
+theme	Theme	الثيم	
+light	Light	فاتح	
+dark	Dark	غامق	
+resizeSidebar	Resize sidebar	غيّر عرض القايمة الجانبية	
+signals	Cache diagnostics	تشخيص الكاش	
+editGroups	Label groups & prices	علّم المجموعات والأسعار	
+groups	Group comparison	مقارنة المجموعات	
+group	Relay group	مجموعة وسيطة	
+estimate	Est. difference	فرق تقديري	
+unknown	Unlabeled	من غير علامة	
+manual	Manual labels	علامات يدوية	
+points	pp	نقطة	
+from	First #	أول #	
+to	Last #	آخر #	
+gap	Price gap (USD / 1M)	فرق السعر (USD / 1M)	
+add	Add range	أضف مدى	
+save	Save	احفظ	
+remove	Remove	شيل	
+invalid	Check group names and request numbers. Ranges must be within the log and cannot overlap.	راجع أسماء المجموعات وأرقام الطلبات. المديات لازم تكون جوه السجل ومش متداخلة.	
+saveError	Could not save settings in this browser.	مش قادرني نحفظ الإعدادات في المتصفح ده.	
+comparisonRule	Drops compare consecutive requests from one agent, skipping compactions and model changes. Counts can overlap.	الانخفاضات بتقارن الطلبات المتتالية من نفس الوكيل، وبتتخطى الضغط وتغيير الموديل. الأعداد ممكن تتداخل.	
+ruleHelp	Use request numbers (#) for this agent, inclusive. A blank end includes future requests. The optional gap is the uncached price minus the cached price. Labels stay in this browser.	استخدم أرقام الطلبات (#) للوكيل ده، شامل الأول والآخر. لو النهاية فاضية، الطلبات الجاية هتدخل. فرق السعر اختياري: سعر برة الكاش ناقص سعر الكاش. العلامات بتفضل في المتصفح ده.	
+costNote	Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ.	فرق تكلفة الإدخال التقديري لو كل طلب تحت 90% وصل 90% بفرق السعر اللي كتبته. الفاتورة الحقيقية والتوفير الممكن ممكن يختلفوا.	
+settings	Settings	الإعدادات	
+scopeLabel	Scope	النطاق	
+periodLabel	Range	المدى	
+flag	Flags	العلامات	
+deltaCol	vs prev	عن السابق	
+deltaHint	Compared with the previous request from the same agent	مقارنة بالطلب السابق من نفس الوكيل	
+clearFilter	Clear filter	امسح الفلتر	
+filterActive	Filter: {0}	فلتر: {0}	
+shareThreshold	~{0} of compaction threshold	~{0} من حد الضغط	
+today	Today	النهارده	
+week7	Last 7 days	آخر 7 أيام	
+custom	Custom dates	تواريخ مخصصة	
+dateFrom	Start date	تاريخ البداية	
+dateTo	End date	تاريخ النهاية	
+apply	Apply	طبّق	
+causes	Likely cause: {0}	السبب المحتمل: {0}	
+causeCompact	First after compaction	أول طلب بعد الضغط	
+causeModel	Model switch	تغيير الموديل	
+causeFirst	First request of this agent	أول طلب للوكيل ده	
+causeJump	Input jump	زيادة مفاجئة في الإدخال	
+pause	Pause refresh	وقف التحديث	
+resume	Resume refresh	كمّل التحديث	
+paused	Paused	متوقف	
+export	Export CSV	صدّر CSV	
+viewRate	Hit rate	نسبة الإصابة	
+viewTokens	Tokens	توكنز	
+chartTokens	Input tokens per request	توكنز الإدخال لكل طلب	
+sigFall	Hit rate drop ≥ {0}	نسبة الإصابة نزلت ≥ {0}	
+sigDrop	Input drop ≥ {0}	الإدخال نزل ≥ {0}	
+legLow	Low hit	إصابة قليلة	
+legFall	Drop	انخفاض	
+ofTotal	{0} of input	{0} من الإدخال	
+sessionFallback	Session {0}…{1}	الجلسة {0}…{1}	
+pseudoLight	Pseudo-light	شبه فاتح	
+rowFilter	Filter by model, flag or agent	فلتر بالموديل أو العلامة أو الوكيل	
+rateAll	All hit rates	كل نسب الإصابة	

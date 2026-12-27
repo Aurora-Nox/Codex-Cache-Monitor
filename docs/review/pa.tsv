@@ -1,0 +1,151 @@
+key	en	current	check
+title	Codex Cache Monitor	Codex ਕੈਸ਼ ਮਾਨੀਟਰ	
+local	Local · Read-only	ਲੋਕਲ · ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ	
+zone	Time zone	ਟਾਈਮ ਜ਼ੋਨ	
+system	System	ਸਿਸਟਮ	
+beijing	Beijing (UTC+8)	ਬੀਜਿੰਗ (UTC+8)	
+utc	UTC	UTC	
+language	Language	ਭਾਸ਼ਾ	
+auto	System default	ਸਿਸਟਮ ਡਿਫਾਲਟ	
+loading	Loading…	ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…	
+refresh	Refresh	ਤਾਜ਼ਾ ਕਰੋ	
+sessions	Sessions	ਸੈਸ਼ਨ	
+search	Search sessions	ਸੈਸ਼ਨ ਖੋਜੋ	
+sort	Sort sessions	ਸੈਸ਼ਨ ਤਰਤੀਬ ਦਿਓ	
+recent	Recent activity	ਹਾਲੀਆ ਗਤੀਵਿਧੀ	
+mostUncached	Most uncached input	ਸਭ ਤੋਂ ਵੱਧ ਅਨਕੈਸ਼ਡ ਇਨਪੁਟ	
+mostInput	Most input	ਸਭ ਤੋਂ ਵੱਧ ਇਨਪੁਟ	
+highest	Highest hit rate	ਸਭ ਤੋਂ ਵੱਧ ਹਿੱਟ ਰੇਟ	
+all	Entire session	ਪੂਰਾ ਸੈਸ਼ਨ	
+ten	Last 10	ਆਖਰੀ 10	
+fifty	Last 50	ਆਖਰੀ 50	
+hundred	Last 100	ਆਖਰੀ 100	
+since	Since last compaction	ਆਖਰੀ ਕੰਪੈਕਸ਼ਨ ਤੋਂ	
+hit	Cache hit rate	ਕੈਸ਼ ਹਿੱਟ ਰੇਟ	
+total	Input tokens	ਇਨਪੁਟ ਟੋਕਨ	
+cached	Cached input tokens	ਕੈਸ਼ਡ ਇਨਪੁਟ ਟੋਕਨ	
+uncached	Uncached input tokens	ਅਨਕੈਸ਼ਡ ਇਨਪੁਟ ਟੋਕਨ	
+chart	Hit rate by request	ਪ੍ਰਤੀ ਬੇਨਤੀ ਹਿੱਟ ਰੇਟ	
+below	Below 5%	5% ਤੋਂ ਘੱਟ	
+compaction	Context compaction	ਸੰਦਰਭ ਕੰਪੈਕਸ਼ਨ	
+chartAlt	Line chart of cache hit rates in request order	ਬੇਨਤੀ ਕ੍ਰਮ ਵਿੱਚ ਕੈਸ਼ ਹਿੱਟ ਰੇਟਾਂ ਦਾ ਲਾਈਨ ਚਾਰਟ	
+comparison	Before and after the last compaction	ਆਖਰੀ ਕੰਪੈਕਸ਼ਨ ਤੋਂ ਪਹਿਲਾਂ ਅਤੇ ਬਾਅਦ	
+details	Request details	ਬੇਨਤੀ ਵੇਰਵੇ	
+filter	Show only rates below 5%	ਸਿਰਫ਼ 5% ਤੋਂ ਘੱਟ ਰੇਟ ਦਿਖਾਓ	
+time	Time ↓	ਸਮਾਂ ↓	
+input	Input	ਇਨਪੁਟ	
+cache	Cached	ਕੈਸ਼ਡ	
+miss	Uncached	ਅਨਕੈਸ਼ਡ	
+output	Output	ਆਊਟਪੁਟ	
+rate	Hit rate	ਹਿੱਟ ਰੇਟ	
+prev	Previous	ਪਿਛਲਾ	
+next	Next	ਅਗਲਾ	
+help	How to read these numbers	ਇਹ ਨੰਬਰ ਕਿਵੇਂ ਪੜ੍ਹਨੇ ਹਨ	
+helpRate	Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 50% are highlighted, but do not necessarily indicate a problem. The chart follows request order.	ਹਿੱਟ ਰੇਟ ਭਾਵ ਚੁਣੀ ਗਈ ਰੇਂਜ ਵਿੱਚ ਕੁੱਲ ਇਨਪੁਟ ਦਾ ਕੈਸ਼ਡ ਇਨਪੁਟ ਹਿੱਸਾ। ਸਾਈਡਬਾਰ ਹਰ ਸੈਸ਼ਨ ਦੇ ਕੁੱਲ ਅੰਕ ਦਿਖਾਉਂਦਾ ਹੈ। 50% ਤੋਂ ਘੱਟ ਰੇਟ ਹਾਈਲਾਈਟ ਹੁੰਦੇ ਹਨ, ਪਰ ਇਸ ਦਾ ਮਤਲਬ ਸਮੱਸਿਆ ਨਹੀਂ। ਚਾਰਟ ਬੇਨਤੀ ਕ੍ਰਮ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ।	
+helpWindow	Latest input is the size of the last reported request, not live context usage. The client may not have loaded the global compaction threshold. The comparison ignores the range filter.	ਆਖਰੀ ਇਨਪੁਟ ਆਖਰੀ ਰਿਪੋਰਟ ਕੀਤੀ ਬੇਨਤੀ ਦਾ ਆਕਾਰ ਹੈ, ਲਾਈਵ ਸੰਦਰਭ ਵਰਤੋਂ ਨਹੀਂ। ਕਲਾਇੰਟ ਨੇ ਗਲੋਬਲ ਕੰਪੈਕਸ਼ਨ ਹੱਦ ਲੋਡ ਨਹੀਂ ਕੀਤੀ ਹੋ ਸਕਦੀ। ਤੁਲਨਾ ਰੇਂਜ ਫਿਲਟਰ ਨੂੰ ਨਜ਼ਰਅੰਦਾਜ਼ ਕਰਦੀ ਹੈ।	
+helpUsage	Only local sessions with usage records appear. The monitor prefers token_usage_record and estimates older usage from deduplicated token_count events. It has no billing data and does not estimate your balance.	ਸਿਰਫ਼ ਲੋਕਲ ਸੈਸ਼ਨ ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਵਰਤੋਂ ਰਿਕਾਰਡ ਹਨ, ਦਿਖਦੇ ਹਨ। ਮਾਨੀਟਰ token_usage_record ਨੂੰ ਤਰਜੀਹ ਦਿੰਦਾ ਹੈ ਅਤੇ ਪੁਰਾਣੀ ਵਰਤੋਂ ਡੁਪਲੀਕੇਟ ਹਟਾਏ token_count ਘਟਨਾਵਾਂ ਤੋਂ ਅੰਦਾਜ਼ਾ ਲਾਉਂਦਾ ਹੈ। ਇਸ ਵਿੱਚ ਬਿਲਿੰਗ ਡਾਟਾ ਨਹੀਂ ਅਤੇ ਤੁਹਾਡੇ ਬੈਲੰਸ ਦਾ ਅੰਦਾਜ਼ਾ ਵੀ ਨਹੀਂ।	
+helpLocal	The service listens only on 127.0.0.1. It checks logs every 10 seconds while visible and exits after about 30 minutes without visitors. Run monitor.py --open to restart it.	ਸੇਵਾ ਸਿਰਫ਼ 127.0.0.1 ਉੱਤੇ ਸੁਣਦੀ ਹੈ। ਦਿਖਣ ਵੇਲੇ ਹਰ 10 ਸਕਿੰਟ ਬਾਅਦ ਲੌਗ ਜਾਂਚਦੀ ਹੈ ਅਤੇ ਲਗਭਗ 30 ਮਿੰਟ ਕੋਈ ਮੁਲਾਕਾਤ ਨਾ ਹੋਣ ਤੇ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ। ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰਨ ਲਈ monitor.py --open ਚਲਾਓ।	
+common	Common time zones	ਆਮ ਟਾਈਮ ਜ਼ੋਨ	
+other	Other time zones	ਹੋਰ ਟਾਈਮ ਜ਼ੋਨ	
+ny	New York	ਨਿਊਯਾਰਕ	
+la	Los Angeles	ਲਾਸ ਏਂਜਲਸ	
+berlin	Berlin	ਬਰਲਿਨ	
+london	London	ਲੰਡਨ	
+tokyo	Tokyo	ਟੋਕੀਓ	
+hk	Hong Kong	ਹਾਂਗ ਕਾਂਗ	
+taipei	Taipei	ਤੈਪਈ	
+sg	Singapore	ਸਿੰਗਾਪੁਰ	
+sydney	Sydney	ਸਿਡਨੀ	
+updated	Updated	ਅੱਪਡੇਟ ਹੋਇਆ	
+model	Unknown model	ਅਣਜਾਣ ਮਾਡਲ	
+meta	Requests: {0} · Compactions: {1} · Last record: {2}	ਬੇਨਤੀਆਂ: {0} · ਕੰਪੈਕਸ਼ਨ: {1} · ਆਖਰੀ ਰਿਕਾਰਡ: {2}	
+range	Requests: {0} · Session: {1}	ਬੇਨਤੀਆਂ: {0} · ਸੈਸ਼ਨ: {1}	
+last	Latest	ਸਭ ਤੋਂ ਨਵਾਂ	
+low	Below 5%: {0}	5% ਤੋਂ ਘੱਟ: {0}	
+average	Avg. per request	ਪ੍ਰਤੀ ਬੇਨਤੀ ਔਸਤ	
+latest	Latest input	ਆਖਰੀ ਇਨਪੁਟ	
+window	Context window	ਸੰਦਰਭ ਵਿੰਡੋ	
+threshold	Global compaction threshold	ਗਲੋਬਲ ਕੰਪੈਕਸ਼ਨ ਹੱਦ	
+unset	Not set	ਸੈੱਟ ਨਹੀਂ	
+sample	Sample	ਨਮੂਨਾ	
+avgInput	Avg. input	ਔਸਤ ਇਨਪੁਟ	
+avgMiss	Avg. uncached input	ਔਸਤ ਅਨਕੈਸ਼ਡ ਇਨਪੁਟ	
+before	Before ({0})	ਪਹਿਲਾਂ ({0})	
+after	After ({0})	ਬਾਅਦ ({0})	
+records	Records: {0}	ਰਿਕਾਰਡ: {0}	
+insufficient	Not enough usage records on both sides of the compaction yet.	ਕੰਪੈਕਸ਼ਨ ਦੇ ਦੋਵੇਂ ਪਾਸੇ ਲੋੜੀਂਦੇ ਵਰਤੋਂ ਰਿਕਾਰਡ ਅਜੇ ਨਹੀਂ ਹਨ।	
+showAll	Show all requests	ਸਾਰੀਆਂ ਬੇਨਤੀਆਂ ਦਿਖਾਓ	
+empty	No matching requests in this range.	ਇਸ ਰੇਂਜ ਵਿੱਚ ਕੋਈ ਮੇਲ ਖਾਂਦੀ ਬੇਨਤੀ ਨਹੀਂ।	
+noData	No valid local Codex usage records yet.	ਅਜੇ ਕੋਈ ਵੈਧ ਲੋਕਲ Codex ਵਰਤੋਂ ਰਿਕਾਰਡ ਨਹੀਂ।	
+partial	Some records were unavailable and skipped.	ਕੁਝ ਰਿਕਾਰਡ ਉਪਲਬਧ ਨਹੀਂ ਸਨ ਅਤੇ ਛੱਡ ਦਿੱਤੇ ਗਏ।	
+offline	Disconnected	ਕਨੈਕਸ਼ਨ ਟੁੱਟ ਗਿਆ	
+restart	Updates paused. Restart the monitor with monitor.py --open, then refresh this page.	ਅੱਪਡੇਟ ਰੁਕੇ ਹੋਏ ਹਨ। monitor.py --open ਨਾਲ ਮਾਨੀਟਰ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ, ਫਿਰ ਇਹ ਪੰਨਾ ਤਾਜ਼ਾ ਕਰੋ।	
+noMatch	No matching sessions	ਕੋਈ ਮੇਲ ਖਾਂਦਾ ਸੈਸ਼ਨ ਨਹੀਂ	
+note	Up to 10 requests on each side. Tasks may differ, so the difference does not measure cost savings.	ਦੋਵੇਂ ਪਾਸੇ ਵੱਧ ਤੋਂ ਵੱਧ 10 ਬੇਨਤੀਆਂ। ਕੰਮ ਵੱਖਰੇ ਹੋ ਸਕਦੇ ਹਨ, ਇਸ ਲਈ ਇਹ ਫ਼ਰਕ ਖਰਚੇ ਦੀ ਬਚਤ ਦਾ ਮਾਪ ਨਹੀਂ।	
+tokenUnit	tokens	ਟੋਕਨ	
+languageSearch	Search languages or codes	ਭਾਸ਼ਾ ਜਾਂ ਕੋਡ ਖੋਜੋ	
+combined	Combined	ਸੰਯੁਕਤ	
+mainOnly	Main only	ਸਿਰਫ਼ ਮੁੱਖ	
+childrenOnly	Subagents only	ਸਿਰਫ਼ ਸਬ-ਏਜੰਟ	
+mainAgent	Main agent	ਮੁੱਖ ਏਜੰਟ	
+subagents	Subagents	ਸਬ-ਏਜੰਟ	
+agent	Agent	ਏਜੰਟ	
+theme	Theme	ਥੀਮ	
+light	Light	ਹਲਕਾ	
+dark	Dark	ਗੂੜ੍ਹਾ	
+resizeSidebar	Resize sidebar	ਸਾਈਡਬਾਰ ਦੀ ਚੌੜਾਈ ਬਦਲੋ	
+signals	Cache diagnostics	ਕੈਸ਼ ਜਾਂਚ	
+editGroups	Label groups & prices	ਗਰੁੱਪ ਅਤੇ ਕੀਮਤਾਂ ਲੇਬਲ ਕਰੋ	
+groups	Group comparison	ਗਰੁੱਪ ਤੁਲਨਾ	
+group	Relay group	ਰਿਲੇ ਗਰੁੱਪ	
+estimate	Est. difference	ਅੰਦਾਜ਼ਨ ਫ਼ਰਕ	
+unknown	Unlabeled	ਬਿਨਾਂ ਲੇਬਲ	
+manual	Manual labels	ਹੱਥੀ ਲੇਬਲ	
+points	pp	ਪੁਆਇੰਟ	
+from	First #	ਪਹਿਲਾ #	
+to	Last #	ਆਖਰੀ #	
+gap	Price gap (USD / 1M)	ਕੀਮਤ ਫ਼ਰਕ (USD / 1M)	
+add	Add range	ਰੇਂਜ ਸ਼ਾਮਲ ਕਰੋ	
+save	Save	ਸੰਭਾਲੋ	
+remove	Remove	ਹਟਾਓ	
+invalid	Check group names and request numbers. Ranges must be within the log and cannot overlap.	ਗਰੁੱਪ ਨਾਮ ਅਤੇ ਬੇਨਤੀ ਨੰਬਰ ਜਾਂਚੋ। ਰੇਂਜਾਂ ਲੌਗ ਦੇ ਅੰਦਰ ਹੋਣ ਅਤੇ ਇੱਕ-ਦੂਜੇ ਉੱਤੇ ਨਾ ਵਧਣ।	
+saveError	Could not save settings in this browser.	ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੈਟਿੰਗਾਂ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ।	
+comparisonRule	Drops compare consecutive requests from one agent, skipping compactions and model changes. Counts can overlap.	ਡ੍ਰੌਪ ਇੱਕੋ ਏਜੰਟ ਦੀਆਂ ਲਗਾਤਾਰ ਬੇਨਤੀਆਂ ਦੀ ਤੁਲਨਾ ਕਰਦੇ ਹਨ, ਕੰਪੈਕਸ਼ਨ ਅਤੇ ਮਾਡਲ ਬਦਲ ਛੱਡ ਕੇ। ਗਿਣਤੀਆਂ ਇੱਕ-ਦੂਜੇ ਉੱਤੇ ਵਧ ਸਕਦੀਆਂ ਹਨ।	
+ruleHelp	Use request numbers (#) for this agent, inclusive. A blank end includes future requests. The optional gap is the uncached price minus the cached price. Labels stay in this browser.	ਇਸ ਏਜੰਟ ਲਈ ਬੇਨਤੀ ਨੰਬਰ (#) ਵਰਤੋ, ਪਹਿਲਾ ਅਤੇ ਆਖਰੀ ਵੀ ਸ਼ਾਮਲ। ਅੰਤ ਖਾਲੀ ਹੋਵੇ ਤਾਂ ਭਵਿੱਖ ਦੀਆਂ ਬੇਨਤੀਆਂ ਸ਼ਾਮਲ ਹੋਣਗੀਆਂ। ਵਿਕਲਪਿਕ ਫ਼ਰਕ = ਅਨਕੈਸ਼ਡ ਕੀਮਤ ਘਟਾਓ ਕੈਸ਼ਡ ਕੀਮਤ। ਲੇਬਲ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ।	
+costNote	Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ.	ਦਿੱਤੇ ਕੀਮਤ ਫ਼ਰਕ ਉੱਤੇ 90% ਤੋਂ ਘੱਟ ਹਰ ਬੇਨਤੀ 90% ਤੱਕ ਪਹੁੰਚੇ ਤਾਂ ਅੰਦਾਜ਼ਨ ਇਨਪੁਟ ਖਰਚ ਫ਼ਰਕ। ਅਸਲ ਬਿੱਲ ਅਤੇ ਸੰਭਵ ਬਚਤ ਵੱਖਰੀ ਹੋ ਸਕਦੀ ਹੈ।	
+settings	Settings	ਸੈਟਿੰਗਾਂ	
+scopeLabel	Scope	ਸਕੋਪ	
+periodLabel	Range	ਰੇਂਜ	
+flag	Flags	ਫਲੈਗ	
+deltaCol	vs prev	ਪਿਛਲੇ ਨਾਲ	
+deltaHint	Compared with the previous request from the same agent	ਇੱਕੋ ਏਜੰਟ ਦੀ ਪਿਛਲੀ ਬੇਨਤੀ ਨਾਲ ਤੁਲਨਾ	
+clearFilter	Clear filter	ਫਿਲਟਰ ਸਾਫ਼ ਕਰੋ	
+filterActive	Filter: {0}	ਫਿਲਟਰ: {0}	
+shareThreshold	~{0} of compaction threshold	~{0} ਕੰਪੈਕਸ਼ਨ ਹੱਦ ਦਾ	
+today	Today	ਅੱਜ	
+week7	Last 7 days	ਆਖਰੀ 7 ਦਿਨ	
+custom	Custom dates	ਕਸਟਮ ਤਾਰੀਖਾਂ	
+dateFrom	Start date	ਸ਼ੁਰੂ ਤਾਰੀਖ	
+dateTo	End date	ਅੰਤ ਤਾਰੀਖ	
+apply	Apply	ਲਾਗੂ ਕਰੋ	
+causes	Likely cause: {0}	ਸੰਭਾਵੀ ਕਾਰਨ: {0}	
+causeCompact	First after compaction	ਕੰਪੈਕਸ਼ਨ ਤੋਂ ਬਾਅਦ ਪਹਿਲੀ	
+causeModel	Model switch	ਮਾਡਲ ਬਦਲ	
+causeFirst	First request of this agent	ਇਸ ਏਜੰਟ ਦੀ ਪਹਿਲੀ ਬੇਨਤੀ	
+causeJump	Input jump	ਇਨਪੁਟ ਛਾਲ	
+pause	Pause refresh	ਤਾਜ਼ਾ ਕਰਨਾ ਰੋਕੋ	
+resume	Resume refresh	ਤਾਜ਼ਾ ਕਰਨਾ ਜਾਰੀ ਰੱਖੋ	
+paused	Paused	ਰੁਕਿਆ	
+export	Export CSV	CSV ਐਕਸਪੋਰਟ	
+viewRate	Hit rate	ਹਿੱਟ ਰੇਟ	
+viewTokens	Tokens	ਟੋਕਨ	
+chartTokens	Input tokens per request	ਪ੍ਰਤੀ ਬੇਨਤੀ ਇਨਪੁਟ ਟੋਕਨ	
+sigFall	Hit rate drop ≥ {0}	ਹਿੱਟ ਰੇਟ ਡਿੱਗਿਆ ≥ {0}	
+sigDrop	Input drop ≥ {0}	ਇਨਪੁਟ ਡਿੱਗਿਆ ≥ {0}	
+legLow	Low hit	ਘੱਟ ਹਿੱਟ	
+legFall	Drop	ਗਿਰਾਵਟ	
+ofTotal	{0} of input	ਇਨਪੁਟ ਦਾ {0}	
+sessionFallback	Session {0}…{1}	ਸੈਸ਼ਨ {0}…{1}	
+pseudoLight	Pseudo-light	ਸੂਡੋ-ਹਲਕਾ	
+rowFilter	Filter by model, flag or agent	ਮਾਡਲ, ਫਲੈਗ ਜਾਂ ਏਜੰਟ ਨਾਲ ਫਿਲਟਰ ਕਰੋ	
+rateAll	All hit rates	ਸਾਰੇ ਹਿੱਟ ਰੇਟ	

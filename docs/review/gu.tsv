@@ -1,0 +1,151 @@
+key	en	current	check
+title	Codex Cache Monitor	Codex કૅશ મોનિટર	
+local	Local · Read-only	લોકલ · ફક્ત વાંચન	
+zone	Time zone	સમય ક્ષેત્ર	
+system	System	સિસ્ટમ	
+beijing	Beijing (UTC+8)	બેઇજિંગ (UTC+8)	
+utc	UTC	UTC	
+language	Language	ભાષા	
+auto	System default	સિસ્ટમ ડિફૉલ્ટ	
+loading	Loading…	લોડ થઈ રહ્યું છે…	
+refresh	Refresh	રિફ્રેશ કરો	
+sessions	Sessions	સેશન્સ	
+search	Search sessions	સેશન્સ શોધો	
+sort	Sort sessions	સેશન્સ ગોઠવો	
+recent	Recent activity	તાજેતરની પ્રવૃત્તિ	
+mostUncached	Most uncached input	સૌથી વધુ અનકૅશ્ડ ઇનપુટ	
+mostInput	Most input	સૌથી વધુ ઇનપુટ	
+highest	Highest hit rate	સૌથી વધુ હિટ રેટ	
+all	Entire session	આખું સેશન	
+ten	Last 10	છેલ્લા 10	
+fifty	Last 50	છેલ્લા 50	
+hundred	Last 100	છેલ્લા 100	
+since	Since last compaction	છેલ્લા કૉમ્પૅક્શનથી	
+hit	Cache hit rate	કૅશ હિટ રેટ	
+total	Input tokens	ઇનપુટ ટોકન	
+cached	Cached input tokens	કૅશ્ડ ઇનપુટ ટોકન	
+uncached	Uncached input tokens	અનકૅશ્ડ ઇનપુટ ટોકન	
+chart	Hit rate by request	પ્રતિ વિનંતી હિટ રેટ	
+below	Below 5%	5% થી નીચે	
+compaction	Context compaction	સંદર્ભ કૉમ્પૅક્શન	
+chartAlt	Line chart of cache hit rates in request order	વિનંતી ક્રમમાં કૅશ હિટ રેટનો લાઇન ચાર્ટ	
+comparison	Before and after the last compaction	છેલ્લા કૉમ્પૅક્શન પહેલાં અને પછી	
+details	Request details	વિનંતી વિગતો	
+filter	Show only rates below 5%	ફક્ત 5% થી નીચેના રેટ બતાવો	
+time	Time ↓	સમય ↓	
+input	Input	ઇનપુટ	
+cache	Cached	કૅશ્ડ	
+miss	Uncached	અનકૅશ્ડ	
+output	Output	આઉટપુટ	
+rate	Hit rate	હિટ રેટ	
+prev	Previous	પાછલું	
+next	Next	આગળ	
+help	How to read these numbers	આ આંકડા કેવી રીતે વાંચવા	
+helpRate	Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 50% are highlighted, but do not necessarily indicate a problem. The chart follows request order.	હિટ રેટ એટલે પસંદ કરેલી શ્રેણીમાં કુલ ઇનપુટનો કૅશ્ડ ઇનપુટનો ભાગ. સાઇડબાર દરેક સેશનના કુલ આંકડા દેખાડે છે. 50% થી નીચેના રેટ હાઇલાઇટ થાય છે, પણ તેનો અર્થ સમસ્યા નથી. ચાર્ટ વિનંતી ક્રમને અનુસરે છે.	
+helpWindow	Latest input is the size of the last reported request, not live context usage. The client may not have loaded the global compaction threshold. The comparison ignores the range filter.	છેલ્લું ઇનપુટ એ છેલ્લે નોંધાયેલી વિનંતીનું કદ છે, જીવંત સંદર્ભ વપરાશ નહીં. ક્લાયન્ટે વૈશ્વિક કૉમ્પૅક્શન મર્યાદા લોડ ન કરી હોય. સરખામણી શ્રેણી ફિલ્ટરને અવગણે છે.	
+helpUsage	Only local sessions with usage records appear. The monitor prefers token_usage_record and estimates older usage from deduplicated token_count events. It has no billing data and does not estimate your balance.	ફક્ત વપરાશ રેકોર્ડ ધરાવતાં લોકલ સેશન્સ દેખાય છે. મોનિટર token_usage_record ને પ્રાધાન્ય આપે છે અને જૂનો વપરાશ ડુપ્લિકેટ કાઢ્યા વગરના token_count ઘટનાઓમાંથી અંદાજે ગણે છે. તેમાં બિલિંગ ડેટા નથી અને તમારા બેલેન્સનો અંદાજ પણ નથી.	
+helpLocal	The service listens only on 127.0.0.1. It checks logs every 10 seconds while visible and exits after about 30 minutes without visitors. Run monitor.py --open to restart it.	સેવા ફક્ત 127.0.0.1 પર સાંભળે છે. દેખાય ત્યારે દર 10 સેકન્ડે લોગ તપાસે છે અને લગભગ 30 મિનિટ કોઈ મુલાકાત ન થાય તો બંધ થાય છે. ફરી શરૂ કરવા monitor.py --open ચલાવો.	
+common	Common time zones	સામાન્ય સમય ક્ષેત્રો	
+other	Other time zones	અન્ય સમય ક્ષેત્રો	
+ny	New York	ન્યૂયોર્ક	
+la	Los Angeles	લોસ એન્જલસ	
+berlin	Berlin	બર્લિન	
+london	London	લંડન	
+tokyo	Tokyo	ટોક્યો	
+hk	Hong Kong	હોંગ કોંગ	
+taipei	Taipei	તાઇપેઇ	
+sg	Singapore	સિંગાપોર	
+sydney	Sydney	સિડની	
+updated	Updated	અપડેટ થયું	
+model	Unknown model	અજાણ્યું મોડલ	
+meta	Requests: {0} · Compactions: {1} · Last record: {2}	વિનંતીઓ: {0} · કૉમ્પૅક્શન: {1} · છેલ્લો રેકોર્ડ: {2}	
+range	Requests: {0} · Session: {1}	વિનંતીઓ: {0} · સેશન: {1}	
+last	Latest	નવીનતમ	
+low	Below 5%: {0}	5% થી નીચે: {0}	
+average	Avg. per request	પ્રતિ વિનંતી સરેરાશ	
+latest	Latest input	છેલ્લું ઇનપુટ	
+window	Context window	સંદર્ભ વિન્ડો	
+threshold	Global compaction threshold	વૈશ્વિક કૉમ્પૅક્શન મર્યાદા	
+unset	Not set	સેટ નથી	
+sample	Sample	નમૂનો	
+avgInput	Avg. input	સરેરાશ ઇનપુટ	
+avgMiss	Avg. uncached input	સરેરાશ અનકૅશ્ડ ઇનપુટ	
+before	Before ({0})	પહેલાં ({0})	
+after	After ({0})	પછી ({0})	
+records	Records: {0}	રેકોર્ડ્સ: {0}	
+insufficient	Not enough usage records on both sides of the compaction yet.	કૉમ્પૅક્શનની બંને બાજુ પૂરતા વપરાશ રેકોર્ડ હજી નથી.	
+showAll	Show all requests	બધી વિનંતીઓ બતાવો	
+empty	No matching requests in this range.	આ શ્રેણીમાં મેળ ખાનારી વિનંતીઓ નથી.	
+noData	No valid local Codex usage records yet.	હજી કોઈ માન્ય લોકલ Codex વપરાશ રેકોર્ડ નથી.	
+partial	Some records were unavailable and skipped.	કેટલાક રેકોર્ડ ઉપલબ્ધ નહોતા અને છોડી દેવાયા.	
+offline	Disconnected	કનેક્શન તૂટ્યું	
+restart	Updates paused. Restart the monitor with monitor.py --open, then refresh this page.	અપડેટ થંભી ગયા છે. monitor.py --open થી મોનિટર ફરી શરૂ કરો, પછી આ પૃષ્ઠ રિફ્રેશ કરો.	
+noMatch	No matching sessions	મેળ ખાનારાં સેશન્સ નથી	
+note	Up to 10 requests on each side. Tasks may differ, so the difference does not measure cost savings.	બંને બાજુ વધુમાં વધુ 10 વિનંતીઓ. કામ જુદાં હોઈ શકે, તેથી આ ફરક ખર્ચ બચતનું માપ નથી.	
+tokenUnit	tokens	ટોકન	
+languageSearch	Search languages or codes	ભાષા કે કોડ શોધો	
+combined	Combined	સંયુક્ત	
+mainOnly	Main only	ફક્ત મુખ્ય	
+childrenOnly	Subagents only	ફક્ત સબએજન્ટ	
+mainAgent	Main agent	મુખ્ય એજન્ટ	
+subagents	Subagents	સબએજન્ટ	
+agent	Agent	એજન્ટ	
+theme	Theme	થીમ	
+light	Light	હલકી	
+dark	Dark	ઘાટી	
+resizeSidebar	Resize sidebar	સાઇડબારની પહોળાઈ બદલો	
+signals	Cache diagnostics	કૅશ નિદાન	
+editGroups	Label groups & prices	જૂથ અને ભાવ લેબલ કરો	
+groups	Group comparison	જૂથ સરખામણી	
+group	Relay group	રિલે જૂથ	
+estimate	Est. difference	અંદાજિત ફરક	
+unknown	Unlabeled	લેબલ વગરનું	
+manual	Manual labels	હાથથી લેબલ	
+points	pp	પોઇન્ટ	
+from	First #	પહેલું #	
+to	Last #	છેલ્લું #	
+gap	Price gap (USD / 1M)	ભાવ ફરક (USD / 1M)	
+add	Add range	શ્રેણી ઉમેરો	
+save	Save	સાચવો	
+remove	Remove	દૂર કરો	
+invalid	Check group names and request numbers. Ranges must be within the log and cannot overlap.	જૂથ નામો અને વિનંતી નંબર તપાસો. શ્રેણીઓ લોગમાં હોવી જોઈએ અને એકબીજા પર ઓવરલૅપ ન થવી જોઈએ.	
+saveError	Could not save settings in this browser.	આ બ્રાઉઝરમાં સેટિંગ સાચવી શકાયાં નથી.	
+comparisonRule	Drops compare consecutive requests from one agent, skipping compactions and model changes. Counts can overlap.	ડ્રૉપ એક જ એજન્ટની સળંગ વિનંતીઓની સરખામણી કરે છે, કૉમ્પૅક્શન અને મોડલ બદલાવ છોડીને. ગણતરીઓ ઓવરલૅપ થઈ શકે છે.	
+ruleHelp	Use request numbers (#) for this agent, inclusive. A blank end includes future requests. The optional gap is the uncached price minus the cached price. Labels stay in this browser.	આ એજન્ટ માટે વિનંતી નંબર (#) વાપરો, પહેલું અને છેલ્લું પણ. અંત ખાલી હોય તો ભવિષ્યની વિનંતીઓ ઉમેરાય છે. વૈકલ્પિક ફરક = અનકૅશ્ડ ભાવ માઇનસ કૅશ્ડ ભાવ. લેબલ આ બ્રાઉઝરમાં જ રહે છે.	
+costNote	Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ.	આપેલા ભાવ ફરકે 90% થી નીચેની દરેક વિનંતી 90% સુધી પહોંચે તો અંદાજિત ઇનપુટ ખર્ચ ફરક. વાસ્તવિક બિલ અને શક્ય બચત અલગ હોઈ શકે.	
+settings	Settings	સેટિંગ	
+scopeLabel	Scope	સ્કોપ	
+periodLabel	Range	શ્રેણી	
+flag	Flags	ફ્લૅગ	
+deltaCol	vs prev	પાછલા સામે	
+deltaHint	Compared with the previous request from the same agent	એક જ એજન્ટની પાછલી વિનંતી સાથે સરખામણી	
+clearFilter	Clear filter	ફિલ્ટર સાફ કરો	
+filterActive	Filter: {0}	ફિલ્ટર: {0}	
+shareThreshold	~{0} of compaction threshold	~{0} કૉમ્પૅક્શન મર્યાદાનું	
+today	Today	આજે	
+week7	Last 7 days	છેલ્લા 7 દિવસ	
+custom	Custom dates	કસ્ટમ તારીખો	
+dateFrom	Start date	શરૂઆતની તારીખ	
+dateTo	End date	અંતિમ તારીખ	
+apply	Apply	લાગુ કરો	
+causes	Likely cause: {0}	સંભવિત કારણ: {0}	
+causeCompact	First after compaction	કૉમ્પૅક્શન પછીની પહેલી	
+causeModel	Model switch	મોડલ બદલાવ	
+causeFirst	First request of this agent	આ એજન્ટની પહેલી વિનંતી	
+causeJump	Input jump	ઇનપુટ ઉછાળો	
+pause	Pause refresh	રિફ્રેશ થોભાવો	
+resume	Resume refresh	રિફ્રેશ ચાલુ રાખો	
+paused	Paused	થોભાવેલું	
+export	Export CSV	CSV નિકાસ	
+viewRate	Hit rate	હિટ રેટ	
+viewTokens	Tokens	ટોકન	
+chartTokens	Input tokens per request	પ્રતિ વિનંતી ઇનપુટ ટોકન	
+sigFall	Hit rate drop ≥ {0}	હિટ રેટ ઘટ્યો ≥ {0}	
+sigDrop	Input drop ≥ {0}	ઇનપુટ ઘટ્યું ≥ {0}	
+legLow	Low hit	ઓછો હિટ	
+legFall	Drop	ઘટાડો	
+ofTotal	{0} of input	ઇનપુટનું {0}	
+sessionFallback	Session {0}…{1}	સેશન {0}…{1}	
+pseudoLight	Pseudo-light	છદ્મ-હલકું	
+rowFilter	Filter by model, flag or agent	મોડલ, ફ્લૅગ કે એજન્ટથી ફિલ્ટર કરો	
+rateAll	All hit rates	બધા હિટ રેટ	

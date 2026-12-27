@@ -1,0 +1,151 @@
+key	en	current	check
+title	Codex Cache Monitor	Codex క్యాష్ మానిటర్	
+local	Local · Read-only	స్థానికం · చదవడం మాత్రమే	
+zone	Time zone	కాల మండలం	
+system	System	సిస్టమ్	
+beijing	Beijing (UTC+8)	బీజింగ్ (UTC+8)	
+utc	UTC	UTC	
+language	Language	భాష	
+auto	System default	సిస్టమ్ డిఫాల్ట్	
+loading	Loading…	లోడ్ అవుతోంది…	
+refresh	Refresh	రిఫ్రెష్	
+sessions	Sessions	సెషన్లు	
+search	Search sessions	సెషన్లను వెతకండి	
+sort	Sort sessions	సెషన్లను క్రమబద్ధీకరించండి	
+recent	Recent activity	ఇటీవలి యాక్టివిటీ	
+mostUncached	Most uncached input	ఎక్కువ అన్‌క్యాష్డ్ ఇన్‌పుట్	
+mostInput	Most input	ఎక్కువ ఇన్‌పుట్	
+highest	Highest hit rate	అత్యధిక హిట్ రేటు	
+all	Entire session	మొత్తం సెషన్	
+ten	Last 10	చివరి 10	
+fifty	Last 50	చివరి 50	
+hundred	Last 100	చివరి 100	
+since	Since last compaction	చివరి కంప్యాక్షన్ నుండి	
+hit	Cache hit rate	క్యాష్ హిట్ రేటు	
+total	Input tokens	ఇన్‌పుట్ టోకెన్లు	
+cached	Cached input tokens	క్యాష్డ్ ఇన్‌పుట్ టోకెన్లు	
+uncached	Uncached input tokens	అన్‌క్యాష్డ్ ఇన్‌పుట్ టోకెన్లు	
+chart	Hit rate by request	ప్రతి రిక్వెస్ట్ హిట్ రేటు	
+below	Below 5%	5% కంటే తక్కువ	
+compaction	Context compaction	కాంటెక్స్ట్ కంప్యాక్షన్	
+chartAlt	Line chart of cache hit rates in request order	రిక్వెస్ట్ క్రమంలో క్యాష్ హిట్ రేట్ల లైన్ చార్ట్	
+comparison	Before and after the last compaction	చివరి కంప్యాక్షన్ ముందు మరియు తర్వాత	
+details	Request details	రిక్వెస్ట్ వివరాలు	
+filter	Show only rates below 5%	5% కంటే తక్కువ రేట్లు మాత్రమే చూపించు	
+time	Time ↓	సమయం ↓	
+input	Input	ఇన్‌పుట్	
+cache	Cached	క్యాష్డ్	
+miss	Uncached	అన్‌క్యాష్డ్	
+output	Output	అవుట్‌పుట్	
+rate	Hit rate	హిట్ రేటు	
+prev	Previous	మునుపటి	
+next	Next	తదుపరి	
+help	How to read these numbers	ఈ సంఖ్యలను ఎలా చదవాలి	
+helpRate	Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 50% are highlighted, but do not necessarily indicate a problem. The chart follows request order.	హిట్ రేటు అంటే ఎంచుకున్న పరిధిలో మొత్తం ఇన్‌పుట్‌లో క్యాష్డ్ ఇన్‌పుట్ వాటా. సైడ్‌బార్ ప్రతి సెషన్ మొత్తాలను చూపుతుంది. 50% కంటే తక్కువ రేట్లు హైలైట్ అవుతాయి, కానీ అవి సమస్య అని కాదు. చార్ట్ రిక్వెస్ట్ క్రమాన్ని అనుసరిస్తుంది.	
+helpWindow	Latest input is the size of the last reported request, not live context usage. The client may not have loaded the global compaction threshold. The comparison ignores the range filter.	చివరి ఇన్‌పుట్ అంటే చివరిగా నివేదించిన రిక్వెస్ట్ పరిమాణం, ప్రత్యక్ష కాంటెక్స్ట్ వినియోగం కాదు. క్లయింట్ గ్లోబల్ కంప్యాక్షన్ పరిమితిని ఇంకా లోడ్ చేయకపోవచ్చు. పోలిక పరిధి ఫిల్టర్‌ను పట్టించుకోదు.	
+helpUsage	Only local sessions with usage records appear. The monitor prefers token_usage_record and estimates older usage from deduplicated token_count events. It has no billing data and does not estimate your balance.	స్థానిక సెషన్లలో వినియోగ రికార్డులు ఉన్నవి మాత్రమే కనిపిస్తాయి. మానిటర్ token_usage_record కు ప్రాధాన్యం ఇస్తుంది మరియు పాత వినియోగాన్ని డీప్లికేట్ చేయని token_count ఈవెంట్ల నుండి అంచనా వేస్తుంది. దీనిలో బిల్లింగ్ డేటా లేదు, మీ బ్యాలెన్స్ అంచనా కూడా లేదు.	
+helpLocal	The service listens only on 127.0.0.1. It checks logs every 10 seconds while visible and exits after about 30 minutes without visitors. Run monitor.py --open to restart it.	సేవ 127.0.0.1 వద్ద మాత్రమే వింటుంది. కనిపిస్తున్నప్పుడు ప్రతి 10 సెకన్లకు లాగ్‌లను తనిఖీ చేస్తుంది మరియు సుమారు 30 నిమిషాలు ఎవరూ రాకపోతే నిష్క్రమిస్తుంది. తిరిగి ప్రారంభించడానికి monitor.py --open ను నడపండి.	
+common	Common time zones	సాధారణ కాల మండలాలు	
+other	Other time zones	ఇతర కాల మండలాలు	
+ny	New York	న్యూయార్క్	
+la	Los Angeles	లాస్ ఏంజెలిస్	
+berlin	Berlin	బెర్లిన్	
+london	London	లండన్	
+tokyo	Tokyo	టోక్యో	
+hk	Hong Kong	హాంగ్ కాంగ్	
+taipei	Taipei	తైపీ	
+sg	Singapore	సింగపూర్	
+sydney	Sydney	సిడ్నీ	
+updated	Updated	నవీకరించబడింది	
+model	Unknown model	తెలియని మోడల్	
+meta	Requests: {0} · Compactions: {1} · Last record: {2}	రిక్వెస్ట్‌లు: {0} · కంప్యాక్షన్లు: {1} · చివరి రికార్డు: {2}	
+range	Requests: {0} · Session: {1}	రిక్వెస్ట్‌లు: {0} · సెషన్: {1}	
+last	Latest	తాజా	
+low	Below 5%: {0}	5% కంటే తక్కువ: {0}	
+average	Avg. per request	ప్రతి రిక్వెస్ట్‌కు సగటు	
+latest	Latest input	చివరి ఇన్‌పుట్	
+window	Context window	కాంటెక్స్ట్ విండో	
+threshold	Global compaction threshold	గ్లోబల్ కంప్యాక్షన్ పరిమితి	
+unset	Not set	సెట్ చేయలేదు	
+sample	Sample	నమూనా	
+avgInput	Avg. input	సగటు ఇన్‌పుట్	
+avgMiss	Avg. uncached input	సగటు అన్‌క్యాష్డ్ ఇన్‌పుట్	
+before	Before ({0})	ముందు ({0})	
+after	After ({0})	తర్వాత ({0})	
+records	Records: {0}	రికార్డులు: {0}	
+insufficient	Not enough usage records on both sides of the compaction yet.	కంప్యాక్షన్‌కు ఇరువైపులా ఇంకా సరిపోతున్న వినియోగ రికార్డులు లేవు.	
+showAll	Show all requests	అన్ని రిక్వెస్ట్‌లను చూపించు	
+empty	No matching requests in this range.	ఈ పరిధిలో సరిపోలే రిక్వెస్ట్‌లు లేవు.	
+noData	No valid local Codex usage records yet.	ఇంకా చెల్లుబాటు అయ్యే స్థానిక Codex వినియోగ రికార్డులు లేవు.	
+partial	Some records were unavailable and skipped.	కొన్ని రికార్డులు అందుబాటులో లేక దాటవేయబడ్డాయి.	
+offline	Disconnected	కనెక్షన్ తెగింది	
+restart	Updates paused. Restart the monitor with monitor.py --open, then refresh this page.	నవీకరణలు నిలిచాయి. monitor.py --open తో మానిటర్‌ను తిరిగి ప్రారంభించి, ఈ పేజీని రిఫ్రెష్ చేయండి.	
+noMatch	No matching sessions	సరిపోలే సెషన్లు లేవు	
+note	Up to 10 requests on each side. Tasks may differ, so the difference does not measure cost savings.	ఇరువైపులా గరిష్ఠంగా 10 రిక్వెస్ట్‌లు. పనులు భిన్నంగా ఉండవచ్చు, కాబట్టి ఈ తేడా ఖర్చు ఆదా కొలత కాదు.	
+tokenUnit	tokens	టోకెన్లు	
+languageSearch	Search languages or codes	భాష లేదా కోడ్ వెతకండి	
+combined	Combined	కలిపి	
+mainOnly	Main only	ప్రధాన మాత్రమే	
+childrenOnly	Subagents only	సబ్‌ఏజెంట్లు మాత్రమే	
+mainAgent	Main agent	ప్రధాన ఏజెంట్	
+subagents	Subagents	సబ్‌ఏజెంట్లు	
+agent	Agent	ఏజెంట్	
+theme	Theme	థీమ్	
+light	Light	లైట్	
+dark	Dark	డార్క్	
+resizeSidebar	Resize sidebar	సైడ్‌బార్ వెడల్పు మార్చండి	
+signals	Cache diagnostics	క్యాష్ డయాగ్నస్టిక్స్	
+editGroups	Label groups & prices	గ్రూపులు & ధరలను లేబుల్ చేయండి	
+groups	Group comparison	గ్రూప్ పోలిక	
+group	Relay group	రిలే గ్రూప్	
+estimate	Est. difference	అంచనా తేడా	
+unknown	Unlabeled	లేబుల్ చేయలేదు	
+manual	Manual labels	మాన్యువల్ లేబుల్స్	
+points	pp	పాయింట్లు	
+from	First #	మొదటి #	
+to	Last #	చివరి #	
+gap	Price gap (USD / 1M)	ధర తేడా (USD / 1M)	
+add	Add range	పరిధి జోడించు	
+save	Save	సేవ్	
+remove	Remove	తొలగించు	
+invalid	Check group names and request numbers. Ranges must be within the log and cannot overlap.	గ్రూప్ పేర్లు మరియు రిక్వెస్ట్ నంబర్లను తనిఖీ చేయండి. పరిధులు లాగ్‌లో ఉండాలి మరియు ఒకదానిపై ఒకటి అతివ్యాప్తి కాకూడదు.	
+saveError	Could not save settings in this browser.	ఈ బ్రౌజర్‌లో సెట్టింగ్‌లను సేవ్ చేయలేకపోయాం.	
+comparisonRule	Drops compare consecutive requests from one agent, skipping compactions and model changes. Counts can overlap.	డ్రాప్స్ ఒకే ఏజెంట్ వరుస రిక్వెస్ట్‌లను పోల్చుతాయి, కంప్యాక్షన్ మరియు మోడల్ మార్పులను దాటవేస్తాయి. లెక్కలు అతివ్యాప్తి కావచ్చు.	
+ruleHelp	Use request numbers (#) for this agent, inclusive. A blank end includes future requests. The optional gap is the uncached price minus the cached price. Labels stay in this browser.	ఈ ఏజెంట్ కోసం రిక్వెస్ట్ నంబర్లు (#) వాడండి, మొదటి మరియు చివరి కూడా. ముగింపు ఖాళీగా ఉంటే భవిష్యత్ రిక్వెస్ట్‌లు చేరతాయి. ఐచ్ఛిక ధర తేడా = అన్‌క్యాష్డ్ ధర నుండి క్యాష్డ్ ధర. లేబుల్స్ ఈ బ్రౌజర్‌లోనే ఉంటాయి.	
+costNote	Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ.	ఇచ్చిన ధర తేడాతో 90% కంటే తక్కువ ఉన్న ప్రతి రిక్వెస్ట్ 90% చేరితే అంచనా ఇన్‌పుట్ ఖర్చు తేడా. వాస్తవ బిల్లులు మరియు ఆదా మారవచ్చు.	
+settings	Settings	సెట్టింగ్‌లు	
+scopeLabel	Scope	స్కోప్	
+periodLabel	Range	పరిధి	
+flag	Flags	ఫ్లాగ్‌లు	
+deltaCol	vs prev	గతంతో పోలిక	
+deltaHint	Compared with the previous request from the same agent	అదే ఏజెంట్ మునుపటి రిక్వెస్ట్‌తో పోల్చబడింది	
+clearFilter	Clear filter	ఫిల్టర్ తొలగించు	
+filterActive	Filter: {0}	ఫిల్టర్: {0}	
+shareThreshold	~{0} of compaction threshold	~{0} కంప్యాక్షన్ పరిమితిలో	
+today	Today	ఈరోజు	
+week7	Last 7 days	చివరి 7 రోజులు	
+custom	Custom dates	అనుకూల తేదీలు	
+dateFrom	Start date	ప్రారంభ తేదీ	
+dateTo	End date	ముగింపు తేదీ	
+apply	Apply	వర్తింపజేయి	
+causes	Likely cause: {0}	సంభావ్య కారణం: {0}	
+causeCompact	First after compaction	కంప్యాక్షన్ తర్వాత మొదటిది	
+causeModel	Model switch	మోడల్ మార్పు	
+causeFirst	First request of this agent	ఈ ఏజెంట్ మొదటి రిక్వెస్ట్	
+causeJump	Input jump	ఇన్‌పుట్ పెరుగుదల	
+pause	Pause refresh	రిఫ్రెష్ ఆపు	
+resume	Resume refresh	రిఫ్రెష్ కొనసాగించు	
+paused	Paused	నిలిపివేయబడింది	
+export	Export CSV	CSV ఎగుమతి	
+viewRate	Hit rate	హిట్ రేటు	
+viewTokens	Tokens	టోకెన్లు	
+chartTokens	Input tokens per request	ప్రతి రిక్వెస్ట్‌కు ఇన్‌పుట్ టోకెన్లు	
+sigFall	Hit rate drop ≥ {0}	హిట్ రేటు తగ్గింది ≥ {0}	
+sigDrop	Input drop ≥ {0}	ఇన్‌పుట్ తగ్గింది ≥ {0}	
+legLow	Low hit	తక్కువ హిట్	
+legFall	Drop	తగ్గుదల	
+ofTotal	{0} of input	ఇన్‌పుట్‌లో {0}	
+sessionFallback	Session {0}…{1}	సెషన్ {0}…{1}	
+pseudoLight	Pseudo-light	సూడో-లైట్	
+rowFilter	Filter by model, flag or agent	మోడల్, ఫ్లాగ్ లేదా ఏజెంట్ ద్వారా ఫిల్టర్ చేయండి	
+rateAll	All hit rates	అన్ని హిట్ రేట్లు	

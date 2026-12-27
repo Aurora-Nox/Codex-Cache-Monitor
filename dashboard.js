@@ -63,7 +63,7 @@ function translatePage(){
 
   document.documentElement.lang=state.locale;
   if($('settingsDialog').open)listLanguages();
-  document.documentElement.dir=['ar','fa','he','ur'].includes(state.locale)?'rtl':'ltr';
+  document.documentElement.dir=['ar','arz','fa','he','ur'].includes(state.locale)?'rtl':'ltr';
   for(const e of /** @type {NodeListOf<HTMLElement>} */(document.querySelectorAll('[data-i18n]')))e.textContent=translate(e.dataset.i18n);
   for(const attr of ['placeholder','aria-label']){
     for(const e of /** @type {NodeListOf<HTMLElement>} */(document.querySelectorAll('[data-'+attr+']')))e.setAttribute(attr,translate(e.getAttribute('data-'+attr)));

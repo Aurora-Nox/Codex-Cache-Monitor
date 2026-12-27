@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Ten new UI languages, taken from the highest Ethnologue 2025 total-speaker ranks not yet supported: Nigerian Pidgin (`pcm`), Egyptian Arabic (`arz`), Marathi (`mr`), Telugu (`te`), Hausa (`ha`), Punjabi (`pa`), Cantonese (`yue`), Javanese (`jv`), Gujarati (`gu`) and Amharic (`am`); 60 languages × 150 messages now.
+- Language picker order now follows global total speakers (descending) instead of the original hand-maintained order; `docs/languages.md` records the ranking and speaker figures.
+- `docs/glossary.md` / `docs/glossary.json` extended to the ten new languages; `docs/translations.md` and `docs/review/` worksheets cover all 60 languages (23 worksheets).
+
+### Changed
+
+- `LANGUAGES` order in `monitor.py` changed to speaker order; Egyptian Arabic is added to the RTL locale list in `dashboard.js`.
+
 ## [1.2.0] - 2026-12-28
 
 ### Added

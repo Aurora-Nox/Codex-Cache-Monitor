@@ -1,0 +1,151 @@
+key	en	current	check
+title	Codex Cache Monitor	Codex Cache Monitor	
+local	Local · Read-only	Lokal · Waca wae	
+zone	Time zone	Zona wektu	
+system	System	Sistem	
+beijing	Beijing (UTC+8)	Beijing (UTC+8)	
+utc	UTC	UTC	
+language	Language	Basa	
+auto	System default	Bawaan sistem	
+loading	Loading…	Lagi muat…	
+refresh	Refresh	Anyari	
+sessions	Sessions	Sesi	
+search	Search sessions	Golek sesi	
+sort	Sort sessions	Urutake sesi	
+recent	Recent activity	Aktivitas pungkasan	
+mostUncached	Most uncached input	Input paling akeh sing ora di-cache	
+mostInput	Most input	Input paling akeh	
+highest	Highest hit rate	Tingkat hit paling dhuwur	
+all	Entire session	Kabeh sesi	
+ten	Last 10	10 pungkasan	
+fifty	Last 50	50 pungkasan	
+hundred	Last 100	100 pungkasan	
+since	Since last compaction	Wiwit kompaksi pungkasan	
+hit	Cache hit rate	Tingkat hit cache	
+total	Input tokens	Token input	
+cached	Cached input tokens	Token input sing di-cache	
+uncached	Uncached input tokens	Token input sing ora di-cache	
+chart	Hit rate by request	Tingkat hit saben panjaluk	
+below	Below 5%	Ngisor 5%	
+compaction	Context compaction	Kompaksi konteks	
+chartAlt	Line chart of cache hit rates in request order	Grafik garis tingkat hit cache miturut urutan panjaluk	
+comparison	Before and after the last compaction	Sadurunge lan sawise kompaksi pungkasan	
+details	Request details	Rincian panjaluk	
+filter	Show only rates below 5%	Tampilake mung tingkat ngisor 5%	
+time	Time ↓	Wektu ↓	
+input	Input	Input	
+cache	Cached	Di-cache	
+miss	Uncached	Ora di-cache	
+output	Output	Output	
+rate	Hit rate	Tingkat hit	
+prev	Previous	Sadurunge	
+next	Next	Sabanjure	
+help	How to read these numbers	Carane maca angka iki	
+helpRate	Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 50% are highlighted, but do not necessarily indicate a problem. The chart follows request order.	Tingkat hit yaiku input sing di-cache dibagi kabeh input ing rentang sing dipilih. Sidebar nuduhake total sesi. Tingkat ngisor 50% diwenehi tandha, nanging durung tentu ana masalah. Grafik ngetutake urutan panjaluk.	
+helpWindow	Latest input is the size of the last reported request, not live context usage. The client may not have loaded the global compaction threshold. The comparison ignores the range filter.	Input pungkasan yaiku ukuran panjaluk pungkasan sing dilapurake, dudu panggunaan konteks langsung. Klien bisa uga durung ngemot ambang kompaksi global. Perbandingan ora nggatekake saringan rentang.	
+helpUsage	Only local sessions with usage records appear. The monitor prefers token_usage_record and estimates older usage from deduplicated token_count events. It has no billing data and does not estimate your balance.	Mung sesi lokal sing duwe cathetan panggunaan sing katon. Monitor luwih milih token_usage_record lan ngira panggunaan lawas saka acara token_count sing wis dibusak duplikate. Ora ana data tagihan lan ora ngira saldo sampeyan.	
+helpLocal	The service listens only on 127.0.0.1. It checks logs every 10 seconds while visible and exits after about 30 minutes without visitors. Run monitor.py --open to restart it.	Layanan mung ngrungokake ing 127.0.0.1. Nganyari cathetan saben 10 detik nalika katon lan metu sawise kira-kira 30 menit tanpa pengunjung. Jalanake monitor.py --open kanggo miwiti maneh.	
+common	Common time zones	Zona wektu umum	
+other	Other time zones	Zona wektu liyane	
+ny	New York	New York	
+la	Los Angeles	Los Angeles	
+berlin	Berlin	Berlin	
+london	London	London	
+tokyo	Tokyo	Tokyo	
+hk	Hong Kong	Hong Kong	
+taipei	Taipei	Taipei	
+sg	Singapore	Singapura	
+sydney	Sydney	Sydney	
+updated	Updated	Wis dianyari	
+model	Unknown model	Model ora dingerteni	
+meta	Requests: {0} · Compactions: {1} · Last record: {2}	Panjaluk: {0} · Kompaksi: {1} · Cathetan pungkasan: {2}	
+range	Requests: {0} · Session: {1}	Panjaluk: {0} · Sesi: {1}	
+last	Latest	Paling anyar	
+low	Below 5%: {0}	Ngisor 5%: {0}	
+average	Avg. per request	Rata-rata saben panjaluk	
+latest	Latest input	Input pungkasan	
+window	Context window	Jendela konteks	
+threshold	Global compaction threshold	Ambang kompaksi global	
+unset	Not set	Ora disetel	
+sample	Sample	Sampel	
+avgInput	Avg. input	Rata-rata input	
+avgMiss	Avg. uncached input	Rata-rata input ora di-cache	
+before	Before ({0})	Sadurunge ({0})	
+after	After ({0})	Sawise ({0})	
+records	Records: {0}	Cathetan: {0}	
+insufficient	Not enough usage records on both sides of the compaction yet.	Cathetan panggunaan ing loro sisih kompaksi durung cukup.	
+showAll	Show all requests	Tampilake kabeh panjaluk	
+empty	No matching requests in this range.	Ora ana panjaluk sing cocog ing rentang iki.	
+noData	No valid local Codex usage records yet.	Durung ana cathetan panggunaan Codex lokal sing sah.	
+partial	Some records were unavailable and skipped.	Sawetara cathetan ora kasedhiya banjur dilewati.	
+offline	Disconnected	Pedhot sambungan	
+restart	Updates paused. Restart the monitor with monitor.py --open, then refresh this page.	Pembaruan mandheg. Jalanake maneh monitor nganggo monitor.py --open, banjur muat ulang kaca iki.	
+noMatch	No matching sessions	Ora ana sesi sing cocog	
+note	Up to 10 requests on each side. Tasks may differ, so the difference does not measure cost savings.	Nganti 10 panjaluk ing saben sisih. Tugase bisa beda, mula bedane dudu ukuran penghematan biaya.	
+tokenUnit	tokens	token	
+languageSearch	Search languages or codes	Golek basa utawa kode	
+combined	Combined	Gabungan	
+mainOnly	Main only	Mung utama	
+childrenOnly	Subagents only	Mung subagen	
+mainAgent	Main agent	Agen utama	
+subagents	Subagents	Subagen	
+agent	Agent	Agen	
+theme	Theme	Tema	
+light	Light	Padhang	
+dark	Dark	Peteng	
+resizeSidebar	Resize sidebar	Owahi jembar sidebar	
+signals	Cache diagnostics	Diagnostik cache	
+editGroups	Label groups & prices	Tandhani klompok & rega	
+groups	Group comparison	Perbandhingan klompok	
+group	Relay group	Klompok relay	
+estimate	Est. difference	Perkiraan beda	
+unknown	Unlabeled	Ora dilabeli	
+manual	Manual labels	Label manual	
+points	pp	poin	
+from	First #	Pisanan #	
+to	Last #	Pungkasan #	
+gap	Price gap (USD / 1M)	Selisih rega (USD / 1Jt)	
+add	Add range	Tambah rentang	
+save	Save	Simpen	
+remove	Remove	Busak	
+invalid	Check group names and request numbers. Ranges must be within the log and cannot overlap.	Priksa jeneng klompok lan nomer panjaluk. Rentang kudu ana ing njero log lan ora kena tumpang tindih.	
+saveError	Could not save settings in this browser.	Ora bisa nyimpen setelan ing browser iki.	
+comparisonRule	Drops compare consecutive requests from one agent, skipping compactions and model changes. Counts can overlap.	Penurunan mbandhingake panjaluk berturut-turut saka siji agen, nglewati kompaksi lan owah-owahan model. Cacah bisa tumpang tindih.	
+ruleHelp	Use request numbers (#) for this agent, inclusive. A blank end includes future requests. The optional gap is the uncached price minus the cached price. Labels stay in this browser.	Gunakake nomer panjaluk (#) kanggo agen iki, kalebu wiwitan lan pungkasan. Yen pungkasan kosong, panjaluk sabanjure bakal melu. Selisih rega opsional: rega ora di-cache dikurangi rega di-cache. Label tetep ana ing browser iki.	
+costNote	Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ.	Perkiraan beda biaya input yen saben panjaluk ngisor 90% tekan 90% ing selisih rega sing diwenehake. Tagihan nyata lan penghematan bisa beda.	
+settings	Settings	Setelan	
+scopeLabel	Scope	Lingkup	
+periodLabel	Range	Rentang	
+flag	Flags	Tandha	
+deltaCol	vs prev	vs sadurunge	
+deltaHint	Compared with the previous request from the same agent	Dibandhingake karo panjaluk sadurunge saka agen sing padha	
+clearFilter	Clear filter	Busak saringan	
+filterActive	Filter: {0}	Saringan: {0}	
+shareThreshold	~{0} of compaction threshold	~{0} saka ambang kompaksi	
+today	Today	Dina iki	
+week7	Last 7 days	7 dina pungkasan	
+custom	Custom dates	Tanggal khusus	
+dateFrom	Start date	Tanggal wiwitan	
+dateTo	End date	Tanggal pungkasan	
+apply	Apply	Terapake	
+causes	Likely cause: {0}	Kemungkinan panyebab: {0}	
+causeCompact	First after compaction	Pisanan sawise kompaksi	
+causeModel	Model switch	Ganti model	
+causeFirst	First request of this agent	Panjaluk pisanan agen iki	
+causeJump	Input jump	Lonjakan input	
+pause	Pause refresh	Ngaso nganyari	
+resume	Resume refresh	Lanjutake nganyari	
+paused	Paused	Kasedhiya	
+export	Export CSV	Ekspor CSV	
+viewRate	Hit rate	Tingkat hit	
+viewTokens	Tokens	Token	
+chartTokens	Input tokens per request	Token input saben panjaluk	
+sigFall	Hit rate drop ≥ {0}	Tingkat hit mudhun ≥ {0}	
+sigDrop	Input drop ≥ {0}	Input mudhun ≥ {0}	
+legLow	Low hit	Hit sithik	
+legFall	Drop	Mudhun	
+ofTotal	{0} of input	{0} saka input	
+sessionFallback	Session {0}…{1}	Sesi {0}…{1}	
+pseudoLight	Pseudo-light	Semu padhang	
+rowFilter	Filter by model, flag or agent	Saring miturut model, tandha, utawa agen	
+rateAll	All hit rates	Kabeh tingkat hit	

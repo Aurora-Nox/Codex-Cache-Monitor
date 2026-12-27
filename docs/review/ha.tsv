@@ -1,0 +1,151 @@
+key	en	current	check
+title	Codex Cache Monitor	Codex Cache Monitor	
+local	Local · Read-only	A gida · Karatu kawai	
+zone	Time zone	Yankin lokaci	
+system	System	Tsarin	
+beijing	Beijing (UTC+8)	Beijing (UTC+8)	
+utc	UTC	UTC	
+language	Language	Harshe	
+auto	System default	Tsoho na tsarin	
+loading	Loading…	Ana ɗauka…	
+refresh	Refresh	Sabunta	
+sessions	Sessions	Zamai	
+search	Search sessions	Nemo zamai	
+sort	Sort sessions	Tsara zamai	
+recent	Recent activity	Ayyukan kwanan nan	
+mostUncached	Most uncached input	Mafi yawan shigarwar da ba a cache ba	
+mostInput	Most input	Mafi yawan shigarwa	
+highest	Highest hit rate	Mafi girman adadin samu	
+all	Entire session	Dukan zama	
+ten	Last 10	10 na ƙarshe	
+fifty	Last 50	50 na ƙarshe	
+hundred	Last 100	100 na ƙarshe	
+since	Since last compaction	Tun bayan matsewa ta ƙarshe	
+hit	Cache hit rate	Adadin samun cache	
+total	Input tokens	Alamun shigarwa	
+cached	Cached input tokens	Alamun shigarwa da a cache	
+uncached	Uncached input tokens	Alamun shigarwa da ba a cache ba	
+chart	Hit rate by request	Adadin samu bisa kowace buƙata	
+below	Below 5%	Ƙasa da 5%	
+compaction	Context compaction	Matsewar mahallin	
+chartAlt	Line chart of cache hit rates in request order	Jadawalin layi na adadin samun cache a tsarin buƙatu	
+comparison	Before and after the last compaction	Kafin da bayan matsewa ta ƙarshe	
+details	Request details	Bayanin buƙatu	
+filter	Show only rates below 5%	Nuna adadi ƙasa da 5% kawai	
+time	Time ↓	Lokaci ↓	
+input	Input	Shigarwa	
+cache	Cached	A cache	
+miss	Uncached	Ba a cache ba	
+output	Output	Fitarwa	
+rate	Hit rate	Adadin samu	
+prev	Previous	Baya	
+next	Next	Gaba	
+help	How to read these numbers	Yadda za a karanta waɗannan lambobi	
+helpRate	Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 50% are highlighted, but do not necessarily indicate a problem. The chart follows request order.	Adadin samu shine shigarwar da a cache aka raba da dukan shigarwa a wannan zango. Ƙungiyar gefe tana nuna jimlar kowane zama. Adadi ƙasa da 50% ana yi musu alama, amma ba lallai ba ne su nuna matsala. Jadawali yana bin tsarin buƙatu.	
+helpWindow	Latest input is the size of the last reported request, not live context usage. The client may not have loaded the global compaction threshold. The comparison ignores the range filter.	Shigarwar karshe ita ce girman buƙatar da aka bayar da ita ta ƙarshe, ba amfani da mahalli kai tsaye ba. Mai istemar bazai yi lodin iyakar matsewa ta duniya ba. Kwatancen baya kula da tacewar zango.	
+helpUsage	Only local sessions with usage records appear. The monitor prefers token_usage_record and estimates older usage from deduplicated token_count events. It has no billing data and does not estimate your balance.	Zamai ne kawai da ke da rikodin amfani a gida suke bayyana. Monitor yana fifita token_usage_record kuma yana kiyasta tsohon amfani daga abubuwan token_count da aka cire masu maimaita. Ba shi da bayanan lissafi kuma ba ya kiyasta ma'aunin kuɗinka.	
+helpLocal	The service listens only on 127.0.0.1. It checks logs every 10 seconds while visible and exits after about 30 minutes without visitors. Run monitor.py --open to restart it.	Sabis ɗin yana saurare a 127.0.0.1 kawai. Yana duba bayanan kowane sakan 10 yayin da shafi yake bayyane kuma yana fita bayan kusan minti 30 ba mai ziyara. Gudanar da monitor.py --open don sake kunna shi.	
+common	Common time zones	Yankunan lokaci na gama-gari	
+other	Other time zones	Sauran yankunan lokaci	
+ny	New York	New York	
+la	Los Angeles	Los Angeles	
+berlin	Berlin	Berlin	
+london	London	London	
+tokyo	Tokyo	Tokyo	
+hk	Hong Kong	Hong Kong	
+taipei	Taipei	Taipei	
+sg	Singapore	Singapore	
+sydney	Sydney	Sydney	
+updated	Updated	An sabunta	
+model	Unknown model	Samfurin da ba a sani ba	
+meta	Requests: {0} · Compactions: {1} · Last record: {2}	Buƙatu: {0} · Matsewa: {1} · Rikodi na ƙarshe: {2}	
+range	Requests: {0} · Session: {1}	Buƙatu: {0} · Zama: {1}	
+last	Latest	Na ƙarshe	
+low	Below 5%: {0}	Ƙasa da 5%: {0}	
+average	Avg. per request	Matsakaici kowace buƙata	
+latest	Latest input	Shigarwar karshe	
+window	Context window	Tagar mahalli	
+threshold	Global compaction threshold	Iyakar matsewa ta duniya	
+unset	Not set	Ba a saita ba	
+sample	Sample	Samfuri	
+avgInput	Avg. input	Matsakaiciyar shigarwa	
+avgMiss	Avg. uncached input	Matsakaiciyar shigarwar da ba a cache ba	
+before	Before ({0})	Kafin ({0})	
+after	After ({0})	Bayan ({0})	
+records	Records: {0}	Rikodi: {0}	
+insufficient	Not enough usage records on both sides of the compaction yet.	Bayanin amfani bai isa a ɓangarorin biyu na matsewar ba tukuna.	
+showAll	Show all requests	Nuna dukan buƙatu	
+empty	No matching requests in this range.	Babu buƙatun da suka dace a wannan zango.	
+noData	No valid local Codex usage records yet.	Babu ingantattun rikodin amfani na Codex a gida tukuna.	
+partial	Some records were unavailable and skipped.	Wasu rikodin ba su samuwa ba, an tsallake su.	
+offline	Disconnected	An katse haɗi	
+restart	Updates paused. Restart the monitor with monitor.py --open, then refresh this page.	Sabuntawa sun tsaya. Sake kunna monitor da monitor.py --open, sannan sabunta wannan shafi.	
+noMatch	No matching sessions	Babu zamai da suka dace	
+note	Up to 10 requests on each side. Tasks may differ, so the difference does not measure cost savings.	Har zuwa buƙatu 10 a kowane ɓangare. Ayyuka na iya bambanta, don haka bambancin ba ma'aunin tanadi kuɗi ba ne.	
+tokenUnit	tokens	alamu	
+languageSearch	Search languages or codes	Nemo harshe ko lamba	
+combined	Combined	Haɗaɗɗe	
+mainOnly	Main only	Babban kawai	
+childrenOnly	Subagents only	Ƙananan kawai	
+mainAgent	Main agent	Babban wakili	
+subagents	Subagents	Ƙananan wakilai	
+agent	Agent	Wakili	
+theme	Theme	Jigo	
+light	Light	Haske	
+dark	Dark	Duhu	
+resizeSidebar	Resize sidebar	Canza faɗin gefen	
+signals	Cache diagnostics	Binciken cache	
+editGroups	Label groups & prices	Yi wa rukuni da farashi alama	
+groups	Group comparison	Kwatanta rukuni	
+group	Relay group	Rukunin relay	
+estimate	Est. difference	Kiyasin bambanci	
+unknown	Unlabeled	Ba a yi wa alama ba	
+manual	Manual labels	Alamomin hannu	
+points	pp	maki	
+from	First #	Na farko #	
+to	Last #	Na ƙarshe #	
+gap	Price gap (USD / 1M)	Bambancin farashi (USD / 1M)	
+add	Add range	Ƙara zango	
+save	Save	Ajiye	
+remove	Remove	Cire	
+invalid	Check group names and request numbers. Ranges must be within the log and cannot overlap.	Duba sunayen rukuni da lambobin buƙatu. Zangon dole ya kasance cikin rikodin kuma ba zai iya haɗuwa da wani ba.	
+saveError	Could not save settings in this browser.	Ba a iya ajiye saituna a cikin wannan burauza ba.	
+comparisonRule	Drops compare consecutive requests from one agent, skipping compactions and model changes. Counts can overlap.	Faɗuwa tana kwatanta buƙatu jere-jere daga wakili ɗaya, tana tsallake matsewa da canjin samfuri. Lambobi na iya haɗuwa.	
+ruleHelp	Use request numbers (#) for this agent, inclusive. A blank end includes future requests. The optional gap is the uncached price minus the cached price. Labels stay in this browser.	Yi amfani da lambobin buƙatu (#) na wannan wakili, har da farko da ƙarshe. Idan ƙarshen ya kasance fanko, buƙatun gaba za su shiga. Tazarar farashi na zaɓi ne: farashin da ba a cache ba a cire farashin a cache. Alamomi suna zama a wannan burauza.	
+costNote	Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ.	Kiyasin bambancin kuɗin shigarwa idan kowace buƙata ƙasa da 90% ta kai 90% a tazarar farashin da aka faɗa. Lissafin gaske da yiwuwar tanadi na iya bambanta.	
+settings	Settings	Saituna	
+scopeLabel	Scope	Kewayo	
+periodLabel	Range	Zango	
+flag	Flags	Alamomi	
+deltaCol	vs prev	bisa na baya	
+deltaHint	Compared with the previous request from the same agent	Idan aka kwatanta da buƙatun baya na wakili ɗaya	
+clearFilter	Clear filter	Share tacewa	
+filterActive	Filter: {0}	Tace: {0}	
+shareThreshold	~{0} of compaction threshold	~{0} na iyakar matsewa	
+today	Today	Yau	
+week7	Last 7 days	Kwanaki 7 da suka wuce	
+custom	Custom dates	Ranakun da ka zaɓa	
+dateFrom	Start date	Ranar farawa	
+dateTo	End date	Ranar ƙarewa	
+apply	Apply	Aiwatar	
+causes	Likely cause: {0}	Dalili mai yiwuwa: {0}	
+causeCompact	First after compaction	Na farko bayan matsewa	
+causeModel	Model switch	Canjin samfuri	
+causeFirst	First request of this agent	Buƙatar farko ta wannan wakili	
+causeJump	Input jump	Tsallaken shigarwa	
+pause	Pause refresh	Dakatar sabuntawa	
+resume	Resume refresh	Ci gaba da sabuntawa	
+paused	Paused	An dakata	
+export	Export CSV	Fitar da CSV	
+viewRate	Hit rate	Adadin samu	
+viewTokens	Tokens	Alamu	
+chartTokens	Input tokens per request	Alamun shigarwa kowace buƙata	
+sigFall	Hit rate drop ≥ {0}	Adadin samu ya faɗi ≥ {0}	
+sigDrop	Input drop ≥ {0}	Shigarwa ta faɗi ≥ {0}	
+legLow	Low hit	Ƙarancin samu	
+legFall	Drop	Faɗuwa	
+ofTotal	{0} of input	{0} na shigarwa	
+sessionFallback	Session {0}…{1}	Zama {0}…{1}	
+pseudoLight	Pseudo-light	Kusan haske	
+rowFilter	Filter by model, flag or agent	Tace da samfuri, alama ko wakili	
+rateAll	All hit rates	Dukan adadin samu	

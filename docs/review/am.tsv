@@ -1,0 +1,151 @@
+key	en	current	check
+title	Codex Cache Monitor	የCodex መሸጎጫ ማሳያ	
+local	Local · Read-only	አካባቢያዊ · ንባብ ብቻ	
+zone	Time zone	የሰዓት ሰቅ	
+system	System	ሥርዓት	
+beijing	Beijing (UTC+8)	ቤዪጂንግ (UTC+8)	
+utc	UTC	UTC	
+language	Language	ቋንቋ	
+auto	System default	የሥርዓት ነባሪ	
+loading	Loading…	በመጫን ላይ…	
+refresh	Refresh	አድስ	
+sessions	Sessions	ክፍለ ጊዜዎች	
+search	Search sessions	ክፍለ ጊዜ ፈልግ	
+sort	Sort sessions	ክፍለ ጊዜዎችን አደራጅ	
+recent	Recent activity	የቅርብ ጊዜ እንቅስቃሴ	
+mostUncached	Most uncached input	ከፍተኛ ያልተሸጎጠ ግብዓት	
+mostInput	Most input	ከፍተኛ ግብዓት	
+highest	Highest hit rate	ከፍተኛ የምት መጠን	
+all	Entire session	ሙሉ ክፍለ ጊዜ	
+ten	Last 10	የመጨረሻዎቹ 10	
+fifty	Last 50	የመጨረሻዎቹ 50	
+hundred	Last 100	የመጨረሻዎቹ 100	
+since	Since last compaction	ከመጨረሻው መጨመቅ በኋላ	
+hit	Cache hit rate	የመሸጎጫ ምት መጠን	
+total	Input tokens	የግብዓት ቶከኖች	
+cached	Cached input tokens	የተሸጎጠ ግብዓት ቶከኖች	
+uncached	Uncached input tokens	ያልተሸጎጠ ግብዓት ቶከኖች	
+chart	Hit rate by request	በእያንዳንዱ ጥያቄ የምት መጠን	
+below	Below 5%	ከ5% በታች	
+compaction	Context compaction	የአውድ መጨመቅ	
+chartAlt	Line chart of cache hit rates in request order	በጥያቄ ቅደም ተከተል የመሸጎጫ ምት መጠኖች መስመር ገበታ	
+comparison	Before and after the last compaction	ከመጨረሻው መጨመቅ በፊት እና በኋላ	
+details	Request details	የጥያቄ ዝርዝሮች	
+filter	Show only rates below 5%	ከ5% በታች የሆኑ መጠኖችን ብቻ አሳይ	
+time	Time ↓	ጊዜ ↓	
+input	Input	ግብዓት	
+cache	Cached	የተሸጎጠ	
+miss	Uncached	ያልተሸጎጠ	
+output	Output	ውጤት	
+rate	Hit rate	የምት መጠን	
+prev	Previous	ቀዳሚ	
+next	Next	ቀጣይ	
+help	How to read these numbers	እነዚህን ቁጥሮች እንዴት ማንበብ እንደሚቻል	
+helpRate	Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 50% are highlighted, but do not necessarily indicate a problem. The chart follows request order.	የምት መጠን ማለት በተመረጠው ክልል ውስጥ ያለው የተሸጎጠ ግብዓት ከጠቅላላ ግብዓት የሚወስደው ድርሻ ነው። የጎን አሞሌው የእያንዳንዱን ክፍለ ጊዜ ድምር ያሳያል። ከ50% በታች የሆኑ መጠኖች ይመለከታሉ፣ ግን ያ ችግር አለ ማለት አይደለም። ገበታው የጥያቄ ቅደም ተከተልን ይከተላል።	
+helpWindow	Latest input is the size of the last reported request, not live context usage. The client may not have loaded the global compaction threshold. The comparison ignores the range filter.	የመጨረሻው ግብዓት በመጨረሻ የተዘገበው ጥያቄ መጠን ነው፣ ቀጥታ የአውድ አጠቃቀም አይደለም። ደንበኛው የአለምአቀፍ የመጨመቅ ገደቡን ጫን ላይ ላይ ሊሆን ይችላል። ንጽጽሩ የክልል ማጣሪያን ችላ ይላል።	
+helpUsage	Only local sessions with usage records appear. The monitor prefers token_usage_record and estimates older usage from deduplicated token_count events. It has no billing data and does not estimate your balance.	የአጠቃቀም መዝገብ ያላቸው አካባቢያዊ ክፍለ ጊዜዎች ብቻ ይታያሉ። ማሳያው token_usage_record ን ይመርጣል እና ያረጀውን አጠቃቀም ከተደጋገሙ token_count ክስተቶች በማጥራት ይገምታል። የክፍያ መረጃ የለውም፣ ሂሳብዎንም አይገምትም።	
+helpLocal	The service listens only on 127.0.0.1. It checks logs every 10 seconds while visible and exits after about 30 minutes without visitors. Run monitor.py --open to restart it.	አገልግሎቱ በ127.0.0.1 ላይ ብቻ ያዳምጣል። በሚታይበት ጊዜ በየ10 ሰከንዱ መዝገቦችን ያረጋግጣል፣ ለ30 ደቂቃ ጎብኚ ከሌለ ይዘጋል። እንደገና ለማስጀመር monitor.py --open ን ያስኪዱ።	
+common	Common time zones	የተለመዱ የሰዓት ሰቆች	
+other	Other time zones	ሌሎች የሰዓት ሰቆች	
+ny	New York	ኒው ዮርክ	
+la	Los Angeles	ሎስ አንጀለስ	
+berlin	Berlin	በርሊን	
+london	London	ለንደን	
+tokyo	Tokyo	ቶኪዮ	
+hk	Hong Kong	ሆንግ ኮንግ	
+taipei	Taipei	ታይፔይ	
+sg	Singapore	ሲንጋፖር	
+sydney	Sydney	ሲድኒ	
+updated	Updated	ተዘምኗል	
+model	Unknown model	ያልታወቀ ሞዴል	
+meta	Requests: {0} · Compactions: {1} · Last record: {2}	ጥያቄዎች: {0} · መጨመቆች: {1} · የመጨረሻ መዝገብ: {2}	
+range	Requests: {0} · Session: {1}	ጥያቄዎች: {0} · ክፍለ ጊዜ: {1}	
+last	Latest	የቅርብ	
+low	Below 5%: {0}	ከ5% በታች: {0}	
+average	Avg. per request	በየጥያቄ አማካይ	
+latest	Latest input	የመጨረሻ ግብዓት	
+window	Context window	የአውድ መስኮት	
+threshold	Global compaction threshold	የአለምአቀፍ መጨመቅ ገደብ	
+unset	Not set	አልተቀናጀም	
+sample	Sample	ናሙና	
+avgInput	Avg. input	አማካይ ግብዓት	
+avgMiss	Avg. uncached input	አማካይ ያልተሸጎጠ ግብዓት	
+before	Before ({0})	በፊት ({0})	
+after	After ({0})	በኋላ ({0})	
+records	Records: {0}	መዝገቦች: {0}	
+insufficient	Not enough usage records on both sides of the compaction yet.	በመጨመቂያው በሁለቱም ወገን በቂ የአጠቃቀም መዝገቦች ገና የሉም።	
+showAll	Show all requests	ሁሉንም ጥያቄዎች አሳይ	
+empty	No matching requests in this range.	በዚህ ክልል ውስጥ የሚዛመድ ጥያቄ የለም።	
+noData	No valid local Codex usage records yet.	ገና ትክክለኛ የአካባቢ Codex አጠቃቀም መዝገቦች የሉም።	
+partial	Some records were unavailable and skipped.	አንዳንድ መዝገቦች አልተገኙም እና ተዘለዋል።	
+offline	Disconnected	ግንኙነት ተቋርጧል	
+restart	Updates paused. Restart the monitor with monitor.py --open, then refresh this page.	ዝማኔዎች ቆመዋል። monitor.py --open በመጠቀም ማሳያውን እንደገና ያስጀምሩ፣ ከዚያ ይህን ገጽ ያድሱ።	
+noMatch	No matching sessions	የሚዛመድ ክፍለ ጊዜ የለም	
+note	Up to 10 requests on each side. Tasks may differ, so the difference does not measure cost savings.	በእያንዳንዱ ወገን እስከ 10 ጥያቄዎች። ሥራዎች ሊለያዩ ይችላሉ፣ ስለዚህ ልዩነቱ የወጪ ቁጠባ መለኪያ አይደለም።	
+tokenUnit	tokens	ቶከኖች	
+languageSearch	Search languages or codes	ቋንቋ ወይም ኮድ ፈልግ	
+combined	Combined	የተዋሃደ	
+mainOnly	Main only	ዋና ብቻ	
+childrenOnly	Subagents only	ንዑስ ወኪሎች ብቻ	
+mainAgent	Main agent	ዋና ወኪል	
+subagents	Subagents	ንዑስ ወኪሎች	
+agent	Agent	ወኪል	
+theme	Theme	ገጽታ	
+light	Light	ብርሃን	
+dark	Dark	ጨለማ	
+resizeSidebar	Resize sidebar	የጎን አሞሌ ስፋት ቀይር	
+signals	Cache diagnostics	የመሸጎጫ ምርመራ	
+editGroups	Label groups & prices	ቡድኖችን እና ዋጋዎችን ምልክት አድርግ	
+groups	Group comparison	የቡድን ንጽጽር	
+group	Relay group	የማስተላለፊያ ቡድን	
+estimate	Est. difference	የተገመተ ልዩነት	
+unknown	Unlabeled	ምልክት ያልተደረገበት	
+manual	Manual labels	በእጅ ምልክቶች	
+points	pp	ነጥቦች	
+from	First #	የመጀመሪያ #	
+to	Last #	የመጨረሻ #	
+gap	Price gap (USD / 1M)	የዋጋ ልዩነት (USD / 1M)	
+add	Add range	ክልል ጨምር	
+save	Save	አስቀምጥ	
+remove	Remove	አስወግድ	
+invalid	Check group names and request numbers. Ranges must be within the log and cannot overlap.	የቡድን ስሞችን እና የጥያቄ ቁጥሮችን ያረጋግጡ። ክልሎች በመዝገቡ ውስጥ መሆን አለባቸው እና መደራረብ አይችሉም።	
+saveError	Could not save settings in this browser.	በዚህ አሳሽ ውስጥ ቅንብሮችን ማስቀመጥ አልተቻለም።	
+comparisonRule	Drops compare consecutive requests from one agent, skipping compactions and model changes. Counts can overlap.	ውድቀቶች ተከታታይ ጥያቄዎችን ከአንድ ወኪል ያነጻጽራሉ፣ መጨመቆችን እና የሞዴል ለውጦችን ይዘላሉ። ቆጠራዎች ሊደራረቡ ይችላሉ።	
+ruleHelp	Use request numbers (#) for this agent, inclusive. A blank end includes future requests. The optional gap is the uncached price minus the cached price. Labels stay in this browser.	ለዚህ ወኪል የጥያቄ ቁጥሮችን (#) ይጠቀሙ፣ የመጀመሪያውን እና የመጨረሻውን ጨምሮ። መጨረሻው ባዶ ከሆነ የወደፊት ጥያቄዎች ይካተታሉ። አማራጭ ልዩነት ያልተሸጎጠ ዋጋ ሲቀነስ የተሸጎጠ ዋጋ ነው። ምልክቶች በዚህ አሳሽ ውስጥ ይቆያሉ።	
+costNote	Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ.	በተጠቀሰው የዋጋ ልዩነት ከ90% በታች ያለ እያንዳንዱ ጥያቄ 90% ቢደርስ የተገመተ የግብዓት ወጪ ልዩነት። ትክክለኛ ሂሳቦች እና ሊቀሩ የሚችሉ ቁጠባዎች ሊለያዩ ይችላሉ።	
+settings	Settings	ቅንብሮች	
+scopeLabel	Scope	ስፋት	
+periodLabel	Range	ክልል	
+flag	Flags	ምልክቶች	
+deltaCol	vs prev	ከቀዳሚው ጋር	
+deltaHint	Compared with the previous request from the same agent	ከተመሳሳይ ወኪል ቀዳሚ ጥያቄ ጋር ተነጻጽሯል	
+clearFilter	Clear filter	ማጣሪያ አጽዳ	
+filterActive	Filter: {0}	ማጣሪያ: {0}	
+shareThreshold	~{0} of compaction threshold	~{0} የመጨመቅ ገደብ	
+today	Today	ዛሬ	
+week7	Last 7 days	የመጨረሻዎቹ 7 ቀናት	
+custom	Custom dates	ብጁ ቀኖች	
+dateFrom	Start date	የመጀመሪያ ቀን	
+dateTo	End date	የመጨረሻ ቀን	
+apply	Apply	ተግብር	
+causes	Likely cause: {0}	ሊሆን የሚችለው ምክንያት: {0}	
+causeCompact	First after compaction	ከመጨመቅ በኋላ የመጀመሪያው	
+causeModel	Model switch	የሞዴል ለውጥ	
+causeFirst	First request of this agent	የዚህ ወኪል የመጀመሪያ ጥያቄ	
+causeJump	Input jump	የግብዓት መዝለል	
+pause	Pause refresh	ማደስ አቁም	
+resume	Resume refresh	ማደስ ቀጥል	
+paused	Paused	ቆሟል	
+export	Export CSV	CSV ላክ	
+viewRate	Hit rate	የምት መጠን	
+viewTokens	Tokens	ቶከኖች	
+chartTokens	Input tokens per request	በእያንዳንዱ ጥያቄ የግብዓት ቶከኖች	
+sigFall	Hit rate drop ≥ {0}	የምት መጠን ቀነሰ ≥ {0}	
+sigDrop	Input drop ≥ {0}	ግብዓት ቀነሰ ≥ {0}	
+legLow	Low hit	ዝቅተኛ ምት	
+legFall	Drop	ውድቀት	
+ofTotal	{0} of input	የግብዓት {0}	
+sessionFallback	Session {0}…{1}	ክፍለ ጊዜ {0}…{1}	
+pseudoLight	Pseudo-light	አስመሳይ ብርሃን	
+rowFilter	Filter by model, flag or agent	በሞዴል፣ ምልክት ወይም ወኪል አጣራ	
+rateAll	All hit rates	ሁሉም የምት መጠኖች	

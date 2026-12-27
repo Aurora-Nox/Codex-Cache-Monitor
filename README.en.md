@@ -9,11 +9,11 @@ English | [简体中文](README.md)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)
 ![License MIT](https://img.shields.io/badge/license-MIT-blue)
-![UI languages 50](https://img.shields.io/badge/UI%20languages-50-6f42c1)
+![UI languages 50](https://img.shields.io/badge/UI%20languages-60-6f42c1)
 ![Latest release](https://img.shields.io/github/v/release/Aurora-Nox/Codex-Cache-Monitor)
 ![CI](https://github.com/Aurora-Nox/Codex-Cache-Monitor/actions/workflows/ci.yml/badge.svg)
 
-A local-only dashboard for Codex session cache hit rates, uncached input and context compaction records, shown in your own browser. 50 UI languages, Python standard library only, no extra dependencies and no API key. It reads local logs only — nothing is sent over the network.
+A local-only dashboard for Codex session cache hit rates, uncached input and context compaction records, shown in your own browser. 60 UI languages, Python standard library only, no extra dependencies and no API key. It reads local logs only — nothing is sent over the network.
 
 ![Codex Cache Monitor dashboard, English UI (sample data)](docs/screenshot-en.png)
 
@@ -67,7 +67,7 @@ Each sidebar row shows last activity time, input (uncached input when sorted by 
 
 ### Language and time zone
 
-Open **Settings** and search 50 UI languages by name or code, e.g. 德语, Deutsch, German or de. Enter picks the first match, Esc cancels. **Follow system** restores automatic selection: Windows prefers the display language, other systems read the locale, falling back to the browser language; unsupported languages fall back to English. Arabic, Persian, Hebrew and Urdu use a right-to-left layout.
+Open **Settings** and search 60 UI languages by name or code, e.g. 德语, Deutsch, German or de. Enter picks the first match, Esc cancels. **Follow system** restores automatic selection: Windows prefers the display language, other systems read the locale, falling back to the browser language; unsupported languages fall back to English. Arabic, Persian, Hebrew and Urdu use a right-to-left layout (Egyptian Arabic `arz` is right-to-left too). The language picker is ordered by Ethnologue 2025 total speakers, descending; see [docs/languages.md](docs/languages.md) for the full order and figures.
 
 The time zone is chosen in Settings and follows the system by default; Beijing time, UTC, common cities and any browser-supported zone are available. The choice is remembered and each record is formatted with the daylight-saving rules in effect at that time. Any choice back to **Follow system** restores automatic updates. Changing the time zone never changes request order, token counts or hit rates.
 

@@ -1,0 +1,151 @@
+key	en	current	check
+title	Codex Cache Monitor	Codex 快取監控	
+local	Local · Read-only	本機 · 只讀	
+zone	Time zone	時區	
+system	System	跟隨系統	
+beijing	Beijing (UTC+8)	北京時間 (UTC+8)	
+utc	UTC	UTC	
+language	Language	語言	
+auto	System default	系統預設	
+loading	Loading…	載入緊…	
+refresh	Refresh	重新整理	
+sessions	Sessions	對話	
+search	Search sessions	搜尋對話	
+sort	Sort sessions	排序對話	
+recent	Recent activity	最近活動	
+mostUncached	Most uncached input	最多未快取輸入	
+mostInput	Most input	最多輸入	
+highest	Highest hit rate	最高命中率	
+all	Entire session	整個對話	
+ten	Last 10	最近 10 次	
+fifty	Last 50	最近 50 次	
+hundred	Last 100	最近 100 次	
+since	Since last compaction	上次壓縮之後	
+hit	Cache hit rate	快取命中率	
+total	Input tokens	總輸入	
+cached	Cached input tokens	已快取輸入	
+uncached	Uncached input tokens	未快取輸入	
+chart	Hit rate by request	每次請求命中率	
+below	Below 5%	低於 5%	
+compaction	Context compaction	上下文壓縮	
+chartAlt	Line chart of cache hit rates in request order	按請求次序繪製嘅快取命中率折線圖	
+comparison	Before and after the last compaction	上次壓縮前後	
+details	Request details	請求明細	
+filter	Show only rates below 5%	只顯示命中率低於 5% 嘅請求	
+time	Time ↓	時間 ↓	
+input	Input	輸入	
+cache	Cached	快取	
+miss	Uncached	未快取	
+output	Output	輸出	
+rate	Hit rate	命中率	
+prev	Previous	上一頁	
+next	Next	下一頁	
+help	How to read these numbers	點樣睇呢啲數字？	
+helpRate	Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 50% are highlighted, but do not necessarily indicate a problem. The chart follows request order.	命中率 = 所選區間內快取輸入之和 ÷ 總輸入之和。側欄會顯示每個對話嘅累計值。低於 50% 會標示為低命中，但唔一定代表有問題。圖表跟請求次序顯示。	
+helpWindow	Latest input is the size of the last reported request, not live context usage. The client may not have loaded the global compaction threshold. The comparison ignores the range filter.	最後一次請求輸入係模型上報嘅請求量，唔係即時上下文佔用。壓縮設定讀自全域配置，唔代表運行中嘅用戶端已經載入。前後對比唔受區間篩選影響。	
+helpUsage	Only local sessions with usage records appear. The monitor prefers token_usage_record and estimates older usage from deduplicated token_count events. It has no billing data and does not estimate your balance.	只會顯示本機有用量記錄嘅對話。監控優先使用 token_usage_record，舊記錄就用去重後嘅 token_count 估算。佢冇賬單資料，亦唔會估算你嘅餘額。	
+helpLocal	The service listens only on 127.0.0.1. It checks logs every 10 seconds while visible and exits after about 30 minutes without visitors. Run monitor.py --open to restart it.	服務只監聽 127.0.0.1。前台每 10 秒檢查日誌，大約 30 分鐘冇人訪問就會自動退出。之後可以執行 monitor.py --open 重新啟動。	
+common	Common time zones	常用時區	
+other	Other time zones	其他時區	
+ny	New York	紐約	
+la	Los Angeles	洛杉磯	
+berlin	Berlin	柏林	
+london	London	倫敦	
+tokyo	Tokyo	東京	
+hk	Hong Kong	香港	
+taipei	Taipei	台北	
+sg	Singapore	新加坡	
+sydney	Sydney	悉尼	
+updated	Updated	已更新	
+model	Unknown model	未記錄模型	
+meta	Requests: {0} · Compactions: {1} · Last record: {2}	請求：{0} · 壓縮：{1} · 最後記錄：{2}	
+range	Requests: {0} · Session: {1}	請求：{0} · 對話：{1}	
+last	Latest	最近一次	
+low	Below 5%: {0}	低於 5% 共 {0} 次	
+average	Avg. per request	平均每次	
+latest	Latest input	最後一次請求輸入	
+window	Context window	模型上下文窗口	
+threshold	Global compaction threshold	全域壓縮閾值	
+unset	Not set	未設定	
+sample	Sample	樣本	
+avgInput	Avg. input	平均輸入	
+avgMiss	Avg. uncached input	平均未快取輸入	
+before	Before ({0})	壓縮前 {0} 次	
+after	After ({0})	壓縮後 {0} 次	
+records	Records: {0}	{0} 條	
+insufficient	Not enough usage records on both sides of the compaction yet.	壓縮前後仲未有足夠嘅用量記錄。	
+showAll	Show all requests	顯示全部請求	
+empty	No matching requests in this range.	呢個範圍內冇符合條件嘅請求。	
+noData	No valid local Codex usage records yet.	本機仲未有有效嘅 Codex 用量記錄。	
+partial	Some records were unavailable and skipped.	部份記錄無法讀取，已經略過。	
+offline	Disconnected	連線中斷	
+restart	Updates paused. Restart the monitor with monitor.py --open, then refresh this page.	更新已暫停。用 monitor.py --open 重新啟動監控，然後重新整理此頁。	
+noMatch	No matching sessions	冇符合嘅對話	
+note	Up to 10 requests on each side. Tasks may differ, so the difference does not measure cost savings.	取壓縮點兩側各最多 10 次請求。任務內容可能唔同，差值唔代表實際節省費用。	
+tokenUnit	tokens	Token	
+languageSearch	Search languages or codes	搜尋語言或代碼	
+combined	Combined	全部合計	
+mainOnly	Main only	只限主智能體	
+childrenOnly	Subagents only	只限子智能體	
+mainAgent	Main agent	主智能體	
+subagents	Subagents	子智能體	
+agent	Agent	智能體	
+theme	Theme	主題	
+light	Light	淺色	
+dark	Dark	深色	
+resizeSidebar	Resize sidebar	調整側欄寬度	
+signals	Cache diagnostics	掉點診斷	
+editGroups	Label groups & prices	標註分組與價格	
+groups	Group comparison	分組對比	
+group	Relay group	中轉分組	
+estimate	Est. difference	估算差額	
+unknown	Unlabeled	未標註	
+manual	Manual labels	手動標註	
+points	pp	個百分點	
+from	First #	起始序號	
+to	Last #	結束序號	
+gap	Price gap (USD / 1M)	每百萬輸入價差（美元）	
+add	Add range	新增區間	
+save	Save	儲存	
+remove	Remove	移除	
+invalid	Check group names and request numbers. Ranges must be within the log and cannot overlap.	請檢查分組名同序號，區間唔可以重疊或者超出已有記錄。	
+saveError	Could not save settings in this browser.	瀏覽器無法儲存本機設定。	
+comparisonRule	Drops compare consecutive requests from one agent, skipping compactions and model changes. Counts can overlap.	降幅只會同同一智能體上一條記錄比較，跳過壓縮同模型切換。各項可以重疊。	
+ruleHelp	Use request numbers (#) for this agent, inclusive. A blank end includes future requests. The optional gap is the uncached price minus the cached price. Labels stay in this browser.	按呢個智能體明細中嘅 # 序號標註，包含首尾。結束留空會延伸到新請求。價差係未快取單價減快取單價，可以留空。	
+costNote	Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ.	按每筆補足到 90% 命中率所需嘅快取量乘以價差估算。只作對照，唔代表實際收費或者可以節省嘅金額。	
+settings	Settings	設定	
+scopeLabel	Scope	範圍	
+periodLabel	Range	區間	
+flag	Flags	標記	
+deltaCol	vs prev	較上一條	
+deltaHint	Compared with the previous request from the same agent	同同一智能體上一筆請求相比	
+clearFilter	Clear filter	清除篩選	
+filterActive	Filter: {0}	目前篩選：{0}	
+shareThreshold	~{0} of compaction threshold	約佔壓縮閾值 {0}	
+today	Today	今日	
+week7	Last 7 days	近 7 日	
+custom	Custom dates	自選日期	
+dateFrom	Start date	開始日期	
+dateTo	End date	結束日期	
+apply	Apply	套用	
+causes	Likely cause: {0}	可能原因：{0}	
+causeCompact	First after compaction	壓縮後首條	
+causeModel	Model switch	模型切換	
+causeFirst	First request of this agent	本智能體首條	
+causeJump	Input jump	輸入驟增	
+pause	Pause refresh	暫停重新整理	
+resume	Resume refresh	繼續重新整理	
+paused	Paused	已暫停	
+export	Export CSV	匯出 CSV	
+viewRate	Hit rate	命中率	
+viewTokens	Tokens	輸入量	
+chartTokens	Input tokens per request	每次請求輸入量	
+sigFall	Hit rate drop ≥ {0}	命中率驟降 ≥ {0}	
+sigDrop	Input drop ≥ {0}	輸入驟減 ≥ {0}	
+legLow	Low hit	低命中	
+legFall	Drop	驟降	
+ofTotal	{0} of input	佔總輸入 {0}	
+sessionFallback	Session {0}…{1}	會話 {0}…{1}	
+pseudoLight	Pseudo-light	偽淺色	
+rowFilter	Filter by model, flag or agent	篩選模型 / 標記 / 智能體	
+rateAll	All hit rates	全部命中率	

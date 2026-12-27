@@ -21,13 +21,21 @@
     "uk",
     "ur",
     "zh-CN",
-    "zh-TW"
+    "zh-TW",
+    "am",
+    "arz",
+    "gu",
+    "mr",
+    "pa",
+    "te",
+    "yue"
   ],
   "rtl": [
     "ar",
     "fa",
     "he",
-    "ur"
+    "ur",
+    "arz"
   ],
   "properKeys": [
     "name",
@@ -470,6 +478,266 @@
       ],
       "threshold": [
         "حد"
+      ]
+    },
+    "pcm": {
+      "hit": [
+        "hit rate"
+      ],
+      "rate": [
+        "hit rate"
+      ],
+      "cached": [
+        "Cached input"
+      ],
+      "uncached": [
+        "Uncached input"
+      ],
+      "compaction": [
+        "compaction"
+      ],
+      "subagents": [
+        "Subagents"
+      ],
+      "mainAgent": [
+        "Main agent"
+      ],
+      "threshold": [
+        "threshold"
+      ]
+    },
+    "ha": {
+      "hit": [
+        "adadin samun cache"
+      ],
+      "rate": [
+        "adadin samu"
+      ],
+      "cached": [
+        "a cache"
+      ],
+      "uncached": [
+        "ba a cache ba"
+      ],
+      "compaction": [
+        "matsewar"
+      ],
+      "subagents": [
+        "ƙananan wakilai"
+      ],
+      "mainAgent": [
+        "babban wakili"
+      ],
+      "threshold": [
+        "iyakar"
+      ]
+    },
+    "jv": {
+      "hit": [
+        "tingkat hit"
+      ],
+      "rate": [
+        "tingkat hit"
+      ],
+      "cached": [
+        "di-cache"
+      ],
+      "uncached": [
+        "ora di-cache"
+      ],
+      "compaction": [
+        "kompaksi"
+      ],
+      "subagents": [
+        "subagen"
+      ],
+      "mainAgent": [
+        "agen utama"
+      ],
+      "threshold": [
+        "ambang"
+      ]
+    },
+    "arz": {
+      "hit": [
+        "إصابة"
+      ],
+      "rate": [
+        "الإصابة"
+      ],
+      "cached": [
+        "في الكاش"
+      ],
+      "uncached": [
+        "برة الكاش"
+      ],
+      "compaction": [
+        "ضغط السياق"
+      ],
+      "subagents": [
+        "الوكلاء الفرعيين"
+      ],
+      "mainAgent": [
+        "الوكيل الرئيسي"
+      ],
+      "threshold": [
+        "حد الضغط"
+      ]
+    },
+    "mr": {
+      "hit": [
+        "हिट दर"
+      ],
+      "rate": [
+        "हिट दर"
+      ],
+      "cached": [
+        "कॅश्ड"
+      ],
+      "uncached": [
+        "अनकॅश्ड"
+      ],
+      "compaction": [
+        "कॉम्पॅक्शन"
+      ],
+      "subagents": [
+        "उप-एजंट"
+      ],
+      "mainAgent": [
+        "मुख्य एजंट"
+      ],
+      "threshold": [
+        "कॉम्पॅक्शन मर्यादा"
+      ]
+    },
+    "te": {
+      "hit": [
+        "హిట్ రేటు"
+      ],
+      "rate": [
+        "హిట్ రేటు"
+      ],
+      "cached": [
+        "క్యాష్డ్"
+      ],
+      "uncached": [
+        "అన్‌క్యాష్డ్"
+      ],
+      "compaction": [
+        "కంప్యాక్షన్"
+      ],
+      "subagents": [
+        "సబ్‌ఏజెంట్లు"
+      ],
+      "mainAgent": [
+        "ప్రధాన ఏజెంట్"
+      ],
+      "threshold": [
+        "కంప్యాక్షన్ పరిమితి"
+      ]
+    },
+    "pa": {
+      "hit": [
+        "ਹਿੱਟ ਰੇਟ"
+      ],
+      "rate": [
+        "ਹਿੱਟ ਰੇਟ"
+      ],
+      "cached": [
+        "ਕੈਸ਼ਡ"
+      ],
+      "uncached": [
+        "ਅਨਕੈਸ਼ਡ"
+      ],
+      "compaction": [
+        "ਕੰਪੈਕਸ਼ਨ"
+      ],
+      "subagents": [
+        "ਸਬ-ਏਜੰਟ"
+      ],
+      "mainAgent": [
+        "ਮੁੱਖ ਏਜੰਟ"
+      ],
+      "threshold": [
+        "ਕੰਪੈਕਸ਼ਨ ਹੱਦ"
+      ]
+    },
+    "yue": {
+      "hit": [
+        "命中率"
+      ],
+      "rate": [
+        "命中率"
+      ],
+      "cached": [
+        "快取"
+      ],
+      "uncached": [
+        "未快取"
+      ],
+      "compaction": [
+        "壓縮"
+      ],
+      "subagents": [
+        "智能體"
+      ],
+      "mainAgent": [
+        "主智能體"
+      ],
+      "threshold": [
+        "壓縮閾值"
+      ]
+    },
+    "gu": {
+      "hit": [
+        "હિટ રેટ"
+      ],
+      "rate": [
+        "હિટ રેટ"
+      ],
+      "cached": [
+        "કૅશ્ડ"
+      ],
+      "uncached": [
+        "અનકૅશ્ડ"
+      ],
+      "compaction": [
+        "કૉમ્પૅક્શન"
+      ],
+      "subagents": [
+        "સબએજન્ટ"
+      ],
+      "mainAgent": [
+        "મુખ્ય એજન્ટ"
+      ],
+      "threshold": [
+        "કૉમ્પૅક્શન મર્યાદા"
+      ]
+    },
+    "am": {
+      "hit": [
+        "ምት"
+      ],
+      "rate": [
+        "ምት"
+      ],
+      "cached": [
+        "የተሸጎጠ"
+      ],
+      "uncached": [
+        "ያልተሸጎጠ"
+      ],
+      "compaction": [
+        "መጨመቅ"
+      ],
+      "subagents": [
+        "ንዑስ ወኪሎች"
+      ],
+      "mainAgent": [
+        "ዋና ወኪል"
+      ],
+      "threshold": [
+        "መጨመቅ ገደብ"
       ]
     }
   }

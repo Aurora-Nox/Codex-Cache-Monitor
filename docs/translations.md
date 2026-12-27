@@ -2,7 +2,15 @@
 
 Status values: **source** (English reference), **native-reviewed** (checked by a native speaker), **ai-reviewed** (AI pass against `docs/glossary.md`, not a native check), **machine-draft** (initial translation only).
 
-Snapshot: 2026-12-28 · 50 languages × 150 messages · counts: source 1, native-reviewed 1, ai-reviewed 14, machine-draft 34
+Snapshot: 2026-12-28 · 60 languages × 150 messages · counts: source 1, native-reviewed 1, ai-reviewed 14, machine-draft 44
+
+## Language order
+
+Rows below follow the UI picker order (Ethnologue 2025 total speakers, descending). See [languages.md](languages.md) for rankings and the 10 languages added on 2026-12-28.
+
+## New languages (2026-12-28)
+
+Nigerian Pidgin (`pcm`), Egyptian Arabic (`arz`), Marathi (`mr`), Telugu (`te`), Hausa (`ha`), Punjabi (`pa`), Cantonese (`yue`), Javanese (`jv`), Gujarati (`gu`) and Amharic (`am`) were added as initial AI drafts: all pass `--check-locales` (150 keys, placeholders) and `--audit-locales` (glossary terms, bidi balance, script checks). They remain `machine-draft` until a native speaker reviews them.
 
 ## AI review pass (2026-12-28)
 
@@ -24,53 +32,63 @@ AI review does not replace a native speaker reading; anything flagged by `--audi
 
 | Code | Language | Status | Reviewer | Notes |
 |---|---|---|---|---|
-| `af` | Afrikaans | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `ar` | العربية | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
-| `bg` | Български | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `bn` | বাংলা | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `ca` | Català | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `cs` | Čeština | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `da` | Dansk | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `de` | Deutsch | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
-| `el` | Ελληνικά | machine-draft | — | Initial draft only; native speaker review welcome. |
 | `en` | English | source | — | Source language. |
-| `es` | Español | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
-| `et` | Eesti | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `fa` | فارسی | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `fi` | Suomi | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `fil` | Filipino | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `fr` | Français | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
-| `he` | עברית | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `hi` | हिन्दी | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `hr` | Hrvatski | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `hu` | Magyar | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `id` | Bahasa Indonesia | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
-| `it` | Italiano | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
-| `ja` | 日本語 | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
-| `kk` | Қазақша | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `km` | ភាសាខ្មែរ | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `ko` | 한국어 | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
-| `lt` | Lietuvių | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `lv` | Latviešu | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `ms` | Bahasa Melayu | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `my` | မြန်မာဘာသာ | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `nb` | Norsk bokmål | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `nl` | Nederlands | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `pl` | Polski | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `pt` | Português | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
-| `ro` | Română | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `ru` | Русский | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
-| `sk` | Slovenčina | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `sl` | Slovenščina | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `sr` | Српски | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `sv` | Svenska | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `sw` | Kiswahili | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `ta` | தமிழ் | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `th` | ไทย | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
-| `tr` | Türkçe | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
-| `uk` | Українська | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `ur` | اردو | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `uz` | Oʻzbekcha | machine-draft | — | Initial draft only; native speaker review welcome. |
-| `vi` | Tiếng Việt | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
 | `zh-CN` | 简体中文 | native-reviewed | Project author | Primary UI language; terminology maintained during UI work. |
 | `zh-TW` | 繁體中文 | ai-reviewed | AI + glossary | Traditional Chinese with Taiwan conventions (快取 / 代理 / 門檻); native check welcome. |
+| `hi` | हिन्दी | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `es` | Español | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
+| `ar` | العربية | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
+| `fr` | Français | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
+| `bn` | বাংলা | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `pt` | Português | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
+| `ru` | Русский | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
+| `id` | Bahasa Indonesia | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
+| `ur` | اردو | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `de` | Deutsch | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
+| `ja` | 日本語 | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
+| `pcm` | Nigerian Pidgin | machine-draft | — | Initial AI draft 2026-12-28; passes glossary/layout audit; native review welcome. |
+| `arz` | العربية المصرية | machine-draft | — | Initial AI draft 2026-12-28; passes glossary/layout audit; native review welcome. |
+| `mr` | मराठी | machine-draft | — | Initial AI draft 2026-12-28; passes glossary/layout audit; native review welcome. |
+| `vi` | Tiếng Việt | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
+| `te` | తెలుగు | machine-draft | — | Initial AI draft 2026-12-28; passes glossary/layout audit; native review welcome. |
+| `ha` | Hausa | machine-draft | — | Initial AI draft 2026-12-28; passes glossary/layout audit; native review welcome. |
+| `tr` | Türkçe | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
+| `pa` | ਪੰਜਾਬੀ | machine-draft | — | Initial AI draft 2026-12-28; passes glossary/layout audit; native review welcome. |
+| `sw` | Kiswahili | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `fil` | Filipino | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `ta` | தமிழ் | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `yue` | 廣東話 | machine-draft | — | Initial AI draft 2026-12-28; passes glossary/layout audit; native review welcome. |
+| `fa` | فارسی | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `ko` | 한국어 | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
+| `th` | ไทย | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
+| `jv` | Basa Jawa | machine-draft | — | Initial AI draft 2026-12-28; passes glossary/layout audit; native review welcome. |
+| `it` | Italiano | ai-reviewed | AI + glossary | AI review of all 150 keys on 2026-12-28 against docs/glossary.md. |
+| `gu` | ગુજરાતી | machine-draft | — | Initial AI draft 2026-12-28; passes glossary/layout audit; native review welcome. |
+| `am` | አማርኛ | machine-draft | — | Initial AI draft 2026-12-28; passes glossary/layout audit; native review welcome. |
+| `pl` | Polski | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `my` | မြန်မာဘာသာ | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `uk` | Українська | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `uz` | Oʻzbekcha | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `ms` | Bahasa Melayu | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `nl` | Nederlands | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `ro` | Română | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `kk` | Қазақша | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `km` | ភាសាខ្មែរ | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `af` | Afrikaans | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `el` | Ελληνικά | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `sv` | Svenska | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `cs` | Čeština | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `hu` | Magyar | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `he` | עברית | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `ca` | Català | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `sr` | Српски | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `bg` | Български | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `hr` | Hrvatski | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `da` | Dansk | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `fi` | Suomi | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `nb` | Norsk bokmål | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `sk` | Slovenčina | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `lt` | Lietuvių | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `sl` | Slovenščina | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `lv` | Latviešu | machine-draft | — | Initial draft only; native speaker review welcome. |
+| `et` | Eesti | machine-draft | — | Initial draft only; native speaker review welcome. |
