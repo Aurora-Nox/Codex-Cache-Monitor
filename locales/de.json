@@ -122,5 +122,20 @@
   "deltaHint": "Vergleich mit der vorherigen Anfrage desselben Agenten",
   "clearFilter": "Filter löschen",
   "filterActive": "Filter: {0}",
-  "shareThreshold": "ca. {0} des Komprimierungs-Schwellenwerts"
+  "shareThreshold": "ca. {0} des Komprimierungs-Schwellenwerts",
+  "today": "Heute",
+  "week7": "Letzte 7 Tage",
+  "custom": "Eigener Zeitraum",
+  "dateFrom": "Startdatum",
+  "dateTo": "Enddatum",
+  "apply": "Anwenden",
+  "causes": "Wahrscheinliche Ursache: {0}",
+  "causeCompact": "Erste nach Komprimierung",
+  "causeModel": "Modellwechsel",
+  "causeFirst": "Erste Anfrage dieses Agenten",
+  "causeJump": "Eingangssprung",
+  "pause": "Aktualisierung pausieren",
+  "resume": "Aktualisierung fortsetzen",
+  "paused": "Pausiert",
+  "export": "CSV exportieren"
 }

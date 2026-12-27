@@ -122,5 +122,20 @@
   "deltaHint": "בהשוואה לבקשה הקודמת של אותו סוכן",
   "clearFilter": "נקה סינון",
   "filterActive": "סינון: {0}",
-  "shareThreshold": "~{0} מסף הדחיסה"
+  "shareThreshold": "~{0} מסף הדחיסה",
+  "today": "היום",
+  "week7": "7 הימים האחרונים",
+  "custom": "תאריכים מותאמים",
+  "dateFrom": "תאריך התחלה",
+  "dateTo": "תאריך סיום",
+  "apply": "החל",
+  "causes": "סיבה סבירה: {0}",
+  "causeCompact": "ראשון אחרי דחיסה",
+  "causeModel": "החלפת מודל",
+  "causeFirst": "הבקשה הראשונה של סוכן זה",
+  "causeJump": "זינוק בקלט",
+  "pause": "השהה רענון",
+  "resume": "המשך רענון",
+  "paused": "מושהה",
+  "export": "ייצא CSV"
 }

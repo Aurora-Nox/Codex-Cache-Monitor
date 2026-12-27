@@ -122,5 +122,20 @@
   "deltaHint": "So với yêu cầu trước đó của cùng tác nhân",
   "clearFilter": "Xóa bộ lọc",
   "filterActive": "Bộ lọc: {0}",
-  "shareThreshold": "~{0} ngưỡng nén"
+  "shareThreshold": "~{0} ngưỡng nén",
+  "today": "Hôm nay",
+  "week7": "7 ngày qua",
+  "custom": "Chọn ngày",
+  "dateFrom": "Ngày bắt đầu",
+  "dateTo": "Ngày kết thúc",
+  "apply": "Áp dụng",
+  "causes": "Nguyên nhân có thể: {0}",
+  "causeCompact": "Đầu tiên sau nén",
+  "causeModel": "Đổi mô hình",
+  "causeFirst": "Yêu cầu đầu tiên của tác nhân này",
+  "causeJump": "Tăng vọt đầu vào",
+  "pause": "Tạm dừng làm mới",
+  "resume": "Tiếp tục làm mới",
+  "paused": "Đã tạm dừng",
+  "export": "Xuất CSV"
 }

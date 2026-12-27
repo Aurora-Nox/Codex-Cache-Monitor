@@ -122,5 +122,20 @@
   "deltaHint": "同じエージェントの前回リクエストと比較",
   "clearFilter": "フィルターを解除",
   "filterActive": "絞り込み：{0}",
-  "shareThreshold": "圧縮しきい値の約 {0}"
+  "shareThreshold": "圧縮しきい値の約 {0}",
+  "today": "今日",
+  "week7": "直近 7 日",
+  "custom": "日付を指定",
+  "dateFrom": "開始日",
+  "dateTo": "終了日",
+  "apply": "適用",
+  "causes": "推定原因：{0}",
+  "causeCompact": "圧縮後の初回",
+  "causeModel": "モデル切り替え",
+  "causeFirst": "このエージェントの初回",
+  "causeJump": "入力の急増",
+  "pause": "自動更新を一時停止",
+  "resume": "自動更新を再開",
+  "paused": "一時停止中",
+  "export": "CSV を書き出す"
 }

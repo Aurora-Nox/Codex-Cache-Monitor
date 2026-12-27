@@ -122,5 +122,20 @@
   "deltaHint": "Verrattuna saman agentin edelliseen pyyntöön",
   "clearFilter": "Tyhjennä suodatin",
   "filterActive": "Suodatin: {0}",
-  "shareThreshold": "~{0} tiivistyskynnyksestä"
+  "shareThreshold": "~{0} tiivistyskynnyksestä",
+  "today": "Tänään",
+  "week7": "Viimeiset 7 päivää",
+  "custom": "Omat päivät",
+  "dateFrom": "Aloituspäivä",
+  "dateTo": "Lopetuspäivä",
+  "apply": "Käytä",
+  "causes": "Todennäköinen syy: {0}",
+  "causeCompact": "Ensimmäinen tiivistyksen jälkeen",
+  "causeModel": "Mallin vaihto",
+  "causeFirst": "Tämän agentin ensimmäinen pyyntö",
+  "causeJump": "Syötepomahdus",
+  "pause": "Keskeytä päivitys",
+  "resume": "Jatka päivitystä",
+  "paused": "Keskeytetty",
+  "export": "Vie CSV"
 }

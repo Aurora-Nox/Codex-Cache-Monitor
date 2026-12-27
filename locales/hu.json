@@ -122,5 +122,20 @@
   "deltaHint": "Ugyanazon ügynök előző kéréséhez képest",
   "clearFilter": "Szűrő törlése",
   "filterActive": "Szűrő: {0}",
-  "shareThreshold": "~{0} a tömörítési küszöb"
+  "shareThreshold": "~{0} a tömörítési küszöb",
+  "today": "Ma",
+  "week7": "Utolsó 7 nap",
+  "custom": "Egyéni dátumok",
+  "dateFrom": "Kezdő dátum",
+  "dateTo": "Befejező dátum",
+  "apply": "Alkalmaz",
+  "causes": "Valószínű ok: {0}",
+  "causeCompact": "Az első tömörítés után",
+  "causeModel": "Modellváltás",
+  "causeFirst": "Az ügynök első kérése",
+  "causeJump": "Bemeneti ugrás",
+  "pause": "Frissítés szüneteltetése",
+  "resume": "Frissítés folytatása",
+  "paused": "Szüneteltetve",
+  "export": "CSV exportálása"
 }

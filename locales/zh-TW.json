@@ -122,5 +122,20 @@
   "deltaHint": "與同智慧體上一筆請求相比",
   "clearFilter": "清除篩選",
   "filterActive": "目前篩選：{0}",
-  "shareThreshold": "約占壓縮閾值 {0}"
+  "shareThreshold": "約占壓縮閾值 {0}",
+  "today": "今天",
+  "week7": "近 7 天",
+  "custom": "自選日期",
+  "dateFrom": "開始日期",
+  "dateTo": "結束日期",
+  "apply": "套用",
+  "causes": "可能原因：{0}",
+  "causeCompact": "壓縮後首條",
+  "causeModel": "模型切換",
+  "causeFirst": "本智慧體首條",
+  "causeJump": "輸入驟增",
+  "pause": "暫停重新整理",
+  "resume": "繼續重新整理",
+  "paused": "已暫停",
+  "export": "匯出 CSV"
 }

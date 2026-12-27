@@ -122,5 +122,20 @@
   "deltaHint": "Jämfört med samma agents föregående begäran",
   "clearFilter": "Rensa filter",
   "filterActive": "Filter: {0}",
-  "shareThreshold": "~{0} av komprimeringsgränsen"
+  "shareThreshold": "~{0} av komprimeringsgränsen",
+  "today": "Idag",
+  "week7": "Senaste 7 dagarna",
+  "custom": "Egna datum",
+  "dateFrom": "Startdatum",
+  "dateTo": "Slutdatum",
+  "apply": "Tillämpa",
+  "causes": "Trolig orsak: {0}",
+  "causeCompact": "Första efter komprimering",
+  "causeModel": "Modellbyte",
+  "causeFirst": "Denna agents första begäran",
+  "causeJump": "Indatahopp",
+  "pause": "Pausa uppdatering",
+  "resume": "Återuppta uppdatering",
+  "paused": "Pausad",
+  "export": "Exportera CSV"
 }

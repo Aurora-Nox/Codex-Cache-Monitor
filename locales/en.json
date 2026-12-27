@@ -122,5 +122,20 @@
   "deltaHint": "Compared with the previous request from the same agent",
   "clearFilter": "Clear filter",
   "filterActive": "Filter: {0}",
-  "shareThreshold": "~{0} of compaction threshold"
+  "shareThreshold": "~{0} of compaction threshold",
+  "today": "Today",
+  "week7": "Last 7 days",
+  "custom": "Custom dates",
+  "dateFrom": "Start date",
+  "dateTo": "End date",
+  "apply": "Apply",
+  "causes": "Likely cause: {0}",
+  "causeCompact": "First after compaction",
+  "causeModel": "Model switch",
+  "causeFirst": "First request of this agent",
+  "causeJump": "Input jump",
+  "pause": "Pause refresh",
+  "resume": "Resume refresh",
+  "paused": "Paused",
+  "export": "Export CSV"
 }

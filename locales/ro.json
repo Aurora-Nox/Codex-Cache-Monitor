@@ -122,5 +122,20 @@
   "deltaHint": "Față de cererea anterioară a aceluiași agent",
   "clearFilter": "Șterge filtrul",
   "filterActive": "Filtru: {0}",
-  "shareThreshold": "~{0} din pragul de compactare"
+  "shareThreshold": "~{0} din pragul de compactare",
+  "today": "Astăzi",
+  "week7": "Ultimele 7 zile",
+  "custom": "Date personalizate",
+  "dateFrom": "Data început",
+  "dateTo": "Data sfârșit",
+  "apply": "Aplică",
+  "causes": "Cauză probabilă: {0}",
+  "causeCompact": "Prima după compactare",
+  "causeModel": "Schimbare model",
+  "causeFirst": "Prima cerere a acestui agent",
+  "causeJump": "Salt de intrare",
+  "pause": "Pauză reîmprospătare",
+  "resume": "Reia reîmprospătarea",
+  "paused": "În pauză",
+  "export": "Exportă CSV"
 }

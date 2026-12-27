@@ -122,5 +122,20 @@
   "deltaHint": "Aynı ajanın önceki isteğiyle karşılaştırma",
   "clearFilter": "Filtreyi temizle",
   "filterActive": "Filtre: {0}",
-  "shareThreshold": "Sıkıştırma eşiğinin ~{0}"
+  "shareThreshold": "Sıkıştırma eşiğinin ~{0}",
+  "today": "Bugün",
+  "week7": "Son 7 gün",
+  "custom": "Özel tarihler",
+  "dateFrom": "Başlangıç tarihi",
+  "dateTo": "Bitiş tarihi",
+  "apply": "Uygula",
+  "causes": "Olası neden: {0}",
+  "causeCompact": "Sıkıştırma sonrası ilk",
+  "causeModel": "Model değişimi",
+  "causeFirst": "Bu ajanın ilk isteği",
+  "causeJump": "Girdi sıçraması",
+  "pause": "Yenilemeyi duraklat",
+  "resume": "Yenilemeyi sürdür",
+  "paused": "Duraklatıldı",
+  "export": "CSV dışa aktar"
 }

@@ -122,5 +122,20 @@
   "deltaHint": "W porównaniu z poprzednim żądaniem tego samego agenta",
   "clearFilter": "Wyczyść filtr",
   "filterActive": "Filtr: {0}",
-  "shareThreshold": "~{0} progu kompakcji"
+  "shareThreshold": "~{0} progu kompakcji",
+  "today": "Dzisiaj",
+  "week7": "Ostatnie 7 dni",
+  "custom": "Własne daty",
+  "dateFrom": "Data początkowa",
+  "dateTo": "Data końcowa",
+  "apply": "Zastosuj",
+  "causes": "Prawdopodobna przyczyna: {0}",
+  "causeCompact": "Pierwsze po kompakcji",
+  "causeModel": "Zmiana modelu",
+  "causeFirst": "Pierwsze żądanie tego agenta",
+  "causeJump": "Skok danych wejściowych",
+  "pause": "Wstrzymaj odświeżanie",
+  "resume": "Wznów odświeżanie",
+  "paused": "Wstrzymano",
+  "export": "Eksportuj CSV"
 }

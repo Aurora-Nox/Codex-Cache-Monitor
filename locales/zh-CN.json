@@ -122,5 +122,20 @@
   "deltaHint": "与同智能体上一笔请求相比",
   "clearFilter": "清除筛选",
   "filterActive": "当前筛选：{0}",
-  "shareThreshold": "约占压缩阈值 {0}"
+  "shareThreshold": "约占压缩阈值 {0}",
+  "today": "今天",
+  "week7": "近 7 天",
+  "custom": "自选日期",
+  "dateFrom": "开始日期",
+  "dateTo": "结束日期",
+  "apply": "应用",
+  "causes": "可能原因：{0}",
+  "causeCompact": "压缩后首条",
+  "causeModel": "模型切换",
+  "causeFirst": "本智能体首条",
+  "causeJump": "输入骤增",
+  "pause": "暂停刷新",
+  "resume": "继续刷新",
+  "paused": "已暂停",
+  "export": "导出 CSV"
 }

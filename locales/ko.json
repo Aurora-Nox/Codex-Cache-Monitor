@@ -122,5 +122,20 @@
   "deltaHint": "같은 에이전트의 이전 요청과 비교",
   "clearFilter": "필터 지우기",
   "filterActive": "현재 필터: {0}",
-  "shareThreshold": "압축 임계값의 약 {0}"
+  "shareThreshold": "압축 임계값의 약 {0}",
+  "today": "오늘",
+  "week7": "최근 7일",
+  "custom": "날짜 선택",
+  "dateFrom": "시작 날짜",
+  "dateTo": "종료 날짜",
+  "apply": "적용",
+  "causes": "예상 원인: {0}",
+  "causeCompact": "압축 후 첫 요청",
+  "causeModel": "모델 전환",
+  "causeFirst": "이 에이전트의 첫 요청",
+  "causeJump": "입력 급증",
+  "pause": "새로 고침 일시 중지",
+  "resume": "새로 고침 재개",
+  "paused": "일시 중지됨",
+  "export": "CSV 내보내기"
 }

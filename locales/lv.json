@@ -122,5 +122,20 @@
   "deltaHint": "Salīdzinot ar tā paša aģenta iepriekšējo pieprasījumu",
   "clearFilter": "Notīrīt filtru",
   "filterActive": "Filtrs: {0}",
-  "shareThreshold": "~{0} no saspiešanas sliekšņa"
+  "shareThreshold": "~{0} no saspiešanas sliekšņa",
+  "today": "Šodien",
+  "week7": "Pēdējās 7 dienas",
+  "custom": "Pašizvēlēti datumi",
+  "dateFrom": "Sākuma datums",
+  "dateTo": "Beigu datums",
+  "apply": "Piemērot",
+  "causes": "Iespējamais cēlonis: {0}",
+  "causeCompact": "Pirmais pēc saspiešanas",
+  "causeModel": "Modeļa maiņa",
+  "causeFirst": "Šī aģenta pirmais pieprasījums",
+  "causeJump": "Ievades lēciens",
+  "pause": "Apturēt atjaunošanu",
+  "resume": "Turpināt atjaunošanu",
+  "paused": "Apturēts",
+  "export": "Eksportēt CSV"
 }

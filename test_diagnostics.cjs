@@ -6,8 +6,8 @@ const { join } = require('node:path');
 
 const source = readFileSync(join(__dirname,'dashboard.html'),'utf8');
 const logic = source.slice(source.indexOf('const targetHit='),source.indexOf('let diagnostics;'));
-const { analyze, summarizeGroups, checkRules } = new Function(
-  logic + '\nreturn {analyze,summarizeGroups,checkRules};'
+const { analyze, summarizeGroups, checkRules, selectRows, timeRange, csvCell } = new Function(
+  logic + '\nreturn {analyze,summarizeGroups,checkRules,selectRows,timeRange,csvCell};'
 )();
 const rows = [
   [10,10000,9000,1,'x','A'],
@@ -58,4 +58,39 @@ test('open end, invalid ranges and overlapping ranges',()=>{
   assert.equal(metrics.get(own.at(-1)).rule.name,'test');
   assert.equal(metrics.get(own.at(-1)).extra,null);
   assert.ok(metrics.get(own[1]).compact);
+});
+test('likely causes: first request, compaction, model switch',()=>{
+  const {metrics} = analyze(rows,'A',[13],['B'],()=>[]);
+  assert.deepEqual(rows.map(r=>metrics.get(r).reasons),
+    [['first'],['first'],[],['compact'],['model'],[]]);
+  assert.equal(metrics.get(rows[4]).prevModel,'x');
+  assert.equal(metrics.get(rows[4]).modelSwitch,true);
+});
+test('likely causes: input jump and model switch without compaction',()=>{
+  const mini = [[100,1000,800,1,'m1','A'],[200,6000,5500,1,'m1','A'],[300,6100,0,1,'m2','A']];
+  const {metrics} = analyze(mini,'A',[],[],()=>[]);
+  assert.deepEqual(mini.map(r=>metrics.get(r).reasons),[['first'],['jump'],['model']]);
+  assert.equal(metrics.get(mini[1]).modelSwitch,false);
+  assert.equal(metrics.get(mini[2]).prevModel,'m1');
+});
+test('time presets, custom range, slicing and compaction tail',()=>{
+  const at = (d,h=12,m=0)=>new Date(2026,11,d,h,m).getTime();
+  const rows2 = [[at(28,9),10,5,1,'m','A'],[at(27,23),20,10,1,'m','A'],[at(21,23),30,15,1,'m','A'],[at(20),40,20,1,'m','A']];
+  const now = new Date(2026,11,28,15,0,0);
+  assert.deepEqual(selectRows(rows2,[],'today',null,now).map(r=>r[1]),[10]);
+  assert.deepEqual(selectRows(rows2,[],'week',null,now).map(r=>r[1]),[10,20]);
+  assert.equal(timeRange('today',null,now)[0],new Date(2026,11,28).getTime());
+  assert.equal(timeRange('week',null,now)[0],new Date(2026,11,22).getTime());
+  assert.deepEqual(selectRows(rows2,[],'custom',{from:at(20),to:at(21,23,59)}).map(r=>r[1]),[30,40]);
+  assert.equal(selectRows(rows2,[],0,null,now).length,4);
+  assert.deepEqual(selectRows(rows2,[],2,null,now).map(r=>r[1]),[30,40]);
+  assert.deepEqual(selectRows(rows2,[at(27)],-1,null,now).map(r=>r[1]),[10,20]);
+});
+test('csv cell quoting',()=>{
+  assert.equal(csvCell('plain'),'plain');
+  assert.equal(csvCell('a,b'),'"a,b"');
+  assert.equal(csvCell('say "hi"'),'"say ""hi"""');
+  assert.equal(csvCell('line1\nline2'),'"line1\nline2"');
+  assert.equal(csvCell(null),'');
+  assert.equal(csvCell(42),'42');
 });

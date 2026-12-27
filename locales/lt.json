@@ -122,5 +122,20 @@
   "deltaHint": "Palyginti su to paties agento ankstesne užklausa",
   "clearFilter": "Išvalyti filtrą",
   "filterActive": "Filtras: {0}",
-  "shareThreshold": "~{0} suspaudimo slenksčio"
+  "shareThreshold": "~{0} suspaudimo slenksčio",
+  "today": "Šiandien",
+  "week7": "Paskutinės 7 dienos",
+  "custom": "Pasirinktos datos",
+  "dateFrom": "Pradžios data",
+  "dateTo": "Pabaigos data",
+  "apply": "Taikyti",
+  "causes": "Tikėtina priežastis: {0}",
+  "causeCompact": "Pirmas po suspaudimo",
+  "causeModel": "Modelio pakeitimas",
+  "causeFirst": "Pirmoji šio agento užklausa",
+  "causeJump": "Įvesties šuolis",
+  "pause": "Pristabdyti atnaujinimą",
+  "resume": "Tęsti atnaujinimą",
+  "paused": "Pristabdyta",
+  "export": "Eksportuoti CSV"
 }

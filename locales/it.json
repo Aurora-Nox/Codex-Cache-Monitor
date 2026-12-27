@@ -122,5 +122,20 @@
   "deltaHint": "Rispetto alla richiesta precedente dello stesso agente",
   "clearFilter": "Rimuovi filtro",
   "filterActive": "Filtro: {0}",
-  "shareThreshold": "~{0} della soglia di compattazione"
+  "shareThreshold": "~{0} della soglia di compattazione",
+  "today": "Oggi",
+  "week7": "Ultimi 7 giorni",
+  "custom": "Date personalizzate",
+  "dateFrom": "Data iniziale",
+  "dateTo": "Data finale",
+  "apply": "Applica",
+  "causes": "Causa probabile: {0}",
+  "causeCompact": "Prima dopo la compattazione",
+  "causeModel": "Cambio modello",
+  "causeFirst": "Prima richiesta di questo agente",
+  "causeJump": "Salto di input",
+  "pause": "Sospendi aggiornamento",
+  "resume": "Riprendi aggiornamento",
+  "paused": "In pausa",
+  "export": "Esporta CSV"
 }

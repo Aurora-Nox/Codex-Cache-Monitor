@@ -122,5 +122,20 @@
   "deltaHint": "Xuddi shu agentning oldingi so‘rovi bilan solishtirganda",
   "clearFilter": "Filtrni tozalash",
   "filterActive": "Filtr: {0}",
-  "shareThreshold": "~{0} siqish chegarasi"
+  "shareThreshold": "~{0} siqish chegarasi",
+  "today": "Bugun",
+  "week7": "Oxirgi 7 kun",
+  "custom": "Tanlangan sanalar",
+  "dateFrom": "Boshlanish sanasi",
+  "dateTo": "Tugash sanasi",
+  "apply": "Qo‘llash",
+  "causes": "Ehtimoliy sabab: {0}",
+  "causeCompact": "Siqishdan keyingi birinchi",
+  "causeModel": "Model almashinuvi",
+  "causeFirst": "Ushbu agentning birinchi so‘rovi",
+  "causeJump": "Kirish sakrashi",
+  "pause": "Yangilashni to‘xtatish",
+  "resume": "Yangilashni davom ettirish",
+  "paused": "To‘xtatilgan",
+  "export": "CSV eksporti"
 }

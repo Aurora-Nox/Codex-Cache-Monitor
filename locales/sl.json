@@ -122,5 +122,20 @@
   "deltaHint": "V primerjavi s prejšnjo zahtevo istega agenta",
   "clearFilter": "Počisti filter",
   "filterActive": "Filter: {0}",
-  "shareThreshold": "~{0} praga stiskanja"
+  "shareThreshold": "~{0} praga stiskanja",
+  "today": "Danes",
+  "week7": "Zadnjih 7 dni",
+  "custom": "Lastni datumi",
+  "dateFrom": "Začetni datum",
+  "dateTo": "Končni datum",
+  "apply": "Uporabi",
+  "causes": "Verjeten vzrok: {0}",
+  "causeCompact": "Prvi po stiskanju",
+  "causeModel": "Sprememba modela",
+  "causeFirst": "Prva zahteva tega agenta",
+  "causeJump": "Skok vhoda",
+  "pause": "Zaustavi osveževanje",
+  "resume": "Nadaljuj osveževanje",
+  "paused": "Zaustavljeno",
+  "export": "Izvozi CSV"
 }

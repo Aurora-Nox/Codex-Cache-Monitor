@@ -122,5 +122,20 @@
   "deltaHint": "Vergeleken met het vorige verzoek van dezelfde agent",
   "clearFilter": "Filter wissen",
   "filterActive": "Filter: {0}",
-  "shareThreshold": "~{0} van de compactiedrempel"
+  "shareThreshold": "~{0} van de compactiedrempel",
+  "today": "Vandaag",
+  "week7": "Laatste 7 dagen",
+  "custom": "Eigen datums",
+  "dateFrom": "Startdatum",
+  "dateTo": "Einddatum",
+  "apply": "Toepassen",
+  "causes": "Waarschijnlijke oorzaak: {0}",
+  "causeCompact": "Eerste na compactie",
+  "causeModel": "Modelwissel",
+  "causeFirst": "Eerste verzoek van deze agent",
+  "causeJump": "Invoersprong",
+  "pause": "Vernieuwen pauzeren",
+  "resume": "Vernieuwen hervatten",
+  "paused": "Gepauzeerd",
+  "export": "CSV exporteren"
 }

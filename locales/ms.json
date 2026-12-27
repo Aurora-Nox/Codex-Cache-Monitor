@@ -122,5 +122,20 @@
   "deltaHint": "Berbanding permintaan sebelumnya daripada ejen yang sama",
   "clearFilter": "Kosongkan penapis",
   "filterActive": "Penapis: {0}",
-  "shareThreshold": "~{0} daripada ambang pemampatan"
+  "shareThreshold": "~{0} daripada ambang pemampatan",
+  "today": "Hari ini",
+  "week7": "7 hari lepas",
+  "custom": "Pilih tarikh",
+  "dateFrom": "Tarikh mula",
+  "dateTo": "Tarikh akhir",
+  "apply": "Guna",
+  "causes": "Kemungkinan punca: {0}",
+  "causeCompact": "Pertama selepas pemampatan",
+  "causeModel": "Pertukaran model",
+  "causeFirst": "Permintaan pertama ejen ini",
+  "causeJump": "Lonjakan input",
+  "pause": "Jeda muat semula",
+  "resume": "Sambung muat semula",
+  "paused": "Dijeda",
+  "export": "Eksport CSV"
 }

@@ -122,5 +122,20 @@
   "deltaHint": "Comparat amb la sol·licitud anterior del mateix agent",
   "clearFilter": "Esborra el filtre",
   "filterActive": "Filtre: {0}",
-  "shareThreshold": "~{0} del llindar de compactació"
+  "shareThreshold": "~{0} del llindar de compactació",
+  "today": "Avui",
+  "week7": "Últims 7 dies",
+  "custom": "Dates personalitzades",
+  "dateFrom": "Data d'inici",
+  "dateTo": "Data de fi",
+  "apply": "Aplica",
+  "causes": "Causa probable: {0}",
+  "causeCompact": "Primera després de la compactació",
+  "causeModel": "Canvi de model",
+  "causeFirst": "Primera sol·licitud d'aquest agent",
+  "causeJump": "Salt d'entrada",
+  "pause": "Pausa l'actualització",
+  "resume": "Reprèn l'actualització",
+  "paused": "En pausa",
+  "export": "Exporta CSV"
 }

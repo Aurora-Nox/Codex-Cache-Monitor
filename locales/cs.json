@@ -122,5 +122,20 @@
   "deltaHint": "Ve srovnání s předchozím požadavkem stejného agenta",
   "clearFilter": "Vymazat filtr",
   "filterActive": "Filtr: {0}",
-  "shareThreshold": "~{0} prahu komprese"
+  "shareThreshold": "~{0} prahu komprese",
+  "today": "Dnes",
+  "week7": "Posledních 7 dní",
+  "custom": "Vlastní data",
+  "dateFrom": "Datum od",
+  "dateTo": "Datum do",
+  "apply": "Použít",
+  "causes": "Pravděpodobná příčina: {0}",
+  "causeCompact": "První po kompresi",
+  "causeModel": "Změna modelu",
+  "causeFirst": "První požadavek tohoto agenta",
+  "causeJump": "Skok vstupu",
+  "pause": "Pozastavit obnovování",
+  "resume": "Obnovit obnovování",
+  "paused": "Pozastaveno",
+  "export": "Exportovat CSV"
 }

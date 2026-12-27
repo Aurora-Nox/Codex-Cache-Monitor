@@ -122,5 +122,20 @@
   "deltaHint": "Sammenlignet med samme agents forrige anmodning",
   "clearFilter": "Ryd filter",
   "filterActive": "Filter: {0}",
-  "shareThreshold": "~{0} af komprimeringsgrænsen"
+  "shareThreshold": "~{0} af komprimeringsgrænsen",
+  "today": "I dag",
+  "week7": "Sidste 7 dage",
+  "custom": "Egne datoer",
+  "dateFrom": "Startdato",
+  "dateTo": "Slutdato",
+  "apply": "Anvend",
+  "causes": "Sandsynlig årsag: {0}",
+  "causeCompact": "Første efter komprimering",
+  "causeModel": "Modelskift",
+  "causeFirst": "Denne agents første anmodning",
+  "causeJump": "Inputspring",
+  "pause": "Sæt opdatering på pause",
+  "resume": "Fortsæt opdatering",
+  "paused": "Sat på pause",
+  "export": "Eksportér CSV"
 }

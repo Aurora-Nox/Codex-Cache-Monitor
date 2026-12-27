@@ -122,5 +122,20 @@
   "deltaHint": "Ikilinganishwa na ombi la awali la wakala huyo huyo",
   "clearFilter": "Futa kichujio",
   "filterActive": "Kichujio: {0}",
-  "shareThreshold": "~{0} ya kiwango cha kubana"
+  "shareThreshold": "~{0} ya kiwango cha kubana",
+  "today": "Leo",
+  "week7": "Siku 7 zilizopita",
+  "custom": "Tarehe maalum",
+  "dateFrom": "Tarehe ya kuanza",
+  "dateTo": "Tarehe ya kumaliza",
+  "apply": "Tumia",
+  "causes": "Sababu inayowezekana: {0}",
+  "causeCompact": "Ya kwanza baada ya kubana",
+  "causeModel": "Kubadilisha modeli",
+  "causeFirst": "Ombi la kwanza la wakala huyu",
+  "causeJump": "Kuruka kwa ingizo",
+  "pause": "Simamisha kusasisha",
+  "resume": "Endelea kusasisha",
+  "paused": "Imesimamishwa",
+  "export": "Hamisha CSV"
 }

@@ -122,5 +122,20 @@
   "deltaHint": "Võrreldes sama agendi eelmise taotlusega",
   "clearFilter": "Tühjenda filter",
   "filterActive": "Filter: {0}",
-  "shareThreshold": "~{0} tihendamislävest"
+  "shareThreshold": "~{0} tihendamislävest",
+  "today": "Täna",
+  "week7": "Viimased 7 päeva",
+  "custom": "Kohandatud kuupäevad",
+  "dateFrom": "Alguskuupäev",
+  "dateTo": "Lõppkuupäev",
+  "apply": "Rakenda",
+  "causes": "Tõenäoline põhjus: {0}",
+  "causeCompact": "Esimene pärast tihendamist",
+  "causeModel": "Mudeli vahetus",
+  "causeFirst": "Selle agendi esimene taotlus",
+  "causeJump": "Sisendi hüpe",
+  "pause": "Peata värskendamine",
+  "resume": "Jätka värskendamist",
+  "paused": "Peatatud",
+  "export": "Ekspordi CSV"
 }

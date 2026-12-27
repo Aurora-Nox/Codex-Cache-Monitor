@@ -122,5 +122,20 @@
   "deltaHint": "Kukumpara sa nakaraang kahilingan ng parehong ahente",
   "clearFilter": "I-clear ang filter",
   "filterActive": "Filter: {0}",
-  "shareThreshold": "~{0} ng limitasyon sa pag-compress"
+  "shareThreshold": "~{0} ng limitasyon sa pag-compress",
+  "today": "Ngayon",
+  "week7": "Huling 7 araw",
+  "custom": "Mga custom na petsa",
+  "dateFrom": "Petsa ng simula",
+  "dateTo": "Petsa ng wakas",
+  "apply": "Ilapat",
+  "causes": "Malamang na dahilan: {0}",
+  "causeCompact": "Una pagkatapos ng compaction",
+  "causeModel": "Pagpalit ng modelo",
+  "causeFirst": "Unang kahilingan ng ahenteng ito",
+  "causeJump": "Paglukso ng input",
+  "pause": "I-pause ang pag-refresh",
+  "resume": "Ituloy ang pag-refresh",
+  "paused": "Naka-pause",
+  "export": "I-export ang CSV"
 }

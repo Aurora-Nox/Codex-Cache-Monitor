@@ -122,5 +122,20 @@
   "deltaHint": "Dibanding permintaan sebelumnya dari agen yang sama",
   "clearFilter": "Hapus filter",
   "filterActive": "Filter: {0}",
-  "shareThreshold": "~{0} dari ambang kompresi"
+  "shareThreshold": "~{0} dari ambang kompresi",
+  "today": "Hari ini",
+  "week7": "7 hari terakhir",
+  "custom": "Pilih tanggal",
+  "dateFrom": "Tanggal mulai",
+  "dateTo": "Tanggal akhir",
+  "apply": "Terapkan",
+  "causes": "Kemungkinan penyebab: {0}",
+  "causeCompact": "Pertama setelah kompresi",
+  "causeModel": "Pergantian model",
+  "causeFirst": "Permintaan pertama agen ini",
+  "causeJump": "Lonjakan input",
+  "pause": "Jeda penyegaran",
+  "resume": "Lanjutkan penyegaran",
+  "paused": "Dijeda",
+  "export": "Ekspor CSV"
 }

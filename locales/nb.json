@@ -122,5 +122,20 @@
   "deltaHint": "Sammenlignet med samme agents forrige forespørsel",
   "clearFilter": "Fjern filter",
   "filterActive": "Filter: {0}",
-  "shareThreshold": "~{0} av komprimeringsgrensen"
+  "shareThreshold": "~{0} av komprimeringsgrensen",
+  "today": "I dag",
+  "week7": "Siste 7 dager",
+  "custom": "Egne datoer",
+  "dateFrom": "Startdato",
+  "dateTo": "Sluttdato",
+  "apply": "Bruk",
+  "causes": "Sannsynlig årsak: {0}",
+  "causeCompact": "Første etter komprimering",
+  "causeModel": "Modellbytte",
+  "causeFirst": "Denne agentens første forespørsel",
+  "causeJump": "Innhopp",
+  "pause": "Sett oppdatering på pause",
+  "resume": "Gjenoppta oppdatering",
+  "paused": "På pause",
+  "export": "Eksporter CSV"
 }

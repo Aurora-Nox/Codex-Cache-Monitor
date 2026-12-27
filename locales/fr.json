@@ -122,5 +122,20 @@
   "deltaHint": "Comparé à la requête précédente du même agent",
   "clearFilter": "Effacer le filtre",
   "filterActive": "Filtre : {0}",
-  "shareThreshold": "~{0} du seuil de compaction"
+  "shareThreshold": "~{0} du seuil de compaction",
+  "today": "Aujourd'hui",
+  "week7": "7 derniers jours",
+  "custom": "Dates personnalisées",
+  "dateFrom": "Date de début",
+  "dateTo": "Date de fin",
+  "apply": "Appliquer",
+  "causes": "Cause probable : {0}",
+  "causeCompact": "Première après compaction",
+  "causeModel": "Changement de modèle",
+  "causeFirst": "Première requête de cet agent",
+  "causeJump": "Saut d'entrée",
+  "pause": "Pause de l'actualisation",
+  "resume": "Reprendre l'actualisation",
+  "paused": "En pause",
+  "export": "Exporter en CSV"
 }

@@ -223,9 +223,18 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
   .session.active,.seg [aria-pressed=true],#signals button[aria-pressed=true]{outline:1px solid Highlight}
 }
 #ruleRows>div label{min-width:0}
+
+.custom-range{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:-6px 0 16px;padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:9px}
+.custom-range .field{min-width:150px}
+.custom-range input{color:var(--ink);background:var(--panel)}
+.flags span.cause{color:var(--blue);background:var(--sub)}
+#status.paused:before{background:var(--mut)}
+#pause{font-size:12px;padding:5px 9px;color:var(--mut)}
+#exportCsv{font-size:12px;padding:4px 9px}
 </style>
 <header><div class="bar"><div class="brand"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l3-8 5 14 3-9 2 3h3"/></svg></div><strong data-i18n="title">Codex 缓存监控</strong>
 <span id="status" role="status">正在读取</span>
+<button type="button" id="pause" aria-pressed="false">暂停刷新</button>
 <button type="button" id="refresh" data-aria-label="refresh" data-title="refresh"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
 <button type="button" id="settingsButton" aria-haspopup="dialog" aria-controls="settingsDialog" data-i18n="settings">设置</button></div></header>
 <dialog id="settingsDialog" aria-labelledby="settingsHeading">
@@ -253,7 +262,12 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
 <div id="detail" hidden><div class="intro"><h1 id="title"></h1><div class="flex note" id="meta"></div></div>
 <div class="controls">
 <div class="control" id="scopeWrap" hidden><span class="glabel" data-i18n="scopeLabel">范围</span><div class="seg" id="scope"></div></div>
-<div class="control"><span class="glabel" data-i18n="periodLabel">区间</span><div class="seg" id="period"><button type="button" data-n="0" data-i18n="all" aria-pressed="false">全会话</button><button type="button" data-n="10" data-i18n="ten" aria-pressed="false">近 10 次</button><button type="button" data-n="50" data-i18n="fifty" aria-pressed="false">近 50 次</button><button type="button" data-n="100" data-i18n="hundred" aria-pressed="false">近 100 次</button><button type="button" data-n="-1" data-i18n="since" aria-pressed="false">最近压缩后</button></div></div>
+<div class="control"><span class="glabel" data-i18n="periodLabel">区间</span><div class="seg" id="period"><button type="button" data-n="0" data-i18n="all" aria-pressed="false">全会话</button><button type="button" data-n="10" data-i18n="ten" aria-pressed="false">近 10 次</button><button type="button" data-n="50" data-i18n="fifty" aria-pressed="false">近 50 次</button><button type="button" data-n="100" data-i18n="hundred" aria-pressed="false">近 100 次</button><button type="button" data-n="-1" data-i18n="since" aria-pressed="false">最近压缩后</button><button type="button" data-n="today" data-i18n="today" aria-pressed="false">今天</button><button type="button" data-n="week" data-i18n="week7" aria-pressed="false">近 7 天</button><button type="button" data-n="custom" data-i18n="custom" aria-pressed="false">自选日期</button></div></div>
+</div>
+<div class="custom-range" id="customRange" hidden>
+<label class="field"><span data-i18n="dateFrom">开始日期</span><input type="date" id="rangeFrom"></label>
+<label class="field"><span data-i18n="dateTo">结束日期</span><input type="date" id="rangeTo"></label>
+<button type="button" id="applyRange" data-i18n="apply">应用</button>
 </div>
 <div class="cards"><div class="card"><span data-i18n="hit">缓存命中率</span><strong id="hit"></strong><small id="ratio"></small></div><div class="card"><span data-i18n="total">总输入 Token</span><strong id="input"></strong><small id="output"></small></div><div class="card"><span data-i18n="cached">已缓存输入 Token</span><strong id="cache"></strong></div><div class="card"><span data-i18n="uncached">未缓存输入 Token</span><strong id="unc"></strong><small id="average"></small></div></div>
 <section class="box"><div class="row"><h2 data-i18n="chart">请求命中率</h2><small><span class="low">●</span> <span id="chartSignal"></span>　 <span class="green">┊</span> <span data-i18n="compaction">上下文压缩</span></small></div><div class="chart"><canvas id="plot" aria-label="按请求顺序绘制的缓存命中率折线图" data-aria-label="chartAlt"></canvas><div id="tip" hidden></div></div><div class="flex info note" id="latest"></div></section>
@@ -289,6 +303,7 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
 <section id="compact" class="box"><div class="row"><h2 data-i18n="comparison">最近一次压缩前后</h2><small id="cutlabel"></small></div><div id="compare" class="scroll"></div><div class="note" id="cutNote"></div></section>
 <section id="details" class="box"><div class="row"><h2><span data-i18n="details">请求明细</span> <small id="size"></small></h2><div class="flex tools">
 <button type="button" id="filterChip" hidden></button>
+<button type="button" id="exportCsv" data-i18n="export">导出 CSV</button>
 <select id="rowSort" data-aria-label="details"><option value="time" data-i18n="time"></option><option value="miss" data-i18n="mostUncached"></option></select>
 </div></div><div class="scroll"><table><thead><tr><th id="timeLabel"></th><th id="owner" data-i18n="agent" hidden></th><th data-i18n="input">输入</th><th data-i18n="deltaCol" data-title="deltaHint">较上一条</th><th data-i18n="cache">缓存</th><th data-i18n="miss">未缓存</th><th data-i18n="output">输出</th><th data-i18n="rate">命中率</th><th data-i18n="flag">标记</th><th id="detailsGroup" data-i18n="group"></th><th id="detailsExtra" data-i18n="estimate"></th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button type="button" id="prev" data-i18n="prev">上一页</button><small id="page"></small><button type="button" id="next" data-i18n="next">下一页</button></div></section>
 <details><summary data-i18n="help">如何看这些数字？</summary><p data-i18n="helpRate">命中率 = 区间缓存输入之和 ÷ 总输入之和。侧栏显示各会话累计值。低于 50% 会标为低命中，但不一定代表故障。图表横轴为请求顺序。</p><p data-i18n="helpWindow">最后一次请求输入是模型上报的请求量，不是实时上下文占用。压缩设定读自全局配置，不表示运行中的客户端已加载。压缩前后对比独立于上方区间筛选。</p><p data-i18n="helpUsage">只显示本机 sessions 中有用量记录的会话，优先使用 token_usage_record，旧日志按去重的 token_count 估算。没有中转站扣费数据，不估算余额。</p><p data-i18n="helpLocal">仅监听本机 127.0.0.1。前台每 10 秒检查日志，约 30 分钟无访问后服务自动退出。之后可双击「打开监控面板.cmd」重新打开。</p></details></div></main>
@@ -296,7 +311,9 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
 <script>
 'use strict';
 const $=s=>document.getElementById(s), num=n=>n.toLocaleString('en-US'),short=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':num(n),pct=(c,i)=>i?(100*c/i).toFixed(1)+'%':'—',pct2=(c,i)=>i?(100*c/i).toFixed(2)+'%':'—', el=(name,text,cls)=>{let e=document.createElement(name);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e},text=(id,v)=>$(id).textContent=v;
-let key=location.hash.slice(1).match(/^[0-9a-f-]{36}$/)?.[0]||'',data=null,period=50,filtered="showAll",page=0,view=[],hover=-1,seq=0;
+let key=location.hash.slice(1).match(/^[0-9a-f-]{36}$/)?.[0]||'',data=null,period=50,filtered="showAll",page=0,view=[],hover=-1,seq=0,customRange=null,paused=false;
+const pauseKey='codex-cache-monitor.paused';
+try{paused=localStorage.getItem(pauseKey)==='1'}catch{}
 const packs=/*LANGUAGE_PACKS*/{};
 const locales=Object.keys(packs);
 if(!locales.length){$('notice').hidden=false;text('notice','请重新启动监控服务以加载语言包。Restart the monitor to load language packs.');throw Error('Monitor restart required')}
@@ -326,6 +343,7 @@ function translatePage(){
     for(const e of document.querySelectorAll('[data-'+attr+']'))e.setAttribute(attr,translate(e.getAttribute('data-'+attr)));
   }
   for(const e of document.querySelectorAll('[data-title]'))e.title=translate(e.dataset.title);
+  updatePause();
 }
 function syncLanguage(tag){
   systemLanguage=tag||'';
@@ -439,8 +457,16 @@ function showState(){
   const warning=offline?'restart':!key?'noData':data.errors||data.sessions.some(x=>x.bad)?'partial':'';
   $('notice').hidden=!warning;
   text('notice',warning?translate(warning):'');
-  text('status',offline?translate('offline'):translate('updated')+' '+fmt(lastUpdate).slice(6));
+  const pausedNow=paused&&!offline;
+  $('status').classList.toggle('paused',pausedNow);
+  text('status',offline?translate('offline'):pausedNow?translate('paused'):translate('updated')+' '+fmt(lastUpdate).slice(6));
   $('status').title=offline?'':translate('updated')+' '+fmt(lastUpdate);
+}
+function updatePause(){
+  const b=$('pause');
+  b.textContent=translate(paused?'resume':'pause');
+  b.setAttribute('aria-pressed',String(paused));
+  b.title=translate(paused?'resume':'pause');
 }
 syncZone();
 zoneSelect.onchange=()=>{
@@ -577,11 +603,11 @@ function render(){
   const r=data.rows,last=r.at(-1),cut=data.cuts.at(-1),total=stats(r);
   const models=[...new Set(r.map(row=>row[4]).filter(Boolean))];
   const source=byId.get(last[5])||s;
-  view=period===-1?r.filter(x=>x[0]>cut):period?r.slice(-period):r;
+  view=selectRows(r,data.cuts,period,customRange);
   let a=stats(view);
   text('title',s.label||s.name);
   $('meta').replaceChildren(el('span',models.join(' · ')||s.model||translate('model'),'badge'),el('span',translate('meta',num(total.n),data.cuts.length,fmt(last[0]))));
-  const periodKey=period===-1?'since':period===0?'all':period===10?'ten':period===50?'fifty':period===100?'hundred':'all';
+  const periodKey=period==='today'?'today':period==='week'?'week7':period==='custom'?'custom':period===-1?'since':period===0?'all':period===10?'ten':period===50?'fifty':period===100?'hundred':'all';
   text('hit',pct(a.c,a.i));
   text('ratio',translate(periodKey));
   text('input',num(a.i));
@@ -633,11 +659,20 @@ function analyze(rows,selected,cuts,cutOwners,lookup){
     const delta=prev?r[1]-prev[1]:null;
     const rate=r[2]/r[1],change=prev?rate-prev[2]/prev[1]:null;
     const comparable=prev&&!compact&&prev[4]===r[4];
+    const modelSwitch=!!prev&&prev[4]!==r[4];
+    const jump=!!prev&&delta>=minInputDrop;
+    const reasons=[];
+    if(!prev)reasons.push('first');
+    else{
+      if(compact)reasons.push('compact');
+      if(modelSwitch)reasons.push('model');
+      if(jump)reasons.push('jump');
+    }
     let rule=a.rules[a.pos];
     while(rule&&rule.to!==null&&n>rule.to)rule=a.rules[++a.pos];
     if(rule&&(n<rule.from||a.rows[rule.from-1]?.[0]!==rule.start))rule=null;
     const extra=rule?.gap==null?null:Math.max(0,targetHit*r[1]-r[2])*rule.gap/1e6;
-    metrics.set(r,{n,compact,delta,rate,change,rule,extra,
+    metrics.set(r,{n,compact,delta,rate,change,rule,extra,prevModel:prev?prev[4]:'',modelSwitch,jump,first:!prev,reasons,
       zero:r[2]===0,weak:rate<.5,below:rate<.05,
       shrink:!!comparable&&delta<=-minInputDrop,fall:!!comparable&&change<=-minRateDrop+1e-10});
   }
@@ -666,6 +701,22 @@ function checkRules(rules,rows){
   }
   return true;
 }
+function csvCell(v){const str=String(v??'');return /[",\r\n]/.test(str)?'"'+str.replaceAll('"','""')+'"':str}
+function timeRange(preset,custom,now=new Date()){
+  if(preset==='custom')return [custom?.from??0,custom?.to??Infinity];
+  if(preset==='today'||preset==='week'){
+    const y=now.getFullYear(),m=now.getMonth(),d=now.getDate();
+    return [new Date(y,m,d-(preset==='week'?6:0)).getTime(),Infinity];
+  }
+  return [0,Infinity];
+}
+function selectRows(rows,cuts,period,custom,now){
+  if(period==='today'||period==='week'||period==='custom'){
+    const [from,to]=timeRange(period,custom,now);
+    return rows.filter(r=>r[0]>=from&&r[0]<=to);
+  }
+  return period===-1?rows.filter(x=>x[0]>cuts.at(-1)):period?rows.slice(-period):rows;
+}
 let diagnostics;
 const dollars=n=>n===null?'—':n>0&&n<.0001?'< $0.0001':'$'+n.toFixed(4);
 function signalLabel(id){
@@ -674,6 +725,20 @@ function signalLabel(id){
   if(id==='shrink')return translate('input')+' ↓ ≥ '+num(minInputDrop);
   if(id==='fall')return translate('rate')+' ↓ ≥ 30 '+translate('points');
   return translate(id);
+}
+function causeLabel(id){return translate(id==='compact'?'causeCompact':id==='model'?'causeModel':id==='first'?'causeFirst':'causeJump')}
+function causeLine(r,m){
+  const items=m.reasons.map(id=>id==='model'&&m.prevModel?causeLabel(id)+' '+m.prevModel+'→'+(r[4]||'?'):causeLabel(id));
+  return translate('causes',items.join(' · '));
+}
+function rowFlags(m){
+  const out=[];
+  if(m.compact)out.push([translate('compaction'),'']);
+  if(m.zero||m.weak)out.push([m.zero?'0%':'< 50%','low']);
+  if(m.fall)out.push(['↓ '+(-m.change*100).toFixed(1)+' '+translate('points'),'low']);
+  if(m.shrink)out.push([translate('input')+' ↓','low']);
+  if((m.weak||m.fall)&&m.reasons.length)for(const id of m.reasons)out.push([causeLabel(id),'cause']);
+  return out;
 }
 function diagnosticTitle(m){
   const labels=[];
@@ -687,12 +752,12 @@ function renderDiagnostics(){
   diagnostics=analyze(data.rows,key,data.cuts,data.cutOwners,readRules);
   const {metrics,agents}=diagnostics;
   for(const b of $('period').children){
-    const n=Number(b.dataset.n);
-    const s=stats(n===-1?data.rows.filter(r=>r[0]>data.cuts.at(-1)):n?data.rows.slice(-n):data.rows);
+    const raw=b.dataset.n,p=/^-?\d+$/.test(raw)?Number(raw):raw;
+    const s=stats(selectRows(data.rows,data.cuts,p,customRange));
     b.replaceChildren(el('span',translate(b.dataset.i18n)));
-    if(n===period)b.append(el('b',pct(s.c,s.i)));
-    b.disabled=n===-1&&!data.cuts.length;
-    b.setAttribute('aria-pressed',String(n===period));
+    if(String(p)===String(period))b.append(el('b',pct(s.c,s.i)));
+    b.disabled=p===-1&&!data.cuts.length;
+    b.setAttribute('aria-pressed',String(String(p)===String(period)));
     b.title=translate('records',num(s.n))+' · '+pct(s.c,s.i);
   }
   text('chartSignal',signalLabel('weak')+' / '+signalLabel('fall'));
@@ -817,10 +882,7 @@ function table(){
     tr.append(el('td',num(r[1])),el('td',delta,m.shrink?'delta low':'delta'),el('td',num(r[2])),
       el('td',num(r[1]-r[2])),el('td',num(r[3])),el('td',pct(r[2],r[1]),'rateCell '+(m.weak?'low':m.rate>=.9?'green':'')));
     const flags=el('td',null,'flags');
-    if(m.compact)flags.append(el('span',translate('compaction')));
-    if(m.zero||m.weak)flags.append(el('span',m.zero?'0%':'< 50%','low'));
-    if(m.fall)flags.append(el('span','↓ '+(-m.change*100).toFixed(1)+' '+translate('points'),'low'));
-    if(m.shrink)flags.append(el('span',translate('input')+' ↓','low'));
+    for(const [label,cls] of rowFlags(m))flags.append(el('span',label,cls));
     tr.append(flags);
     if(showGroups)tr.append(el('td',m.rule?.name||'—','groupName'));
     if(showExtra)tr.append(el('td',dollars(m.extra)));
@@ -838,7 +900,7 @@ const plot=$('plot'),tip=$('tip');function draw(){let w=plot.clientWidth,h=plot.
 let labels=Math.min(w>650?5:w>450?3:2,N);for(let j=0;j<labels;j++){let i=Math.round((N-1)*j/Math.max(labels-1,1));c.textAlign=N===1?'center':!j?'left':j===labels-1?'right':'center';c.fillText(fmt(view[i][0],false),x(i),h-7)}
 for(let t of data.cuts){let i=view.findIndex(a=>a[0]>t);if(i<=0)continue;c.beginPath();c.strokeStyle=color('green');c.setLineDash([4,4]);let x0=(x(i-1)+x(i))/2;c.moveTo(x0,8);c.lineTo(x0,y(0));c.stroke();c.setLineDash([])}
 let grad=c.createLinearGradient(0,0,0,h);grad.addColorStop(0,color('blue')+'40');grad.addColorStop(1,color('blue')+'00');c.fillStyle=grad;c.strokeStyle=color('blue');c.lineWidth=N>250?1:2;c.lineJoin='round';c.beginPath();for(let j=0;j<N;j++)c.lineTo(x(j),Y(j));c.stroke();c.lineTo(x(N-1),y(0));c.lineTo(x(0),y(0));c.closePath();c.fill();for(let j=0;j<N;j++){const m=diagnostics.metrics.get(view[j]),bad=m.weak||m.fall;if(!bad&&N>12&&j!==hover&&j!==N-1)continue;c.beginPath();c.fillStyle=color(bad?'low':'blue');c.arc(x(j),Y(j),j===hover?5:N>200?1.6:3.6,0,7);c.fill()}
-if(hover>=0&&hover<N){let r=view[hover];c.lineWidth=1;c.strokeStyle=color('mut');c.beginPath();c.moveTo(x(hover),8);c.lineTo(x(hover),y(0));c.stroke();tip.hidden=false;tip.textContent=(r[5]?ownerName(r[5])+'\n':'')+`${fmt(r[0])}   ·   ${pct2(r[2],r[1])}\n${translate('input')} ${num(r[1])}　${translate('cache')} ${num(r[2])}\n${translate('miss')} ${num(r[1]-r[2])}`+('\n'+diagnosticTitle(diagnostics.metrics.get(r))).trimEnd();tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(hover)+(x(hover)>w/2?-tip.offsetWidth-12:12)))+'px'}}
+if(hover>=0&&hover<N){let r=view[hover];c.lineWidth=1;c.strokeStyle=color('mut');c.beginPath();c.moveTo(x(hover),8);c.lineTo(x(hover),y(0));c.stroke();tip.hidden=false;const m0=diagnostics.metrics.get(r);tip.textContent=(r[5]?ownerName(r[5])+'\n':'')+`${fmt(r[0])}   ·   ${pct2(r[2],r[1])}\n${translate('input')} ${num(r[1])}　${translate('cache')} ${num(r[2])}\n${translate('miss')} ${num(r[1]-r[2])}`+('\n'+diagnosticTitle(m0)).trimEnd()+(m0&&(m0.weak||m0.fall)&&m0.reasons.length?'\n'+causeLine(r,m0):'');tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(hover)+(x(hover)>w/2?-tip.offsetWidth-12:12)))+'px'}}
 plot.onpointermove=e=>{if(!view.length)return;hover=Math.max(0,Math.min(view.length-1,Math.round((e.offsetX-42)/(plot.clientWidth-54)*(view.length-1))));draw()};plot.onpointerleave=()=>{hover=-1;tip.hidden=true;draw()};new ResizeObserver(draw).observe(plot);
 const systemDark=matchMedia('(prefers-color-scheme: dark)');
 const theme=$('theme'), themeKey='codex-cache-monitor.theme';
@@ -932,13 +994,59 @@ async function load(target=key,mode=scope){
     lastUpdate=null;showState();
   }
 }
+function exportCsv(){
+  if(!diagnostics)return;
+  const {metrics}=diagnostics;
+  const rows=view.filter(r=>filtered==='showAll'||metrics.get(r)[filtered]).reverse();
+  if($('rowSort').value==='miss')rows.sort((a,b)=>(b[1]-b[2])-(a[1]-a[2]));
+  const head=[translate('time').replace('↓','').trim(),translate('agent'),translate('input'),translate('deltaCol'),translate('cache'),translate('miss'),translate('output'),translate('rate'),translate('flag'),'model'];
+  const lines=[head];
+  for(const r of rows){
+    const m=metrics.get(r);
+    lines.push([fmt(r[0]),r[5]?ownerName(r[5]):'',r[1],m.delta===null?'':m.delta,r[2],r[1]-r[2],r[3],(100*r[2]/r[1]).toFixed(1)+'%',rowFlags(m).map(x=>x[0]).join(' / '),r[4]||'']);
+  }
+  const csv='\ufeff'+lines.map(line=>line.map(csvCell).join(',')).join('\r\n')+'\r\n';
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const a=el('a');a.href=URL.createObjectURL(blob);
+  a.download='codex-cache-'+(key?key.slice(0,8)+'-':'')+new Date().toISOString().slice(0,19).replaceAll(':','').replaceAll('-','')+'.csv';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
 $('search').oninput=()=>{searchExpanded.clear();sessions()};$('sort').onchange=sessions;$('refresh').onclick=()=>load();
 $('period').onclick=e=>{
   const button=e.target.closest('button[data-n]');
   if(!button||button.disabled)return;
-  period=Number(button.dataset.n);
+  const raw=button.dataset.n;
+  if(raw==='custom'){
+    $('customRange').hidden=!$('customRange').hidden;
+    if(!$('customRange').hidden){
+      if(customRange){
+        if(customRange.from>0)$('rangeFrom').value=new Date(customRange.from).toLocaleDateString('sv-SE');
+        if(Number.isFinite(customRange.to))$('rangeTo').value=new Date(customRange.to).toLocaleDateString('sv-SE');
+      }
+      $('rangeFrom').focus();
+    }
+    return;
+  }
+  period=/^-?\d+$/.test(raw)?Number(raw):raw;
   page=0;
+  $('customRange').hidden=true;
   render();
 };
-$('filterChip').onclick=()=>filterRows('showAll');$('rowSort').onchange=()=>{page=0;table()};$('prev').onclick=()=>{page--;table()};$('next').onclick=()=>{page++;table()};setInterval(()=>{if(!document.hidden)load()},10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});load();
+$('applyRange').onclick=()=>{
+  const f=$('rangeFrom').value,t=$('rangeTo').value;
+  if(!f&&!t)return;
+  let from=f?new Date(f+'T00:00:00').getTime():0;
+  let to=t?new Date(t+'T23:59:59.999').getTime():Infinity;
+  if(from>to){const swap=from;from=to;to=swap}
+  customRange={from,to};period='custom';page=0;$('customRange').hidden=true;render();
+};
+$('filterChip').onclick=()=>filterRows('showAll');$('rowSort').onchange=()=>{page=0;table()};$('prev').onclick=()=>{page--;table()};$('next').onclick=()=>{page++;table()};
+$('exportCsv').onclick=exportCsv;
+$('pause').onclick=()=>{
+  paused=!paused;
+  try{localStorage.setItem(pauseKey,paused?'1':'0')}catch{}
+  updatePause();showState();
+  if(!paused)load();
+};
+setInterval(()=>{if(!document.hidden&&!paused)load()},10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!paused)load()});load();
 </script></html>
