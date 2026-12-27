@@ -140,5 +140,10 @@
   "export": "Exporter en CSV",
   "viewRate": "Taux de cache",
   "viewTokens": "Tokens",
-  "chartTokens": "Tokens d'entrée par requête"
+  "chartTokens": "Tokens d'entrée par requête",
+  "sigFall": "Taux en chute ≥ {0}",
+  "sigDrop": "Entrée en chute ≥ {0}",
+  "legLow": "Faible",
+  "legFall": "Chute",
+  "ofTotal": "{0} de l'entrée"
 }

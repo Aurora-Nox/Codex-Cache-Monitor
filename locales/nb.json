@@ -140,5 +140,10 @@
   "export": "Eksporter CSV",
   "viewRate": "Treffrate",
   "viewTokens": "Tokens",
-  "chartTokens": "Inndatatokens per forespørsel"
+  "chartTokens": "Inndatatokens per forespørsel",
+  "sigFall": "Treffrate faller ≥ {0}",
+  "sigDrop": "Inndata faller ≥ {0}",
+  "legLow": "Lav treff",
+  "legFall": "Fall",
+  "ofTotal": "{0} av inndata"
 }

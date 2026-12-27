@@ -21,7 +21,7 @@
   "ten": "最近 10 次",
   "fifty": "最近 50 次",
   "hundred": "最近 100 次",
-  "since": "上次壓縮後",
+  "since": "最近一次壓縮後",
   "hit": "快取命中率",
   "total": "總輸入",
   "cached": "已快取輸入",
@@ -140,5 +140,10 @@
   "export": "匯出 CSV",
   "viewRate": "命中率",
   "viewTokens": "輸入量",
-  "chartTokens": "每次請求輸入量"
+  "chartTokens": "每次請求輸入量",
+  "sigFall": "命中率驟降 ≥ {0}",
+  "sigDrop": "輸入驟減 ≥ {0}",
+  "legLow": "低命中",
+  "legFall": "驟降",
+  "ofTotal": "占總輸入 {0}"
 }

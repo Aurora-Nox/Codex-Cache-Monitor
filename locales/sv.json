@@ -140,5 +140,10 @@
   "export": "Exportera CSV",
   "viewRate": "Träffrekvens",
   "viewTokens": "Tokens",
-  "chartTokens": "Indatatoken per begäran"
+  "chartTokens": "Indatatoken per begäran",
+  "sigFall": "Träffrekvens faller ≥ {0}",
+  "sigDrop": "Indata faller ≥ {0}",
+  "legLow": "Låg träff",
+  "legFall": "Fall",
+  "ofTotal": "{0} av indata"
 }

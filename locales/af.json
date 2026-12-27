@@ -140,5 +140,10 @@
   "export": "Voer CSV uit",
   "viewRate": "Treftempo",
   "viewTokens": "Tokens",
-  "chartTokens": "Invoertokens per versoek"
+  "chartTokens": "Invoertokens per versoek",
+  "sigFall": "Treftempo daal ≥ {0}",
+  "sigDrop": "Inset daal ≥ {0}",
+  "legLow": "Lae treffer",
+  "legFall": "Daling",
+  "ofTotal": "{0} van inset"
 }

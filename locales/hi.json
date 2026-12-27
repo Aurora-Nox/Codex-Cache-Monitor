@@ -140,5 +140,10 @@
   "export": "CSV निर्यात करें",
   "viewRate": "हिट दर",
   "viewTokens": "टोकन",
-  "chartTokens": "प्रति अनुरोध इनपुट टोकन"
+  "chartTokens": "प्रति अनुरोध इनपुट टोकन",
+  "sigFall": "हिट दर ≥ {0} गिरी",
+  "sigDrop": "इनपुट ≥ {0} घटा",
+  "legLow": "कम हिट",
+  "legFall": "गिरावट",
+  "ofTotal": "इनपुट का {0}"
 }

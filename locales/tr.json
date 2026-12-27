@@ -140,5 +140,10 @@
   "export": "CSV dışa aktar",
   "viewRate": "İsabet oranı",
   "viewTokens": "Token",
-  "chartTokens": "İstek başına giriş tokeni"
+  "chartTokens": "İstek başına giriş tokeni",
+  "sigFall": "İsabet oranı ≥ {0} düştü",
+  "sigDrop": "Girdi ≥ {0} düştü",
+  "legLow": "Düşük isabet",
+  "legFall": "Düşüş",
+  "ofTotal": "Girdinin {0}'i"
 }

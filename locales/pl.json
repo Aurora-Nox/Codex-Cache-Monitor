@@ -140,5 +140,10 @@
   "export": "Eksportuj CSV",
   "viewRate": "Trafienia",
   "viewTokens": "Tokeny",
-  "chartTokens": "Tokeny wejściowe na żądanie"
+  "chartTokens": "Tokeny wejściowe na żądanie",
+  "sigFall": "Trafienia spadają ≥ {0}",
+  "sigDrop": "Wejście spada ≥ {0}",
+  "legLow": "Niskie trafienie",
+  "legFall": "Spadek",
+  "ofTotal": "{0} wejścia"
 }

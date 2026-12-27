@@ -140,5 +140,10 @@
   "export": "CSV を書き出す",
   "viewRate": "命中率",
   "viewTokens": "トークン",
-  "chartTokens": "リクエストごとの入力トークン"
+  "chartTokens": "リクエストごとの入力トークン",
+  "sigFall": "命中率が {0} 以上低下",
+  "sigDrop": "入力が {0} 以上減少",
+  "legLow": "低ヒット",
+  "legFall": "急落",
+  "ofTotal": "入力の {0}"
 }

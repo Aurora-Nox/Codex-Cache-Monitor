@@ -140,5 +140,10 @@
   "export": "Exportă CSV",
   "viewRate": "Rată de potrivire",
   "viewTokens": "Tokeni",
-  "chartTokens": "Tokeni de intrare pe cerere"
+  "chartTokens": "Tokeni de intrare pe cerere",
+  "sigFall": "Rata scade ≥ {0}",
+  "sigDrop": "Intrarea scade ≥ {0}",
+  "legLow": "Potrivire slabă",
+  "legFall": "Scădere",
+  "ofTotal": "{0} din intrare"
 }

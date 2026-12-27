@@ -140,5 +140,10 @@
   "export": "Eksportuoti CSV",
   "viewRate": "Pataikymų rodiklis",
   "viewTokens": "Žetonai",
-  "chartTokens": "Įvesties žetonai užklausai"
+  "chartTokens": "Įvesties žetonai užklausai",
+  "sigFall": "Pataikymų rodiklis krinta ≥ {0}",
+  "sigDrop": "Įvestis krinta ≥ {0}",
+  "legLow": "Žemas pataikymas",
+  "legFall": "Kritimas",
+  "ofTotal": "{0} įvesties"
 }

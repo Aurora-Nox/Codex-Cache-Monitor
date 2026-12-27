@@ -140,5 +140,10 @@
   "export": "Xuất CSV",
   "viewRate": "Tỷ lệ trúng",
   "viewTokens": "Token",
-  "chartTokens": "Token đầu vào mỗi yêu cầu"
+  "chartTokens": "Token đầu vào mỗi yêu cầu",
+  "sigFall": "Tỷ lệ trúng giảm ≥ {0}",
+  "sigDrop": "Đầu vào giảm ≥ {0}",
+  "legLow": "Trúng thấp",
+  "legFall": "Giảm mạnh",
+  "ofTotal": "{0} đầu vào"
 }

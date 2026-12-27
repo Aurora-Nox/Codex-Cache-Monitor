@@ -35,8 +35,8 @@ header{background:var(--panel);border-bottom:1px solid var(--line)}
 .brand{display:flex;background:#5478ec;border-radius:9px;padding:5px}
 #status{margin-inline-start:auto;color:var(--mut);font-size:12px;white-space:nowrap}
 #status:before{content:'';display:inline-block;background:var(--green);width:7px;height:7px;border-radius:50%;margin-inline-end:7px;vertical-align:1px}
-#refresh{padding:7px;line-height:0;color:var(--mut)}
-#refresh svg{width:15px;height:15px}
+#refresh{padding:0 10px;color:var(--mut)}
+#refresh svg{width:14px;height:14px}
 #notice{color:var(--low);padding:12px;text-align:center}
 footer{color:var(--mut);font-size:12px;padding-block:6px 26px}
 .foot{display:flex;align-items:center;gap:10px}
@@ -89,8 +89,9 @@ body:has(#splitter.dragging){cursor:col-resize;user-select:none}
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-bottom:16px}
 .control{display:flex;align-items:center;gap:8px;min-width:0}
 .glabel{font-size:12px;color:var(--mut);white-space:nowrap}
-.seg{display:flex;gap:2px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:3px;min-width:0}
-.seg button{display:flex;align-items:center;gap:6px;font-size:13px;background:transparent;border:0;padding:5px 11px;border-radius:6px;color:var(--mut)}
+.seg{display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:3px;min-width:0}
+.seg::-webkit-scrollbar{display:none}
+.seg button{display:flex;align-items:center;gap:6px;flex:none;white-space:nowrap;font-size:13px;background:transparent;border:0;padding:5px 11px;border-radius:6px;color:var(--mut)}
 .seg button[aria-pressed=true]{color:var(--active);background:var(--sub);font-weight:500}
 .seg button:not(:disabled):hover{background:var(--hover);color:var(--ink);border-color:transparent}
 .seg button[aria-pressed=true]:not(:disabled):hover{background:var(--sub);color:var(--active)}
@@ -103,7 +104,7 @@ body:has(#splitter.dragging){cursor:col-resize;user-select:none}
 .card span{display:block;color:var(--mut);font-size:12px}
 .card strong{display:block;font-size:clamp(21px,2.4cqw,30px);font-weight:600;line-height:1.5;letter-spacing:-.5px;margin-top:2px}
 .card small{display:block;font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card:first-child strong{color:var(--blue)}
+.card:first-child strong{color:var(--ink)}
 
 .box{margin-top:20px;padding:20px}
 .box h2{font-weight:600;font-size:15px}
@@ -113,7 +114,7 @@ canvas{display:block;width:100%;height:222px;touch-action:pan-y}
 #tip{position:absolute;top:22px;color:#fff;border:1px solid #3a4c66;background:#101a2bf5;border-radius:9px;pointer-events:none;line-height:1.8;font-size:12px;padding:9px 13px;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;direction:ltr}
 .info{justify-content:flex-start;gap:6px 18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
 
-#signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px}
 #signals button{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px;text-align:start;background:var(--soft);color:var(--mut);font-size:13px;border-radius:8px;overflow-wrap:anywhere}
 #signals button b{font-size:17px;color:var(--ink);font-weight:600}
 #signals button b.low{color:var(--low)}
@@ -225,9 +226,8 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
 .custom-range{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:-6px 0 16px;padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:9px}
 .custom-range .field{min-width:150px}
 .custom-range input{color:var(--ink);background:var(--panel)}
-.flags span.cause{color:var(--blue);background:var(--sub)}
+.flags span.cause{color:var(--ink);background:var(--hover)}
 #status.paused:before{background:var(--mut)}
-#pause{font-size:12px;padding:5px 9px;color:var(--mut)}
 #exportCsv{font-size:12px;padding:4px 9px}
 
 .title-row{display:flex;align-items:center;gap:10px;min-width:0}
@@ -256,11 +256,24 @@ dialog .row{justify-content:space-between;align-items:center;margin-bottom:14px}
 dialog .row>button{width:30px;height:30px;padding:0;border:0;border-radius:8px;background:none;color:var(--mut);font-size:19px;line-height:1}
 dialog .row>button:hover{color:var(--ink);background:var(--hover)}
 #helpDialog .row{margin-bottom:12px}
+
+.bar #refresh,.bar #pause,.bar #settingsButton{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;font-size:12px;color:var(--mut);border-radius:8px}
+.bar #refresh span{line-height:1}
+.side-toggle{display:flex;align-items:center;gap:6px;padding:0;border:0;background:none;font:inherit;font-size:16px;font-weight:600;color:inherit;cursor:default}
+.side-toggle::after{content:'▾';display:none;font-size:12px;color:var(--mut);transition:transform var(--t-fast) var(--ease)}
+#sidebar.collapsed .side-toggle::after{transform:rotate(-90deg)}
+@media(max-width:920px){
+  .side-toggle{cursor:pointer}
+  .side-toggle::after{display:inline-block}
+  #sidebar.collapsed #search,#sidebar.collapsed #sort,#sidebar.collapsed .searchicon,#sidebar.collapsed #list{display:none}
+  #sidebar.collapsed .row{margin-bottom:0;grid-template-columns:1fr}
+  #sidebar.collapsed{padding-bottom:10px}
+}
 </style>
 <header><div class="bar"><div class="brand"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l3-8 5 14 3-9 2 3h3"/></svg></div><strong data-i18n="title">Codex 缓存监控</strong>
 <span id="status" role="status">正在读取</span>
 <button type="button" id="pause" aria-pressed="false">暂停刷新</button>
-<button type="button" id="refresh" data-aria-label="refresh" data-title="refresh"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+<button type="button" id="refresh" data-title="refresh"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span data-i18n="refresh">刷新</span></button>
 <button type="button" id="settingsButton" aria-haspopup="dialog" aria-controls="settingsDialog" data-i18n="settings">设置</button></div></header>
 <dialog id="settingsDialog" aria-labelledby="settingsHeading">
 <div class="row"><h2 id="settingsHeading" data-i18n="settings">设置</h2><button type="button" id="closeSettings" aria-label="Esc">×</button></div>
@@ -287,9 +300,10 @@ dialog .row>button:hover{color:var(--ink);background:var(--hover)}
 <p data-i18n="helpWindow">最后一次请求输入是模型上报的请求量，不是实时上下文占用。压缩设定读自全局配置，不表示运行中的客户端已加载。压缩前后对比独立于上方区间筛选。</p>
 <p data-i18n="helpUsage">只显示本机 sessions 中有用量记录的会话，优先使用 token_usage_record，旧日志按去重的 token_count 估算。没有中转站扣费数据，不估算余额。</p>
 <p data-i18n="helpLocal">仅监听本机 127.0.0.1。前台每 10 秒检查日志，约 30 分钟无访问后服务自动退出。之后可双击「打开监控面板.cmd」重新打开。</p>
+<p data-i18n="comparisonRule">降幅只与同一智能体的上一条记录比较，跳过压缩及模型切换。各项可重叠。</p>
 </div>
 </dialog>
-<div id="notice" hidden></div><main><aside id="sidebar"><div class="row"><h2><span data-i18n="sessions">会话</span> <small id="count"></small></h2><svg class="searchicon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="搜索会话" data-placeholder="search" aria-label="搜索会话" data-aria-label="search"><select id="sort" aria-label="排列会话" data-aria-label="sort"><option value="time" data-i18n="recent">最近活跃</option><option value="unc" data-i18n="mostUncached">未缓存输入最多</option><option value="inp" data-i18n="mostInput">总输入最多</option><option value="rate" data-i18n="highest">命中率最高</option></select></div><div id="list"></div>
+<div id="notice" hidden></div><main><aside id="sidebar"><div class="row"><h2><button type="button" id="sideToggle" class="side-toggle" aria-expanded="true" aria-controls="list"><span data-i18n="sessions">会话</span> <small id="count"></small></button></h2><svg class="searchicon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="搜索会话" data-placeholder="search" aria-label="搜索会话" data-aria-label="search"><select id="sort" aria-label="排列会话" data-aria-label="sort"><option value="time" data-i18n="recent">最近活跃</option><option value="unc" data-i18n="mostUncached">未缓存输入最多</option><option value="inp" data-i18n="mostInput">总输入最多</option><option value="rate" data-i18n="highest">命中率最高</option></select></div><div id="list"></div>
 <div id="splitter" role="separator" tabindex="0" aria-orientation="vertical"
      aria-controls="sidebar" data-aria-label="resizeSidebar" aria-valuemin="270"
      aria-valuemax="480" aria-valuenow="306"></div></aside>
@@ -303,13 +317,10 @@ dialog .row>button:hover{color:var(--ink);background:var(--hover)}
 <label class="field"><span data-i18n="dateTo">结束日期</span><input type="date" id="rangeTo"></label>
 <button type="button" id="applyRange" data-i18n="apply">应用</button>
 </div>
-<div class="cards"><div class="card"><span data-i18n="hit">缓存命中率</span><strong id="hit"></strong><small id="ratio"></small></div><div class="card"><span data-i18n="total">总输入 Token</span><strong id="input"></strong><small id="output"></small></div><div class="card"><span data-i18n="cached">已缓存输入 Token</span><strong id="cache"></strong></div><div class="card"><span data-i18n="uncached">未缓存输入 Token</span><strong id="unc"></strong><small id="average"></small></div></div>
+<div class="cards"><div class="card"><span data-i18n="hit">缓存命中率</span><strong id="hit"></strong><small id="ratio"></small></div><div class="card"><span data-i18n="total">总输入 Token</span><strong id="input"></strong><small id="sumHint"></small></div><div class="card"><span data-i18n="cached">已缓存输入 Token</span><strong id="cache"></strong><small id="cachePct"></small></div><div class="card"><span data-i18n="uncached">未缓存输入 Token</span><strong id="unc"></strong><small id="average"></small></div></div>
 <section class="box"><div class="row"><h2 id="chartHeading">请求命中率</h2><div class="flex tools chart-tools"><div class="seg seg-sm" id="chartView"><button type="button" data-view="rate" data-i18n="viewRate" aria-pressed="true">命中率</button><button type="button" data-view="tokens" data-i18n="viewTokens" aria-pressed="false">输入量</button></div><small id="legendRate"><span class="low">●</span> <span id="chartSignal"></span>　 <span class="green">┊</span> <span data-i18n="compaction">上下文压缩</span></small><small id="legendTokens" hidden><span class="low">┈</span> <span id="legendThreshold"></span>　 <span class="muted-dash">┈</span> <span id="legendWindow"></span></small></div></div><div class="chart"><canvas id="plot" aria-label="按请求顺序绘制的缓存命中率折线图" data-aria-label="chartAlt"></canvas><div id="tip" hidden></div></div><div class="flex info note" id="latest"></div></section>
 <section id="diagnosis" class="box">
-  <div class="row">
-    <h2 data-i18n="signals"></h2>
-    <button type="button" id="editGroups" aria-haspopup="dialog" data-i18n="editGroups"></button>
-  </div>
+  <div class="row"><h2 data-i18n="signals"></h2></div>
   <div id="signals"></div>
   <div class="note" id="impact"></div>
   <div id="groupBlock" hidden>
@@ -336,10 +347,11 @@ dialog .row>button:hover{color:var(--ink);background:var(--hover)}
 </dialog>
 <section id="compact" class="box"><details id="compactDetails"><summary><strong class="sum-title" data-i18n="comparison">最近一次压缩前后</strong><small id="cutSummary"></small></summary><div class="compact-body"><div class="row"><small id="cutlabel"></small></div><div id="compare" class="scroll"></div><div class="note" id="cutNote"></div></div></details></section>
 <section id="details" class="box"><div class="row"><h2><span data-i18n="details">请求明细</span> <small id="size"></small></h2><div class="flex tools">
+<button type="button" id="editGroups" aria-haspopup="dialog" data-i18n="editGroups"></button>
 <button type="button" id="filterChip" hidden></button>
 <button type="button" id="exportCsv" data-i18n="export">导出 CSV</button>
 <select id="rowSort" data-aria-label="details"><option value="time" data-i18n="time"></option><option value="miss" data-i18n="mostUncached"></option></select>
-</div></div><div class="scroll"><table><thead><tr><th id="timeLabel"></th><th id="owner" data-i18n="agent" hidden></th><th data-i18n="input">输入</th><th data-i18n="deltaCol" data-title="deltaHint">较上一条</th><th data-i18n="cache">缓存</th><th data-i18n="miss">未缓存</th><th data-i18n="output">输出</th><th data-i18n="rate">命中率</th><th data-i18n="flag">标记</th><th id="detailsGroup" data-i18n="group"></th><th id="detailsExtra" data-i18n="estimate"></th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button type="button" id="prev" data-i18n="prev">上一页</button><small id="page"></small><button type="button" id="next" data-i18n="next">下一页</button></div></section>
+</div></div><div class="scroll"><table><thead><tr><th id="timeLabel"></th><th id="owner" data-i18n="agent" hidden></th><th data-i18n="input">输入</th><th data-i18n="deltaCol" data-title="deltaHint">较上一条</th><th data-i18n="cache">缓存</th><th data-i18n="miss">未缓存</th><th data-i18n="output">输出</th><th data-i18n="rate">命中率</th><th id="flagsHead" data-i18n="flag">标记</th><th id="detailsGroup" data-i18n="group"></th><th id="detailsExtra" data-i18n="estimate"></th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button type="button" id="prev" data-i18n="prev">上一页</button><small id="page"></small><button type="button" id="next" data-i18n="next">下一页</button></div></section>
 <details><summary data-i18n="help">如何看这些数字？</summary><p data-i18n="helpRate">命中率 = 区间缓存输入之和 ÷ 总输入之和。侧栏显示各会话累计值。低于 50% 会标为低命中，但不一定代表故障。图表横轴为请求顺序。</p><p data-i18n="helpWindow">最后一次请求输入是模型上报的请求量，不是实时上下文占用。压缩设定读自全局配置，不表示运行中的客户端已加载。压缩前后对比独立于上方区间筛选。</p><p data-i18n="helpUsage">只显示本机 sessions 中有用量记录的会话，优先使用 token_usage_record，旧日志按去重的 token_count 估算。没有中转站扣费数据，不估算余额。</p><p data-i18n="helpLocal">仅监听本机 127.0.0.1。前台每 10 秒检查日志，约 30 分钟无访问后服务自动退出。之后可双击「打开监控面板.cmd」重新打开。</p></details></div></main>
 <footer><div class="foot"><span data-i18n="local">本机只读</span></div></footer>
 <script>
@@ -576,7 +588,7 @@ function sessions(){
   for(const g of groups.sort(compare)){
     const {root,children,id}=g, box=el('div',null,'family');
     const selected=key===id;
-    box.append(entry(g,root.name,'all',selected&&(!children.length||data.scope==='all')));
+    box.append(entry(g,root.name,'all',selected));
     list.append(box);
     if(!children.length)continue;
     const searchChild=Boolean(needle&&!matches(root));
@@ -595,7 +607,6 @@ function sessions(){
     box.append(toggle);
     if(!open)continue;
     const branch=el('div',null,'branch');
-    if(!searchChild)branch.append(entry(root,translate('mainAgent'),'main',selected&&data.scope==='main'));
     for(const c of children){
       if(searchChild&&!matches(c))continue;
       const child=entry(c,ownerName(c.id),'main',key===c.id);
@@ -612,7 +623,6 @@ function renderScope(s){
   panel.replaceChildren();
   panel.hidden=members.length<2;
   $('scopeWrap').hidden=panel.hidden;
-  $('owner').hidden=!data.rows[0]?.[5];
   if(panel.hidden)return;
   if(s.id!==root.id){
     const back=el('button','↩ '+root.name,'back');
@@ -648,13 +658,15 @@ function render(){
   text('input',num(a.i));
   text('cache',num(a.c));
   text('unc',num(a.u));
-  text('output',translate('output')+' '+num(a.o));
+  text('cachePct',translate('ofTotal',pct(a.c,a.i)));
+  text('sumHint',translate('cache')+' + '+translate('miss'));
   text('average',translate('average')+' '+(a.n?num(Math.round(a.u/a.n)):'—'));
   const latestSpan=el('span',(last[5]?ownerName(last[5])+' · ':'')+`${translate('latest')} ${num(last[1])} ${translate('tokenUnit')}`);
   latestSpan.title=translate('window')+' '+(source.window?num(source.window):'—');
   const info=[latestSpan];
   if(data.config.threshold&&last[1])info.push(el('span',translate('shareThreshold',(100*last[1]/data.config.threshold).toFixed(0)+'%')));
   info.push(el('span',translate('threshold')+' '+(data.config.threshold?num(data.config.threshold):translate('unset'))));
+  info.push(el('span',translate('output')+' '+num(a.o)+' '+translate('tokenUnit')));
   $('latest').replaceChildren(...info);
   $('compact').hidden=!cut;
   if(cut){
@@ -776,8 +788,8 @@ const dollars=n=>n===null?'—':n>0&&n<.0001?'< $0.0001':'$'+n.toFixed(4);
 function signalLabel(id){
   if(id==='weak')return translate('rate')+' < 50%';
   if(id==='zero')return translate('rate')+' = 0%';
-  if(id==='shrink')return translate('input')+' ↓ ≥ '+num(minInputDrop);
-  if(id==='fall')return translate('rate')+' ↓ ≥ 30 '+translate('points');
+  if(id==='shrink')return translate('sigDrop',num(minInputDrop));
+  if(id==='fall')return translate('sigFall','30 '+translate('points'));
   return translate(id);
 }
 function causeLabel(id){return translate(id==='compact'?'causeCompact':id==='model'?'causeModel':id==='first'?'causeFirst':'causeJump')}
@@ -809,12 +821,12 @@ function renderDiagnostics(){
     const raw=b.dataset.n,p=/^-?\d+$/.test(raw)?Number(raw):raw;
     const s=stats(selectRows(data.rows,data.cuts,p,customRange));
     b.replaceChildren(el('span',translate(b.dataset.i18n)));
-    if(String(p)===String(period))b.append(el('b',pct(s.c,s.i)));
     b.disabled=p===-1&&!data.cuts.length;
     b.setAttribute('aria-pressed',String(String(p)===String(period)));
     b.title=translate('records',num(s.n))+' · '+pct(s.c,s.i);
   }
-  text('chartSignal',signalLabel('weak')+' / '+signalLabel('fall'));
+  text('chartSignal',translate('legLow')+' / '+translate('legFall'));
+  $('legendRate').title=signalLabel('weak')+' / '+signalLabel('fall');
   $('signals').replaceChildren();
   for(const id of [...signalIds,'compact']){
     const count=view.filter(r=>metrics.get(r)[id]).length,b=el('button');
@@ -831,7 +843,7 @@ function renderDiagnostics(){
   const weak=stats(view.filter(r=>metrics.get(r).weak)),totalMiss=stats(view).u;
   const impact=el('span',signalLabel('weak')+' · '+translate('miss')+' ');
   impact.append(el('b',num(weak.u)+' / '+num(totalMiss)+'  ('+pct(weak.u,totalMiss)+')'));
-  $('impact').replaceChildren(impact,el('span',translate('comparisonRule')));
+  $('impact').replaceChildren(impact);
   const grouped=summarizeGroups(data.rows,metrics);
   $('groupBlock').hidden=!grouped.some(g=>g.name);
   $('groupRows').replaceChildren();
@@ -915,6 +927,10 @@ function table(){
   if($('rowSort').value==='miss')rows.sort((a,b)=>(b[1]-b[2])-(a[1]-a[2]));
   const max=Math.max(1,Math.ceil(rows.length/10));
   page=Math.min(page,max-1);
+  const showOwner=new Set(view.map(r=>r[5]).filter(Boolean)).size>1;
+  const showFlags=rows.some(r=>rowFlags(metrics.get(r)).length);
+  $('owner').hidden=!showOwner;
+  $('flagsHead').hidden=!showFlags;
   for(const b of $('signals').children)b.setAttribute('aria-pressed',String(b.dataset.signal===filtered));
   const chip=$('filterChip');
   chip.hidden=filtered==='showAll';
@@ -932,13 +948,15 @@ function table(){
     tr.title=r[4];
     time.append(el('small','#'+m.n));
     tr.append(time);
-    if(r[5]){const td=el('td',ownerName(r[5]),'owner');td.title=td.textContent;tr.append(td)}
+    if(showOwner&&r[5]){const td=el('td',ownerName(r[5]),'owner');td.title=td.textContent;tr.append(td)}
     const delta=m.delta===null?'—':(m.delta>0?'+':'')+num(m.delta);
     tr.append(el('td',num(r[1])),el('td',delta,m.shrink?'delta low':'delta'),el('td',num(r[2])),
       el('td',num(r[1]-r[2])),el('td',num(r[3])),el('td',pct(r[2],r[1]),'rateCell '+(m.weak?'low':m.rate>=.9?'green':'')));
-    const flags=el('td',null,'flags');
-    for(const [label,cls] of rowFlags(m))flags.append(el('span',label,cls));
-    tr.append(flags);
+    if(showFlags){
+      const flags=el('td',null,'flags');
+      for(const [label,cls] of rowFlags(m))flags.append(el('span',label,cls));
+      tr.append(flags);
+    }
     if(showGroups)tr.append(el('td',m.rule?.name||'—','groupName'));
     if(showExtra)tr.append(el('td',dollars(m.extra)));
     $('rows').append(tr);
@@ -1173,6 +1191,12 @@ $('exportCsv').onclick=exportCsv;
 $('chartView').onclick=e=>{const b=e.target.closest('button[data-view]');if(!b)return;chartView=b.dataset.view;hover=-1;tip.hidden=true;updateChartUI();draw()};
 $('helpButton').onclick=()=>$('helpDialog').showModal();
 $('closeHelp').onclick=()=>$('helpDialog').close();
+$('sideToggle').onclick=()=>{
+  if(!matchMedia('(max-width:920px)').matches)return;
+  const collapsed=$('sidebar').classList.toggle('collapsed');
+  $('sideToggle').setAttribute('aria-expanded',String(!collapsed));
+};
+if(matchMedia('(max-width:920px)').matches){$('sidebar').classList.add('collapsed');$('sideToggle').setAttribute('aria-expanded','false')}
 $('pause').onclick=()=>{
   paused=!paused;
   try{localStorage.setItem(pauseKey,paused?'1':'0')}catch{}

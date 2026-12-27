@@ -140,5 +140,10 @@
   "export": "Exportovat CSV",
   "viewRate": "Míra zásahu",
   "viewTokens": "Tokeny",
-  "chartTokens": "Vstupní tokeny na požadavek"
+  "chartTokens": "Vstupní tokeny na požadavek",
+  "sigFall": "Míra zásahu klesá ≥ {0}",
+  "sigDrop": "Vstup klesá ≥ {0}",
+  "legLow": "Nízký zásah",
+  "legFall": "Pokles",
+  "ofTotal": "{0} vstupu"
 }

@@ -140,5 +140,10 @@
   "export": "Ekspordi CSV",
   "viewRate": "Tabamuste määr",
   "viewTokens": "Tokenid",
-  "chartTokens": "Sisendtokenid taotluse kohta"
+  "chartTokens": "Sisendtokenid taotluse kohta",
+  "sigFall": "Tabamuste määr langeb ≥ {0}",
+  "sigDrop": "Sisend langeb ≥ {0}",
+  "legLow": "Madal tabamus",
+  "legFall": "Langus",
+  "ofTotal": "{0} sisendist"
 }

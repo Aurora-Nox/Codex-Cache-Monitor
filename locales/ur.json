@@ -140,5 +140,10 @@
   "export": "CSV برآمد کریں",
   "viewRate": "ہٹ ریٹ",
   "viewTokens": "ٹوکنز",
-  "chartTokens": "فی درخواست ان پٹ ٹوکنز"
+  "chartTokens": "فی درخواست ان پٹ ٹوکنز",
+  "sigFall": "ہٹ ریٹ ≥ {0} گر گئی",
+  "sigDrop": "ان پٹ ≥ {0} کم ہوا",
+  "legLow": "کم ہٹ",
+  "legFall": "گراوٹ",
+  "ofTotal": "ان پٹ کا {0}"
 }

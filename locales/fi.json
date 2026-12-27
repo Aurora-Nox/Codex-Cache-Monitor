@@ -140,5 +140,10 @@
   "export": "Vie CSV",
   "viewRate": "Osumaprosentti",
   "viewTokens": "Tokenit",
-  "chartTokens": "Syötetokenit pyyntöä kohti"
+  "chartTokens": "Syötetokenit pyyntöä kohti",
+  "sigFall": "Osumaprosentti laskee ≥ {0}",
+  "sigDrop": "Syöte laskee ≥ {0}",
+  "legLow": "Matala osuma",
+  "legFall": "Pudotus",
+  "ofTotal": "{0} syötteestä"
 }

@@ -140,5 +140,10 @@
   "export": "Exporta CSV",
   "viewRate": "Taxa d'encert",
   "viewTokens": "Tokens",
-  "chartTokens": "Tokens d'entrada per sol·licitud"
+  "chartTokens": "Tokens d'entrada per sol·licitud",
+  "sigFall": "La taxa cau ≥ {0}",
+  "sigDrop": "L'entrada cau ≥ {0}",
+  "legLow": "Encert baix",
+  "legFall": "Caiguda",
+  "ofTotal": "{0} de l'entrada"
 }

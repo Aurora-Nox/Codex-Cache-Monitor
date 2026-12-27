@@ -140,5 +140,10 @@
   "export": "ส่งออก CSV",
   "viewRate": "อัตราแคช",
   "viewTokens": "โทเค็น",
-  "chartTokens": "โทเค็นอินพุตต่อคำขอ"
+  "chartTokens": "โทเค็นอินพุตต่อคำขอ",
+  "sigFall": "อัตราแคชลด ≥ {0}",
+  "sigDrop": "อินพุตลด ≥ {0}",
+  "legLow": "แคชต่ำ",
+  "legFall": "ลดลง",
+  "ofTotal": "{0} ของอินพุต"
 }

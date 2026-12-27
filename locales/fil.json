@@ -140,5 +140,10 @@
   "export": "I-export ang CSV",
   "viewRate": "Rate ng hit",
   "viewTokens": "Mga token",
-  "chartTokens": "Mga input token bawat kahilingan"
+  "chartTokens": "Mga input token bawat kahilingan",
+  "sigFall": "Bumaba ang rate ≥ {0}",
+  "sigDrop": "Bumaba ang input ≥ {0}",
+  "legLow": "Mababang hit",
+  "legFall": "Pagbagsak",
+  "ofTotal": "{0} ng input"
 }

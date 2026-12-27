@@ -140,5 +140,10 @@
   "export": "CSV রপ্তানি",
   "viewRate": "হিট রেট",
   "viewTokens": "টোকেন",
-  "chartTokens": "প্রতি অনুরোধে ইনপুট টোকেন"
+  "chartTokens": "প্রতি অনুরোধে ইনপুট টোকেন",
+  "sigFall": "হিট রেট ≥ {0} কমেছে",
+  "sigDrop": "ইনপুট ≥ {0} কমেছে",
+  "legLow": "কম হিট",
+  "legFall": "পতন",
+  "ofTotal": "ইনপুটের {0}"
 }

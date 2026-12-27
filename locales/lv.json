@@ -140,5 +140,10 @@
   "export": "Eksportēt CSV",
   "viewRate": "Trāpījumu līmenis",
   "viewTokens": "Tokeni",
-  "chartTokens": "Ievades tokeni uz pieprasījumu"
+  "chartTokens": "Ievades tokeni uz pieprasījumu",
+  "sigFall": "Trāpījumu līmenis krīt ≥ {0}",
+  "sigDrop": "Ievade krīt ≥ {0}",
+  "legLow": "Zems trāpījums",
+  "legFall": "Kritums",
+  "ofTotal": "{0} no ievades"
 }

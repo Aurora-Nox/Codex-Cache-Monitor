@@ -140,5 +140,10 @@
   "export": "Hamisha CSV",
   "viewRate": "Kiwango cha hit",
   "viewTokens": "Tokeni",
-  "chartTokens": "Tokeni za ingizo kwa ombi"
+  "chartTokens": "Tokeni za ingizo kwa ombi",
+  "sigFall": "Kiwango kinashuka ≥ {0}",
+  "sigDrop": "Ingizo linashuka ≥ {0}",
+  "legLow": "Hit ndogo",
+  "legFall": "Kushuka",
+  "ofTotal": "{0} ya ingizo"
 }

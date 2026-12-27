@@ -140,5 +140,10 @@
   "export": "Exportar CSV",
   "viewRate": "Taxa de acerto",
   "viewTokens": "Tokens",
-  "chartTokens": "Tokens de entrada por solicitação"
+  "chartTokens": "Tokens de entrada por solicitação",
+  "sigFall": "Taxa cai ≥ {0}",
+  "sigDrop": "Entrada cai ≥ {0}",
+  "legLow": "Baixo",
+  "legFall": "Queda",
+  "ofTotal": "{0} da entrada"
 }

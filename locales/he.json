@@ -140,5 +140,10 @@
   "export": "ייצא CSV",
   "viewRate": "שיעור פגיעה",
   "viewTokens": "טוקנים",
-  "chartTokens": "טוקני קלט לבקשה"
+  "chartTokens": "טוקני קלט לבקשה",
+  "sigFall": "שיעור הפגיעה יורד ≥ {0}",
+  "sigDrop": "הקלט יורד ≥ {0}",
+  "legLow": "פגיעה נמוכה",
+  "legFall": "צניחה",
+  "ofTotal": "{0} מהקלט"
 }

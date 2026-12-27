@@ -140,5 +140,10 @@
   "export": "Izvezi CSV",
   "viewRate": "Stopa pogodaka",
   "viewTokens": "Tokeni",
-  "chartTokens": "Ulazni tokeni po zahtjevu"
+  "chartTokens": "Ulazni tokeni po zahtjevu",
+  "sigFall": "Stopa pada ≥ {0}",
+  "sigDrop": "Ulaz pada ≥ {0}",
+  "legLow": "Nizak pogodak",
+  "legFall": "Pad",
+  "ofTotal": "{0} ulaza"
 }

@@ -140,5 +140,10 @@
   "export": "Izvozi CSV",
   "viewRate": "Stopnja zadetkov",
   "viewTokens": "Žetoni",
-  "chartTokens": "Vhodni žetoni na zahtevo"
+  "chartTokens": "Vhodni žetoni na zahtevo",
+  "sigFall": "Stopnja pade ≥ {0}",
+  "sigDrop": "Vhod pade ≥ {0}",
+  "legLow": "Nizek zadetek",
+  "legFall": "Padec",
+  "ofTotal": "{0} vhoda"
 }

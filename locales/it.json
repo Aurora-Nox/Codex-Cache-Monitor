@@ -140,5 +140,10 @@
   "export": "Esporta CSV",
   "viewRate": "Tasso di cache",
   "viewTokens": "Token",
-  "chartTokens": "Token di input per richiesta"
+  "chartTokens": "Token di input per richiesta",
+  "sigFall": "Tasso in calo ≥ {0}",
+  "sigDrop": "Input in calo ≥ {0}",
+  "legLow": "Basso",
+  "legFall": "Calo",
+  "ofTotal": "{0} dell'input"
 }

@@ -140,5 +140,10 @@
   "export": "CSV 내보내기",
   "viewRate": "적중률",
   "viewTokens": "토큰",
-  "chartTokens": "요청당 입력 토큰"
+  "chartTokens": "요청당 입력 토큰",
+  "sigFall": "적중률 {0} 이상 하락",
+  "sigDrop": "입력 {0} 이상 감소",
+  "legLow": "저적중",
+  "legFall": "급락",
+  "ofTotal": "입력의 {0}"
 }

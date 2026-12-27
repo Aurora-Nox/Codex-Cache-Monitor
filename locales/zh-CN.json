@@ -21,7 +21,7 @@
   "ten": "近 10 次",
   "fifty": "近 50 次",
   "hundred": "近 100 次",
-  "since": "最近压缩后",
+  "since": "最近一次压缩后",
   "hit": "缓存命中率",
   "total": "总输入",
   "cached": "已缓存输入",
@@ -140,5 +140,10 @@
   "export": "导出 CSV",
   "viewRate": "命中率",
   "viewTokens": "输入量",
-  "chartTokens": "每次请求输入量"
+  "chartTokens": "每次请求输入量",
+  "sigFall": "命中率骤降 ≥ {0}",
+  "sigDrop": "输入骤减 ≥ {0}",
+  "legLow": "低命中",
+  "legFall": "骤降",
+  "ofTotal": "占总输入 {0}"
 }

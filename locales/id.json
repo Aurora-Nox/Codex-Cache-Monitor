@@ -140,5 +140,10 @@
   "export": "Ekspor CSV",
   "viewRate": "Rasio hit",
   "viewTokens": "Token",
-  "chartTokens": "Token input per permintaan"
+  "chartTokens": "Token input per permintaan",
+  "sigFall": "Rasio hit turun ≥ {0}",
+  "sigDrop": "Input turun ≥ {0}",
+  "legLow": "Hit rendah",
+  "legFall": "Turun",
+  "ofTotal": "{0} dari input"
 }

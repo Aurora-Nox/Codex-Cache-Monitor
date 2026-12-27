@@ -140,5 +140,10 @@
   "export": "Eksportér CSV",
   "viewRate": "Træfrate",
   "viewTokens": "Tokens",
-  "chartTokens": "Inputtokens pr. anmodning"
+  "chartTokens": "Inputtokens pr. anmodning",
+  "sigFall": "Træfrate falder ≥ {0}",
+  "sigDrop": "Input falder ≥ {0}",
+  "legLow": "Lavt træf",
+  "legFall": "Fald",
+  "ofTotal": "{0} af input"
 }

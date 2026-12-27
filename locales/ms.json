@@ -140,5 +140,10 @@
   "export": "Eksport CSV",
   "viewRate": "Kadar hit",
   "viewTokens": "Token",
-  "chartTokens": "Token input setiap permintaan"
+  "chartTokens": "Token input setiap permintaan",
+  "sigFall": "Kadar hit jatuh ≥ {0}",
+  "sigDrop": "Input jatuh ≥ {0}",
+  "legLow": "Hit rendah",
+  "legFall": "Jatuh",
+  "ofTotal": "{0} daripada input"
 }

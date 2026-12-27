@@ -140,5 +140,10 @@
   "export": "CSV eksporti",
   "viewRate": "Urish darajasi",
   "viewTokens": "Tokenlar",
-  "chartTokens": "So‘rov uchun kirish tokenlari"
+  "chartTokens": "So‘rov uchun kirish tokenlari",
+  "sigFall": "Urish darajasi ≥ {0} tushdi",
+  "sigDrop": "Kirish ≥ {0} kamaydi",
+  "legLow": "Past urish",
+  "legFall": "Keskin pasayish",
+  "ofTotal": "Kirishning {0}"
 }

@@ -140,5 +140,10 @@
   "export": "CSV exportálása",
   "viewRate": "Találati arány",
   "viewTokens": "Tokenek",
-  "chartTokens": "Bemeneti tokenek kérésenként"
+  "chartTokens": "Bemeneti tokenek kérésenként",
+  "sigFall": "Találati arány ≥ {0} csökken",
+  "sigDrop": "Bemenet ≥ {0} csökken",
+  "legLow": "Alacsony találat",
+  "legFall": "Zuhanás",
+  "ofTotal": "A bemenet {0}-a"
 }

@@ -140,5 +140,10 @@
   "export": "Export CSV",
   "viewRate": "Hit rate",
   "viewTokens": "Tokens",
-  "chartTokens": "Input tokens per request"
+  "chartTokens": "Input tokens per request",
+  "sigFall": "Hit rate drop ≥ {0}",
+  "sigDrop": "Input drop ≥ {0}",
+  "legLow": "Low hit",
+  "legFall": "Drop",
+  "ofTotal": "{0} of input"
 }

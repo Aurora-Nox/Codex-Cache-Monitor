@@ -140,5 +140,10 @@
   "export": "CSV exporteren",
   "viewRate": "Trefferpercentage",
   "viewTokens": "Tokens",
-  "chartTokens": "Invoertokens per verzoek"
+  "chartTokens": "Invoertokens per verzoek",
+  "sigFall": "Trefferpercentage daalt ≥ {0}",
+  "sigDrop": "Invoer daalt ≥ {0}",
+  "legLow": "Lage treffer",
+  "legFall": "Daling",
+  "ofTotal": "{0} van invoer"
 }
