@@ -113,5 +113,14 @@
   "saveError": "Uloženie zlyhalo.",
   "comparisonRule": "↓ · Agent #n − #n−1 · Kompresia kontextu ×",
   "ruleHelp": "Ručne · Agent #1 → #n · Do č. … → ∞ · Rozdiel cien (USD / 1M) = Mimo vyrovnávacej pamäte − Z vyrovnávacej pamäte",
-  "costNote": "Odhad rozdielu ≈ Σ max(0, 90% × Vstup − Z vyrovnávacej pamäte) × Δ USD / 1M"
+  "costNote": "Odhad rozdielu ≈ Σ max(0, 90% × Vstup − Z vyrovnávacej pamäte) × Δ USD / 1M",
+  "settings": "Nastavenia",
+  "scopeLabel": "Rozsah",
+  "periodLabel": "Interval",
+  "flag": "Značky",
+  "deltaCol": "vs predch.",
+  "deltaHint": "V porovnaní s predchádzajúcou požiadavkou rovnakého agenta",
+  "clearFilter": "Vymazať filter",
+  "filterActive": "Filter: {0}",
+  "shareThreshold": "~{0} prahu kompresie"
 }

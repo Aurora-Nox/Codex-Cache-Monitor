@@ -113,5 +113,14 @@
   "saveError": "Enregistrement impossible.",
   "comparisonRule": "↓ · Agent #n − #n−1 · Compression du contexte ×",
   "ruleHelp": "Manuel · Agent #1 → #n · Fin nº … → ∞ · Écart de prix (USD / 1M) = Hors cache − En cache",
-  "costNote": "Écart estimé ≈ Σ max(0, 90% × Entrée − En cache) × Δ USD / 1M"
+  "costNote": "Écart estimé ≈ Σ max(0, 90% × Entrée − En cache) × Δ USD / 1M",
+  "settings": "Paramètres",
+  "scopeLabel": "Périmètre",
+  "periodLabel": "Période",
+  "flag": "Repères",
+  "deltaCol": "vs préc.",
+  "deltaHint": "Comparé à la requête précédente du même agent",
+  "clearFilter": "Effacer le filtre",
+  "filterActive": "Filtre : {0}",
+  "shareThreshold": "~{0} du seuil de compaction"
 }

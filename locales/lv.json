@@ -113,5 +113,14 @@
   "saveError": "Neizdevās saglabāt.",
   "comparisonRule": "↓ · Aģents #n − #n−1 · Konteksta saspiešana ×",
   "ruleHelp": "Manuāli · Aģents #1 → #n · Līdz nr. … → ∞ · Cenu starpība (USD / 1M) = Ārpus kešatmiņas − No kešatmiņas",
-  "costNote": "Aptuvenā starpība ≈ Σ max(0, 90% × Ievade − No kešatmiņas) × Δ USD / 1M"
+  "costNote": "Aptuvenā starpība ≈ Σ max(0, 90% × Ievade − No kešatmiņas) × Δ USD / 1M",
+  "settings": "Iestatījumi",
+  "scopeLabel": "Darbības joma",
+  "periodLabel": "Intervāls",
+  "flag": "Atzīmes",
+  "deltaCol": "vs iepr.",
+  "deltaHint": "Salīdzinot ar tā paša aģenta iepriekšējo pieprasījumu",
+  "clearFilter": "Notīrīt filtru",
+  "filterActive": "Filtrs: {0}",
+  "shareThreshold": "~{0} no saspiešanas sliekšņa"
 }

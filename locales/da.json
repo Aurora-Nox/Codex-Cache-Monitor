@@ -113,5 +113,14 @@
   "saveError": "Kunne ikke gemme.",
   "comparisonRule": "↓ · Agent #n − #n−1 · Kontekstkomprimering ×",
   "ruleHelp": "Manuel · Agent #1 → #n · Til nr. … → ∞ · Prisforskel (USD / 1M) = Uden for cache − Fra cache",
-  "costNote": "Anslået forskel ≈ Σ max(0, 90% × Input − Fra cache) × Δ USD / 1M"
+  "costNote": "Anslået forskel ≈ Σ max(0, 90% × Input − Fra cache) × Δ USD / 1M",
+  "settings": "Indstillinger",
+  "scopeLabel": "Omfang",
+  "periodLabel": "Interval",
+  "flag": "Markeringer",
+  "deltaCol": "vs forr.",
+  "deltaHint": "Sammenlignet med samme agents forrige anmodning",
+  "clearFilter": "Ryd filter",
+  "filterActive": "Filter: {0}",
+  "shareThreshold": "~{0} af komprimeringsgrænsen"
 }

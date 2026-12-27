@@ -113,5 +113,14 @@
   "saveError": "Tallennus epäonnistui.",
   "comparisonRule": "↓ · Agentti #n − #n−1 · Kontekstin tiivistys ×",
   "ruleHelp": "Manuaalinen · Agentti #1 → #n · Loppunro … → ∞ · Hintaero (USD / 1M) = Ohi välimuistin − Välimuistista",
-  "costNote": "Arvioitu ero ≈ Σ max(0, 90% × Syöte − Välimuistista) × Δ USD / 1M"
+  "costNote": "Arvioitu ero ≈ Σ max(0, 90% × Syöte − Välimuistista) × Δ USD / 1M",
+  "settings": "Asetukset",
+  "scopeLabel": "Laajuus",
+  "periodLabel": "Väli",
+  "flag": "Merkinnät",
+  "deltaCol": "vs ed.",
+  "deltaHint": "Verrattuna saman agentin edelliseen pyyntöön",
+  "clearFilter": "Tyhjennä suodatin",
+  "filterActive": "Suodatin: {0}",
+  "shareThreshold": "~{0} tiivistyskynnyksestä"
 }

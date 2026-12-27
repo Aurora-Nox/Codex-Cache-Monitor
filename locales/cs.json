@@ -113,5 +113,14 @@
   "saveError": "Uložení selhalo.",
   "comparisonRule": "↓ · Agent #n − #n−1 · Komprese kontextu ×",
   "ruleHelp": "Ručně · Agent #1 → #n · Do č. … → ∞ · Rozdíl cen (USD / 1M) = Mimo mezipaměť − Z mezipaměti",
-  "costNote": "Odhad rozdílu ≈ Σ max(0, 90% × Vstup − Z mezipaměti) × Δ USD / 1M"
+  "costNote": "Odhad rozdílu ≈ Σ max(0, 90% × Vstup − Z mezipaměti) × Δ USD / 1M",
+  "settings": "Nastavení",
+  "scopeLabel": "Rozsah",
+  "periodLabel": "Interval",
+  "flag": "Značky",
+  "deltaCol": "vs předch.",
+  "deltaHint": "Ve srovnání s předchozím požadavkem stejného agenta",
+  "clearFilter": "Vymazat filtr",
+  "filterActive": "Filtr: {0}",
+  "shareThreshold": "~{0} prahu komprese"
 }

@@ -113,5 +113,14 @@
   "saveError": "Hindi ma-save.",
   "comparisonRule": "↓ · Ahente #n − #n−1 · Pagsiksik ng konteksto ×",
   "ruleHelp": "Manwal · Ahente #1 → #n · Hanggang blg. … → ∞ · Agwat ng presyo (USD / 1M) = Wala sa cache − Mula sa cache",
-  "costNote": "Tinatayang agwat ≈ Σ max(0, 90% × Input − Mula sa cache) × Δ USD / 1M"
+  "costNote": "Tinatayang agwat ≈ Σ max(0, 90% × Input − Mula sa cache) × Δ USD / 1M",
+  "settings": "Mga setting",
+  "scopeLabel": "Saklaw",
+  "periodLabel": "Hanay",
+  "flag": "Mga marka",
+  "deltaCol": "vs nakaraan",
+  "deltaHint": "Kukumpara sa nakaraang kahilingan ng parehong ahente",
+  "clearFilter": "I-clear ang filter",
+  "filterActive": "Filter: {0}",
+  "shareThreshold": "~{0} ng limitasyon sa pag-compress"
 }

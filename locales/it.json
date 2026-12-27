@@ -42,7 +42,7 @@
   "prev": "Indietro",
   "next": "Avanti",
   "help": "Come leggere questi dati?",
-  "helpRate": "Il tasso è la quota di token in ingresso in cache nell’intervallo. La barra laterale mostra i totali per sessione. Un valore sotto il 5% non implica un errore. Il grafico segue l’ordine delle richieste.",
+  "helpRate": "Il tasso è la quota di token in ingresso in cache nell’intervallo. La barra laterale mostra i totali per sessione. Un valore sotto il 50% non implica un errore. Il grafico segue l’ordine delle richieste.",
   "helpWindow": "L’ultimo input è la dimensione riportata della richiesta, non il contesto in uso. La soglia globale potrebbe non essere attiva. Il confronto ignora il filtro temporale.",
   "helpUsage": "Solo sessioni locali con dati di utilizzo. Si preferisce token_usage_record; per i dati meno recenti si usa token_count senza duplicati. Nessun dato di fatturazione o stima del saldo.",
   "helpLocal": "Solo su 127.0.0.1. Verifica ogni 10 secondi in primo piano. Il servizio si arresta dopo circa 30 minuti senza accessi. Riavvio: python monitor.py --open.",
@@ -113,5 +113,14 @@
   "saveError": "Salvataggio non riuscito.",
   "comparisonRule": "↓ · Agente #n − #n−1 · Compattazione del contesto ×",
   "ruleHelp": "Manuale · Agente #1 → #n · A n. … → ∞ · Differenza di prezzo (USD / 1M) = Fuori cache − In cache",
-  "costNote": "Differenza stimata ≈ Σ max(0, 90% × Input − In cache) × Δ USD / 1M"
+  "costNote": "Differenza stimata ≈ Σ max(0, 90% × Input − In cache) × Δ USD / 1M",
+  "settings": "Impostazioni",
+  "scopeLabel": "Ambito",
+  "periodLabel": "Intervallo",
+  "flag": "Contrassegni",
+  "deltaCol": "vs prec.",
+  "deltaHint": "Rispetto alla richiesta precedente dello stesso agente",
+  "clearFilter": "Rimuovi filtro",
+  "filterActive": "Filtro: {0}",
+  "shareThreshold": "~{0} della soglia di compattazione"
 }

@@ -42,7 +42,7 @@
   "prev": "Sebelumnya",
   "next": "Berikutnya",
   "help": "Bagaimana membaca angka ini?",
-  "helpRate": "Rasio hit adalah bagian token input dari cache dalam rentang yang dipilih. Panel samping menampilkan total per sesi. Angka di bawah 5% tidak selalu berarti ada kesalahan. Grafik mengikuti urutan permintaan.",
+  "helpRate": "Rasio hit adalah bagian token input dari cache dalam rentang yang dipilih. Panel samping menampilkan total per sesi. Angka di bawah 50% tidak selalu berarti ada kesalahan. Grafik mengikuti urutan permintaan.",
   "helpWindow": "Input terakhir menunjukkan ukuran permintaan yang dilaporkan, bukan penggunaan konteks saat ini. Ambang global mungkin belum aktif. Perbandingan mengabaikan filter rentang.",
   "helpUsage": "Hanya sesi lokal dengan catatan penggunaan. Prioritas diberikan ke token_usage_record. Log lama diperkirakan dari token_count tanpa duplikat. Tidak ada data tagihan atau estimasi saldo.",
   "helpLocal": "Hanya di 127.0.0.1. Pemeriksaan setiap 10 detik saat terlihat. Berhenti setelah sekitar 30 menit tanpa akses. Mulai ulang dengan python monitor.py --open.",
@@ -113,5 +113,14 @@
   "saveError": "Gagal menyimpan.",
   "comparisonRule": "↓ · Agen #n − #n−1 · Pemadatan konteks ×",
   "ruleHelp": "Manual · Agen #1 → #n · Sampai no. … → ∞ · Selisih harga (USD / 1M) = Di luar cache − Dari cache",
-  "costNote": "Estimasi selisih ≈ Σ max(0, 90% × Input − Dari cache) × Δ USD / 1M"
+  "costNote": "Estimasi selisih ≈ Σ max(0, 90% × Input − Dari cache) × Δ USD / 1M",
+  "settings": "Pengaturan",
+  "scopeLabel": "Cakupan",
+  "periodLabel": "Rentang",
+  "flag": "Tanda",
+  "deltaCol": "vs sblm.",
+  "deltaHint": "Dibanding permintaan sebelumnya dari agen yang sama",
+  "clearFilter": "Hapus filter",
+  "filterActive": "Filter: {0}",
+  "shareThreshold": "~{0} dari ambang kompresi"
 }

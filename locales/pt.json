@@ -42,7 +42,7 @@
   "prev": "Anterior",
   "next": "Próxima",
   "help": "Como interpretar os dados?",
-  "helpRate": "A taxa é a proporção de tokens de entrada em cache no intervalo. A barra lateral mostra totais por sessão. Abaixo de 5% não indica necessariamente uma falha. O gráfico segue a ordem das solicitações.",
+  "helpRate": "A taxa é a proporção de tokens de entrada em cache no intervalo. A barra lateral mostra totais por sessão. Abaixo de 50% não indica necessariamente uma falha. O gráfico segue a ordem das solicitações.",
   "helpWindow": "A última entrada indica o tamanho informado da solicitação, não o uso atual do contexto. O limite global pode não estar ativo. A comparação ignora o intervalo.",
   "helpUsage": "Apenas sessões locais com dados de uso. Prioriza token_usage_record e estima dados antigos com token_count sem duplicatas. Não consulta cobranças nem estima saldo.",
   "helpLocal": "Somente em 127.0.0.1. Verifica a cada 10 segundos em primeiro plano e encerra após cerca de 30 minutos sem acesso. Reinicie com python monitor.py --open.",
@@ -113,5 +113,14 @@
   "saveError": "Não foi possível guardar.",
   "comparisonRule": "↓ · Agente #n − #n−1 · Compactação do contexto ×",
   "ruleHelp": "Manual · Agente #1 → #n · Fim nº … → ∞ · Diferença de preço (USD / 1M) = Fora do cache − Em cache",
-  "costNote": "Diferença estimada ≈ Σ max(0, 90% × Entrada − Em cache) × Δ USD / 1M"
+  "costNote": "Diferença estimada ≈ Σ max(0, 90% × Entrada − Em cache) × Δ USD / 1M",
+  "settings": "Configurações",
+  "scopeLabel": "Escopo",
+  "periodLabel": "Intervalo",
+  "flag": "Marcas",
+  "deltaCol": "vs ant.",
+  "deltaHint": "Comparado com a solicitação anterior do mesmo agente",
+  "clearFilter": "Limpar filtro",
+  "filterActive": "Filtro: {0}",
+  "shareThreshold": "~{0} do limite de compactação"
 }

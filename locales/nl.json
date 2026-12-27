@@ -42,7 +42,7 @@
   "prev": "Vorige",
   "next": "Volgende",
   "help": "Wat betekenen deze cijfers?",
-  "helpRate": "Het trefpercentage is het aandeel invoertokens uit de cache in de selectie. Links staan sessietotalen. Onder 5% is een markering, geen bewijs van een fout. De grafiek volgt de verzoekvolgorde.",
+  "helpRate": "Het trefpercentage is het aandeel invoertokens uit de cache in de selectie. Links staan sessietotalen. Onder 50% is een markering, geen bewijs van een fout. De grafiek volgt de verzoekvolgorde.",
   "helpWindow": "De laatste invoer is de gemelde verzoekgrootte, niet het huidige contextgebruik. De globale drempel is mogelijk niet actief. De vergelijking negeert het bereikfilter.",
   "helpUsage": "Alleen lokale sessies met gebruiksgegevens. Eerst token_usage_record, bij oudere logs een schatting via ontdubbelde token_count. Geen factuurgegevens of saldoschatting.",
   "helpLocal": "Alleen op 127.0.0.1. Controle elke 10 seconden op de voorgrond. Stopt na ongeveer 30 minuten zonder bezoek. Herstart met python monitor.py --open.",
@@ -113,5 +113,14 @@
   "saveError": "Opslaan mislukt.",
   "comparisonRule": "↓ · Agent #n − #n−1 · Contextcompressie ×",
   "ruleHelp": "Handmatig · Agent #1 → #n · Tot nr. … → ∞ · Prijsverschil (USD / 1M) = Buiten cache − Uit cache",
-  "costNote": "Geschat verschil ≈ Σ max(0, 90% × Invoer − Uit cache) × Δ USD / 1M"
+  "costNote": "Geschat verschil ≈ Σ max(0, 90% × Invoer − Uit cache) × Δ USD / 1M",
+  "settings": "Instellingen",
+  "scopeLabel": "Bereik",
+  "periodLabel": "Interval",
+  "flag": "Markeringen",
+  "deltaCol": "vs vorige",
+  "deltaHint": "Vergeleken met het vorige verzoek van dezelfde agent",
+  "clearFilter": "Filter wissen",
+  "filterActive": "Filter: {0}",
+  "shareThreshold": "~{0} van de compactiedrempel"
 }

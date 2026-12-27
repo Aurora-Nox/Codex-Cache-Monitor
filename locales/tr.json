@@ -113,5 +113,14 @@
   "saveError": "Kaydedilemedi.",
   "comparisonRule": "↓ · Ajan #n − #n−1 · Bağlam sıkıştırma ×",
   "ruleHelp": "Manuel · Ajan #1 → #n · Son no. … → ∞ · Fiyat farkı (USD / 1M) = Önbellek dışı − Önbellekte",
-  "costNote": "Tahmini fark ≈ Σ max(0, 90% × Girdi − Önbellekte) × Δ USD / 1M"
+  "costNote": "Tahmini fark ≈ Σ max(0, 90% × Girdi − Önbellekte) × Δ USD / 1M",
+  "settings": "Ayarlar",
+  "scopeLabel": "Kapsam",
+  "periodLabel": "Aralık",
+  "flag": "İşaretler",
+  "deltaCol": "önceki",
+  "deltaHint": "Aynı ajanın önceki isteğiyle karşılaştırma",
+  "clearFilter": "Filtreyi temizle",
+  "filterActive": "Filtre: {0}",
+  "shareThreshold": "Sıkıştırma eşiğinin ~{0}"
 }

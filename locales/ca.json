@@ -113,5 +113,14 @@
   "saveError": "No s’ha pogut desar.",
   "comparisonRule": "↓ · Agent #n − #n−1 · Compactació del context ×",
   "ruleHelp": "Manual · Agent #1 → #n · Fins al núm. … → ∞ · Diferència de preu (USD / 1M) = Fora de la memòria cau − De la memòria cau",
-  "costNote": "Diferència estimada ≈ Σ max(0, 90% × Entrada − De la memòria cau) × Δ USD / 1M"
+  "costNote": "Diferència estimada ≈ Σ max(0, 90% × Entrada − De la memòria cau) × Δ USD / 1M",
+  "settings": "Configuració",
+  "scopeLabel": "Abast",
+  "periodLabel": "Interval",
+  "flag": "Marques",
+  "deltaCol": "vs ant.",
+  "deltaHint": "Comparat amb la sol·licitud anterior del mateix agent",
+  "clearFilter": "Esborra el filtre",
+  "filterActive": "Filtre: {0}",
+  "shareThreshold": "~{0} del llindar de compactació"
 }

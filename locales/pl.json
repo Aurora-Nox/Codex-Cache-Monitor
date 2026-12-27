@@ -42,7 +42,7 @@
   "prev": "Wstecz",
   "next": "Dalej",
   "help": "Jak czytać te dane?",
-  "helpRate": "Odsetek trafień to udział tokenów z pamięci podręcznej w całym wejściu w wybranym zakresie. Z boku widać sumy sesji. Wynik poniżej 5% nie musi oznaczać błędu. Wykres zachowuje kolejność żądań.",
+  "helpRate": "Odsetek trafień to udział tokenów z pamięci podręcznej w całym wejściu w wybranym zakresie. Z boku widać sumy sesji. Wynik poniżej 50% nie musi oznaczać błędu. Wykres zachowuje kolejność żądań.",
   "helpWindow": "Ostatnie wejście to zgłoszony rozmiar żądania, nie bieżące użycie kontekstu. Próg globalny może być nieaktywny. Porównanie pomija filtr zakresu.",
   "helpUsage": "Tylko sesje lokalne z danymi użycia. Pierwszeństwo ma token_usage_record, starsze dane są szacowane z token_count bez duplikatów. Brak danych o opłatach i szacowania salda.",
   "helpLocal": "Tylko na 127.0.0.1. Na aktywnej karcie kontrola co 10 sekund. Usługa kończy pracę po około 30 minutach bez odwiedzin. Uruchom ponownie: python monitor.py --open.",
@@ -113,5 +113,14 @@
   "saveError": "Błąd zapisu.",
   "comparisonRule": "↓ · Agent #n − #n−1 · Kompresja kontekstu ×",
   "ruleHelp": "Ręcznie · Agent #1 → #n · Do nr … → ∞ · Różnica cen (USD / 1M) = Poza pamięcią − Z pamięci",
-  "costNote": "Szacowana różnica ≈ Σ max(0, 90% × Wejście − Z pamięci) × Δ USD / 1M"
+  "costNote": "Szacowana różnica ≈ Σ max(0, 90% × Wejście − Z pamięci) × Δ USD / 1M",
+  "settings": "Ustawienia",
+  "scopeLabel": "Zakres",
+  "periodLabel": "Przedział",
+  "flag": "Znaczniki",
+  "deltaCol": "vs poprz.",
+  "deltaHint": "W porównaniu z poprzednim żądaniem tego samego agenta",
+  "clearFilter": "Wyczyść filtr",
+  "filterActive": "Filtr: {0}",
+  "shareThreshold": "~{0} progu kompakcji"
 }

@@ -113,5 +113,14 @@
   "saveError": "Nepavyko įrašyti.",
   "comparisonRule": "↓ · Agentas #n − #n−1 · Konteksto glaudinimas ×",
   "ruleHelp": "Rankiniu būdu · Agentas #1 → #n · Iki nr. … → ∞ · Kainų skirtumas (USD / 1M) = Ne iš podėlio − Iš podėlio",
-  "costNote": "Numatomas skirtumas ≈ Σ max(0, 90% × Įvestis − Iš podėlio) × Δ USD / 1M"
+  "costNote": "Numatomas skirtumas ≈ Σ max(0, 90% × Įvestis − Iš podėlio) × Δ USD / 1M",
+  "settings": "Nustatymai",
+  "scopeLabel": "Apimtis",
+  "periodLabel": "Intervalas",
+  "flag": "Žymės",
+  "deltaCol": "vs ankst.",
+  "deltaHint": "Palyginti su to paties agento ankstesne užklausa",
+  "clearFilter": "Išvalyti filtrą",
+  "filterActive": "Filtras: {0}",
+  "shareThreshold": "~{0} suspaudimo slenksčio"
 }

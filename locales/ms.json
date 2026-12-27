@@ -42,7 +42,7 @@
   "prev": "Sebelumnya",
   "next": "Seterusnya",
   "help": "Cara mentafsir angka ini",
-  "helpRate": "Kadar hit ialah bahagian token input daripada cache dalam julat pilihan. Panel sisi menunjukkan jumlah sesi. Nilai bawah 5% tidak semestinya ralat. Graf mengikut turutan permintaan.",
+  "helpRate": "Kadar hit ialah bahagian token input daripada cache dalam julat pilihan. Panel sisi menunjukkan jumlah sesi. Nilai bawah 50% tidak semestinya ralat. Graf mengikut turutan permintaan.",
   "helpWindow": "Input terakhir ialah saiz permintaan yang dilaporkan, bukan penggunaan konteks semasa. Ambang global mungkin tidak aktif. Perbandingan mengabaikan penapis julat.",
   "helpUsage": "Hanya sesi setempat dengan rekod penggunaan dipaparkan. Keutamaan diberi kepada token_usage_record. Log lama dianggarkan daripada token_count tanpa pendua. Tiada data bil atau anggaran baki.",
   "helpLocal": "Hanya pada 127.0.0.1. Semakan setiap 10 saat apabila kelihatan. Berhenti selepas kira-kira 30 minit tanpa akses. Mulakan semula dengan python monitor.py --open.",
@@ -113,5 +113,14 @@
   "saveError": "Gagal menyimpan.",
   "comparisonRule": "↓ · Ejen #n − #n−1 · Pemampatan konteks ×",
   "ruleHelp": "Manual · Ejen #1 → #n · Hingga no. … → ∞ · Beza harga (USD / 1M) = Luar cache − Dalam cache",
-  "costNote": "Anggaran beza ≈ Σ max(0, 90% × Input − Dalam cache) × Δ USD / 1M"
+  "costNote": "Anggaran beza ≈ Σ max(0, 90% × Input − Dalam cache) × Δ USD / 1M",
+  "settings": "Tetapan",
+  "scopeLabel": "Skop",
+  "periodLabel": "Julat",
+  "flag": "Tanda",
+  "deltaCol": "vs sblm.",
+  "deltaHint": "Berbanding permintaan sebelumnya daripada ejen yang sama",
+  "clearFilter": "Kosongkan penapis",
+  "filterActive": "Penapis: {0}",
+  "shareThreshold": "~{0} daripada ambang pemampatan"
 }

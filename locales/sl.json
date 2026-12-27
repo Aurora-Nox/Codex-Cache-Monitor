@@ -113,5 +113,14 @@
   "saveError": "Shranjevanje ni uspelo.",
   "comparisonRule": "↓ · Agent #n − #n−1 · Stiskanje konteksta ×",
   "ruleHelp": "Ročno · Agent #1 → #n · Do št. … → ∞ · Razlika v ceni (USD / 1M) = Zunaj predpomnilnika − Iz predpomnilnika",
-  "costNote": "Ocenjena razlika ≈ Σ max(0, 90% × Vhod − Iz predpomnilnika) × Δ USD / 1M"
+  "costNote": "Ocenjena razlika ≈ Σ max(0, 90% × Vhod − Iz predpomnilnika) × Δ USD / 1M",
+  "settings": "Nastavitve",
+  "scopeLabel": "Obseg",
+  "periodLabel": "Interval",
+  "flag": "Oznake",
+  "deltaCol": "vs prej.",
+  "deltaHint": "V primerjavi s prejšnjo zahtevo istega agenta",
+  "clearFilter": "Počisti filter",
+  "filterActive": "Filter: {0}",
+  "shareThreshold": "~{0} praga stiskanja"
 }

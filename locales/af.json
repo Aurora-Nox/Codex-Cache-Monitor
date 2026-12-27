@@ -113,5 +113,14 @@
   "saveError": "Kon nie stoor nie.",
   "comparisonRule": "↓ · Agent #n − #n−1 · Kontekskompressie ×",
   "ruleHelp": "Handmatig · Agent #1 → #n · Tot nr. … → ∞ · Prysverskil (USD / 1M) = Buite kas − Uit kas",
-  "costNote": "Geskatte verskil ≈ Σ max(0, 90% × Invoer − Uit kas) × Δ USD / 1M"
+  "costNote": "Geskatte verskil ≈ Σ max(0, 90% × Invoer − Uit kas) × Δ USD / 1M",
+  "settings": "Instellings",
+  "scopeLabel": "Omvang",
+  "periodLabel": "Reeks",
+  "flag": "Merkers",
+  "deltaCol": "vs vorige",
+  "deltaHint": "Vergelyk met die vorige versoek van dieselfde agent",
+  "clearFilter": "Vee filter uit",
+  "filterActive": "Filter: {0}",
+  "shareThreshold": "~{0} van die kompressiedrempel"
 }

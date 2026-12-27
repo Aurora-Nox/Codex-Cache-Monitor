@@ -113,5 +113,14 @@
   "saveError": "Kunne ikke lagre.",
   "comparisonRule": "↓ · Agent #n − #n−1 · Kontekstkomprimering ×",
   "ruleHelp": "Manuell · Agent #1 → #n · Til nr. … → ∞ · Prisforskjell (USD / 1M) = Utenfor buffer − Fra buffer",
-  "costNote": "Anslått forskjell ≈ Σ max(0, 90% × Inndata − Fra buffer) × Δ USD / 1M"
+  "costNote": "Anslått forskjell ≈ Σ max(0, 90% × Inndata − Fra buffer) × Δ USD / 1M",
+  "settings": "Innstillinger",
+  "scopeLabel": "Omfang",
+  "periodLabel": "Intervall",
+  "flag": "Merker",
+  "deltaCol": "vs forr.",
+  "deltaHint": "Sammenlignet med samme agents forrige forespørsel",
+  "clearFilter": "Fjern filter",
+  "filterActive": "Filter: {0}",
+  "shareThreshold": "~{0} av komprimeringsgrensen"
 }

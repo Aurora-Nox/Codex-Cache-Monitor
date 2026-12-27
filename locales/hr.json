@@ -113,5 +113,14 @@
   "saveError": "Spremanje nije uspjelo.",
   "comparisonRule": "↓ · Agent #n − #n−1 · Sažimanje konteksta ×",
   "ruleHelp": "Ručno · Agent #1 → #n · Do br. … → ∞ · Razlika u cijeni (USD / 1M) = Izvan predmemorije − Iz predmemorije",
-  "costNote": "Procjena razlike ≈ Σ max(0, 90% × Ulaz − Iz predmemorije) × Δ USD / 1M"
+  "costNote": "Procjena razlike ≈ Σ max(0, 90% × Ulaz − Iz predmemorije) × Δ USD / 1M",
+  "settings": "Postavke",
+  "scopeLabel": "Opseg",
+  "periodLabel": "Raspon",
+  "flag": "Oznake",
+  "deltaCol": "vs preth.",
+  "deltaHint": "U usporedbi s prethodnim zahtjevom istog agenta",
+  "clearFilter": "Očisti filtar",
+  "filterActive": "Filtar: {0}",
+  "shareThreshold": "~{0} praga kompresije"
 }

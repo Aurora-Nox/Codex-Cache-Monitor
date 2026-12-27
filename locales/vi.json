@@ -42,7 +42,7 @@
   "prev": "Trước",
   "next": "Sau",
   "help": "Cách đọc các số liệu",
-  "helpRate": "Tỷ lệ trúng là phần token đầu vào lấy từ bộ đệm trong phạm vi đã chọn. Thanh bên hiển thị tổng từng phiên. Dưới 5% chỉ là dấu hiệu, không nhất thiết là lỗi. Biểu đồ theo thứ tự yêu cầu.",
+  "helpRate": "Tỷ lệ trúng là phần token đầu vào lấy từ bộ đệm trong phạm vi đã chọn. Thanh bên hiển thị tổng từng phiên. Dưới 50% chỉ là dấu hiệu, không nhất thiết là lỗi. Biểu đồ theo thứ tự yêu cầu.",
   "helpWindow": "Đầu vào gần nhất là kích thước yêu cầu được báo cáo, không phải mức sử dụng ngữ cảnh hiện tại. Ngưỡng chung có thể chưa có hiệu lực. Bộ lọc phạm vi không áp dụng cho so sánh.",
   "helpUsage": "Chỉ hiện phiên cục bộ có dữ liệu sử dụng. Ưu tiên token_usage_record, ước tính nhật ký cũ từ token_count đã loại trùng. Không có dữ liệu thanh toán hoặc ước tính số dư.",
   "helpLocal": "Chỉ chạy tại 127.0.0.1. Kiểm tra mỗi 10 giây khi trang hiển thị. Dừng sau khoảng 30 phút không có truy cập. Khởi động lại: python monitor.py --open",
@@ -113,5 +113,14 @@
   "saveError": "Không thể lưu.",
   "comparisonRule": "↓ · Tác nhân #n − #n−1 · Nén ngữ cảnh ×",
   "ruleHelp": "Thủ công · Tác nhân #1 → #n · Đến số … → ∞ · Chênh lệch giá (USD / 1M) = Ngoài bộ đệm − Từ bộ đệm",
-  "costNote": "Chênh lệch ước tính ≈ Σ max(0, 90% × Đầu vào − Từ bộ đệm) × Δ USD / 1M"
+  "costNote": "Chênh lệch ước tính ≈ Σ max(0, 90% × Đầu vào − Từ bộ đệm) × Δ USD / 1M",
+  "settings": "Cài đặt",
+  "scopeLabel": "Phạm vi",
+  "periodLabel": "Khoảng",
+  "flag": "Đánh dấu",
+  "deltaCol": "so với trước",
+  "deltaHint": "So với yêu cầu trước đó của cùng tác nhân",
+  "clearFilter": "Xóa bộ lọc",
+  "filterActive": "Bộ lọc: {0}",
+  "shareThreshold": "~{0} ngưỡng nén"
 }

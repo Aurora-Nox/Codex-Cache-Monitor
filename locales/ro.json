@@ -113,5 +113,14 @@
   "saveError": "Salvarea a eșuat.",
   "comparisonRule": "↓ · Agent #n − #n−1 · Comprimare context ×",
   "ruleHelp": "Manual · Agent #1 → #n · Până la nr. … → ∞ · Diferență de preț (USD / 1M) = În afara cache-ului − Din cache",
-  "costNote": "Diferență estimată ≈ Σ max(0, 90% × Intrare − Din cache) × Δ USD / 1M"
+  "costNote": "Diferență estimată ≈ Σ max(0, 90% × Intrare − Din cache) × Δ USD / 1M",
+  "settings": "Setări",
+  "scopeLabel": "Domeniu",
+  "periodLabel": "Interval",
+  "flag": "Marcaje",
+  "deltaCol": "vs prec.",
+  "deltaHint": "Față de cererea anterioară a aceluiași agent",
+  "clearFilter": "Șterge filtrul",
+  "filterActive": "Filtru: {0}",
+  "shareThreshold": "~{0} din pragul de compactare"
 }

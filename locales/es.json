@@ -113,5 +113,14 @@
   "saveError": "No se pudo guardar.",
   "comparisonRule": "↓ · Agente #n − #n−1 · Compactación del contexto ×",
   "ruleHelp": "Manual · Agente #1 → #n · Hasta n.º … → ∞ · Diferencia de precio (USD / 1M) = Sin caché − En caché",
-  "costNote": "Diferencia estimada ≈ Σ max(0, 90% × Entrada − En caché) × Δ USD / 1M"
+  "costNote": "Diferencia estimada ≈ Σ max(0, 90% × Entrada − En caché) × Δ USD / 1M",
+  "settings": "Ajustes",
+  "scopeLabel": "Alcance",
+  "periodLabel": "Intervalo",
+  "flag": "Marcas",
+  "deltaCol": "vs ant.",
+  "deltaHint": "Comparado con la solicitud anterior del mismo agente",
+  "clearFilter": "Borrar filtro",
+  "filterActive": "Filtro: {0}",
+  "shareThreshold": "~{0} del umbral de compactación"
 }

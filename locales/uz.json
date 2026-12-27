@@ -113,5 +113,14 @@
   "saveError": "Saqlab bo‘lmadi.",
   "comparisonRule": "↓ · Agent #n − #n−1 · Kontekstni siqish ×",
   "ruleHelp": "Qo‘lda · Agent #1 → #n · Oxirgi raqam … → ∞ · Narx farqi (USD / 1M) = Keshdan tashqari − Keshdan",
-  "costNote": "Taxminiy farq ≈ Σ max(0, 90% × Kirish − Keshdan) × Δ USD / 1M"
+  "costNote": "Taxminiy farq ≈ Σ max(0, 90% × Kirish − Keshdan) × Δ USD / 1M",
+  "settings": "Sozlamalar",
+  "scopeLabel": "Qamrov",
+  "periodLabel": "Oraliq",
+  "flag": "Belgilar",
+  "deltaCol": "oldingiga nisbatan",
+  "deltaHint": "Xuddi shu agentning oldingi so‘rovi bilan solishtirganda",
+  "clearFilter": "Filtrni tozalash",
+  "filterActive": "Filtr: {0}",
+  "shareThreshold": "~{0} siqish chegarasi"
 }

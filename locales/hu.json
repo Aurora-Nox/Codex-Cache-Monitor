@@ -113,5 +113,14 @@
   "saveError": "A mentés sikertelen.",
   "comparisonRule": "↓ · Ügynök #n − #n−1 · Kontextustömörítés ×",
   "ruleHelp": "Kézi · Ügynök #1 → #n · Záró sorszám … → ∞ · Árkülönbség (USD / 1M) = Gyorsítótáron kívül − Gyorsítótárból",
-  "costNote": "Becsült eltérés ≈ Σ max(0, 90% × Bemenet − Gyorsítótárból) × Δ USD / 1M"
+  "costNote": "Becsült eltérés ≈ Σ max(0, 90% × Bemenet − Gyorsítótárból) × Δ USD / 1M",
+  "settings": "Beállítások",
+  "scopeLabel": "Hatókör",
+  "periodLabel": "Tartomány",
+  "flag": "Jelölők",
+  "deltaCol": "előző",
+  "deltaHint": "Ugyanazon ügynök előző kéréséhez képest",
+  "clearFilter": "Szűrő törlése",
+  "filterActive": "Szűrő: {0}",
+  "shareThreshold": "~{0} a tömörítési küszöb"
 }

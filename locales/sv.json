@@ -113,5 +113,14 @@
   "saveError": "Kunde inte spara.",
   "comparisonRule": "↓ · Agent #n − #n−1 · Kontextkomprimering ×",
   "ruleHelp": "Manuellt · Agent #1 → #n · Till nr … → ∞ · Prisskillnad (USD / 1M) = Utanför cache − Från cache",
-  "costNote": "Uppskattad skillnad ≈ Σ max(0, 90% × Indata − Från cache) × Δ USD / 1M"
+  "costNote": "Uppskattad skillnad ≈ Σ max(0, 90% × Indata − Från cache) × Δ USD / 1M",
+  "settings": "Inställningar",
+  "scopeLabel": "Omfång",
+  "periodLabel": "Intervall",
+  "flag": "Markeringar",
+  "deltaCol": "vs föreg.",
+  "deltaHint": "Jämfört med samma agents föregående begäran",
+  "clearFilter": "Rensa filter",
+  "filterActive": "Filter: {0}",
+  "shareThreshold": "~{0} av komprimeringsgränsen"
 }

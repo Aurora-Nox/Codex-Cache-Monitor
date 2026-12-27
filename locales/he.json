@@ -113,5 +113,14 @@
   "saveError": "השמירה נכשלה.",
   "comparisonRule": "↓ · סוכן #n − #n−1 · דחיסת הקשר ×",
   "ruleHelp": "ידני · סוכן #1 → #n · עד מספר … → ∞ · הפרש מחירים (USD / 1M) = מחוץ למטמון − מהמטמון",
-  "costNote": "הפרש משוער ≈ Σ max(0, 90% × קלט − מהמטמון) × Δ USD / 1M"
+  "costNote": "הפרש משוער ≈ Σ max(0, 90% × קלט − מהמטמון) × Δ USD / 1M",
+  "settings": "הגדרות",
+  "scopeLabel": "היקף",
+  "periodLabel": "טווח",
+  "flag": "סימונים",
+  "deltaCol": "מול הקודם",
+  "deltaHint": "בהשוואה לבקשה הקודמת של אותו סוכן",
+  "clearFilter": "נקה סינון",
+  "filterActive": "סינון: {0}",
+  "shareThreshold": "~{0} מסף הדחיסה"
 }

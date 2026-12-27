@@ -42,7 +42,7 @@
   "prev": "Previous",
   "next": "Next",
   "help": "How to read these numbers",
-  "helpRate": "Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 5% are highlighted, but do not necessarily indicate a problem. The chart follows request order.",
+  "helpRate": "Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 50% are highlighted, but do not necessarily indicate a problem. The chart follows request order.",
   "helpWindow": "Latest input is the size of the last reported request, not live context usage. The client may not have loaded the global compaction threshold. The comparison ignores the range filter.",
   "helpUsage": "Only local sessions with usage records appear. The monitor prefers token_usage_record and estimates older usage from deduplicated token_count events. It has no billing data and does not estimate your balance.",
   "helpLocal": "The service listens only on 127.0.0.1. It checks logs every 10 seconds while visible and exits after about 30 minutes without visitors. Run monitor.py --open to restart it.",
@@ -113,5 +113,14 @@
   "saveError": "Could not save settings in this browser.",
   "comparisonRule": "Drops compare consecutive requests from one agent, skipping compactions and model changes. Counts can overlap.",
   "ruleHelp": "Use request numbers (#) for this agent, inclusive. A blank end includes future requests. The optional gap is the uncached price minus the cached price. Labels stay in this browser.",
-  "costNote": "Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ."
+  "costNote": "Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ.",
+  "settings": "Settings",
+  "scopeLabel": "Scope",
+  "periodLabel": "Range",
+  "flag": "Flags",
+  "deltaCol": "vs prev",
+  "deltaHint": "Compared with the previous request from the same agent",
+  "clearFilter": "Clear filter",
+  "filterActive": "Filter: {0}",
+  "shareThreshold": "~{0} of compaction threshold"
 }
