@@ -35,6 +35,9 @@ jobs:
       - name: Lint front-end and tests
         run: npm run lint
 
+      - name: Type-check front-end
+        run: npm run typecheck
+
       - name: Check locales
         run: python -I -B monitor.py --check-locales
 

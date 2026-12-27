@@ -1,0 +1,151 @@
+key	en	current	check
+title	Codex Cache Monitor	Monitor della cache di Codex	
+local	Local · Read-only	Locale · Sola lettura	
+zone	Time zone	Fuso orario	
+system	System	Sistema	
+beijing	Beijing (UTC+8)	Pechino (UTC+8)	
+utc	UTC	UTC	
+language	Language	Lingua	
+auto	System default	Lingua di sistema	
+loading	Loading…	Caricamento…	
+refresh	Refresh	Aggiorna	
+sessions	Sessions	Sessioni	
+search	Search sessions	Cerca sessioni	
+sort	Sort sessions	Ordina sessioni	
+recent	Recent activity	Attività recente	
+mostUncached	Most uncached input	Più input fuori cache	
+mostInput	Most input	Più input	
+highest	Highest hit rate	Tasso di hit più alto	
+all	Entire session	Intera sessione	
+ten	Last 10	Ultime 10	
+fifty	Last 50	Ultime 50	
+hundred	Last 100	Ultime 100	
+since	Since last compaction	Dall’ultima compattazione	
+hit	Cache hit rate	Tasso di hit della cache	
+total	Input tokens	Token in ingresso	
+cached	Cached input tokens	Token in cache	
+uncached	Uncached input tokens	Token fuori cache	
+chart	Hit rate by request	Hit per richiesta	
+below	Below 5%	Sotto il 5%	
+compaction	Context compaction	Compattazione del contesto	
+chartAlt	Line chart of cache hit rates in request order	Tasso di hit in ordine di richiesta	
+comparison	Before and after the last compaction	Prima e dopo l’ultima compattazione	
+details	Request details	Dettagli delle richieste	
+filter	Show only rates below 5%	Solo sotto il 5%	
+time	Time ↓	Ora ↓	
+input	Input	Input	
+cache	Cached	In cache	
+miss	Uncached	Fuori cache	
+output	Output	Output	
+rate	Hit rate	Tasso di hit	
+prev	Previous	Indietro	
+next	Next	Avanti	
+help	How to read these numbers	Come leggere questi dati?	
+helpRate	Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 50% are highlighted, but do not necessarily indicate a problem. The chart follows request order.	Il tasso è la quota di token in ingresso in cache nell’intervallo. La barra laterale mostra i totali per sessione. Un valore sotto il 50% non implica un errore. Il grafico segue l’ordine delle richieste.	
+helpWindow	Latest input is the size of the last reported request, not live context usage. The client may not have loaded the global compaction threshold. The comparison ignores the range filter.	L’ultimo input è la dimensione riportata della richiesta, non il contesto in uso. La soglia globale potrebbe non essere attiva. Il confronto ignora il filtro temporale.	
+helpUsage	Only local sessions with usage records appear. The monitor prefers token_usage_record and estimates older usage from deduplicated token_count events. It has no billing data and does not estimate your balance.	Solo sessioni locali con dati di utilizzo. Si preferisce token_usage_record; per i dati meno recenti si usa token_count senza duplicati. Nessun dato di fatturazione o stima del saldo.	
+helpLocal	The service listens only on 127.0.0.1. It checks logs every 10 seconds while visible and exits after about 30 minutes without visitors. Run monitor.py --open to restart it.	Solo su 127.0.0.1. Verifica ogni 10 secondi in primo piano. Il servizio si arresta dopo circa 30 minuti senza accessi. Riavvio: python monitor.py --open.	
+common	Common time zones	Fusi comuni	
+other	Other time zones	Altri fusi	
+ny	New York	New York	
+la	Los Angeles	Los Angeles	
+berlin	Berlin	Berlino	
+london	London	Londra	
+tokyo	Tokyo	Tokyo	
+hk	Hong Kong	Hong Kong	
+taipei	Taipei	Taipei	
+sg	Singapore	Singapore	
+sydney	Sydney	Sydney	
+updated	Updated	Aggiornato	
+model	Unknown model	Modello sconosciuto	
+meta	Requests: {0} · Compactions: {1} · Last record: {2}	Richieste: {0} · Compattazioni: {1} · Ultimo dato: {2}	
+range	Requests: {0} · Session: {1}	Richieste: {0} · Sessione: {1}	
+last	Latest	Ultima	
+low	Below 5%: {0}	Sotto il 5%: {0}	
+average	Avg. per request	Media per richiesta	
+latest	Latest input	Ultimo input	
+window	Context window	Finestra di contesto	
+threshold	Global compaction threshold	Soglia globale	
+unset	Not set	Non impostata	
+sample	Sample	Campione	
+avgInput	Avg. input	Input medio	
+avgMiss	Avg. uncached input	Media fuori cache	
+before	Before ({0})	Prima ({0})	
+after	After ({0})	Dopo ({0})	
+records	Records: {0}	Voci: {0}	
+insufficient	Not enough usage records on both sides of the compaction yet.	Dati insufficienti prima o dopo la compattazione.	
+showAll	Show all requests	Mostra tutte le richieste	
+empty	No matching requests in this range.	Nessuna richiesta corrispondente nell’intervallo.	
+noData	No valid local Codex usage records yet.	Nessun dato locale di utilizzo di Codex.	
+partial	Some records were unavailable and skipped.	Record non disponibili ignorati.	
+offline	Disconnected	Disconnesso	
+restart	Updates paused. Restart the monitor with monitor.py --open, then refresh this page.	Aggiornamenti sospesi. Riavvia con python monitor.py --open e ricarica la pagina.	
+noMatch	No matching sessions	Nessuna sessione trovata	
+note	Up to 10 requests on each side. Tasks may differ, so the difference does not measure cost savings.	Fino a 10 richieste per lato. Le attività possono variare. La differenza non indica il risparmio reale.	
+tokenUnit	tokens	token	
+languageSearch	Search languages or codes	Cerca lingua o codice	
+combined	Combined	Totale	
+mainOnly	Main only	Solo principale	
+childrenOnly	Subagents only	Solo sottoagenti	
+mainAgent	Main agent	Agente principale	
+subagents	Subagents	Sottoagenti	
+agent	Agent	Agente	
+theme	Theme	Tema	
+light	Light	Chiaro	
+dark	Dark	Scuro	
+resizeSidebar	Resize sidebar	Ridimensiona barra laterale	
+signals	Cache diagnostics	Diagnosi cache	
+editGroups	Label groups & prices	Gruppi e prezzi	
+groups	Group comparison	Confronto gruppi	
+group	Relay group	Gruppo	
+estimate	Est. difference	Differenza stimata	
+unknown	Unlabeled	Senza gruppo	
+manual	Manual labels	Manuale	
+points	pp	p.p.	
+from	First #	Da n.	
+to	Last #	A n.	
+gap	Price gap (USD / 1M)	Differenza di prezzo (USD / 1M)	
+add	Add range	Aggiungi intervallo	
+save	Save	Salva	
+remove	Remove	Rimuovi	
+invalid	Check group names and request numbers. Ranges must be within the log and cannot overlap.	Controlla i nomi ed evita intervalli sovrapposti.	
+saveError	Could not save settings in this browser.	Salvataggio non riuscito.	
+comparisonRule	Drops compare consecutive requests from one agent, skipping compactions and model changes. Counts can overlap.	↓ · Agente #n − #n−1 · Compattazione del contesto ×	
+ruleHelp	Use request numbers (#) for this agent, inclusive. A blank end includes future requests. The optional gap is the uncached price minus the cached price. Labels stay in this browser.	Manuale · Agente #1 → #n · A n. … → ∞ · Differenza di prezzo (USD / 1M) = Fuori cache − In cache	
+costNote	Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ.	Differenza stimata ≈ Σ max(0, 90% × Input − In cache) × Δ USD / 1M	
+settings	Settings	Impostazioni	
+scopeLabel	Scope	Ambito	
+periodLabel	Range	Intervallo	
+flag	Flags	Contrassegni	long-label: 12 chars vs 5 in English
+deltaCol	vs prev	vs prec.	
+deltaHint	Compared with the previous request from the same agent	Rispetto alla richiesta precedente dello stesso agente	
+clearFilter	Clear filter	Rimuovi filtro	
+filterActive	Filter: {0}	Filtro: {0}	
+shareThreshold	~{0} of compaction threshold	~{0} della soglia di compattazione	
+today	Today	Oggi	
+week7	Last 7 days	Ultimi 7 giorni	
+custom	Custom dates	Date personalizzate	
+dateFrom	Start date	Data iniziale	
+dateTo	End date	Data finale	
+apply	Apply	Applica	
+causes	Likely cause: {0}	Causa probabile: {0}	
+causeCompact	First after compaction	Prima dopo la compattazione	
+causeModel	Model switch	Cambio modello	
+causeFirst	First request of this agent	Prima richiesta di questo agente	
+causeJump	Input jump	Salto di input	
+pause	Pause refresh	Sospendi aggiornamento	
+resume	Resume refresh	Riprendi aggiornamento	
+paused	Paused	In pausa	
+export	Export CSV	Esporta CSV	
+viewRate	Hit rate	Tasso di hit	
+viewTokens	Tokens	Token	
+chartTokens	Input tokens per request	Token di input per richiesta	
+sigFall	Hit rate drop ≥ {0}	Tasso in calo ≥ {0}	
+sigDrop	Input drop ≥ {0}	Input in calo ≥ {0}	
+legLow	Low hit	Basso	
+legFall	Drop	Calo	
+ofTotal	{0} of input	{0} dell'input	
+sessionFallback	Session {0}…{1}	Sessione {0}…{1}	
+pseudoLight	Pseudo-light	Pseudo-chiaro	
+rowFilter	Filter by model, flag or agent	Filtra per modello, flag o agente	
+rateAll	All hit rates	Tutti i tassi	

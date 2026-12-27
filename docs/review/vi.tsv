@@ -1,0 +1,151 @@
+key	en	current	check
+title	Codex Cache Monitor	Theo dõi bộ nhớ đệm Codex	
+local	Local · Read-only	Cục bộ · Chỉ đọc	
+zone	Time zone	Múi giờ	
+system	System	Hệ thống	
+beijing	Beijing (UTC+8)	Bắc Kinh (UTC+8)	
+utc	UTC	UTC	
+language	Language	Ngôn ngữ	
+auto	System default	Theo hệ thống	
+loading	Loading…	Đang tải…	
+refresh	Refresh	Làm mới	
+sessions	Sessions	Phiên	
+search	Search sessions	Tìm phiên	
+sort	Sort sessions	Sắp xếp phiên	
+recent	Recent activity	Hoạt động gần đây	
+mostUncached	Most uncached input	Nhiều đầu vào ngoài bộ đệm nhất	
+mostInput	Most input	Nhiều đầu vào nhất	
+highest	Highest hit rate	Tỷ lệ trúng cao nhất	
+all	Entire session	Toàn phiên	
+ten	Last 10	10 lần gần nhất	
+fifty	Last 50	50 lần gần nhất	
+hundred	Last 100	100 lần gần nhất	
+since	Since last compaction	Sau lần nén gần nhất	
+hit	Cache hit rate	Tỷ lệ trúng bộ đệm	
+total	Input tokens	Token đầu vào	
+cached	Cached input tokens	Đầu vào từ bộ đệm	
+uncached	Uncached input tokens	Đầu vào ngoài bộ đệm	
+chart	Hit rate by request	Tỷ lệ trúng theo yêu cầu	
+below	Below 5%	Dưới 5%	
+compaction	Context compaction	Nén ngữ cảnh	
+chartAlt	Line chart of cache hit rates in request order	Biểu đồ tỷ lệ trúng theo thứ tự yêu cầu	
+comparison	Before and after the last compaction	Trước và sau lần nén gần nhất	
+details	Request details	Chi tiết yêu cầu	
+filter	Show only rates below 5%	Chỉ hiện dưới 5%	
+time	Time ↓	Giờ ↓	
+input	Input	Đầu vào	
+cache	Cached	Từ bộ đệm	
+miss	Uncached	Ngoài bộ đệm	
+output	Output	Đầu ra	
+rate	Hit rate	Tỷ lệ trúng	
+prev	Previous	Trước	
+next	Next	Sau	
+help	How to read these numbers	Cách đọc các số liệu	
+helpRate	Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 50% are highlighted, but do not necessarily indicate a problem. The chart follows request order.	Tỷ lệ trúng là phần token đầu vào lấy từ bộ đệm trong phạm vi đã chọn. Thanh bên hiển thị tổng từng phiên. Dưới 50% chỉ là dấu hiệu, không nhất thiết là lỗi. Biểu đồ theo thứ tự yêu cầu.	
+helpWindow	Latest input is the size of the last reported request, not live context usage. The client may not have loaded the global compaction threshold. The comparison ignores the range filter.	Đầu vào gần nhất là kích thước yêu cầu được báo cáo, không phải mức sử dụng ngữ cảnh hiện tại. Ngưỡng chung có thể chưa có hiệu lực. Bộ lọc phạm vi không áp dụng cho so sánh.	
+helpUsage	Only local sessions with usage records appear. The monitor prefers token_usage_record and estimates older usage from deduplicated token_count events. It has no billing data and does not estimate your balance.	Chỉ hiện phiên cục bộ có dữ liệu sử dụng. Ưu tiên token_usage_record, ước tính nhật ký cũ từ token_count đã loại trùng. Không có dữ liệu thanh toán hoặc ước tính số dư.	
+helpLocal	The service listens only on 127.0.0.1. It checks logs every 10 seconds while visible and exits after about 30 minutes without visitors. Run monitor.py --open to restart it.	Chỉ chạy tại 127.0.0.1. Kiểm tra mỗi 10 giây khi trang hiển thị. Dừng sau khoảng 30 phút không có truy cập. Khởi động lại: python monitor.py --open	
+common	Common time zones	Múi giờ phổ biến	
+other	Other time zones	Múi giờ khác	
+ny	New York	New York	
+la	Los Angeles	Los Angeles	
+berlin	Berlin	Berlin	
+london	London	Luân Đôn	
+tokyo	Tokyo	Tokyo	
+hk	Hong Kong	Hồng Kông	
+taipei	Taipei	Đài Bắc	
+sg	Singapore	Singapore	
+sydney	Sydney	Sydney	
+updated	Updated	Đã cập nhật	
+model	Unknown model	Không rõ mô hình	
+meta	Requests: {0} · Compactions: {1} · Last record: {2}	Yêu cầu: {0} · Lần nén: {1} · Ghi nhận cuối: {2}	
+range	Requests: {0} · Session: {1}	Yêu cầu: {0} · Phiên: {1}	
+last	Latest	Gần nhất	
+low	Below 5%: {0}	Dưới 5%: {0}	
+average	Avg. per request	Trung bình mỗi yêu cầu	
+latest	Latest input	Đầu vào gần nhất	
+window	Context window	Cửa sổ ngữ cảnh	
+threshold	Global compaction threshold	Ngưỡng chung	
+unset	Not set	Chưa đặt	
+sample	Sample	Mẫu	
+avgInput	Avg. input	Đầu vào TB	
+avgMiss	Avg. uncached input	Ngoài bộ đệm TB	
+before	Before ({0})	Trước ({0})	
+after	After ({0})	Sau ({0})	
+records	Records: {0}	Bản ghi: {0}	
+insufficient	Not enough usage records on both sides of the compaction yet.	Chưa đủ dữ liệu trước hoặc sau khi nén.	
+showAll	Show all requests	Hiện mọi yêu cầu	
+empty	No matching requests in this range.	Không có yêu cầu phù hợp trong phạm vi này.	
+noData	No valid local Codex usage records yet.	Chưa có dữ liệu sử dụng Codex cục bộ.	
+partial	Some records were unavailable and skipped.	Đã bỏ qua bản ghi không khả dụng.	
+offline	Disconnected	Mất kết nối	
+restart	Updates paused. Restart the monitor with monitor.py --open, then refresh this page.	Đã tạm dừng cập nhật. Chạy python monitor.py --open rồi tải lại trang.	
+noMatch	No matching sessions	Không có phiên phù hợp	
+note	Up to 10 requests on each side. Tasks may differ, so the difference does not measure cost savings.	Tối đa 10 yêu cầu mỗi bên. Tác vụ có thể khác nhau. Chênh lệch không phản ánh chi phí thực sự tiết kiệm.	
+tokenUnit	tokens	token	
+languageSearch	Search languages or codes	Tìm ngôn ngữ hoặc mã	
+combined	Combined	Tổng hợp	
+mainOnly	Main only	Chỉ tác nhân chính	
+childrenOnly	Subagents only	Chỉ tác nhân phụ	
+mainAgent	Main agent	Tác nhân chính	
+subagents	Subagents	Tác nhân phụ	
+agent	Agent	Tác nhân	
+theme	Theme	Giao diện	
+light	Light	Sáng	
+dark	Dark	Tối	
+resizeSidebar	Resize sidebar	Đổi chiều rộng thanh bên	
+signals	Cache diagnostics	Chẩn đoán bộ nhớ đệm	
+editGroups	Label groups & prices	Nhóm và giá	
+groups	Group comparison	So sánh nhóm	
+group	Relay group	Nhóm	
+estimate	Est. difference	Chênh lệch ước tính	
+unknown	Unlabeled	Chưa gán	
+manual	Manual labels	Thủ công	
+points	pp	điểm %	
+from	First #	Từ số	
+to	Last #	Đến số	
+gap	Price gap (USD / 1M)	Chênh lệch giá (USD / 1M)	
+add	Add range	Thêm khoảng	
+save	Save	Lưu	
+remove	Remove	Xóa	
+invalid	Check group names and request numbers. Ranges must be within the log and cannot overlap.	Kiểm tra tên và tránh khoảng trùng nhau.	
+saveError	Could not save settings in this browser.	Không thể lưu.	
+comparisonRule	Drops compare consecutive requests from one agent, skipping compactions and model changes. Counts can overlap.	↓ · Tác nhân #n − #n−1 · Nén ngữ cảnh ×	
+ruleHelp	Use request numbers (#) for this agent, inclusive. A blank end includes future requests. The optional gap is the uncached price minus the cached price. Labels stay in this browser.	Thủ công · Tác nhân #1 → #n · Đến số … → ∞ · Chênh lệch giá (USD / 1M) = Ngoài bộ đệm − Từ bộ đệm	
+costNote	Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ.	Chênh lệch ước tính ≈ Σ max(0, 90% × Đầu vào − Từ bộ đệm) × Δ USD / 1M	
+settings	Settings	Cài đặt	
+scopeLabel	Scope	Phạm vi	
+periodLabel	Range	Khoảng	
+flag	Flags	Đánh dấu	
+deltaCol	vs prev	so với trước	
+deltaHint	Compared with the previous request from the same agent	So với yêu cầu trước đó của cùng tác nhân	
+clearFilter	Clear filter	Xóa bộ lọc	
+filterActive	Filter: {0}	Bộ lọc: {0}	
+shareThreshold	~{0} of compaction threshold	~{0} ngưỡng nén	
+today	Today	Hôm nay	
+week7	Last 7 days	7 ngày qua	
+custom	Custom dates	Chọn ngày	
+dateFrom	Start date	Ngày bắt đầu	
+dateTo	End date	Ngày kết thúc	
+apply	Apply	Áp dụng	
+causes	Likely cause: {0}	Nguyên nhân có thể: {0}	
+causeCompact	First after compaction	Đầu tiên sau nén	
+causeModel	Model switch	Đổi mô hình	
+causeFirst	First request of this agent	Yêu cầu đầu tiên của tác nhân này	
+causeJump	Input jump	Tăng vọt đầu vào	
+pause	Pause refresh	Tạm dừng làm mới	
+resume	Resume refresh	Tiếp tục làm mới	
+paused	Paused	Đã tạm dừng	
+export	Export CSV	Xuất CSV	
+viewRate	Hit rate	Tỷ lệ trúng	
+viewTokens	Tokens	Token	
+chartTokens	Input tokens per request	Token đầu vào mỗi yêu cầu	
+sigFall	Hit rate drop ≥ {0}	Tỷ lệ trúng giảm ≥ {0}	
+sigDrop	Input drop ≥ {0}	Đầu vào giảm ≥ {0}	
+legLow	Low hit	Trúng thấp	
+legFall	Drop	Giảm mạnh	
+ofTotal	{0} of input	{0} đầu vào	
+sessionFallback	Session {0}…{1}	Phiên {0}…{1}	
+pseudoLight	Pseudo-light	Giả sáng	
+rowFilter	Filter by model, flag or agent	Lọc theo mô hình, nhãn hoặc tác nhân	
+rateAll	All hit rates	Tất cả tỷ lệ trúng	

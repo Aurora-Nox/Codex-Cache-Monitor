@@ -3,13 +3,15 @@
   "private": true,
   "description": "Development tooling only (lint and DOM smoke tests). The app itself has zero runtime dependencies.",
   "scripts": {
-    "lint": "eslint dashboard.data.js dashboard.chart.js dashboard.js test_diagnostics.cjs test_ui.cjs",
+    "lint": "eslint dashboard.data.js dashboard.chart.js dashboard.js scripts/typecheck.cjs test_diagnostics.cjs test_ui.cjs",
+    "typecheck": "node scripts/typecheck.cjs",
     "test:node": "node --test test_diagnostics.cjs",
     "test:ui": "node --test test_ui.cjs"
   },
   "devDependencies": {
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
-    "jsdom": "^31.3.0"
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2"
   }
 }

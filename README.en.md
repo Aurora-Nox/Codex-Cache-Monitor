@@ -27,10 +27,13 @@ Theme loop (dark → light → pseudo-light, sample data):
 
 ## Quick start
 
-Requires Python 3.11 or newer and existing Codex session usage logs on the machine.
+Requires existing Codex session usage logs on the machine; the source route also needs Python 3.11 or newer.
 
-- **Windows**: double-click `打开监控面板.cmd`, or run `py -3 -I -B monitor.py --open` in the project directory.
-- **Other systems**: run `python3 -I -B monitor.py --open` in the project directory. Primarily tested on Windows.
+- **Standalone binary**: download the single-file build for your platform from [Releases](https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases) (`codex-cache-monitor-windows-x64.exe`, `-linux-x64`, `-macos-arm64`) and run it — no Python install needed; `SHA256SUMS.txt` is provided for verification. The first launch extracts to a temporary directory; Windows may show a SmartScreen prompt (More info → Run anyway).
+- **Windows source**: double-click `打开监控面板.cmd`, or run `py -3 -I -B monitor.py --open` in the project directory.
+- **Other systems source**: run `python3 -I -B monitor.py --open` in the project directory. Primarily tested on Windows.
+
+`--version` prints the version, `--help` lists all flags.
 
 The server listens on `http://127.0.0.1:18741/` by default. Drop `--open` to start without opening a browser; `--host` / `--port` (or `CODEX_MONITOR_HOST` / `CODEX_MONITOR_PORT`) change the bind address and port, and the Host/Origin checks follow the configured values automatically. It exits after about 30 minutes without requests; in a terminal, Ctrl+C also stops it.
 
@@ -78,17 +81,18 @@ The dashboard sends no session data anywhere and never returns conversation text
 
 ## CLI and API reference
 
-Common commands: `python -I -B monitor.py --open` to start and open a browser, `--check-locales` to validate language packs, `--build-static` to rebuild `index.html`. Full flags, HTTP routes and `/api` fields: [docs/cli-api.en.md](docs/cli-api.en.md). Machine-readable: [llms.txt](llms.txt) and [docs/api-schema.json](docs/api-schema.json).
+Common commands: `python -I -B monitor.py --open` to start and open a browser, `--check-locales` to validate language packs, `--audit-locales` to write the translation review candidates, `--build-static` to rebuild `index.html`, `--version` / `--help` for version and usage. Full flags, HTTP routes and `/api` fields: [docs/cli-api.en.md](docs/cli-api.en.md). Machine-readable: [llms.txt](llms.txt) and [docs/api-schema.json](docs/api-schema.json). Standalone binaries are built with PyInstaller by `scripts/build_exe.py` in `.github/workflows/release.yml` on tag pushes and smoke-tested before upload.
 
 ## Maintaining translations
 
-Each language is one UTF-8 JSON file in `locales/`; `name` is the language's own name. To add a language, append its code to `LANGUAGES` in `monitor.py`, use `en.json` as the field reference and keep placeholders like `{0}`. Run `python -I -B monitor.py --check-locales` to validate file list, duplicate keys, missing fields, empty values and placeholders. It only reads language packs, never session data. The server assembles `dashboard.html`, `dashboard.css`, `dashboard.data.js`, `dashboard.chart.js`, `dashboard.js` and the language packs into one page on each request, so edits appear after a refresh. `index.html` is a generated file for older local servers — do not edit it directly; run `python -I -B monitor.py --build-static` after changing the template or translations.
+Each language is one UTF-8 JSON file in `locales/`; `name` is the language's own name. To add a language, append its code to `LANGUAGES` in `monitor.py`, use `en.json` as the field reference and keep placeholders like `{0}`. Run `python -I -B monitor.py --check-locales` to validate file list, duplicate keys, missing fields, empty values and placeholders; `python -I -B monitor.py --audit-locales` lists review candidates from terminology and layout rules into `docs/locale-audit.tsv`. Terminology baseline: [docs/glossary.md](docs/glossary.md); per-language review status: [docs/translations.md](docs/translations.md); worksheets for priority languages: `docs/review/<code>.tsv` (regenerate with `scripts/review_sheets.py`). It only reads language packs, never session data. The server assembles `dashboard.html`, `dashboard.css`, `dashboard.data.js`, `dashboard.chart.js`, `dashboard.js` and the language packs into one page on each request, so edits appear after a refresh. `index.html` is a generated file for older local servers — do not edit it directly; run `python -I -B monitor.py --build-static` after changing the template or translations.
 
 ### Validation
 
-Run `python -B -m unittest` to check log processing, the generated page, CLI arguments and the API schema. Front-end and tooling dev dependencies (jsdom, ESLint) are installed with `npm ci`:
+Run `python -B -m unittest` to check log processing, the generated page, CLI arguments, the API schema and the locale audit. Front-end and tooling dev dependencies (jsdom, ESLint, TypeScript) are installed with `npm ci`:
 
-- `npm run lint`: ESLint over the split front-end scripts and tests;
+- `npm run lint`: ESLint over the split front-end scripts, typecheck script and tests;
+- `npm run typecheck`: TypeScript `checkJs` reads the JSDoc types in the concatenated front-end scripts (no build output);
 - `npm run test:node`: pure-function tests for drop rules, grouping, estimates, compaction, detail filtering and CSV;
 - `npm run test:ui`: jsdom smoke test for rendering, range switching, drop filter, detail search/rate bands, theme switching and CSV export.
 
@@ -96,7 +100,7 @@ Node.js is not needed to run the dashboard. GitHub Actions (`.github/workflows/c
 
 ## Contributing
 
-Issues and pull requests are welcome: use the issue templates under [Issues](https://github.com/Aurora-Nox/Codex-Cache-Monitor/issues/new/choose), see [CONTRIBUTING.md](CONTRIBUTING.md) for dev/checks/commit rules, [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community expectations, report vulnerabilities privately per [SECURITY.md](SECURITY.md), and track changes in [CHANGELOG.md](CHANGELOG.md). If this dashboard helps you, a GitHub star is appreciated.
+Issues and pull requests are welcome (for wording issues use the Translation review template; see [docs/translations.md](docs/translations.md)): use the issue templates under [Issues](https://github.com/Aurora-Nox/Codex-Cache-Monitor/issues/new/choose), see [CONTRIBUTING.md](CONTRIBUTING.md) for dev/checks/commit rules, [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community expectations, report vulnerabilities privately per [SECURITY.md](SECURITY.md), and track changes in [CHANGELOG.md](CHANGELOG.md). If this dashboard helps you, a GitHub star is appreciated.
 
 ## License
 

@@ -4,7 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from monitor import Store, dashboard, parse_args
+import monitor
+from monitor import Store, dashboard, parse_args, resource_dir
 
 
 def validate_schema(schema, value, path='$'):
@@ -126,10 +127,19 @@ class Cli(unittest.TestCase):
         self.assertEqual(parse_args(['--host=0.0.0.0', '--port=19001', '--build-static']),
                          ('0.0.0.0', 19001, {'--build-static'}))
         self.assertEqual(parse_args(['--help']), ('127.0.0.1', 18741, {'--help'}))
+        self.assertEqual(parse_args(['--version']), ('127.0.0.1', 18741, {'--version'}))
         for bad in (['--port', '0'], ['--port', '70000'], ['--port', 'x'], ['--port'],
                     ['--host', 'a/b'], ['--bogus'], ['--host']):
             with self.assertRaises(ValueError, msg=bad):
                 parse_args(bad)
+
+    def test_resource_dir_frozen(self):
+        from unittest import mock
+        self.assertEqual(resource_dir(), Path(monitor.__file__).resolve().parent)
+        with mock.patch.object(monitor, 'FROZEN', True), mock.patch.object(monitor.sys, '_MEIPASS', 'C:/bundle', create=True):
+            self.assertEqual(resource_dir(), Path('C:/bundle'))
+        with mock.patch.object(monitor, 'FROZEN', True), mock.patch.object(monitor.sys, '_MEIPASS', None, create=True):
+            self.assertEqual(resource_dir(), Path(monitor.__file__).resolve().parent)
 
     def test_parse_args_environment(self):
         import os
@@ -148,6 +158,54 @@ class Cli(unittest.TestCase):
                     os.environ.pop(key, None)
                 else:
                     os.environ[key] = value
+
+
+class LocaleAudit(unittest.TestCase):
+    def test_glossary_matches_languages(self):
+        root = Path(__file__).resolve().parent
+        glossary = json.loads((root / 'docs' / 'glossary.json').read_text('utf-8'))
+        reference = json.loads((root / 'locales' / 'en.json').read_text('utf-8'))
+        for code, terms in glossary['must'].items():
+            self.assertTrue((root / 'locales' / f'{code}.json').exists(), code)
+            for key, expected in terms.items():
+                self.assertIn(key, reference, (code, key))
+                self.assertTrue(expected and all(isinstance(t, str) and t for t in expected), (code, key))
+
+    def test_bidi_balanced(self):
+        from monitor import bidi_balanced
+        self.assertTrue(bidi_balanced('plain'))
+        self.assertTrue(bidi_balanced('\u2066(UTC+8)\u2069'))
+        self.assertFalse(bidi_balanced('\u2066(unclosed'))
+        self.assertFalse(bidi_balanced('extra\u2069'))
+        self.assertFalse(bidi_balanced('\u2069\u2066x'))
+        self.assertTrue(bidi_balanced('\u202bRTL\u202c'))
+
+    def test_audit_rules_fire_on_synthetic_pack(self):
+        import monitor
+        from unittest import mock
+        en = {'name': 'English', 'title': 'T', 'utc': 'UTC', 'refresh': 'Refresh', 'export': 'Export',
+              'hit': 'Cache hit rate', 'help': 'Help', 'paused': 'Paused'}
+        ja = {'name': '日本語', 'title': 'T', 'utc': 'UTC', 'refresh': 'Refresh',
+              'export': 'エクスポートするための長いボタン', 'hit': 'キャッシュ率',
+              'help': '"unclosed', 'paused': '\u2066x'}
+        meta = {'source': 'en', 'nonLatin': ['ja'], 'rtl': [], 'properKeys': ['name', 'title', 'utc'],
+                'labelKeys': ['export'], 'must': {'ja': {'hit': ['ヒット率']}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            glossary = Path(tmp) / 'glossary.json'
+            glossary.write_text(json.dumps(meta), 'utf-8')
+            with mock.patch.object(monitor, 'load_languages', return_value={'en': en, 'ja': ja}):
+                rows = monitor.audit_locales(Path(tmp), glossary)
+        rules = {row[2] for row in rows}
+        self.assertEqual(rules, {'identical', 'long-label', 'ascii-quote', 'bidi-unbalanced', 'glossary'})
+        self.assertEqual(len(rows), 5)
+
+    def test_repository_locales_audit_is_clean(self):
+        from monitor import audit_locales
+        root = Path(__file__).resolve().parent
+        rows = audit_locales(root / 'locales', root / 'docs' / 'glossary.json')
+        blocking = [row for row in rows if row[2] != 'long-label']
+        self.assertEqual(blocking, [])
+        self.assertLess(len(rows), 40)
 
 
 if __name__ == '__main__':

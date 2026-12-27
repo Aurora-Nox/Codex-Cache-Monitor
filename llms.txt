@@ -15,14 +15,17 @@
 - [Security policy](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/SECURITY.md)
 - [Code of Conduct](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/CODE_OF_CONDUCT.md)
 - [Changelog](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/CHANGELOG.md)
-- [Releases](https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases) — latest v1.1.0
+- [Translations status](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/docs/translations.md)
+- [Terminology glossary](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/docs/glossary.md)
+- [Releases](https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases) — latest v1.2.0 (standalone Windows/Linux/macOS binaries + SHA256SUMS)
 - [License: MIT](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/LICENSE)
 
 ## Quick facts
 
 - Requirements: Python 3.11+ and existing Codex usage logs.
-- Start: `python -I -B monitor.py --open` (Windows: double-click `打开监控面板.cmd`). Listens on `http://127.0.0.1:18741/` by default; `--host` / `--port` or `CODEX_MONITOR_HOST` / `CODEX_MONITOR_PORT` override it. Exits after about 30 minutes without requests.
+- Start: `python -I -B monitor.py --open` (Windows: double-click `打开监控面板.cmd`), or download a standalone binary from Releases. Listens on `http://127.0.0.1:18741/` by default; `--host` / `--port` or `CODEX_MONITOR_HOST` / `CODEX_MONITOR_PORT` override it. Exits after about 30 minutes without requests. `--version` prints the version.
 - Data: reads `sessions/*/*/*/rollout-*.jsonl`, `session_index.jsonl` and `config.toml` under `CODEX_HOME` (default `~/.codex`).
 - API: `GET /api` or `GET /api/<session-uuid>?scope=main|all|children`, header `X-Local-Monitor: 1`, JSON described by `docs/api-schema.json`.
-- Tests: `python -B -m unittest`, `python -I -B monitor.py --check-locales`, `npm ci && npm run lint && npm run test:node && npm run test:ui`.
-- Build static page: `python -I -B monitor.py --build-static` regenerates single-file `index.html` from `dashboard.html` + `dashboard.css` + `dashboard.js` + `locales/`.
+- Tests: `python -B -m unittest`, `python -I -B monitor.py --check-locales`, `python -I -B monitor.py --audit-locales`, `npm ci && npm run lint && npm run typecheck && npm run test:node && npm run test:ui`.
+- Build static page: `python -I -B monitor.py --build-static` regenerates single-file `index.html` from `dashboard.html` + `dashboard.css` + `dashboard.data.js` + `dashboard.chart.js` + `dashboard.js` + `locales/`.
+- Build standalone binaries: `python scripts/build_exe.py --asset <name>` (needs PyInstaller; release workflow runs it for Windows/Linux/macOS).

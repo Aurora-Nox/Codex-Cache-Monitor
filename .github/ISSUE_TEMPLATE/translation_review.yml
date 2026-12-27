@@ -1,0 +1,45 @@
+name: Translation review
+description: Report wording problems or volunteer to review a UI language
+title: "[i18n] "
+labels: [i18n]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language code
+      description: The file in locales/, e.g. ja, de, ar, pt
+      placeholder: ja
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: What are you reporting?
+      options:
+        - Native-speaker review of the whole language
+        - Wording issue in specific keys
+        - Terminology conflict with docs/glossary.md
+        - Overflow / truncation in the UI
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Key names, current text, proposed text, and why. Screenshots help for overflow reports.
+      placeholder: |
+        key: rowFilter
+        current: ...
+        proposed: ...
+        reason: ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked docs/glossary.md and docs/review/<language>.tsv
+          required: true
+        - label: I am willing to open a PR that edits only my locale file (and docs/translations.md)
+          required: false

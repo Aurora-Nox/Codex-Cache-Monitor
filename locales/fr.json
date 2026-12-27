@@ -138,7 +138,7 @@
   "resume": "Reprendre l'actualisation",
   "paused": "En pause",
   "export": "Exporter en CSV",
-  "viewRate": "Taux de cache",
+  "viewRate": "Taux de succès",
   "viewTokens": "Tokens",
   "chartTokens": "Tokens d'entrée par requête",
   "sigFall": "Taux en chute ≥ {0}",

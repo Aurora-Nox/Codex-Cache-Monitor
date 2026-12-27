@@ -1,0 +1,151 @@
+key	en	current	check
+title	Codex Cache Monitor	Codex Önbellek İzleyicisi	
+local	Local · Read-only	Yerel · Salt okunur	
+zone	Time zone	Saat dilimi	
+system	System	Sistem	
+beijing	Beijing (UTC+8)	Pekin (UTC+8)	
+utc	UTC	UTC	
+language	Language	Dil	
+auto	System default	Sistem dili	
+loading	Loading…	Yükleniyor…	
+refresh	Refresh	Yenile	
+sessions	Sessions	Oturumlar	
+search	Search sessions	Oturum ara	
+sort	Sort sessions	Oturumları sırala	
+recent	Recent activity	Son etkinlik	
+mostUncached	Most uncached input	En çok önbellek dışı girdi	
+mostInput	Most input	En çok girdi	
+highest	Highest hit rate	En yüksek isabet oranı	
+all	Entire session	Tüm oturum	
+ten	Last 10	Son 10	
+fifty	Last 50	Son 50	
+hundred	Last 100	Son 100	
+since	Since last compaction	Son sıkıştırmadan beri	
+hit	Cache hit rate	Önbellek isabet oranı	
+total	Input tokens	Girdi tokenları	
+cached	Cached input tokens	Önbellekten gelen girdi	
+uncached	Uncached input tokens	Önbellek dışı girdi	
+chart	Hit rate by request	İstek başına isabet oranı	
+below	Below 5%	%5’in altında	
+compaction	Context compaction	Bağlam sıkıştırma	
+chartAlt	Line chart of cache hit rates in request order	İstek sırasına göre önbellek isabet grafiği	
+comparison	Before and after the last compaction	Son sıkıştırma öncesi ve sonrası	
+details	Request details	İstek ayrıntıları	
+filter	Show only rates below 5%	Yalnızca %5’in altı	
+time	Time ↓	Saat ↓	
+input	Input	Girdi	
+cache	Cached	Önbellekte	
+miss	Uncached	Önbellek dışı	
+output	Output	Çıktı	
+rate	Hit rate	İsabet oranı	
+prev	Previous	Önceki	
+next	Next	Sonraki	
+help	How to read these numbers	Bu değerler ne anlama geliyor?	
+helpRate	Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 50% are highlighted, but do not necessarily indicate a problem. The chart follows request order.	İsabet oranı, seçili aralıkta önbellekten gelen girdi tokenlarının toplam girdiye oranıdır. Yan çubuk oturum toplamlarını gösterir. %5’in altı her zaman hata değildir. Grafik istek sırasını izler.	
+helpWindow	Latest input is the size of the last reported request, not live context usage. The client may not have loaded the global compaction threshold. The comparison ignores the range filter.	Son girdi bildirilen istek boyutudur, anlık bağlam kullanımı değildir. Genel eşik etkin olmayabilir. Karşılaştırma aralık filtresinden bağımsızdır.	
+helpUsage	Only local sessions with usage records appear. The monitor prefers token_usage_record and estimates older usage from deduplicated token_count events. It has no billing data and does not estimate your balance.	Yalnızca kullanım kaydı olan yerel oturumlar gösterilir. Öncelik token_usage_record alanındadır. Eski kayıtlar tekrarsız token_count ile tahmin edilir. Fatura verisi veya bakiye tahmini yoktur.	
+helpLocal	The service listens only on 127.0.0.1. It checks logs every 10 seconds while visible and exits after about 30 minutes without visitors. Run monitor.py --open to restart it.	Yalnızca 127.0.0.1 üzerinde çalışır. Ön planda 10 saniyede bir denetler. Yaklaşık 30 dakika erişim olmazsa kapanır. Yeniden başlatma: python monitor.py --open.	
+common	Common time zones	Yaygın saat dilimleri	
+other	Other time zones	Diğer saat dilimleri	
+ny	New York	New York	
+la	Los Angeles	Los Angeles	
+berlin	Berlin	Berlin	
+london	London	Londra	
+tokyo	Tokyo	Tokyo	
+hk	Hong Kong	Hong Kong	
+taipei	Taipei	Taipei	
+sg	Singapore	Singapur	
+sydney	Sydney	Sidney	
+updated	Updated	Güncellendi	
+model	Unknown model	Model bilinmiyor	
+meta	Requests: {0} · Compactions: {1} · Last record: {2}	İstek: {0} · Sıkıştırma: {1} · Son kayıt: {2}	
+range	Requests: {0} · Session: {1}	İstek: {0} · Oturum: {1}	
+last	Latest	Son istek	
+low	Below 5%: {0}	%5’in altı: {0}	
+average	Avg. per request	İstek başına ortalama	
+latest	Latest input	Son girdi	
+window	Context window	Bağlam penceresi	
+threshold	Global compaction threshold	Genel eşik	
+unset	Not set	Ayarlanmadı	
+sample	Sample	Örneklem	
+avgInput	Avg. input	Ort. girdi	
+avgMiss	Avg. uncached input	Ort. önbellek dışı	
+before	Before ({0})	Önce ({0})	
+after	After ({0})	Sonra ({0})	
+records	Records: {0}	Kayıt: {0}	
+insufficient	Not enough usage records on both sides of the compaction yet.	Sıkıştırma öncesinde veya sonrasında yeterli veri yok.	
+showAll	Show all requests	Tüm istekleri göster	
+empty	No matching requests in this range.	Bu aralıkta eşleşen istek yok.	
+noData	No valid local Codex usage records yet.	Yerel Codex kullanım kaydı yok.	
+partial	Some records were unavailable and skipped.	Kullanılamayan kayıtlar atlandı.	
+offline	Disconnected	Bağlantı kesildi	
+restart	Updates paused. Restart the monitor with monitor.py --open, then refresh this page.	Güncellemeler durdu. python monitor.py --open ile yeniden başlatıp sayfayı yenileyin.	
+noMatch	No matching sessions	Eşleşen oturum yok	
+note	Up to 10 requests on each side. Tasks may differ, so the difference does not measure cost savings.	Her iki tarafta en fazla 10 istek. Görevler farklı olabilir. Fark gerçek maliyet tasarrufunu göstermez.	
+tokenUnit	tokens	token	
+languageSearch	Search languages or codes	Dil veya kod ara	
+combined	Combined	Toplam	
+mainOnly	Main only	Yalnızca ana ajan	
+childrenOnly	Subagents only	Yalnızca alt ajanlar	
+mainAgent	Main agent	Ana ajan	
+subagents	Subagents	Alt ajanlar	
+agent	Agent	Ajan	
+theme	Theme	Tema	
+light	Light	Açık	
+dark	Dark	Koyu	
+resizeSidebar	Resize sidebar	Kenar çubuğunu boyutlandır	
+signals	Cache diagnostics	Önbellek tanısı	
+editGroups	Label groups & prices	Gruplar ve fiyatlar	
+groups	Group comparison	Grup karşılaştırması	
+group	Relay group	Grup	
+estimate	Est. difference	Tahmini fark	
+unknown	Unlabeled	Grupsuz	
+manual	Manual labels	Manuel	
+points	pp	puan	
+from	First #	İlk no.	
+to	Last #	Son no.	
+gap	Price gap (USD / 1M)	Fiyat farkı (USD / 1M)	
+add	Add range	Aralık ekle	
+save	Save	Kaydet	
+remove	Remove	Kaldır	
+invalid	Check group names and request numbers. Ranges must be within the log and cannot overlap.	Adları kontrol edin. Aralıklar çakışmamalıdır.	
+saveError	Could not save settings in this browser.	Kaydedilemedi.	
+comparisonRule	Drops compare consecutive requests from one agent, skipping compactions and model changes. Counts can overlap.	↓ · Ajan #n − #n−1 · Bağlam sıkıştırma ×	
+ruleHelp	Use request numbers (#) for this agent, inclusive. A blank end includes future requests. The optional gap is the uncached price minus the cached price. Labels stay in this browser.	Manuel · Ajan #1 → #n · Son no. … → ∞ · Fiyat farkı (USD / 1M) = Önbellek dışı − Önbellekte	
+costNote	Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ.	Tahmini fark ≈ Σ max(0, 90% × Girdi − Önbellekte) × Δ USD / 1M	
+settings	Settings	Ayarlar	
+scopeLabel	Scope	Kapsam	
+periodLabel	Range	Aralık	
+flag	Flags	İşaretler	
+deltaCol	vs prev	önceki	
+deltaHint	Compared with the previous request from the same agent	Aynı ajanın önceki isteğiyle karşılaştırma	
+clearFilter	Clear filter	Filtreyi temizle	
+filterActive	Filter: {0}	Filtre: {0}	
+shareThreshold	~{0} of compaction threshold	Sıkıştırma eşiğinin ~{0}	
+today	Today	Bugün	
+week7	Last 7 days	Son 7 gün	
+custom	Custom dates	Özel tarihler	
+dateFrom	Start date	Başlangıç tarihi	
+dateTo	End date	Bitiş tarihi	
+apply	Apply	Uygula	
+causes	Likely cause: {0}	Olası neden: {0}	
+causeCompact	First after compaction	Sıkıştırma sonrası ilk	
+causeModel	Model switch	Model değişimi	
+causeFirst	First request of this agent	Bu ajanın ilk isteği	
+causeJump	Input jump	Girdi sıçraması	
+pause	Pause refresh	Yenilemeyi duraklat	
+resume	Resume refresh	Yenilemeyi sürdür	
+paused	Paused	Duraklatıldı	
+export	Export CSV	CSV dışa aktar	
+viewRate	Hit rate	İsabet oranı	
+viewTokens	Tokens	Token	
+chartTokens	Input tokens per request	İstek başına giriş tokeni	
+sigFall	Hit rate drop ≥ {0}	İsabet oranında ≥ {0} düşüş	
+sigDrop	Input drop ≥ {0}	Girdide ≥ {0} düşüş	
+legLow	Low hit	Düşük isabet	
+legFall	Drop	Düşüş	
+ofTotal	{0} of input	Girdinin {0}'i	
+sessionFallback	Session {0}…{1}	Oturum {0}…{1}	
+pseudoLight	Pseudo-light	Sözde açık	
+rowFilter	Filter by model, flag or agent	Model, işaret veya ajana göre filtrele	
+rateAll	All hit rates	Tüm isabet oranları	

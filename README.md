@@ -31,10 +31,13 @@
 
 ## 快速启动
 
-需要 Python 3.11 或更高版本，以及本机已有的 Codex 会话用量日志。
+需要本机已有的 Codex 会话用量日志；源码方式另需 Python 3.11 或更高版本。
 
-- **Windows**：双击 `打开监控面板.cmd`，或在项目目录运行 `py -3 -I -B monitor.py --open`。
-- **其他系统**：在项目目录运行 `python3 -I -B monitor.py --open`。主要在 Windows 环境验证。
+- **免安装可执行文件**：在 [Releases](https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases) 下载对应平台的单文件（`codex-cache-monitor-windows-x64.exe`、`-linux-x64`、`-macos-arm64`）直接运行，无需安装 Python；`SHA256SUMS.txt` 可用于校验。首次启动会解压到临时目录，Windows 可能弹出 SmartScreen 提示（更多信息 → 仍要运行）。
+- **Windows 源码**：双击 `打开监控面板.cmd`，或在项目目录运行 `py -3 -I -B monitor.py --open`。
+- **其他系统源码**：在项目目录运行 `python3 -I -B monitor.py --open`。主要在 Windows 环境验证。
+
+`--version` 打印版本号，`--help` 列出全部参数。
 
 服务默认只监听 `http://127.0.0.1:18741/`。省略 `--open` 可仅启动服务，不自动打开浏览器；`--host` / `--port`（或环境变量 `CODEX_MONITOR_HOST` / `CODEX_MONITOR_PORT`）可修改监听地址与端口，Host/Origin 校验会自动跟随配置。服务在约 30 分钟无人访问后退出；在终端中启动时也可按 Ctrl+C 停止。
 
@@ -82,17 +85,18 @@
 
 ## 命令行与接口
 
-常用命令：`python -I -B monitor.py --open` 启动并打开浏览器；`--check-locales` 校验语言包；`--build-static` 重建 `index.html`。完整的命令行参数、HTTP 路由与 `/api` 字段见 [docs/cli-api.md](docs/cli-api.md)；机器可读说明见 [llms.txt](llms.txt) 与 [docs/api-schema.json](docs/api-schema.json)。
+常用命令：`python -I -B monitor.py --open` 启动并打开浏览器；`--check-locales` 校验语言包；`--audit-locales` 生成翻译审校候选清单；`--build-static` 重建 `index.html`；`--version` / `--help` 查看版本与用法。完整的命令行参数、HTTP 路由与 `/api` 字段见 [docs/cli-api.md](docs/cli-api.md)；机器可读说明见 [llms.txt](llms.txt) 与 [docs/api-schema.json](docs/api-schema.json)。单文件可执行程序由 `scripts/build_exe.py`（PyInstaller）在 `.github/workflows/release.yml` 中按标签构建并冒烟测试。
 
 ## 维护翻译
 
-每种语言对应 `locales/` 中一个 UTF-8 JSON 文件，`name` 是该语言的本地名称。新增语言时将语言代码加入 `monitor.py` 的 `LANGUAGES`，以 `en.json` 为字段参考，保留 `{0}` 等占位符。运行 `python -I -B monitor.py --check-locales` 检查文件清单、重复键、缺失字段、空值和占位符。校验只读语言包，不读取会话数据。新版服务每次请求都会读取 `dashboard.html` 模板、`dashboard.css`、`dashboard.data.js`、`dashboard.chart.js`、`dashboard.js` 与语言包并内联成单页，修改后刷新即可。`index.html` 是供旧版本机服务使用的生成文件，请勿直接编辑。修改模板或翻译后执行 `python -I -B monitor.py --build-static` 同步该文件。
+每种语言对应 `locales/` 中一个 UTF-8 JSON 文件，`name` 是该语言的本地名称。新增语言时将语言代码加入 `monitor.py` 的 `LANGUAGES`，以 `en.json` 为字段参考，保留 `{0}` 等占位符。运行 `python -I -B monitor.py --check-locales` 检查文件清单、重复键、缺失字段、空值和占位符；`python -I -B monitor.py --audit-locales` 按术语表和版式规则列出审校候选并写入 `docs/locale-audit.tsv`。术语基准见 [docs/glossary.md](docs/glossary.md)，各语言审校状态见 [docs/translations.md](docs/translations.md)，优先语言的逐条审校表见 `docs/review/<code>.tsv`（`scripts/review_sheets.py` 重新生成）。校验只读语言包，不读取会话数据。新版服务每次请求都会读取 `dashboard.html` 模板、`dashboard.css`、`dashboard.data.js`、`dashboard.chart.js`、`dashboard.js` 与语言包并内联成单页，修改后刷新即可。`index.html` 是供旧版本机服务使用的生成文件，请勿直接编辑。修改模板或翻译后执行 `python -I -B monitor.py --build-static` 同步该文件。
 
 ### 验证
 
-执行 `python -B -m unittest` 检查日志处理、静态页面、CLI 参数与 API Schema。前端与小工具的开发依赖（jsdom、ESLint）通过 `npm ci` 安装：
+执行 `python -B -m unittest` 检查日志处理、静态页面、CLI 参数、API Schema 与翻译审计。前端与小工具的开发依赖（jsdom、ESLint、TypeScript）通过 `npm ci` 安装：
 
-- `npm run lint`：ESLint 检查拆分后的前端脚本与测试；
+- `npm run lint`：ESLint 检查拆分后的前端脚本、类型检查脚本与测试；
+- `npm run typecheck`：TypeScript `checkJs` 读取 JSDoc 类型，对拼接后的前端脚本做静态类型检查（不产生构建产物）；
 - `npm run test:node`：纯函数诊断测试（降幅、分组、估算、压缩边界、明细筛选、CSV）；
 - `npm run test:ui`：jsdom 前端冒烟测试（渲染、区间切换、掉点筛选、明细搜索/命中率区间、主题、CSV 导出）。
 
@@ -100,7 +104,7 @@
 
 ## 参与贡献
 
-欢迎提交 Issue 与 PR：缺陷/功能模板见 [Issues](https://github.com/Aurora-Nox/Codex-Cache-Monitor/issues/new/choose)，开发、校验与提交约定见 [CONTRIBUTING.md](CONTRIBUTING.md)，社区准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)，安全问题请走私密渠道（[SECURITY.md](SECURITY.md)），版本变化见 [CHANGELOG.md](CHANGELOG.md)。如果这个面板对你有帮助，欢迎点一个 Star 支持。
+欢迎提交 Issue 与 PR（翻译问题请用 Translation review 模板，审校状态见 [docs/translations.md](docs/translations.md)）：缺陷/功能模板见 [Issues](https://github.com/Aurora-Nox/Codex-Cache-Monitor/issues/new/choose)，开发、校验与提交约定见 [CONTRIBUTING.md](CONTRIBUTING.md)，社区准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)，安全问题请走私密渠道（[SECURITY.md](SECURITY.md)），版本变化见 [CHANGELOG.md](CHANGELOG.md)。如果这个面板对你有帮助，欢迎点一个 Star 支持。
 
 ## 许可证
 

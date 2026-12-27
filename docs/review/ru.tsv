@@ -1,0 +1,151 @@
+key	en	current	check
+title	Codex Cache Monitor	Монитор кэша Codex	
+local	Local · Read-only	Локально · Только чтение	
+zone	Time zone	Часовой пояс	
+system	System	Система	
+beijing	Beijing (UTC+8)	Пекин (UTC+8)	
+utc	UTC	UTC	
+language	Language	Язык	
+auto	System default	Язык системы	
+loading	Loading…	Загрузка…	
+refresh	Refresh	Обновить	
+sessions	Sessions	Сеансы	
+search	Search sessions	Поиск сеансов	
+sort	Sort sessions	Сортировка сеансов	
+recent	Recent activity	Последняя активность	
+mostUncached	Most uncached input	Больше всего вне кэша	
+mostInput	Most input	Больше всего на входе	
+highest	Highest hit rate	По убыванию попаданий	
+all	Entire session	Весь сеанс	
+ten	Last 10	Последние 10	
+fifty	Last 50	Последние 50	
+hundred	Last 100	Последние 100	
+since	Since last compaction	После сжатия	
+hit	Cache hit rate	Доля попаданий в кэш	
+total	Input tokens	Входные токены	
+cached	Cached input tokens	Вход из кэша	
+uncached	Uncached input tokens	Вход вне кэша	
+chart	Hit rate by request	Доля попаданий по запросам	
+below	Below 5%	Ниже 5 %	
+compaction	Context compaction	Сжатие контекста	
+chartAlt	Line chart of cache hit rates in request order	График попаданий в кэш в порядке запросов	
+comparison	Before and after the last compaction	До и после последнего сжатия	
+details	Request details	Сведения о запросах	
+filter	Show only rates below 5%	Только ниже 5 %	
+time	Time ↓	Время ↓	
+input	Input	Вход	
+cache	Cached	Из кэша	
+miss	Uncached	Вне кэша	
+output	Output	Выход	
+rate	Hit rate	Доля попаданий	
+prev	Previous	Назад	
+next	Next	Далее	
+help	How to read these numbers	Как читать эти данные?	
+helpRate	Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 50% are highlighted, but do not necessarily indicate a problem. The chart follows request order.	Доля попаданий — часть входных токенов из кэша за выбранный период. Сбоку показаны итоги сеансов. Отметка ниже 5 % не обязательно означает ошибку. Запросы идут по порядку.	
+helpWindow	Latest input is the size of the last reported request, not live context usage. The client may not have loaded the global compaction threshold. The comparison ignores the range filter.	Последний вход — размер запроса, а не текущее заполнение контекста. Общий порог может быть не применён. Фильтр периода не влияет на сравнение.	
+helpUsage	Only local sessions with usage records appear. The monitor prefers token_usage_record and estimates older usage from deduplicated token_count events. It has no billing data and does not estimate your balance.	Показаны локальные сеансы с данными расхода. Приоритет у token_usage_record, старые данные оцениваются по token_count без дублей. Нет данных об оплате или расчёта баланса.	
+helpLocal	The service listens only on 127.0.0.1. It checks logs every 10 seconds while visible and exits after about 30 minutes without visitors. Run monitor.py --open to restart it.	Только на 127.0.0.1. Проверка каждые 10 секунд на активной вкладке. Остановка через 30 минут без обращений. Перезапуск: python monitor.py --open	
+common	Common time zones	Популярные часовые пояса	
+other	Other time zones	Другие часовые пояса	
+ny	New York	Нью-Йорк	
+la	Los Angeles	Лос-Анджелес	
+berlin	Berlin	Берлин	
+london	London	Лондон	
+tokyo	Tokyo	Токио	
+hk	Hong Kong	Гонконг	
+taipei	Taipei	Тайбэй	
+sg	Singapore	Сингапур	
+sydney	Sydney	Сидней	
+updated	Updated	Обновлено	
+model	Unknown model	Модель неизвестна	
+meta	Requests: {0} · Compactions: {1} · Last record: {2}	Запросов: {0} · Сжатий: {1} · Последняя запись: {2}	
+range	Requests: {0} · Session: {1}	Запросов: {0} · Сеанс: {1}	
+last	Latest	Последний запрос	
+low	Below 5%: {0}	Ниже 5 %: {0}	
+average	Avg. per request	В среднем за запрос	
+latest	Latest input	Последний вход	
+window	Context window	Окно контекста	
+threshold	Global compaction threshold	Общий порог сжатия	
+unset	Not set	Не задан	
+sample	Sample	Выборка	
+avgInput	Avg. input	Средний вход	
+avgMiss	Avg. uncached input	В среднем вне кэша	
+before	Before ({0})	До ({0})	
+after	After ({0})	После ({0})	
+records	Records: {0}	Записей: {0}	
+insufficient	Not enough usage records on both sides of the compaction yet.	Недостаточно данных до или после сжатия.	
+showAll	Show all requests	Все запросы	
+empty	No matching requests in this range.	Нет подходящих запросов в этом диапазоне.	
+noData	No valid local Codex usage records yet.	Нет локальных данных об использовании Codex.	
+partial	Some records were unavailable and skipped.	Недоступные записи пропущены.	
+offline	Disconnected	Нет соединения	
+restart	Updates paused. Restart the monitor with monitor.py --open, then refresh this page.	Обновление приостановлено. Запустите python monitor.py --open и обновите страницу.	
+noMatch	No matching sessions	Сеансы не найдены	
+note	Up to 10 requests on each side. Tasks may differ, so the difference does not measure cost savings.	До 10 запросов с каждой стороны. Задачи могут отличаться, разница не отражает реальную экономию.	
+tokenUnit	tokens	ток.	
+languageSearch	Search languages or codes	Поиск языка или кода	
+combined	Combined	Всего	
+mainOnly	Main only	Только основной	
+childrenOnly	Subagents only	Только субагенты	
+mainAgent	Main agent	Основной агент	
+subagents	Subagents	Субагенты	
+agent	Agent	Агент	
+theme	Theme	Тема	
+light	Light	Светлая	
+dark	Dark	Тёмная	
+resizeSidebar	Resize sidebar	Изменить ширину боковой панели	
+signals	Cache diagnostics	Диагностика кэша	
+editGroups	Label groups & prices	Группы и цены	
+groups	Group comparison	Сравнение групп	
+group	Relay group	Группа	
+estimate	Est. difference	Оценка разницы	
+unknown	Unlabeled	Без группы	
+manual	Manual labels	Вручную	
+points	pp	п. п.	
+from	First #	С №	
+to	Last #	По №	
+gap	Price gap (USD / 1M)	Разница цен (USD / 1M)	
+add	Add range	Добавить диапазон	
+save	Save	Сохранить	
+remove	Remove	Удалить	
+invalid	Check group names and request numbers. Ranges must be within the log and cannot overlap.	Проверьте названия и номера. Диапазоны не должны пересекаться.	
+saveError	Could not save settings in this browser.	Не удалось сохранить.	
+comparisonRule	Drops compare consecutive requests from one agent, skipping compactions and model changes. Counts can overlap.	↓ · Агент #n − #n−1 · Сжатие контекста ×	
+ruleHelp	Use request numbers (#) for this agent, inclusive. A blank end includes future requests. The optional gap is the uncached price minus the cached price. Labels stay in this browser.	Вручную · Агент #1 → #n · По № … → ∞ · Разница цен (USD / 1M) = Вне кэша − Из кэша	
+costNote	Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ.	Оценка разницы ≈ Σ max(0, 90% × Вход − Из кэша) × Δ USD / 1M	
+settings	Settings	Настройки	
+scopeLabel	Scope	Область	
+periodLabel	Range	Интервал	
+flag	Flags	Метки	
+deltaCol	vs prev	к пред.	
+deltaHint	Compared with the previous request from the same agent	По сравнению с предыдущим запросом того же агента	
+clearFilter	Clear filter	Сбросить фильтр	
+filterActive	Filter: {0}	Фильтр: {0}	
+shareThreshold	~{0} of compaction threshold	~{0} порога сжатия	
+today	Today	Сегодня	
+week7	Last 7 days	Последние 7 дней	
+custom	Custom dates	Свой период	
+dateFrom	Start date	Дата начала	
+dateTo	End date	Дата конца	
+apply	Apply	Применить	
+causes	Likely cause: {0}	Вероятная причина: {0}	
+causeCompact	First after compaction	Первый после сжатия	
+causeModel	Model switch	Смена модели	
+causeFirst	First request of this agent	Первый запрос этого агента	
+causeJump	Input jump	Резкий рост входа	
+pause	Pause refresh	Приостановить обновление	
+resume	Resume refresh	Возобновить обновление	
+paused	Paused	Приостановлено	
+export	Export CSV	Экспорт CSV	
+viewRate	Hit rate	Попадания	
+viewTokens	Tokens	Токены	
+chartTokens	Input tokens per request	Входные токены на запрос	
+sigFall	Hit rate drop ≥ {0}	Попадания падают ≥ {0}	
+sigDrop	Input drop ≥ {0}	Вход падает ≥ {0}	
+legLow	Low hit	Мало попаданий	
+legFall	Drop	Падение	
+ofTotal	{0} of input	{0} входа	
+sessionFallback	Session {0}…{1}	Сеанс {0}…{1}	
+pseudoLight	Pseudo-light	Псевдосветлая	
+rowFilter	Filter by model, flag or agent	Фильтр по модели, метке или агенту	
+rateAll	All hit rates	Все доли попаданий	

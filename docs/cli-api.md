@@ -12,12 +12,16 @@
 | `python -I -B monitor.py --help` | 打印用法后退出 |
 | `python -I -B monitor.py --build-static` | 用 `dashboard.html`、`dashboard.css`、`dashboard.data.js`、`dashboard.chart.js`、`dashboard.js` 与 `locales/` 重建单文件 `index.html` 后退出 |
 | `python -I -B monitor.py --check-locales` | 校验 `locales/` 的语言清单、字段与占位符后退出 |
+| `python -I -B monitor.py --audit-locales` | 按 `docs/glossary.json` 的术语与版式规则列出审校候选，写入 `docs/locale-audit.tsv` 后退出 |
+| `python -I -B monitor.py --version` | 打印 `Codex Cache Monitor <版本>` 后退出 |
 | `CODEX_HOME`（环境变量） | 覆盖 Codex 数据目录，默认 `~/.codex` |
 | `CODEX_MONITOR_HOST` / `CODEX_MONITOR_PORT` | 监听地址/端口的默认值，命令行参数优先 |
 
 Windows 启动脚本依次尝试 uv 托管的 Python ≥ 3.11、`py -3`、`uv python find --system ">=3.11"`、PATH 中的 `python`。
 
 其他系统的启动方式：`python3 -I -B monitor.py --open`（主要在 Windows 环境验证）。
+
+免安装可执行文件：Release 资产由 `scripts/build_exe.py`（PyInstaller 单文件）构建，`scripts/smoke_exe.py` 对每个二进制做 `--version`、`--check-locales` 与本地 HTTP 冒烟测试；可执行文件通过 `sys._MEIPASS` 读取内联资源，frozen 状态下 `--build-static` 写入当前目录。
 
 ## HTTP 接口
 

@@ -12,12 +12,16 @@ English | [简体中文](cli-api.md) | [Back to README](../README.en.md)
 | `python -I -B monitor.py --help` | Print usage and exit |
 | `python -I -B monitor.py --build-static` | Rebuild the single-file `index.html` from `dashboard.html`, `dashboard.css`, `dashboard.data.js`, `dashboard.chart.js`, `dashboard.js` + `locales/` and exit |
 | `python -I -B monitor.py --check-locales` | Validate language list, fields and placeholders in `locales/` and exit |
+| `python -I -B monitor.py --audit-locales` | List review candidates from terminology/layout rules in `docs/glossary.json` into `docs/locale-audit.tsv` and exit |
+| `python -I -B monitor.py --version` | Print `Codex Cache Monitor <version>` and exit |
 | `CODEX_HOME` (environment variable) | Override the Codex data directory (default `~/.codex`) |
 | `CODEX_MONITOR_HOST` / `CODEX_MONITOR_PORT` | Default bind address/port; command-line flags take precedence |
 
 The Windows launcher tries uv-managed Python ≥ 3.11, then `py -3`, `uv python find --system ">=3.11"`, then `python` on PATH.
 
 On other systems use `python3 -I -B monitor.py --open` (tested mainly on Windows).
+
+Standalone binaries: Release assets are built by `scripts/build_exe.py` (PyInstaller one-file) and smoke-tested by `scripts/smoke_exe.py` (`--version`, `--check-locales`, local HTTP probe). Frozen builds read bundled assets from `sys._MEIPASS`; `--build-static` writes to the current directory when frozen.
 
 ## HTTP API
 

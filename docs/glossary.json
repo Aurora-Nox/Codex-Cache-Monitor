@@ -1,0 +1,476 @@
+{
+  "source": "en",
+  "description": "Machine-checkable terminology for the audit command. 'must' lists substrings that a locale's translation of a key is expected to contain (case-insensitive). Keep in sync with docs/glossary.md.",
+  "nonLatin": [
+    "ar",
+    "bg",
+    "bn",
+    "el",
+    "fa",
+    "he",
+    "hi",
+    "ja",
+    "kk",
+    "km",
+    "ko",
+    "my",
+    "ru",
+    "sr",
+    "ta",
+    "th",
+    "uk",
+    "ur",
+    "zh-CN",
+    "zh-TW"
+  ],
+  "rtl": [
+    "ar",
+    "fa",
+    "he",
+    "ur"
+  ],
+  "properKeys": [
+    "name",
+    "title",
+    "utc"
+  ],
+  "labelKeys": [
+    "add",
+    "all",
+    "apply",
+    "before",
+    "childrenOnly",
+    "clearFilter",
+    "combined",
+    "compaction",
+    "custom",
+    "deltaCol",
+    "editGroups",
+    "export",
+    "fifty",
+    "flag",
+    "help",
+    "hit",
+    "hundred",
+    "low",
+    "mainOnly",
+    "manual",
+    "next",
+    "pause",
+    "prev",
+    "rateAll",
+    "refresh",
+    "remove",
+    "resume",
+    "save",
+    "settings",
+    "since",
+    "ten",
+    "today",
+    "unknown",
+    "viewRate",
+    "viewTokens",
+    "week7",
+    "window",
+    "threshold",
+    "latest"
+  ],
+  "must": {
+    "zh-CN": {
+      "hit": [
+        "命中率"
+      ],
+      "rate": [
+        "命中率"
+      ],
+      "cache": [
+        "缓存"
+      ],
+      "cached": [
+        "缓存"
+      ],
+      "uncached": [
+        "未缓存"
+      ],
+      "compaction": [
+        "压缩"
+      ],
+      "subagents": [
+        "智能体"
+      ],
+      "mainAgent": [
+        "智能体"
+      ],
+      "threshold": [
+        "阈值"
+      ]
+    },
+    "zh-TW": {
+      "hit": [
+        "命中率"
+      ],
+      "rate": [
+        "命中率"
+      ],
+      "cache": [
+        "快取"
+      ],
+      "cached": [
+        "快取"
+      ],
+      "uncached": [
+        "快取"
+      ],
+      "compaction": [
+        "壓縮"
+      ],
+      "subagents": [
+        "代理"
+      ],
+      "mainAgent": [
+        "代理"
+      ],
+      "threshold": [
+        "門檻"
+      ]
+    },
+    "ja": {
+      "hit": [
+        "ヒット率"
+      ],
+      "rate": [
+        "ヒット率"
+      ],
+      "cached": [
+        "キャッシュ"
+      ],
+      "uncached": [
+        "キャッシュ"
+      ],
+      "compaction": [
+        "圧縮"
+      ],
+      "subagents": [
+        "エージェント"
+      ],
+      "mainAgent": [
+        "エージェント"
+      ],
+      "threshold": [
+        "しきい値"
+      ]
+    },
+    "ko": {
+      "hit": [
+        "적중률"
+      ],
+      "rate": [
+        "적중률"
+      ],
+      "cached": [
+        "캐시"
+      ],
+      "uncached": [
+        "캐시"
+      ],
+      "compaction": [
+        "압축"
+      ],
+      "subagents": [
+        "에이전트"
+      ],
+      "mainAgent": [
+        "에이전트"
+      ],
+      "threshold": [
+        "기준"
+      ]
+    },
+    "de": {
+      "hit": [
+        "Trefferquote"
+      ],
+      "rate": [
+        "Trefferquote"
+      ],
+      "cached": [
+        "cach"
+      ],
+      "uncached": [
+        "cach"
+      ],
+      "compaction": [
+        "Kontextverdichtung"
+      ],
+      "subagents": [
+        "agenten"
+      ],
+      "mainAgent": [
+        "agent"
+      ],
+      "threshold": [
+        "Schwelle"
+      ]
+    },
+    "fr": {
+      "hit": [
+        "succès"
+      ],
+      "rate": [
+        "succès"
+      ],
+      "cached": [
+        "cache"
+      ],
+      "uncached": [
+        "hors cache"
+      ],
+      "compaction": [
+        "Compression"
+      ],
+      "subagents": [
+        "agents"
+      ],
+      "mainAgent": [
+        "principal"
+      ],
+      "threshold": [
+        "Seuil"
+      ]
+    },
+    "es": {
+      "hit": [
+        "aciertos"
+      ],
+      "rate": [
+        "acierto"
+      ],
+      "cached": [
+        "caché"
+      ],
+      "uncached": [
+        "sin caché"
+      ],
+      "compaction": [
+        "Compactación"
+      ],
+      "subagents": [
+        "Subagentes"
+      ],
+      "mainAgent": [
+        "principal"
+      ],
+      "threshold": [
+        "Umbral"
+      ]
+    },
+    "pt": {
+      "hit": [
+        "acertos"
+      ],
+      "rate": [
+        "acerto"
+      ],
+      "cached": [
+        "cache"
+      ],
+      "uncached": [
+        "fora do cache"
+      ],
+      "compaction": [
+        "Compactação"
+      ],
+      "subagents": [
+        "Subagentes"
+      ],
+      "mainAgent": [
+        "principal"
+      ],
+      "threshold": [
+        "Limite"
+      ]
+    },
+    "it": {
+      "hit": [
+        "hit"
+      ],
+      "rate": [
+        "hit"
+      ],
+      "cached": [
+        "cache"
+      ],
+      "uncached": [
+        "fuori cache"
+      ],
+      "compaction": [
+        "Compattazione"
+      ],
+      "subagents": [
+        "Sottoagenti"
+      ],
+      "mainAgent": [
+        "principale"
+      ],
+      "threshold": [
+        "Soglia"
+      ]
+    },
+    "ru": {
+      "hit": [
+        "попаданий"
+      ],
+      "rate": [
+        "попаданий"
+      ],
+      "cached": [
+        "кэш"
+      ],
+      "uncached": [
+        "кэш"
+      ],
+      "compaction": [
+        "Сжатие"
+      ],
+      "subagents": [
+        "Субагенты"
+      ],
+      "mainAgent": [
+        "Основной"
+      ],
+      "threshold": [
+        "порог"
+      ]
+    },
+    "id": {
+      "hit": [
+        "hit"
+      ],
+      "rate": [
+        "hit"
+      ],
+      "cached": [
+        "cache"
+      ],
+      "uncached": [
+        "luar cache"
+      ],
+      "compaction": [
+        "Pemadatan"
+      ],
+      "subagents": [
+        "Subagen"
+      ],
+      "mainAgent": [
+        "utama"
+      ],
+      "threshold": [
+        "Ambang"
+      ]
+    },
+    "vi": {
+      "hit": [
+        "trúng"
+      ],
+      "rate": [
+        "trúng"
+      ],
+      "cached": [
+        "bộ đệm"
+      ],
+      "uncached": [
+        "bộ đệm"
+      ],
+      "compaction": [
+        "Nén"
+      ],
+      "subagents": [
+        "Tác nhân"
+      ],
+      "mainAgent": [
+        "chính"
+      ],
+      "threshold": [
+        "Ngưỡng"
+      ]
+    },
+    "th": {
+      "hit": [
+        "อัตราพบ"
+      ],
+      "rate": [
+        "อัตรา"
+      ],
+      "cached": [
+        "แคช"
+      ],
+      "uncached": [
+        "แคช"
+      ],
+      "compaction": [
+        "บีบอัด"
+      ],
+      "subagents": [
+        "เอเจนต์"
+      ],
+      "mainAgent": [
+        "หลัก"
+      ],
+      "threshold": [
+        "เกณฑ์"
+      ]
+    },
+    "tr": {
+      "hit": [
+        "isabet"
+      ],
+      "rate": [
+        "isabet"
+      ],
+      "cached": [
+        "Önbellek"
+      ],
+      "uncached": [
+        "Önbellek"
+      ],
+      "compaction": [
+        "sıkıştırma"
+      ],
+      "subagents": [
+        "Alt ajan"
+      ],
+      "mainAgent": [
+        "Ana ajan"
+      ],
+      "threshold": [
+        "eşik"
+      ]
+    },
+    "ar": {
+      "hit": [
+        "إصابة"
+      ],
+      "rate": [
+        "الإصابة"
+      ],
+      "cached": [
+        "الذاكرة المؤقتة"
+      ],
+      "uncached": [
+        "الذاكرة المؤقتة"
+      ],
+      "compaction": [
+        "ضغط"
+      ],
+      "subagents": [
+        "الوكلاء"
+      ],
+      "mainAgent": [
+        "الرئيسي"
+      ],
+      "threshold": [
+        "حد"
+      ]
+    }
+  }
+}

@@ -1,0 +1,151 @@
+key	en	current	check
+title	Codex Cache Monitor	ตัวตรวจสอบแคช Codex	
+local	Local · Read-only	ในเครื่อง · อ่านอย่างเดียว	
+zone	Time zone	เขตเวลา	
+system	System	ระบบ	
+beijing	Beijing (UTC+8)	ปักกิ่ง (UTC+8)	
+utc	UTC	UTC	
+language	Language	ภาษา	
+auto	System default	ตามระบบ	
+loading	Loading…	กำลังโหลด…	
+refresh	Refresh	รีเฟรช	
+sessions	Sessions	เซสชัน	
+search	Search sessions	ค้นหาเซสชัน	
+sort	Sort sessions	จัดเรียงเซสชัน	
+recent	Recent activity	กิจกรรมล่าสุด	
+mostUncached	Most uncached input	อินพุตนอกแคชมากที่สุด	
+mostInput	Most input	อินพุตมากที่สุด	
+highest	Highest hit rate	อัตราพบในแคชสูงสุด	
+all	Entire session	ทั้งเซสชัน	
+ten	Last 10	10 ครั้งล่าสุด	
+fifty	Last 50	50 ครั้งล่าสุด	
+hundred	Last 100	100 ครั้งล่าสุด	
+since	Since last compaction	หลังการบีบอัดล่าสุด	
+hit	Cache hit rate	อัตราพบในแคช	
+total	Input tokens	โทเค็นอินพุต	
+cached	Cached input tokens	อินพุตจากแคช	
+uncached	Uncached input tokens	อินพุตนอกแคช	
+chart	Hit rate by request	อัตราพบในแคชต่อคำขอ	
+below	Below 5%	ต่ำกว่า 5%	
+compaction	Context compaction	การบีบอัดบริบท	
+chartAlt	Line chart of cache hit rates in request order	กราฟอัตราพบในแคชตามลำดับคำขอ	
+comparison	Before and after the last compaction	ก่อนและหลังการบีบอัดล่าสุด	
+details	Request details	รายละเอียดคำขอ	
+filter	Show only rates below 5%	เฉพาะที่ต่ำกว่า 5%	
+time	Time ↓	เวลา ↓	
+input	Input	อินพุต	
+cache	Cached	จากแคช	
+miss	Uncached	นอกแคช	
+output	Output	เอาต์พุต	
+rate	Hit rate	อัตราพบ	
+prev	Previous	ก่อนหน้า	
+next	Next	ถัดไป	
+help	How to read these numbers	วิธีอ่านตัวเลขเหล่านี้	
+helpRate	Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 50% are highlighted, but do not necessarily indicate a problem. The chart follows request order.	อัตราพบคือสัดส่วนโทเค็นอินพุตที่มาจากแคชในช่วงที่เลือก แถบด้านข้างแสดงยอดรวมรายเซสชัน ค่าต่ำกว่า 50% เป็นเพียงเครื่องหมาย ไม่ได้แปลว่าเกิดข้อผิดพลาดเสมอไป กราฟเรียงตามคำขอ	
+helpWindow	Latest input is the size of the last reported request, not live context usage. The client may not have loaded the global compaction threshold. The comparison ignores the range filter.	อินพุตล่าสุดคือขนาดคำขอที่รายงาน ไม่ใช่ปริมาณบริบทที่ใช้อยู่ เกณฑ์ส่วนกลางอาจยังไม่ทำงาน การเปรียบเทียบไม่ขึ้นกับช่วงที่เลือก	
+helpUsage	Only local sessions with usage records appear. The monitor prefers token_usage_record and estimates older usage from deduplicated token_count events. It has no billing data and does not estimate your balance.	แสดงเฉพาะเซสชันในเครื่องที่มีบันทึกการใช้งาน โดยใช้ token_usage_record ก่อน บันทึกเก่าประเมินจาก token_count ที่ตัดรายการซ้ำแล้ว ไม่มีข้อมูลเรียกเก็บเงินหรือการประมาณยอดคงเหลือ	
+helpLocal	The service listens only on 127.0.0.1. It checks logs every 10 seconds while visible and exits after about 30 minutes without visitors. Run monitor.py --open to restart it.	ทำงานเฉพาะที่ 127.0.0.1 ตรวจทุก 10 วินาทีเมื่อเปิดหน้าอยู่ หยุดหลังไม่มีการเข้าถึงประมาณ 30 นาที เริ่มใหม่ด้วย python monitor.py --open	
+common	Common time zones	เขตเวลาที่ใช้บ่อย	
+other	Other time zones	เขตเวลาอื่น	
+ny	New York	นิวยอร์ก	
+la	Los Angeles	ลอสแอนเจลิส	
+berlin	Berlin	เบอร์ลิน	
+london	London	ลอนดอน	
+tokyo	Tokyo	โตเกียว	
+hk	Hong Kong	ฮ่องกง	
+taipei	Taipei	ไทเป	
+sg	Singapore	สิงคโปร์	
+sydney	Sydney	ซิดนีย์	
+updated	Updated	อัปเดตเมื่อ	
+model	Unknown model	ไม่ทราบโมเดล	
+meta	Requests: {0} · Compactions: {1} · Last record: {2}	คำขอ {0} รายการ · บีบอัด {1} ครั้ง · บันทึกล่าสุด {2}	
+range	Requests: {0} · Session: {1}	คำขอ {0} รายการ · ทั้งเซสชัน {1}	
+last	Latest	ล่าสุด	
+low	Below 5%: {0}	ต่ำกว่า 5%: {0}	
+average	Avg. per request	เฉลี่ยต่อคำขอ	
+latest	Latest input	อินพุตล่าสุด	
+window	Context window	หน้าต่างบริบท	
+threshold	Global compaction threshold	เกณฑ์ส่วนกลาง	
+unset	Not set	ยังไม่กำหนด	
+sample	Sample	ตัวอย่าง	
+avgInput	Avg. input	อินพุตเฉลี่ย	
+avgMiss	Avg. uncached input	นอกแคชเฉลี่ย	
+before	Before ({0})	ก่อน ({0})	
+after	After ({0})	หลัง ({0})	
+records	Records: {0}	{0} รายการ	
+insufficient	Not enough usage records on both sides of the compaction yet.	ข้อมูลก่อนหรือหลังบีบอัดไม่เพียงพอ	
+showAll	Show all requests	แสดงคำขอทั้งหมด	
+empty	No matching requests in this range.	ไม่พบคำขอที่ตรงกันในช่วงนี้	
+noData	No valid local Codex usage records yet.	ไม่มีบันทึกการใช้ Codex ในเครื่อง	
+partial	Some records were unavailable and skipped.	ข้ามบันทึกที่ไม่พร้อมใช้งานแล้ว	
+offline	Disconnected	ขาดการเชื่อมต่อ	
+restart	Updates paused. Restart the monitor with monitor.py --open, then refresh this page.	หยุดอัปเดตชั่วคราว เรียกใช้ python monitor.py --open แล้วรีเฟรชหน้า	
+noMatch	No matching sessions	ไม่พบเซสชันที่ตรงกัน	
+note	Up to 10 requests on each side. Tasks may differ, so the difference does not measure cost savings.	ข้างละไม่เกิน 10 คำขอ งานอาจแตกต่างกัน ผลต่างไม่ได้แสดงค่าใช้จ่ายที่ประหยัดได้จริง	
+tokenUnit	tokens	โทเค็น	
+languageSearch	Search languages or codes	ค้นหาภาษาหรือรหัส	
+combined	Combined	รวมทั้งหมด	
+mainOnly	Main only	เฉพาะเอเจนต์หลัก	
+childrenOnly	Subagents only	เฉพาะเอเจนต์ย่อย	
+mainAgent	Main agent	เอเจนต์หลัก	
+subagents	Subagents	เอเจนต์ย่อย	
+agent	Agent	เอเจนต์	
+theme	Theme	ธีม	
+light	Light	สว่าง	
+dark	Dark	มืด	
+resizeSidebar	Resize sidebar	ปรับความกว้างแถบด้านข้าง	
+signals	Cache diagnostics	วิเคราะห์แคช	
+editGroups	Label groups & prices	กลุ่มและราคา	
+groups	Group comparison	เปรียบเทียบกลุ่ม	
+group	Relay group	กลุ่ม	
+estimate	Est. difference	ส่วนต่างโดยประมาณ	
+unknown	Unlabeled	ไม่มีกลุ่ม	
+manual	Manual labels	กำหนดเอง	
+points	pp	จุดเปอร์เซ็นต์	
+from	First #	เลขเริ่มต้น	
+to	Last #	เลขสุดท้าย	
+gap	Price gap (USD / 1M)	ส่วนต่างราคา (USD / 1M)	
+add	Add range	เพิ่มช่วง	
+save	Save	บันทึก	
+remove	Remove	ลบ	
+invalid	Check group names and request numbers. Ranges must be within the log and cannot overlap.	ตรวจสอบชื่อและอย่าให้ช่วงซ้อนกัน	
+saveError	Could not save settings in this browser.	บันทึกไม่ได้	
+comparisonRule	Drops compare consecutive requests from one agent, skipping compactions and model changes. Counts can overlap.	↓ · เอเจนต์ #n − #n−1 · การบีบอัดบริบท ×	
+ruleHelp	Use request numbers (#) for this agent, inclusive. A blank end includes future requests. The optional gap is the uncached price minus the cached price. Labels stay in this browser.	กำหนดเอง · เอเจนต์ #1 → #n · เลขสุดท้าย … → ∞ · ส่วนต่างราคา (USD / 1M) = นอกแคช − จากแคช	
+costNote	Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ.	ส่วนต่างโดยประมาณ ≈ Σ max(0, 90% × อินพุต − จากแคช) × Δ USD / 1M	
+settings	Settings	การตั้งค่า	
+scopeLabel	Scope	ขอบเขต	
+periodLabel	Range	ช่วง	
+flag	Flags	เครื่องหมาย	
+deltaCol	vs prev	เทียบก่อนหน้า	
+deltaHint	Compared with the previous request from the same agent	เทียบกับคำขอก่อนหน้าของเอเจนต์เดียวกัน	
+clearFilter	Clear filter	ล้างตัวกรอง	
+filterActive	Filter: {0}	ตัวกรอง: {0}	
+shareThreshold	~{0} of compaction threshold	~{0} ของเกณฑ์บีบอัด	
+today	Today	วันนี้	
+week7	Last 7 days	7 วันล่าสุด	
+custom	Custom dates	เลือกวันที่	
+dateFrom	Start date	วันที่เริ่ม	
+dateTo	End date	วันที่สิ้นสุด	
+apply	Apply	ใช้	
+causes	Likely cause: {0}	สาเหตุที่เป็นไปได้: {0}	
+causeCompact	First after compaction	ครั้งแรกหลังบีบอัด	
+causeModel	Model switch	เปลี่ยนโมเดล	
+causeFirst	First request of this agent	คำขอแรกของเอเจนต์นี้	
+causeJump	Input jump	อินพุตพุ่งสูง	
+pause	Pause refresh	หยุดรีเฟรชชั่วคราว	
+resume	Resume refresh	รีเฟรชต่อ	
+paused	Paused	หยุดชั่วคราว	
+export	Export CSV	ส่งออก CSV	
+viewRate	Hit rate	อัตราแคช	
+viewTokens	Tokens	โทเค็น	
+chartTokens	Input tokens per request	โทเค็นอินพุตต่อคำขอ	
+sigFall	Hit rate drop ≥ {0}	อัตราแคชลด ≥ {0}	
+sigDrop	Input drop ≥ {0}	อินพุตลด ≥ {0}	
+legLow	Low hit	แคชต่ำ	
+legFall	Drop	ลดลง	
+ofTotal	{0} of input	{0} ของอินพุต	
+sessionFallback	Session {0}…{1}	เซสชัน {0}…{1}	
+pseudoLight	Pseudo-light	เสมือนสว่าง	
+rowFilter	Filter by model, flag or agent	กรองตามโมเดล แฟล็ก หรือเอเจนต์	
+rateAll	All hit rates	อัตราแคชทั้งหมด	

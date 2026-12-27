@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-28
+
+### Added
+
+- Standalone single-file binaries for Windows, Linux and macOS built with PyInstaller (`scripts/build_exe.py`), smoke-tested (`scripts/smoke_exe.py`) and attached to GitHub Releases with `SHA256SUMS.txt` by `.github/workflows/release.yml`.
+- `--version` flag and frozen-build resource loading via `sys._MEIPASS`; `--build-static` writes to the current directory when frozen.
+- `--audit-locales` command that writes review candidates to `docs/locale-audit.tsv` using `docs/glossary.json` (identical strings in non-Latin locales, long labels, ASCII quotes, unbalanced bidi controls, glossary terms).
+- `docs/glossary.md` / `docs/glossary.json`, `docs/translations.md` status table for all 50 languages, `docs/review/<code>.tsv` worksheets for 13 priority languages (`scripts/review_sheets.py`), and a Translation review issue form.
+- TypeScript `checkJs` type checking (`scripts/typecheck.cjs`, `npm run typecheck`, `tsconfig.json`) with JSDoc types across the concatenated dashboard scripts; runs in CI.
+- AI review pass for 15 non-source languages; corrections applied to Arabic, French, Italian and Turkish wording.
+
+### Changed
+
+- Front-end mutable state moved into a single `state` object in `dashboard.js` (previously ~16 top-level `let` bindings); `dashboard.chart.js` reads the same object.
+- CI now also runs `npm run typecheck`; dev dependencies add TypeScript.
+- README documents the standalone binaries, `--version`, `--audit-locales` and type checking.
+
+### Fixed
+
+- Arabic `rowFilter` used 「الطراز」 (vehicle/style model) for AI model; now 「النموذج」.
+- French `viewRate` and Italian `hit`/`viewRate` wording aligned with the glossary; Turkish `sigFall`/`sigDrop` word order corrected.
+
 ## [1.1.0] - 2026-12-28
 
 ### Added
@@ -48,6 +70,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Guard against rendering before the first API response arrives (e.g. `storage` events firing while `data` is still `null`).
 - Custom date panel re-opens with empty bounds for an open-ended range instead of showing a stale end date.
 
-[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.2.0
 [1.1.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.0.0

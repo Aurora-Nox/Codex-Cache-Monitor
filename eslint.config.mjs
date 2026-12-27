@@ -6,8 +6,6 @@ const helpers = ['num', 'short', 'pct', 'pct2', 'el', 'text'];
 const extraDeclared = {
   'dashboard.data.js': ['minInputDrop', 'minRateDrop'],
   'dashboard.chart.js': ['tip'],
-  'dashboard.js': ['key', 'data', 'period', 'filtered', 'page', 'view', 'hover', 'seq',
-    'customRange', 'paused', 'chartView', 'shownCut', 'rowQuery', 'rateBand'],
 };
 const declared = {};
 const appGlobals = Object.fromEntries(helpers.map(name => [name, 'writable']));
@@ -49,13 +47,11 @@ export default [
     return {
       files: [file],
       languageOptions: { ecmaVersion: 2024, sourceType: 'script', globals: fileGlobals },
-      rules: file === 'dashboard.js'
-        ? { ...sharedRules, 'no-unused-vars': ['error', { args: 'none', caughtErrors: 'none', varsIgnorePattern: '^(hover|chartView)$' }] }
-        : { ...sharedRules, 'no-unused-vars': 'off' },
+      rules: file === 'dashboard.js' ? sharedRules : { ...sharedRules, 'no-unused-vars': 'off' },
     };
   }),
   {
-    files: ['test_diagnostics.cjs', 'test_ui.cjs'],
+    files: ['test_diagnostics.cjs', 'test_ui.cjs', 'scripts/typecheck.cjs'],
     languageOptions: { ecmaVersion: 2024, sourceType: 'commonjs', globals: { ...globals.node } },
     rules: sharedRules,
   },

@@ -6,7 +6,18 @@ from threading import Lock
 from urllib.parse import urlsplit, parse_qs
 from datetime import datetime
 
-DIR = Path(__file__).resolve().parent
+__version__ = '1.2.0'
+FROZEN = bool(getattr(sys, 'frozen', False))
+
+
+def resource_dir():
+    """Directory holding dashboard assets and locales (PyInstaller unpacks to _MEIPASS)."""
+    if FROZEN and getattr(sys, '_MEIPASS', None):
+        return Path(sys._MEIPASS)
+    return Path(__file__).resolve().parent
+
+
+DIR = resource_dir()
 HOME = Path(os.environ.get('CODEX_HOME') or (Path.home()/'.codex'))
 HOST,PORT='127.0.0.1',18741
 ID=re.compile(r'[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}')
@@ -208,6 +219,70 @@ def load_languages(folder):
     return packs
 
 
+def bidi_balanced(text):
+    """Check that Unicode bidi isolate/embed controls are properly closed."""
+    opens = '\u2066\u2067\u2068'
+    embeds = '\u202a\u202b\u202d\u202e'
+    stack = []
+    for ch in text:
+        if ch in opens or ch in embeds:
+            stack.append(ch)
+        elif ch == '\u2069':
+            if not stack or stack[-1] not in opens:
+                return False
+            stack.pop()
+        elif ch == '\u202c':
+            if not stack or stack[-1] not in embeds:
+                return False
+            stack.pop()
+    return not stack
+
+
+def audit_locales(folder, glossary_path=None):
+    """Return review candidates (locale, key, rule, en, value, detail) for non-English locales."""
+    folder = Path(folder)
+    packs = load_languages(folder)
+    meta = json.loads(Path(glossary_path or folder.parent / 'docs' / 'glossary.json').read_text('utf-8'))
+    non_latin = set(meta.get('nonLatin', [])) | set(meta.get('rtl', []))
+    proper = set(meta.get('properKeys', []))
+    labels = set(meta.get('labelKeys', []))
+    must_by_locale = meta.get('must', {})
+    reference = packs['en']
+    def fold(text):
+        return text.replace('\u0130', 'i').replace('I', 'i').casefold()
+    rows = []
+    for code in sorted(packs):
+        if code == 'en':
+            continue
+        pack = packs[code]
+        must = must_by_locale.get(code, {})
+        for key, value in pack.items():
+            if key == 'name':
+                continue
+            source = reference[key]
+            if code in non_latin and key not in proper and value == source and len(source) > 2 and re.search('[A-Za-z]', source):
+                rows.append((code, key, 'identical', source, value, 'same as English in a non-Latin-script locale'))
+            if key in labels and len(source) <= 20 and len(value) > max(len(source) * 2.2, len(source) + 6):
+                rows.append((code, key, 'long-label', source, value, f'{len(value)} chars vs {len(source)} in English'))
+            if code in non_latin and '"' in value:
+                rows.append((code, key, 'ascii-quote', source, value, 'ASCII double quote in non-Latin or RTL text'))
+            if not bidi_balanced(value):
+                rows.append((code, key, 'bidi-unbalanced', source, value, 'unbalanced Unicode bidi control characters'))
+            expected = must.get(key)
+            if expected and not any(fold(term) in fold(value) for term in expected):
+                rows.append((code, key, 'glossary', source, value, 'expected to contain: ' + ' | '.join(expected)))
+    return rows
+
+
+def write_locale_audit(out_path, folder=None, glossary_path=None):
+    rows = audit_locales(folder or DIR / 'locales', glossary_path or DIR / 'docs' / 'glossary.json')
+    clean = lambda value: str(value).replace('\t', ' ').replace('\r', ' ').replace('\n', ' ')
+    lines = ['locale\tkey\trule\ten\tvalue\tdetail']
+    lines += ['\t'.join(clean(cell) for cell in row) for row in rows]
+    Path(out_path).write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
+    return rows
+
+
 def dashboard():
     template = (DIR / 'dashboard.html').read_text('utf-8')
     css = (DIR / 'dashboard.css').read_text('utf-8')
@@ -281,7 +356,7 @@ def parse_args(argv):
             else:
                 if not val.isdigit() or not 1<=int(val)<=65535:raise ValueError('--port must be an integer between 1 and 65535')
                 port=int(val)
-        elif a in ('--open','--build-static','--check-locales'):
+        elif a in ('--open','--build-static','--check-locales','--audit-locales','--version'):
             flags.add(a)
         else:raise ValueError(f'unknown argument: {a}')
     return host,port,flags
@@ -290,15 +365,30 @@ if __name__=='__main__':
     try:host,port,flags=parse_args(sys.argv[1:])
     except ValueError as e:sys.exit(f'error: {e}')
     if '--help' in flags:
-        print('usage: python -I -B monitor.py [--host HOST] [--port PORT] [--open] [--build-static] [--check-locales]')
+        print('usage: monitor.py [--host HOST] [--port PORT] [--open] [--build-static] [--check-locales] [--audit-locales] [--version] [--help]')
+        sys.exit(0)
+    if '--version' in flags:
+        print(f'Codex Cache Monitor {__version__}')
         sys.exit(0)
     if '--build-static' in flags:
-        (DIR / 'index.html').write_bytes(dashboard())
-        print('Built index.html for legacy local servers')
+        out = (Path.cwd() if FROZEN else DIR) / 'index.html'
+        out.write_bytes(dashboard())
+        print(f'Built {out} for legacy local servers')
         sys.exit(0)
     if '--check-locales' in flags:
         packs = load_languages(DIR / 'locales')
         print(f'OK: {len(packs)} languages, {len(packs["en"])-1} messages each')
+        sys.exit(0)
+    if '--audit-locales' in flags:
+        try:
+            rows = write_locale_audit(DIR / 'docs' / 'locale-audit.tsv')
+        except (OSError, ValueError) as e:
+            sys.exit(f'error: {e}')
+        counts = {}
+        for row in rows:
+            counts[row[2]] = counts.get(row[2], 0) + 1
+        summary = ', '.join(f'{rule}: {counts[rule]}' for rule in sorted(counts)) or 'none'
+        print(f'Audit: {len(rows)} review candidate(s) ({summary}); wrote docs/locale-audit.tsv')
         sys.exit(0)
     origin=f'http://{host}:{port}';url=origin+'/'
     try:server=ThreadingHTTPServer((host,port),Handler)

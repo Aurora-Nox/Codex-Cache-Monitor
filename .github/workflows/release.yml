@@ -1,0 +1,67 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            asset: codex-cache-monitor-windows-x64.exe
+          - os: ubuntu-latest
+            asset: codex-cache-monitor-linux-x64
+          - os: macos-14
+            asset: codex-cache-monitor-macos-arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install PyInstaller
+        run: python -m pip install pyinstaller
+      - name: Build single-file executable
+        run: python scripts/build_exe.py --asset "${{ matrix.asset }}"
+      - name: Smoke test executable
+        run: python scripts/smoke_exe.py "release/${{ matrix.asset }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.asset }}
+          path: release/${{ matrix.asset }}
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: release
+          merge-multiple: true
+      - name: Write checksums
+        run: |
+          python - <<'PY'
+          import hashlib
+          import pathlib
+          root = pathlib.Path('release')
+          lines = [f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}'
+                   for p in sorted(root.iterdir()) if p.is_file()]
+          (root / 'SHA256SUMS.txt').write_text('\n'.join(lines) + '\n')
+          print('\n'.join(lines))
+          PY
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            release/codex-cache-monitor-windows-x64.exe
+            release/codex-cache-monitor-linux-x64
+            release/codex-cache-monitor-macos-arm64
+            release/SHA256SUMS.txt

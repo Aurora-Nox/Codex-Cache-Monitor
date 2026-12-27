@@ -1,0 +1,151 @@
+key	en	current	check
+title	Codex Cache Monitor	مراقب ذاكرة Codex المؤقتة	
+local	Local · Read-only	محلي · للقراءة فقط	
+zone	Time zone	المنطقة الزمنية	
+system	System	النظام	
+beijing	Beijing (UTC+8)	بكين ⁦(UTC+8)⁩	
+utc	UTC	UTC	
+language	Language	اللغة	
+auto	System default	النظام	
+loading	Loading…	جارٍ التحميل	
+refresh	Refresh	تحديث	
+sessions	Sessions	الجلسات	
+search	Search sessions	بحث في الجلسات	
+sort	Sort sessions	ترتيب	
+recent	Recent activity	آخر نشاط	
+mostUncached	Most uncached input	خارج الذاكرة المؤقتة ↓	
+mostInput	Most input	رموز الإدخال ↓	
+highest	Highest hit rate	نسبة الإصابة ↓	
+all	Entire session	الجلسة كاملة	
+ten	Last 10	آخر 10	
+fifty	Last 50	آخر 50	
+hundred	Last 100	آخر 100	
+since	Since last compaction	بعد آخر ضغط	
+hit	Cache hit rate	نسبة إصابة الذاكرة المؤقتة	
+total	Input tokens	رموز الإدخال	
+cached	Cached input tokens	من الذاكرة المؤقتة	
+uncached	Uncached input tokens	خارج الذاكرة المؤقتة	
+chart	Hit rate by request	نسبة الإصابة لكل طلب	
+below	Below 5%	⁦< 5%⁩	
+compaction	Context compaction	ضغط السياق	
+chartAlt	Line chart of cache hit rates in request order	نسبة الإصابة لكل طلب	
+comparison	Before and after the last compaction	قبل آخر ضغط وبعده	
+details	Request details	الطلبات	
+filter	Show only rates below 5%	نسبة الإصابة ⁦< 5%⁩	
+time	Time ↓	الوقت ↓	
+input	Input	الإدخال	
+cache	Cached	من الذاكرة المؤقتة	
+miss	Uncached	خارج الذاكرة المؤقتة	
+output	Output	الإخراج	
+rate	Hit rate	نسبة الإصابة	
+prev	Previous	السابق	
+next	Next	التالي	
+help	How to read these numbers	كيف تقرأ الأرقام؟	
+helpRate	Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 50% are highlighted, but do not necessarily indicate a problem. The chart follows request order.	نسبة إصابة الذاكرة المؤقتة = ⁦Σ (من الذاكرة المؤقتة) ÷ Σ (رموز الإدخال)⁩	
+helpWindow	Latest input is the size of the last reported request, not live context usage. The client may not have loaded the global compaction threshold. The comparison ignores the range filter.	حجم آخر طلب وليس استخدام السياق الحالي.	
+helpUsage	Only local sessions with usage records appear. The monitor prefers token_usage_record and estimates older usage from deduplicated token_count events. It has no billing data and does not estimate your balance.	سجلات محلية فقط، بلا بيانات فوترة.	
+helpLocal	The service listens only on 127.0.0.1. It checks logs every 10 seconds while visible and exits after about 30 minutes without visitors. Run monitor.py --open to restart it.	محلي · للقراءة فقط · 127.0.0.1 · تحديث: 10 s · يتوقف بعد 30 دقيقة من الخمول	
+common	Common time zones	مناطق شائعة	
+other	Other time zones	مناطق أخرى	
+ny	New York	نيويورك	
+la	Los Angeles	لوس أنجلوس	
+berlin	Berlin	برلين	
+london	London	لندن	
+tokyo	Tokyo	طوكيو	
+hk	Hong Kong	هونغ كونغ	
+taipei	Taipei	تايبيه	
+sg	Singapore	سنغافورة	
+sydney	Sydney	سيدني	
+updated	Updated	آخر تحديث	
+model	Unknown model	نموذج غير معروف	
+meta	Requests: {0} · Compactions: {1} · Last record: {2}	الطلبات: {0} · ضغط السياق: {1} · الأخير: {2}	
+range	Requests: {0} · Session: {1}	الطلبات: {0} · الجلسة كاملة: {1}	
+last	Latest	الأخير	
+low	Below 5%: {0}	⁦< 5%⁩: {0}	
+average	Avg. per request	المتوسط	
+latest	Latest input	الإدخال (الأخير)	
+window	Context window	نافذة السياق	
+threshold	Global compaction threshold	حد الضغط	
+unset	Not set	غير محدد	
+sample	Sample	العينة	
+avgInput	Avg. input	المتوسط · الإدخال	
+avgMiss	Avg. uncached input	المتوسط · خارج الذاكرة المؤقتة	
+before	Before ({0})	قبل ({0})	
+after	After ({0})	بعد ({0})	
+records	Records: {0}	{0}	
+insufficient	Not enough usage records on both sides of the compaction yet.	بيانات غير كافية	
+showAll	Show all requests	عرض الكل	
+empty	No matching requests in this range.	لا طلبات مطابقة	
+noData	No valid local Codex usage records yet.	لا توجد بيانات استخدام محلية	
+partial	Some records were unavailable and skipped.	تم تخطي بعض السجلات	
+offline	Disconnected	انقطع الاتصال	
+restart	Updates paused. Restart the monitor with monitor.py --open, then refresh this page.	أعد التشغيل ثم حدّث الصفحة: ⁦python monitor.py --open⁩	
+noMatch	No matching sessions	لا جلسات مطابقة	
+note	Up to 10 requests on each side. Tasks may differ, so the difference does not measure cost savings.	حتى 10 طلبات لكل جانب. الفرق ليس وفراً فعلياً.	
+tokenUnit	tokens	رمز	
+languageSearch	Search languages or codes	ابحث عن لغة أو رمز	
+combined	Combined	المجموع	
+mainOnly	Main only	الوكيل الرئيسي فقط	
+childrenOnly	Subagents only	الوكلاء الفرعيون فقط	
+mainAgent	Main agent	الوكيل الرئيسي	
+subagents	Subagents	الوكلاء الفرعيون	
+agent	Agent	الوكيل	
+theme	Theme	المظهر	
+light	Light	فاتح	
+dark	Dark	داكن	
+resizeSidebar	Resize sidebar	تغيير عرض الشريط الجانبي	
+signals	Cache diagnostics	تشخيص التخزين المؤقت	
+editGroups	Label groups & prices	المجموعات والأسعار	
+groups	Group comparison	مقارنة المجموعات	
+group	Relay group	المجموعة	
+estimate	Est. difference	الفرق التقديري	
+unknown	Unlabeled	بلا مجموعة	
+manual	Manual labels	يدوي	
+points	pp	نقطة مئوية	
+from	First #	من رقم	
+to	Last #	إلى رقم	
+gap	Price gap (USD / 1M)	فرق السعر (USD / 1M)	
+add	Add range	إضافة نطاق	
+save	Save	حفظ	
+remove	Remove	إزالة	
+invalid	Check group names and request numbers. Ranges must be within the log and cannot overlap.	تحقق من الأسماء وتجنب تداخل النطاقات.	
+saveError	Could not save settings in this browser.	تعذر الحفظ.	
+comparisonRule	Drops compare consecutive requests from one agent, skipping compactions and model changes. Counts can overlap.	↓ · الوكيل #n − #n−1 · ضغط السياق ×	
+ruleHelp	Use request numbers (#) for this agent, inclusive. A blank end includes future requests. The optional gap is the uncached price minus the cached price. Labels stay in this browser.	يدوي · الوكيل #1 → #n · إلى رقم … → ∞ · فرق السعر (USD / 1M) = خارج الذاكرة المؤقتة − من الذاكرة المؤقتة	
+costNote	Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ.	الفرق التقديري ≈ Σ max(0, 90% × الإدخال − من الذاكرة المؤقتة) × Δ USD / 1M	
+settings	Settings	الإعدادات	
+scopeLabel	Scope	النطاق	
+periodLabel	Range	الفترة	
+flag	Flags	العلامات	
+deltaCol	vs prev	مقارنة بالسابق	
+deltaHint	Compared with the previous request from the same agent	مقارنةً بالطلب السابق لنفس الوكيل	
+clearFilter	Clear filter	مسح عامل التصفية	
+filterActive	Filter: {0}	عامل التصفية: {0}	
+shareThreshold	~{0} of compaction threshold	~{0} من حد الضغط	
+today	Today	اليوم	
+week7	Last 7 days	آخر 7 أيام	
+custom	Custom dates	تواريخ مخصصة	
+dateFrom	Start date	تاريخ البدء	
+dateTo	End date	تاريخ الانتهاء	
+apply	Apply	تطبيق	
+causes	Likely cause: {0}	السبب المحتمل: {0}	
+causeCompact	First after compaction	الأول بعد الضغط	
+causeModel	Model switch	تغيير النموذج	
+causeFirst	First request of this agent	أول طلب لهذا الوكيل	
+causeJump	Input jump	قفزة في الإدخال	
+pause	Pause refresh	إيقاف التحديث مؤقتًا	
+resume	Resume refresh	استئناف التحديث	
+paused	Paused	متوقف مؤقتًا	
+export	Export CSV	تصدير CSV	
+viewRate	Hit rate	نسبة الإصابة	
+viewTokens	Tokens	الرموز	
+chartTokens	Input tokens per request	رموز الإدخال لكل طلب	
+sigFall	Hit rate drop ≥ {0}	نسبة الإصابة تنخفض ≥ {0}	
+sigDrop	Input drop ≥ {0}	الإدخال ينخفض ≥ {0}	
+legLow	Low hit	إصابة منخفضة	
+legFall	Drop	هبوط	
+ofTotal	{0} of input	{0} من الإدخال	
+sessionFallback	Session {0}…{1}	الجلسة {0}…{1}	
+pseudoLight	Pseudo-light	شبه فاتح	
+rowFilter	Filter by model, flag or agent	تصفية حسب النموذج أو العلامة أو الوكيل	
+rateAll	All hit rates	كل نسب الإصابة	

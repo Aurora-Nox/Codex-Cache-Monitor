@@ -1,5 +1,18 @@
 'use strict';
-const $=s=>document.getElementById(s), num=n=>n.toLocaleString('en-US'),short=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':num(n),pct=(c,i)=>i?(100*c/i).toFixed(1)+'%':'—',pct2=(c,i)=>i?(100*c/i).toFixed(2)+'%':'—', el=(name,text,cls)=>{let e=document.createElement(name);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e},text=(id,v)=>$(id).textContent=v;
+/** @param {string} s @returns {any} */
+const $=s=>document.getElementById(s);
+/** @param {any} n @returns {string} */
+const num=n=>n.toLocaleString('en-US');
+/** @param {any} n @returns {string} */
+const short=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':num(n);
+/** @param {any} c @param {any} i @returns {string} */
+const pct=(c,i)=>i?(100*c/i).toFixed(1)+'%':'—';
+/** @param {any} c @param {any} i @returns {string} */
+const pct2=(c,i)=>i?(100*c/i).toFixed(2)+'%':'—';
+/** @param {string} name @param {any} [text] @param {string} [cls] @returns {any} */
+const el=(name,text,cls)=>{let e=document.createElement(name);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+/** @param {string} id @param {any} v */
+const text=(id,v)=>{$(id).textContent=v};
 
 const stats=a=>{let i=0,c=0,o=0,low=0;for(let r of a){i+=r[1];c+=r[2];o+=r[3];if(r[2]/r[1]<.05)low++}return {i,c,o,low,n:a.length,u:i-c}};
 

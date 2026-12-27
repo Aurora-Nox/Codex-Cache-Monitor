@@ -1,0 +1,23 @@
+locale	key	rule	en	value	detail
+bg	mainOnly	long-label	Main only	Само основният агент	20 chars vs 9 in English
+bg	add	long-label	Add range	Добавяне на диапазон	20 chars vs 9 in English
+bg	viewRate	long-label	Hit rate	Процент на попадения	20 chars vs 8 in English
+ca	hit	long-label	Cache hit rate	Taxa d’encerts de la memòria cau	32 chars vs 14 in English
+de	flag	long-label	Flags	Markierungen	12 chars vs 5 in English
+el	hit	long-label	Cache hit rate	Ποσοστό επιτυχίας κρυφής μνήμης	31 chars vs 14 in English
+el	mainOnly	long-label	Main only	Μόνο κύριος πράκτορας	21 chars vs 9 in English
+fil	mainOnly	long-label	Main only	Pangunahing ahente lang	23 chars vs 9 in English
+fr	mainOnly	long-label	Main only	Agent principal seul	20 chars vs 9 in English
+fr	save	long-label	Save	Enregistrer	11 chars vs 4 in English
+hu	add	long-label	Add range	Tartomány hozzáadása	20 chars vs 9 in English
+it	flag	long-label	Flags	Contrassegni	12 chars vs 5 in English
+km	flag	long-label	Flags	សញ្ញាសម្គាល់	12 chars vs 5 in English
+lt	mainOnly	long-label	Main only	Tik pagrindinis agentas	23 chars vs 9 in English
+lt	viewRate	long-label	Hit rate	Pataikymų rodiklis	18 chars vs 8 in English
+lv	mainOnly	long-label	Main only	Tikai galvenais aģents	22 chars vs 9 in English
+my	flag	long-label	Flags	အမှတ်အသားများ	13 chars vs 5 in English
+my	deltaCol	long-label	vs prev	ယခင်နှင့်နှိုင်းယှဉ်	20 chars vs 7 in English
+ro	mainOnly	long-label	Main only	Doar agentul principal	22 chars vs 9 in English
+sl	hit	long-label	Cache hit rate	Delež zadetkov v predpomnilniku	31 chars vs 14 in English
+ta	mainOnly	long-label	Main only	முதன்மை முகவர் மட்டும்	22 chars vs 9 in English
+uz	deltaCol	long-label	vs prev	oldingiga nisbatan	18 chars vs 7 in English

@@ -1,0 +1,151 @@
+key	en	current	check
+title	Codex Cache Monitor	Pemantau Cache Codex	
+local	Local · Read-only	Lokal · Hanya baca	
+zone	Time zone	Zona waktu	
+system	System	Sistem	
+beijing	Beijing (UTC+8)	Beijing (UTC+8)	
+utc	UTC	UTC	
+language	Language	Bahasa	
+auto	System default	Bahasa sistem	
+loading	Loading…	Memuat…	
+refresh	Refresh	Segarkan	
+sessions	Sessions	Sesi	
+search	Search sessions	Cari sesi	
+sort	Sort sessions	Urutkan sesi	
+recent	Recent activity	Aktivitas terbaru	
+mostUncached	Most uncached input	Input non-cache terbanyak	
+mostInput	Most input	Input terbanyak	
+highest	Highest hit rate	Tingkat hit tertinggi	
+all	Entire session	Seluruh sesi	
+ten	Last 10	10 terakhir	
+fifty	Last 50	50 terakhir	
+hundred	Last 100	100 terakhir	
+since	Since last compaction	Sejak pemadatan terakhir	
+hit	Cache hit rate	Rasio hit cache	
+total	Input tokens	Token input	
+cached	Cached input tokens	Input dari cache	
+uncached	Uncached input tokens	Input di luar cache	
+chart	Hit rate by request	Rasio hit per permintaan	
+below	Below 5%	Di bawah 5%	
+compaction	Context compaction	Pemadatan konteks	
+chartAlt	Line chart of cache hit rates in request order	Grafik rasio hit cache menurut urutan permintaan	
+comparison	Before and after the last compaction	Sebelum dan sesudah pemadatan terakhir	
+details	Request details	Detail permintaan	
+filter	Show only rates below 5%	Hanya di bawah 5%	
+time	Time ↓	Waktu ↓	
+input	Input	Input	
+cache	Cached	Dari cache	
+miss	Uncached	Di luar cache	
+output	Output	Output	
+rate	Hit rate	Rasio hit	
+prev	Previous	Sebelumnya	
+next	Next	Berikutnya	
+help	How to read these numbers	Bagaimana membaca angka ini?	
+helpRate	Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 50% are highlighted, but do not necessarily indicate a problem. The chart follows request order.	Rasio hit adalah bagian token input dari cache dalam rentang yang dipilih. Panel samping menampilkan total per sesi. Angka di bawah 50% tidak selalu berarti ada kesalahan. Grafik mengikuti urutan permintaan.	
+helpWindow	Latest input is the size of the last reported request, not live context usage. The client may not have loaded the global compaction threshold. The comparison ignores the range filter.	Input terakhir menunjukkan ukuran permintaan yang dilaporkan, bukan penggunaan konteks saat ini. Ambang global mungkin belum aktif. Perbandingan mengabaikan filter rentang.	
+helpUsage	Only local sessions with usage records appear. The monitor prefers token_usage_record and estimates older usage from deduplicated token_count events. It has no billing data and does not estimate your balance.	Hanya sesi lokal dengan catatan penggunaan. Prioritas diberikan ke token_usage_record. Log lama diperkirakan dari token_count tanpa duplikat. Tidak ada data tagihan atau estimasi saldo.	
+helpLocal	The service listens only on 127.0.0.1. It checks logs every 10 seconds while visible and exits after about 30 minutes without visitors. Run monitor.py --open to restart it.	Hanya di 127.0.0.1. Pemeriksaan setiap 10 detik saat terlihat. Berhenti setelah sekitar 30 menit tanpa akses. Mulai ulang dengan python monitor.py --open.	
+common	Common time zones	Zona waktu umum	
+other	Other time zones	Zona waktu lain	
+ny	New York	New York	
+la	Los Angeles	Los Angeles	
+berlin	Berlin	Berlin	
+london	London	London	
+tokyo	Tokyo	Tokyo	
+hk	Hong Kong	Hong Kong	
+taipei	Taipei	Taipei	
+sg	Singapore	Singapura	
+sydney	Sydney	Sydney	
+updated	Updated	Diperbarui	
+model	Unknown model	Model tidak diketahui	
+meta	Requests: {0} · Compactions: {1} · Last record: {2}	Permintaan: {0} · Pemadatan: {1} · Catatan terakhir: {2}	
+range	Requests: {0} · Session: {1}	Permintaan: {0} · Sesi: {1}	
+last	Latest	Terakhir	
+low	Below 5%: {0}	Di bawah 5%: {0}	
+average	Avg. per request	Rata-rata per permintaan	
+latest	Latest input	Input terakhir	
+window	Context window	Jendela konteks	
+threshold	Global compaction threshold	Ambang global	
+unset	Not set	Belum diatur	
+sample	Sample	Sampel	
+avgInput	Avg. input	Rerata input	
+avgMiss	Avg. uncached input	Rerata di luar cache	
+before	Before ({0})	Sebelum ({0})	
+after	After ({0})	Sesudah ({0})	
+records	Records: {0}	Catatan: {0}	
+insufficient	Not enough usage records on both sides of the compaction yet.	Data sebelum atau sesudah pemadatan belum cukup.	
+showAll	Show all requests	Semua permintaan	
+empty	No matching requests in this range.	Tidak ada permintaan yang cocok dalam rentang ini.	
+noData	No valid local Codex usage records yet.	Belum ada data penggunaan Codex lokal.	
+partial	Some records were unavailable and skipped.	Catatan yang tidak tersedia dilewati.	
+offline	Disconnected	Terputus	
+restart	Updates paused. Restart the monitor with monitor.py --open, then refresh this page.	Pembaruan dijeda. Jalankan python monitor.py --open lalu muat ulang halaman.	
+noMatch	No matching sessions	Sesi tidak ditemukan	
+note	Up to 10 requests on each side. Tasks may differ, so the difference does not measure cost savings.	Maksimal 10 permintaan di tiap sisi. Tugas dapat berbeda. Selisih tidak menunjukkan penghematan aktual.	
+tokenUnit	tokens	token	
+languageSearch	Search languages or codes	Cari bahasa atau kode	
+combined	Combined	Gabungan	
+mainOnly	Main only	Hanya agen utama	
+childrenOnly	Subagents only	Hanya subagen	
+mainAgent	Main agent	Agen utama	
+subagents	Subagents	Subagen	
+agent	Agent	Agen	
+theme	Theme	Tema	
+light	Light	Terang	
+dark	Dark	Gelap	
+resizeSidebar	Resize sidebar	Atur lebar bilah sisi	
+signals	Cache diagnostics	Diagnostik cache	
+editGroups	Label groups & prices	Grup dan harga	
+groups	Group comparison	Perbandingan grup	
+group	Relay group	Grup	
+estimate	Est. difference	Estimasi selisih	
+unknown	Unlabeled	Tanpa grup	
+manual	Manual labels	Manual	
+points	pp	poin	
+from	First #	Dari no.	
+to	Last #	Sampai no.	
+gap	Price gap (USD / 1M)	Selisih harga (USD / 1M)	
+add	Add range	Tambah rentang	
+save	Save	Simpan	
+remove	Remove	Hapus	
+invalid	Check group names and request numbers. Ranges must be within the log and cannot overlap.	Periksa nama dan hindari rentang yang tumpang tindih.	
+saveError	Could not save settings in this browser.	Gagal menyimpan.	
+comparisonRule	Drops compare consecutive requests from one agent, skipping compactions and model changes. Counts can overlap.	↓ · Agen #n − #n−1 · Pemadatan konteks ×	
+ruleHelp	Use request numbers (#) for this agent, inclusive. A blank end includes future requests. The optional gap is the uncached price minus the cached price. Labels stay in this browser.	Manual · Agen #1 → #n · Sampai no. … → ∞ · Selisih harga (USD / 1M) = Di luar cache − Dari cache	
+costNote	Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ.	Estimasi selisih ≈ Σ max(0, 90% × Input − Dari cache) × Δ USD / 1M	
+settings	Settings	Pengaturan	
+scopeLabel	Scope	Cakupan	
+periodLabel	Range	Rentang	
+flag	Flags	Tanda	
+deltaCol	vs prev	vs sblm.	
+deltaHint	Compared with the previous request from the same agent	Dibanding permintaan sebelumnya dari agen yang sama	
+clearFilter	Clear filter	Hapus filter	
+filterActive	Filter: {0}	Filter: {0}	
+shareThreshold	~{0} of compaction threshold	~{0} dari ambang kompresi	
+today	Today	Hari ini	
+week7	Last 7 days	7 hari terakhir	
+custom	Custom dates	Pilih tanggal	
+dateFrom	Start date	Tanggal mulai	
+dateTo	End date	Tanggal akhir	
+apply	Apply	Terapkan	
+causes	Likely cause: {0}	Kemungkinan penyebab: {0}	
+causeCompact	First after compaction	Pertama setelah kompresi	
+causeModel	Model switch	Pergantian model	
+causeFirst	First request of this agent	Permintaan pertama agen ini	
+causeJump	Input jump	Lonjakan input	
+pause	Pause refresh	Jeda penyegaran	
+resume	Resume refresh	Lanjutkan penyegaran	
+paused	Paused	Dijeda	
+export	Export CSV	Ekspor CSV	
+viewRate	Hit rate	Rasio hit	
+viewTokens	Tokens	Token	
+chartTokens	Input tokens per request	Token input per permintaan	
+sigFall	Hit rate drop ≥ {0}	Rasio hit turun ≥ {0}	
+sigDrop	Input drop ≥ {0}	Input turun ≥ {0}	
+legLow	Low hit	Hit rendah	
+legFall	Drop	Turun	
+ofTotal	{0} of input	{0} dari input	
+sessionFallback	Session {0}…{1}	Sesi {0}…{1}	
+pseudoLight	Pseudo-light	Semu terang	
+rowFilter	Filter by model, flag or agent	Saring menurut model, tanda, atau agen	
+rateAll	All hit rates	Semua rasio hit	

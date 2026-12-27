@@ -1,19 +1,19 @@
 const plot=$('plot'),tip=$('tip');
-function chartWindow(){const lastRow=view.at(-1);const s=byId.get(lastRow?.[5]||key);return s?.window||0}
+function chartWindow(){const lastRow=state.view.at(-1);const s=state.byId.get(lastRow?.[5]||state.key);return s?.window||0}
 function updateChartUI(){
-  const tokens=chartView==='tokens';
+  const tokens=state.chartView==='tokens';
   text('chartHeading',translate(tokens?'chartTokens':'chart'));
   $('legendRate').hidden=tokens;
   $('legendTokens').hidden=!tokens;
-  for(const b of $('chartView').children)b.setAttribute('aria-pressed',String(b.dataset.view===chartView));
-  const thr=data?.config?.threshold,win=data?chartWindow():0;
+  for(const b of $('chartView').children)b.setAttribute('aria-pressed',String(b.dataset.view===state.chartView));
+  const thr=state.data?.config?.threshold,win=state.data?chartWindow():0;
   text('legendThreshold',translate('threshold')+' '+(thr?num(thr):translate('unset')));
   text('legendWindow',translate('window')+' '+(win?num(win):'—'));
 }
 function tipText(r){
   const m=diagnostics.metrics.get(r);
   let out=(r[5]?ownerName(r[5])+'\n':'')+`${fmt(r[0])}   ·   ${pct2(r[2],r[1])}\n${translate('input')} ${num(r[1])}　${translate('cache')} ${num(r[2])}\n${translate('miss')} ${num(r[1]-r[2])}`;
-  if(chartView==='tokens'&&data.config.threshold)out+='\n'+translate('shareThreshold',(100*r[1]/data.config.threshold).toFixed(0)+'%');
+  if(state.chartView==='tokens'&&state.data.config.threshold)out+='\n'+translate('shareThreshold',(100*r[1]/state.data.config.threshold).toFixed(0)+'%');
   const dt=diagnosticTitle(m);if(dt)out+='\n'+dt;
   if((m.weak||m.fall)&&m.reasons.length)out+='\n'+causeLine(r,m);
   return out;
@@ -25,13 +25,13 @@ function draw(){
   plot.width=w*d;plot.height=h*d;
   const c=plot.getContext('2d');c.scale(d,d);
   const style=getComputedStyle(document.body),color=k=>style.getPropertyValue('--'+k).trim();
-  const N=view.length,tokens=chartView==='tokens';
-  const thr=data?.config?.threshold||0,win=chartWindow();
-  const maxInput=N?Math.max(...view.map(r=>r[1])):0;
+  const N=state.view.length,tokens=state.chartView==='tokens';
+  const thr=state.data?.config?.threshold||0,win=chartWindow();
+  const maxInput=N?Math.max(...state.view.map(r=>r[1])):0;
   const top=tokens?((Math.max(maxInput,thr,win)*1.06)||1):1;
   const x=j=>N==1?w/2:42+(w-54)*j/(N-1);
   const yv=v=>tokens?12+(h-43)*(1-v/top):12+(h-43)*(1-v);
-  const Y=j=>tokens?yv(view[j][1]):yv(view[j][2]/view[j][1]);
+  const Y=j=>tokens?yv(state.view[j][1]):yv(state.view[j][2]/state.view[j][1]);
   c.font='12px Segoe UI, sans-serif';c.fillStyle=color('mut');
   for(const f of [0,.25,.5,.75,1]){
     const v=tokens?top*f:f;
@@ -43,10 +43,10 @@ function draw(){
   for(let j=0;j<labels;j++){
     const i=Math.round((N-1)*j/Math.max(labels-1,1));
     c.textAlign=N===1?'center':!j?'left':j===labels-1?'right':'center';
-    c.fillText(fmt(view[i][0],false),x(i),h-7);
+    c.fillText(fmt(state.view[i][0],false),x(i),h-7);
   }
-  for(const t of data.cuts){
-    const i=view.findIndex(a=>a[0]>t);if(i<=0)continue;
+  for(const t of state.data.cuts){
+    const i=state.view.findIndex(a=>a[0]>t);if(i<=0)continue;
     c.beginPath();c.strokeStyle=color('green');c.setLineDash([4,4]);
     const x0=(x(i-1)+x(i))/2;c.moveTo(x0,8);c.lineTo(x0,yv(0));c.stroke();c.setLineDash([]);
   }
@@ -62,18 +62,18 @@ function draw(){
   c.stroke();
   c.lineTo(x(N-1),yv(0));c.lineTo(x(0),yv(0));c.closePath();c.fill();
   for(let j=0;j<N;j++){
-    const m=diagnostics.metrics.get(view[j]),bad=m.weak||m.fall;
-    if(!bad&&N>12&&j!==hover&&j!==N-1)continue;
+    const m=diagnostics.metrics.get(state.view[j]),bad=m.weak||m.fall;
+    if(!bad&&N>12&&j!==state.hover&&j!==N-1)continue;
     c.beginPath();c.fillStyle=color(bad?'low':'blue');
-    c.arc(x(j),Y(j),j===hover?5:N>200?1.6:3.6,0,7);c.fill();
+    c.arc(x(j),Y(j),j===state.hover?5:N>200?1.6:3.6,0,7);c.fill();
   }
-  if(hover>=0&&hover<N){
-    const r=view[hover];
-    c.lineWidth=1;c.strokeStyle=color('mut');c.beginPath();c.moveTo(x(hover),8);c.lineTo(x(hover),yv(0));c.stroke();
+  if(state.hover>=0&&state.hover<N){
+    const r=state.view[state.hover];
+    c.lineWidth=1;c.strokeStyle=color('mut');c.beginPath();c.moveTo(x(state.hover),8);c.lineTo(x(state.hover),yv(0));c.stroke();
     tip.hidden=false;tip.textContent=tipText(r);
-    tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(hover)+(x(hover)>w/2?-tip.offsetWidth-12:12)))+'px';
+    tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(state.hover)+(x(state.hover)>w/2?-tip.offsetWidth-12:12)))+'px';
   }
 }
-plot.onpointermove=e=>{if(!view.length)return;hover=Math.max(0,Math.min(view.length-1,Math.round((e.offsetX-42)/(plot.clientWidth-54)*(view.length-1))));draw()};
-plot.onpointerleave=()=>{hover=-1;tip.hidden=true;draw()};
+plot.onpointermove=e=>{if(!state.view.length)return;state.hover=Math.max(0,Math.min(state.view.length-1,Math.round((e.offsetX-42)/(plot.clientWidth-54)*(state.view.length-1))));draw()};
+plot.onpointerleave=()=>{state.hover=-1;tip.hidden=true;draw()};
 new ResizeObserver(draw).observe(plot);

@@ -15,6 +15,11 @@
 *.lnk
 __pycache__/
 node_modules/
+dist/
+build/
+release/
+*.spec
+.typecheck/
 *.py[cod]
 .venv/
 .vscode/

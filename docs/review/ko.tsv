@@ -1,0 +1,151 @@
+key	en	current	check
+title	Codex Cache Monitor	Codex 캐시 모니터	
+local	Local · Read-only	로컬 · 읽기 전용	
+zone	Time zone	시간대	
+system	System	시스템	
+beijing	Beijing (UTC+8)	베이징 시간 (UTC+8)	
+utc	UTC	UTC	
+language	Language	언어	
+auto	System default	시스템 설정 사용	
+loading	Loading…	불러오는 중…	
+refresh	Refresh	새로고침	
+sessions	Sessions	세션	
+search	Search sessions	세션 검색	
+sort	Sort sessions	세션 정렬	
+recent	Recent activity	최근 활동	
+mostUncached	Most uncached input	미캐시 입력 많은 순	
+mostInput	Most input	입력 많은 순	
+highest	Highest hit rate	적중률 높은 순	
+all	Entire session	전체 세션	
+ten	Last 10	최근 10건	
+fifty	Last 50	최근 50건	
+hundred	Last 100	최근 100건	
+since	Since last compaction	마지막 압축 이후	
+hit	Cache hit rate	캐시 적중률	
+total	Input tokens	입력 토큰	
+cached	Cached input tokens	캐시된 입력 토큰	
+uncached	Uncached input tokens	미캐시 입력 토큰	
+chart	Hit rate by request	요청별 적중률	
+below	Below 5%	5% 미만	
+compaction	Context compaction	컨텍스트 압축	
+chartAlt	Line chart of cache hit rates in request order	요청 순서에 따른 캐시 적중률 그래프	
+comparison	Before and after the last compaction	마지막 압축 전후	
+details	Request details	요청 세부 정보	
+filter	Show only rates below 5%	5% 미만만 표시	
+time	Time ↓	시간 ↓	
+input	Input	입력	
+cache	Cached	캐시됨	
+miss	Uncached	미캐시	
+output	Output	출력	
+rate	Hit rate	적중률	
+prev	Previous	이전	
+next	Next	다음	
+help	How to read these numbers	수치 해석 방법	
+helpRate	Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 50% are highlighted, but do not necessarily indicate a problem. The chart follows request order.	적중률은 선택한 범위의 전체 입력 중 캐시된 입력의 비율입니다. 사이드바는 세션별 합계입니다. 50% 미만 표시는 오류를 의미하지 않습니다. 가로축은 요청 순서입니다.	
+helpWindow	Latest input is the size of the last reported request, not live context usage. The client may not have loaded the global compaction threshold. The comparison ignores the range filter.	최근 입력은 보고된 요청 크기이며 현재 컨텍스트 사용량이 아닙니다. 전역 압축 기준이 적용되지 않았을 수 있습니다. 비교에는 범위 필터가 적용되지 않습니다.	
+helpUsage	Only local sessions with usage records appear. The monitor prefers token_usage_record and estimates older usage from deduplicated token_count events. It has no billing data and does not estimate your balance.	사용 기록이 있는 로컬 세션만 표시합니다. token_usage_record를 우선 사용하며 이전 기록은 중복을 제거한 token_count로 추정합니다. 결제 내역을 조회하거나 잔액을 추정하지 않습니다.	
+helpLocal	The service listens only on 127.0.0.1. It checks logs every 10 seconds while visible and exits after about 30 minutes without visitors. Run monitor.py --open to restart it.	127.0.0.1에서만 실행됩니다. 화면이 보이면 10초마다 확인하고 약 30분간 접속이 없으면 종료됩니다. 다시 시작: python monitor.py --open	
+common	Common time zones	주요 시간대	
+other	Other time zones	기타 시간대	
+ny	New York	뉴욕	
+la	Los Angeles	로스앤젤레스	
+berlin	Berlin	베를린	
+london	London	런던	
+tokyo	Tokyo	도쿄	
+hk	Hong Kong	홍콩	
+taipei	Taipei	타이베이	
+sg	Singapore	싱가포르	
+sydney	Sydney	시드니	
+updated	Updated	업데이트	
+model	Unknown model	모델 미상	
+meta	Requests: {0} · Compactions: {1} · Last record: {2}	요청 {0}건 · 압축 {1}회 · 마지막 기록 {2}	
+range	Requests: {0} · Session: {1}	요청 {0}건 · 전체 {1}	
+last	Latest	최근	
+low	Below 5%: {0}	5% 미만 {0}건	
+average	Avg. per request	요청당 평균	
+latest	Latest input	최근 입력	
+window	Context window	컨텍스트 창	
+threshold	Global compaction threshold	전역 압축 기준	
+unset	Not set	미설정	
+sample	Sample	표본	
+avgInput	Avg. input	평균 입력	
+avgMiss	Avg. uncached input	평균 미캐시 입력	
+before	Before ({0})	압축 전({0}건)	
+after	After ({0})	압축 후({0}건)	
+records	Records: {0}	{0}건	
+insufficient	Not enough usage records on both sides of the compaction yet.	압축 전후 기록이 부족합니다.	
+showAll	Show all requests	모든 요청 표시	
+empty	No matching requests in this range.	범위 내에 일치하는 요청이 없습니다.	
+noData	No valid local Codex usage records yet.	로컬 Codex 사용 기록이 없습니다.	
+partial	Some records were unavailable and skipped.	일부 기록을 읽을 수 없어 건너뛰었습니다.	
+offline	Disconnected	연결 끊김	
+restart	Updates paused. Restart the monitor with monitor.py --open, then refresh this page.	업데이트가 중지되었습니다. python monitor.py --open 실행 후 새로고침하세요.	
+noMatch	No matching sessions	일치하는 세션 없음	
+note	Up to 10 requests on each side. Tasks may differ, so the difference does not measure cost savings.	전후 각각 최대 10건입니다. 작업이 다를 수 있으며 차이는 실제 절감액이 아닙니다.	
+tokenUnit	tokens	토큰	
+languageSearch	Search languages or codes	언어 또는 코드 검색	
+combined	Combined	전체 합계	
+mainOnly	Main only	기본 에이전트만	
+childrenOnly	Subagents only	하위 에이전트만	
+mainAgent	Main agent	기본 에이전트	
+subagents	Subagents	하위 에이전트	
+agent	Agent	에이전트	
+theme	Theme	테마	
+light	Light	밝게	
+dark	Dark	어둡게	
+resizeSidebar	Resize sidebar	사이드바 너비 조절	
+signals	Cache diagnostics	캐시 진단	
+editGroups	Label groups & prices	그룹 및 요금 설정	
+groups	Group comparison	그룹 비교	
+group	Relay group	중계 그룹	
+estimate	Est. difference	예상 차액	
+unknown	Unlabeled	미지정	
+manual	Manual labels	수동 지정	
+points	pp	%p	
+from	First #	시작 번호	
+to	Last #	끝 번호	
+gap	Price gap (USD / 1M)	입력 100만 개당 차액(USD)	
+add	Add range	범위 추가	
+save	Save	저장	
+remove	Remove	삭제	
+invalid	Check group names and request numbers. Ranges must be within the log and cannot overlap.	이름과 번호를 확인하세요. 범위가 겹치면 안 됩니다.	
+saveError	Could not save settings in this browser.	저장할 수 없습니다.	
+comparisonRule	Drops compare consecutive requests from one agent, skipping compactions and model changes. Counts can overlap.	같은 에이전트의 이전 요청과 비교하며 압축 및 모델 변경은 제외합니다. 항목은 중복될 수 있습니다.	
+ruleHelp	Use request numbers (#) for this agent, inclusive. A blank end includes future requests. The optional gap is the uncached price minus the cached price. Labels stay in this browser.	에이전트별 요청 번호로 지정합니다. 끝 번호가 비어 있으면 이후 요청에도 적용됩니다. 일반 입력과 캐시 입력의 단가 차이는 선택 사항입니다. 이 브라우저에만 저장됩니다.	
+costNote	Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ.	각 요청의 적중률을 최소 90%로 가정한 추정 차액입니다. 실제 요금이나 절감액과 다를 수 있습니다.	
+settings	Settings	설정	
+scopeLabel	Scope	범위	
+periodLabel	Range	구간	
+flag	Flags	표시	
+deltaCol	vs prev	이전 대비	
+deltaHint	Compared with the previous request from the same agent	같은 에이전트의 이전 요청과 비교	
+clearFilter	Clear filter	필터 지우기	
+filterActive	Filter: {0}	현재 필터: {0}	
+shareThreshold	~{0} of compaction threshold	압축 임계값의 약 {0}	
+today	Today	오늘	
+week7	Last 7 days	최근 7일	
+custom	Custom dates	날짜 선택	
+dateFrom	Start date	시작 날짜	
+dateTo	End date	종료 날짜	
+apply	Apply	적용	
+causes	Likely cause: {0}	예상 원인: {0}	
+causeCompact	First after compaction	압축 후 첫 요청	
+causeModel	Model switch	모델 전환	
+causeFirst	First request of this agent	이 에이전트의 첫 요청	
+causeJump	Input jump	입력 급증	
+pause	Pause refresh	새로 고침 일시 중지	
+resume	Resume refresh	새로 고침 재개	
+paused	Paused	일시 중지됨	
+export	Export CSV	CSV 내보내기	
+viewRate	Hit rate	적중률	
+viewTokens	Tokens	토큰	
+chartTokens	Input tokens per request	요청당 입력 토큰	
+sigFall	Hit rate drop ≥ {0}	적중률 {0} 이상 하락	
+sigDrop	Input drop ≥ {0}	입력 {0} 이상 감소	
+legLow	Low hit	저적중	
+legFall	Drop	급락	
+ofTotal	{0} of input	입력의 {0}	
+sessionFallback	Session {0}…{1}	세션 {0}…{1}	
+pseudoLight	Pseudo-light	유사 라이트	
+rowFilter	Filter by model, flag or agent	모델·표시·에이전트로 필터	
+rateAll	All hit rates	모든 적중률	

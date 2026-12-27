@@ -1,0 +1,151 @@
+key	en	current	check
+title	Codex Cache Monitor	Codex キャッシュモニター	
+local	Local · Read-only	ローカル · 読み取り専用	
+zone	Time zone	タイムゾーン	
+system	System	システム	
+beijing	Beijing (UTC+8)	北京時間 (UTC+8)	
+utc	UTC	UTC	
+language	Language	言語	
+auto	System default	システムに合わせる	
+loading	Loading…	読み込み中…	
+refresh	Refresh	更新	
+sessions	Sessions	セッション	
+search	Search sessions	セッションを検索	
+sort	Sort sessions	セッションの並べ替え	
+recent	Recent activity	最近のアクティビティ	
+mostUncached	Most uncached input	未キャッシュ入力が多い順	
+mostInput	Most input	入力が多い順	
+highest	Highest hit rate	ヒット率が高い順	
+all	Entire session	セッション全体	
+ten	Last 10	直近 10 件	
+fifty	Last 50	直近 50 件	
+hundred	Last 100	直近 100 件	
+since	Since last compaction	前回の圧縮後	
+hit	Cache hit rate	キャッシュヒット率	
+total	Input tokens	入力トークン	
+cached	Cached input tokens	キャッシュ済み入力トークン	
+uncached	Uncached input tokens	未キャッシュ入力トークン	
+chart	Hit rate by request	リクエスト別ヒット率	
+below	Below 5%	5% 未満	
+compaction	Context compaction	コンテキスト圧縮	
+chartAlt	Line chart of cache hit rates in request order	リクエスト順のキャッシュヒット率の折れ線グラフ	
+comparison	Before and after the last compaction	前回の圧縮前後	
+details	Request details	リクエスト詳細	
+filter	Show only rates below 5%	5% 未満のみ	
+time	Time ↓	時刻 ↓	
+input	Input	入力	
+cache	Cached	キャッシュ済み	
+miss	Uncached	未キャッシュ	
+output	Output	出力	
+rate	Hit rate	ヒット率	
+prev	Previous	前へ	
+next	Next	次へ	
+help	How to read these numbers	数値の見方	
+helpRate	Hit rate is cached input divided by total input in the selected range. The sidebar shows session totals. Rates below 50% are highlighted, but do not necessarily indicate a problem. The chart follows request order.	ヒット率は選択範囲の全入力に占めるキャッシュ済み入力の割合です。サイドバーはセッションの累計です。50% 未満は目印で、必ずしも異常ではありません。横軸はリクエスト順です。	
+helpWindow	Latest input is the size of the last reported request, not live context usage. The client may not have loaded the global compaction threshold. The comparison ignores the range filter.	直近の入力は報告されたリクエスト量で、現在のコンテキスト使用量ではありません。全体設定の圧縮しきい値は未適用の場合があります。比較は範囲指定の対象外です。	
+helpUsage	Only local sessions with usage records appear. The monitor prefers token_usage_record and estimates older usage from deduplicated token_count events. It has no billing data and does not estimate your balance.	使用記録があるローカルセッションのみ表示します。token_usage_record を優先し、古い記録は重複を除いた token_count から推定します。請求情報の取得や残高の推定は行いません。	
+helpLocal	The service listens only on 127.0.0.1. It checks logs every 10 seconds while visible and exits after about 30 minutes without visitors. Run monitor.py --open to restart it.	127.0.0.1 のみで動作します。表示中は 10 秒ごとに確認し、約 30 分間アクセスがないと終了します。再起動: python monitor.py --open	
+common	Common time zones	よく使うタイムゾーン	
+other	Other time zones	その他のタイムゾーン	
+ny	New York	ニューヨーク	
+la	Los Angeles	ロサンゼルス	
+berlin	Berlin	ベルリン	
+london	London	ロンドン	
+tokyo	Tokyo	東京	
+hk	Hong Kong	香港	
+taipei	Taipei	台北	
+sg	Singapore	シンガポール	
+sydney	Sydney	シドニー	
+updated	Updated	更新時刻	
+model	Unknown model	モデル不明	
+meta	Requests: {0} · Compactions: {1} · Last record: {2}	リクエスト {0} 件 · 圧縮 {1} 回 · 最終記録 {2}	
+range	Requests: {0} · Session: {1}	リクエスト {0} 件 · 全体 {1}	
+last	Latest	直近	
+low	Below 5%: {0}	5% 未満 {0} 件	
+average	Avg. per request	リクエスト平均	
+latest	Latest input	直近の入力	
+window	Context window	コンテキスト長	
+threshold	Global compaction threshold	全体の圧縮しきい値	
+unset	Not set	未設定	
+sample	Sample	サンプル	
+avgInput	Avg. input	平均入力	
+avgMiss	Avg. uncached input	平均未キャッシュ入力	
+before	Before ({0})	圧縮前（{0} 件）	
+after	After ({0})	圧縮後（{0} 件）	
+records	Records: {0}	{0} 件	
+insufficient	Not enough usage records on both sides of the compaction yet.	圧縮前後の記録が不足しています。	
+showAll	Show all requests	すべてのリクエストを表示	
+empty	No matching requests in this range.	範囲内に該当するリクエストがありません。	
+noData	No valid local Codex usage records yet.	ローカルに Codex の使用記録がありません。	
+partial	Some records were unavailable and skipped.	一部の記録を読み込めなかったためスキップしました。	
+offline	Disconnected	接続が切れました	
+restart	Updates paused. Restart the monitor with monitor.py --open, then refresh this page.	更新停止中です。python monitor.py --open で再起動し、再読み込みしてください。	
+noMatch	No matching sessions	該当するセッションなし	
+note	Up to 10 requests on each side. Tasks may differ, so the difference does not measure cost savings.	前後それぞれ最大 10 件です。タスクが異なる場合があり、差は実際の節約額を示しません。	
+tokenUnit	tokens	トークン	
+languageSearch	Search languages or codes	言語名・コードで検索	
+combined	Combined	全体集計	
+mainOnly	Main only	メインのみ	
+childrenOnly	Subagents only	サブエージェントのみ	
+mainAgent	Main agent	メインエージェント	
+subagents	Subagents	サブエージェント	
+agent	Agent	エージェント	
+theme	Theme	テーマ	
+light	Light	ライト	
+dark	Dark	ダーク	
+resizeSidebar	Resize sidebar	サイドバーの幅を変更	
+signals	Cache diagnostics	キャッシュ診断	
+editGroups	Label groups & prices	グループと料金を設定	
+groups	Group comparison	グループ比較	
+group	Relay group	中継グループ	
+estimate	Est. difference	推定差額	
+unknown	Unlabeled	未設定	
+manual	Manual labels	手動設定	
+points	pp	ポイント	
+from	First #	開始番号	
+to	Last #	終了番号	
+gap	Price gap (USD / 1M)	100万入力当たりの差額（米ドル）	
+add	Add range	範囲を追加	
+save	Save	保存	
+remove	Remove	削除	
+invalid	Check group names and request numbers. Ranges must be within the log and cannot overlap.	グループ名と番号を確認してください。範囲の重複はできません。	
+saveError	Could not save settings in this browser.	保存できませんでした。	
+comparisonRule	Drops compare consecutive requests from one agent, skipping compactions and model changes. Counts can overlap.	同じエージェントの直前のリクエストと比較し、圧縮時とモデル変更時は除外します。重複あり。	
+ruleHelp	Use request numbers (#) for this agent, inclusive. A blank end includes future requests. The optional gap is the uncached price minus the cached price. Labels stay in this browser.	エージェント別の番号（両端を含む）を指定します。終了番号が空欄の場合は今後も適用。通常入力とキャッシュ入力の単価差は任意です。このブラウザだけに保存します。	
+costNote	Estimated input cost difference if each request below 90% reached 90% at the stated price gap. Actual bills and possible savings may differ.	各リクエストのヒット率を最低 90% と仮定した場合の差額です。請求額や実際の節約額とは異なります。	
+settings	Settings	設定	
+scopeLabel	Scope	範囲	
+periodLabel	Range	期間	
+flag	Flags	フラグ	
+deltaCol	vs prev	前回比	
+deltaHint	Compared with the previous request from the same agent	同じエージェントの前回リクエストと比較	
+clearFilter	Clear filter	フィルターを解除	
+filterActive	Filter: {0}	絞り込み：{0}	
+shareThreshold	~{0} of compaction threshold	圧縮しきい値の約 {0}	
+today	Today	今日	
+week7	Last 7 days	直近 7 日	
+custom	Custom dates	日付を指定	
+dateFrom	Start date	開始日	
+dateTo	End date	終了日	
+apply	Apply	適用	
+causes	Likely cause: {0}	推定原因：{0}	
+causeCompact	First after compaction	圧縮後の初回	
+causeModel	Model switch	モデル切り替え	
+causeFirst	First request of this agent	このエージェントの初回	
+causeJump	Input jump	入力の急増	
+pause	Pause refresh	自動更新を一時停止	
+resume	Resume refresh	自動更新を再開	
+paused	Paused	一時停止中	
+export	Export CSV	CSV を書き出す	
+viewRate	Hit rate	命中率	
+viewTokens	Tokens	トークン	
+chartTokens	Input tokens per request	リクエストごとの入力トークン	
+sigFall	Hit rate drop ≥ {0}	命中率が {0} 以上低下	
+sigDrop	Input drop ≥ {0}	入力が {0} 以上減少	
+legLow	Low hit	低ヒット	
+legFall	Drop	急落	
+ofTotal	{0} of input	入力の {0}	
+sessionFallback	Session {0}…{1}	セッション {0}…{1}	
+pseudoLight	Pseudo-light	疑似ライト	
+rowFilter	Filter by model, flag or agent	モデル・フラグ・エージェントで絞り込み	
+rateAll	All hit rates	すべての命中率	
