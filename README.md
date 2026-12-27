@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.svg" width="88" height="88" alt="Codex Cache Monitor"></p>
+
 # Codex Cache Monitor
 
 [English](README.en.md) | 简体中文
@@ -9,6 +11,7 @@
 ![License MIT](https://img.shields.io/badge/license-MIT-blue)
 ![UI languages 50](https://img.shields.io/badge/UI%20languages-50-6f42c1)
 ![Latest release](https://img.shields.io/github/v/release/Aurora-Nox/Codex-Cache-Monitor)
+![CI](https://github.com/Aurora-Nox/Codex-Cache-Monitor/actions/workflows/ci.yml/badge.svg)
 
 在本机浏览器中查看 Codex 会话的缓存命中率、未缓存输入量和上下文压缩记录。支持 50 种界面语言，使用 Python 标准库，无需额外依赖或 API Key。只读本机日志，不联网、不上传数据。
 
@@ -88,35 +91,7 @@ Codex 用量日志没有中转分组。可以对照自己的账单，在「标�
 
 ## 命令行与接口
 
-| 命令行 / 环境变量 | 作用 |
-|---|---|
-| `python -I -B monitor.py`（或 Windows 双击 `打开监控面板.cmd`） | 仅启动本机服务 `http://127.0.0.1:18741/`，不自动打开浏览器 |
-| `python -I -B monitor.py --open` | 启动服务并打开默认浏览器 |
-| `python -I -B monitor.py --build-static` | 用 `dashboard.html` 与 `locales/` 重建 `index.html` 后退出 |
-| `python -I -B monitor.py --check-locales` | 校验 `locales/` 的语言清单、字段与占位符后退出 |
-| `CODEX_HOME`（环境变量） | 覆盖 Codex 数据目录，默认 `~/.codex` |
-
-Windows 启动脚本依次尝试 uv 托管的 Python ≥ 3.11、`py -3`、`uv python find --system ">=3.11"`、PATH 中的 `python`。
-
-HTTP 接口仅监听 `127.0.0.1:18741`，并校验 `Host`、`Origin` 与 `Sec-Fetch-Site`：
-
-| 请求 | 说明 |
-|---|---|
-| `GET /` | 返回内嵌语言包的 `dashboard.html`；带 CSP、`nosniff`、`no-referrer`、`no-store` 响应头 |
-| `GET /health` | 返回 `codex-local-monitor-v1`，用于二次启动探测已有实例 |
-| `GET /api` 或 `GET /api/<session-uuid>?scope=main\|all\|children` | 需要请求头 `X-Local-Monitor: 1`；返回当前会话数据 |
-
-`/api` 返回 JSON 字段：
-
-| 字段 | 类型 | 含义 |
-|---|---|---|
-| `sessions` | 对象数组 | `id`、`name`、`fallback`、`root`、`parent`、`depth`、`time`（毫秒）、`count`、`inp`、`cache`、`out`、`model`、`window`、`bad`、`legacy` |
-| `selected` | 字符串或 `null` | 当前选中的会话 ID |
-| `scope` | 字符串 | `main`（仅主智能体）、`all`（全部汇总）、`children`（仅子智能体） |
-| `rows` | 数组 | `[timestamp_ms, input_tokens, cached_input_tokens, output_tokens, model, owner_id?]`，按时间升序；`owner_id` 仅在 `all`/`children` 下出现 |
-| `cuts` / `cutOwners` | 数组 | 上下文压缩时间戳（毫秒）及每次压缩所属智能体 ID，两数组等长 |
-| `config` | 对象 | `threshold`：全局压缩阈值，未设置时为 `0` |
-| `systemLanguage` / `errors` | 字符串 / 整数 | 系统显示语言 / 无法读取的日志文件数 |
+常用命令：`python -I -B monitor.py --open` 启动并打开浏览器；`--check-locales` 校验语言包；`--build-static` 重建 `index.html`。完整的命令行参数、HTTP 路由与 `/api` 字段见 [docs/cli-api.md](docs/cli-api.md)；机器可读说明见 [llms.txt](llms.txt) 与 [docs/api-schema.json](docs/api-schema.json)。
 
 ## 维护翻译
 
@@ -124,7 +99,7 @@ HTTP 接口仅监听 `127.0.0.1:18741`，并校验 `Host`、`Origin` 与 `Sec-Fe
 
 ### 验证
 
-执行 `python -B -m unittest` 检查日志处理和静态页面。开发时可使用 `node --test test_diagnostics.cjs` 验证降幅、分组、估算及压缩边界。日常运行监控无需 Node.js。
+执行 `python -B -m unittest` 检查日志处理和静态页面。开发时可使用 `node --test test_diagnostics.cjs` 验证降幅、分组、估算及压缩边界。日常运行监控无需 Node.js。上述检查与 `--check-locales` 由 GitHub Actions（`.github/workflows/ci.yml`）在每次推送时自动执行。
 
 ## 许可证
 

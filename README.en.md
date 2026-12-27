@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.svg" width="88" height="88" alt="Codex Cache Monitor"></p>
+
 # Codex Cache Monitor
 
 English | [简体中文](README.md)
@@ -9,6 +11,7 @@ English | [简体中文](README.md)
 ![License MIT](https://img.shields.io/badge/license-MIT-blue)
 ![UI languages 50](https://img.shields.io/badge/UI%20languages-50-6f42c1)
 ![Latest release](https://img.shields.io/github/v/release/Aurora-Nox/Codex-Cache-Monitor)
+![CI](https://github.com/Aurora-Nox/Codex-Cache-Monitor/actions/workflows/ci.yml/badge.svg)
 
 A local-only dashboard for Codex session cache hit rates, uncached input and context compaction records, shown in your own browser. 50 UI languages, Python standard library only, no extra dependencies and no API key. It reads local logs only — nothing is sent over the network.
 
@@ -84,35 +87,7 @@ The dashboard sends no session data anywhere and never returns conversation text
 
 ## CLI and API reference
 
-| Command / environment variable | Purpose |
-|---|---|
-| `python -I -B monitor.py` (or double-click `打开监控面板.cmd` on Windows) | Start the local server at `http://127.0.0.1:18741/` without opening a browser |
-| `python -I -B monitor.py --open` | Start the server and open the default browser |
-| `python -I -B monitor.py --build-static` | Rebuild `index.html` from `dashboard.html` + `locales/` and exit |
-| `python -I -B monitor.py --check-locales` | Validate language list, fields and placeholders in `locales/` and exit |
-| `CODEX_HOME` (environment variable) | Override the Codex data directory (default `~/.codex`) |
-
-The Windows launcher tries uv-managed Python ≥ 3.11, then `py -3`, `uv python find --system ">=3.11"`, then `python` on PATH.
-
-The HTTP server listens on `127.0.0.1:18741` only and checks `Host`, `Origin` and `Sec-Fetch-Site`:
-
-| Request | Description |
-|---|---|
-| `GET /` | Serves `dashboard.html` with language packs embedded, plus CSP, `nosniff`, `no-referrer` and `no-store` headers |
-| `GET /health` | Returns `codex-local-monitor-v1`; used to detect an existing instance on second launch |
-| `GET /api` or `GET /api/<session-uuid>?scope=main\|all\|children` | Requires header `X-Local-Monitor: 1`; returns dashboard data |
-
-`/api` JSON fields:
-
-| Field | Type | Meaning |
-|---|---|---|
-| `sessions` | array of objects | `id`, `name`, `fallback`, `root`, `parent`, `depth`, `time` (ms), `count`, `inp`, `cache`, `out`, `model`, `window`, `bad`, `legacy` |
-| `selected` | string or `null` | Selected session ID |
-| `scope` | string | `main` (main agent only), `all` (combined), `children` (subagents only) |
-| `rows` | array | `[timestamp_ms, input_tokens, cached_input_tokens, output_tokens, model, owner_id?]` ascending by time; `owner_id` present only for `all`/`children` |
-| `cuts` / `cutOwners` | arrays | Compaction timestamps (ms) and the owning agent ID for each compaction; same length |
-| `config` | object | `threshold`: global compaction threshold, `0` when unset |
-| `systemLanguage` / `errors` | string / int | System display language / number of unreadable log files |
+Common commands: `python -I -B monitor.py --open` to start and open a browser, `--check-locales` to validate language packs, `--build-static` to rebuild `index.html`. Full flags, HTTP routes and `/api` fields: [docs/cli-api.en.md](docs/cli-api.en.md). Machine-readable: [llms.txt](llms.txt) and [docs/api-schema.json](docs/api-schema.json).
 
 ## Maintaining translations
 
@@ -120,7 +95,7 @@ Each language is one UTF-8 JSON file in `locales/`; `name` is the language's own
 
 ### Validation
 
-Run `python -B -m unittest` to check log processing and the static page. During development, `node --test test_diagnostics.cjs` covers drop rules, grouping, estimates and compaction boundaries. Node.js is not needed to run the dashboard.
+Run `python -B -m unittest` to check log processing and the static page. During development, `node --test test_diagnostics.cjs` covers drop rules, grouping, estimates and compaction boundaries. Node.js is not needed to run the dashboard. GitHub Actions (`.github/workflows/ci.yml`) runs these checks and `--check-locales` on every push.
 
 ## License
 

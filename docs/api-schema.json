@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/docs/api-schema.json",
+  "title": "Codex Cache Monitor /api response",
+  "description": "Response body of GET /api or GET /api/<session-uuid>?scope=main|all|children. The request must include the header X-Local-Monitor: 1 and come from 127.0.0.1:18741.",
+  "type": "object",
+  "required": ["sessions", "selected", "scope", "rows", "cuts", "cutOwners", "config", "systemLanguage", "errors"],
+  "properties": {
+    "sessions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "fallback", "root", "parent", "depth", "time", "count", "inp", "cache", "out", "model", "window", "bad", "legacy"],
+        "properties": {
+          "id": { "type": "string", "description": "Session UUID" },
+          "name": { "type": "string", "description": "Display name; may be a generated fallback name" },
+          "fallback": { "type": "boolean", "description": "True when name is a generated fallback rather than a real nickname" },
+          "root": { "type": "string", "description": "Root (main) session UUID" },
+          "parent": { "type": ["string", "null"], "description": "Parent session UUID for subagents" },
+          "depth": { "type": "integer", "minimum": 0 },
+          "time": { "type": "integer", "description": "Timestamp of the latest request, milliseconds since Unix epoch" },
+          "count": { "type": "integer", "minimum": 0, "description": "Number of requests" },
+          "inp": { "type": "integer", "minimum": 0, "description": "Total input tokens" },
+          "cache": { "type": "integer", "minimum": 0, "description": "Total cached input tokens" },
+          "out": { "type": "integer", "minimum": 0, "description": "Total output tokens" },
+          "model": { "type": "string" },
+          "window": { "type": "integer", "minimum": 0, "description": "Model context window reported by the log" },
+          "bad": { "type": "integer", "minimum": 0, "description": "Number of unusable usage records" },
+          "legacy": { "type": "boolean", "description": "True when rows are estimated from token_count events" }
+        }
+      }
+    },
+    "selected": { "type": ["string", "null"], "description": "Selected session UUID" },
+    "scope": { "enum": ["main", "all", "children"] },
+    "rows": {
+      "type": "array",
+      "description": "Requests sorted by timestamp ascending",
+      "items": {
+        "type": "array",
+        "minItems": 5,
+        "maxItems": 6,
+        "prefixItems": [
+          { "type": "integer", "description": "timestamp_ms" },
+          { "type": "integer", "minimum": 1, "description": "input_tokens" },
+          { "type": "integer", "minimum": 0, "description": "cached_input_tokens" },
+          { "type": "integer", "minimum": 0, "description": "output_tokens" },
+          { "type": "string", "description": "model" }
+        ],
+        "items": { "type": "string", "description": "owner session UUID; present only for scope=all or scope=children" }
+      }
+    },
+    "cuts": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "description": "Context compaction timestamps, milliseconds since Unix epoch"
+    },
+    "cutOwners": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Owning session UUID for each entry in cuts; same length as cuts"
+    },
+    "config": {
+      "type": "object",
+      "required": ["threshold"],
+      "properties": {
+        "threshold": { "type": "integer", "minimum": 0, "description": "Global compaction threshold; 0 when unset" }
+      }
+    },
+    "systemLanguage": { "type": "string", "description": "System display language tag used for automatic locale selection" },
+    "errors": { "type": "integer", "minimum": 0, "description": "Number of log files that could not be read" }
+  }
+}

@@ -1,0 +1,22 @@
+# Codex Cache Monitor
+
+> Local-first dashboard for Codex session cache hit rates, uncached input and context compaction records. Python standard library only, no dependencies, no API key, 50 UI languages. Reads `~/.codex` logs only; sends nothing over the network and never returns conversation text.
+
+## Docs
+
+- [README (简体中文, primary reference)](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/README.md)
+- [README (English)](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/README.en.md)
+- [CLI and HTTP API reference (简体中文)](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/docs/cli-api.md)
+- [CLI and HTTP API reference (English)](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/docs/cli-api.en.md)
+- [API response JSON Schema](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/docs/api-schema.json)
+- [Releases](https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases) — latest v1.0.0
+- [License: MIT](https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/LICENSE)
+
+## Quick facts
+
+- Requirements: Python 3.11+ and existing Codex usage logs.
+- Start: `python -I -B monitor.py --open` (Windows: double-click `打开监控面板.cmd`). Listens on `http://127.0.0.1:18741/` only; exits after about 30 minutes without requests.
+- Data: reads `sessions/*/*/*/rollout-*.jsonl`, `session_index.jsonl` and `config.toml` under `CODEX_HOME` (default `~/.codex`).
+- API: `GET /api` or `GET /api/<session-uuid>?scope=main|all|children`, header `X-Local-Monitor: 1`, JSON described by `docs/api-schema.json`.
+- Tests: `python -B -m unittest`, `node --test test_diagnostics.cjs`, `python -I -B monitor.py --check-locales`.
+- Build static page: `python -I -B monitor.py --build-static` regenerates `index.html` from `dashboard.html` + `locales/`.
