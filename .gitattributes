@@ -10,3 +10,6 @@
 *.cmd text eol=crlf
 *.ico binary
 index.html linguist-generated=true linguist-vendored=true
+*.tsv text eol=lf
+*.mjs text eol=lf
+*.py text eol=lf
