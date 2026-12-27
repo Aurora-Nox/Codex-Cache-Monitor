@@ -146,5 +146,6 @@
   "legLow": "ប៉ះទាប",
   "legFall": "ធ្លាក់ខ្លាំង",
   "ofTotal": "{0} នៃធាតុបញ្ចូល",
-  "sessionFallback": "វគ្គ {0}…{1}"
+  "sessionFallback": "វគ្គ {0}…{1}",
+  "pseudoLight": "ស្រាលក្លែងក្លាយ"
 }

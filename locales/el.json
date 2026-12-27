@@ -146,5 +146,6 @@
   "legLow": "Χαμηλή επιτυχία",
   "legFall": "Πτώση",
   "ofTotal": "{0} της εισόδου",
-  "sessionFallback": "Συνεδρία {0}…{1}"
+  "sessionFallback": "Συνεδρία {0}…{1}",
+  "pseudoLight": "Ψευδοφωτεινό"
 }

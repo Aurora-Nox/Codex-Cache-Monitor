@@ -146,5 +146,6 @@
   "legLow": "Nizak pogodak",
   "legFall": "Pad",
   "ofTotal": "{0} ulaza",
-  "sessionFallback": "Sesija {0}…{1}"
+  "sessionFallback": "Sesija {0}…{1}",
+  "pseudoLight": "Pseudo-svijetla"
 }

@@ -146,5 +146,6 @@
   "legLow": "Alacsony találat",
   "legFall": "Zuhanás",
   "ofTotal": "A bemenet {0}-a",
-  "sessionFallback": "Munkamenet {0}…{1}"
+  "sessionFallback": "Munkamenet {0}…{1}",
+  "pseudoLight": "Ál-világos"
 }

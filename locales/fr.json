@@ -146,5 +146,6 @@
   "legLow": "Faible",
   "legFall": "Chute",
   "ofTotal": "{0} de l'entrée",
-  "sessionFallback": "Session {0}…{1}"
+  "sessionFallback": "Session {0}…{1}",
+  "pseudoLight": "Pseudo-clair"
 }

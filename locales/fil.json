@@ -146,5 +146,6 @@
   "legLow": "Mababang hit",
   "legFall": "Pagbagsak",
   "ofTotal": "{0} ng input",
-  "sessionFallback": "Sesyon {0}…{1}"
+  "sessionFallback": "Sesyon {0}…{1}",
+  "pseudoLight": "Pseudo-liwanag"
 }

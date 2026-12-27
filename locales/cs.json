@@ -146,5 +146,6 @@
   "legLow": "Nízký zásah",
   "legFall": "Pokles",
   "ofTotal": "{0} vstupu",
-  "sessionFallback": "Relace {0}…{1}"
+  "sessionFallback": "Relace {0}…{1}",
+  "pseudoLight": "Pseudosvětlý"
 }

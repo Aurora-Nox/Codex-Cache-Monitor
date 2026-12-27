@@ -52,7 +52,7 @@ The sidebar groups sessions under the main session; totals include the main agen
 
 ### Theme and sidebar
 
-Open **Settings** in the header to choose time zone, theme and language. Theme follows the system by default; charts redraw on change.
+Open **Settings** in the header to choose time zone, theme and language. Theme choices are follow system, light, pseudo-light and dark (default: follow system); charts redraw on change. Pseudo-light is the neutral charcoal palette that resembles browser auto-dark rendering, alongside the built-in light and dark palettes.
 
 Drag the divider between the sidebar and charts to resize the sidebar; double-click to reset. With Tab on the divider, Left/Right adjust it and Enter resets it. Theme and sidebar width are remembered locally. On narrow screens the session list moves above the chart and starts collapsed; click the Sessions heading to expand.
 

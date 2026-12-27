@@ -146,5 +146,6 @@
   "legLow": "Wenig Treffer",
   "legFall": "Abfall",
   "ofTotal": "{0} der Eingabe",
-  "sessionFallback": "Sitzung {0}…{1}"
+  "sessionFallback": "Sitzung {0}…{1}",
+  "pseudoLight": "Pseudo-hell"
 }

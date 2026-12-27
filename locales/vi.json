@@ -146,5 +146,6 @@
   "legLow": "Trúng thấp",
   "legFall": "Giảm mạnh",
   "ofTotal": "{0} đầu vào",
-  "sessionFallback": "Phiên {0}…{1}"
+  "sessionFallback": "Phiên {0}…{1}",
+  "pseudoLight": "Giả sáng"
 }

@@ -146,5 +146,6 @@
   "legLow": "إصابة منخفضة",
   "legFall": "هبوط",
   "ofTotal": "{0} من الإدخال",
-  "sessionFallback": "الجلسة {0}…{1}"
+  "sessionFallback": "الجلسة {0}…{1}",
+  "pseudoLight": "شبه فاتح"
 }

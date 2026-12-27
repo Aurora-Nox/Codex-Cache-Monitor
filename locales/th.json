@@ -146,5 +146,6 @@
   "legLow": "แคชต่ำ",
   "legFall": "ลดลง",
   "ofTotal": "{0} ของอินพุต",
-  "sessionFallback": "เซสชัน {0}…{1}"
+  "sessionFallback": "เซสชัน {0}…{1}",
+  "pseudoLight": "เสมือนสว่าง"
 }

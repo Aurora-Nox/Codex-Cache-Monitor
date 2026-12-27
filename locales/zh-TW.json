@@ -146,5 +146,6 @@
   "legLow": "低命中",
   "legFall": "驟降",
   "ofTotal": "占總輸入 {0}",
-  "sessionFallback": "對話 {0}…{1}"
+  "sessionFallback": "對話 {0}…{1}",
+  "pseudoLight": "偽淺色"
 }

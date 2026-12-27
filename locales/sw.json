@@ -146,5 +146,6 @@
   "legLow": "Hit ndogo",
   "legFall": "Kushuka",
   "ofTotal": "{0} ya ingizo",
-  "sessionFallback": "Kipindi {0}…{1}"
+  "sessionFallback": "Kipindi {0}…{1}",
+  "pseudoLight": "Pseudo-mwanga"
 }

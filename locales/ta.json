@@ -146,5 +146,6 @@
   "legLow": "குறைந்த ஹிட்",
   "legFall": "வீழ்ச்சி",
   "ofTotal": "உள்ளீட்டின் {0}",
-  "sessionFallback": "அமர்வு {0}…{1}"
+  "sessionFallback": "அமர்வு {0}…{1}",
+  "pseudoLight": "சூடோ-லைட்"
 }

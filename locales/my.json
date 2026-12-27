@@ -146,5 +146,6 @@
   "legLow": "နည်းသောထိမှု",
   "legFall": "ရုတ်တရက်ကျ",
   "ofTotal": "ထည့်သွင်းမှု၏ {0}",
-  "sessionFallback": "ဆက်ရှင် {0}…{1}"
+  "sessionFallback": "ဆက်ရှင် {0}…{1}",
+  "pseudoLight": "အလင်းအတု"
 }

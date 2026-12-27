@@ -146,5 +146,6 @@
   "legLow": "저적중",
   "legFall": "급락",
   "ofTotal": "입력의 {0}",
-  "sessionFallback": "세션 {0}…{1}"
+  "sessionFallback": "세션 {0}…{1}",
+  "pseudoLight": "유사 라이트"
 }

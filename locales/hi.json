@@ -146,5 +146,6 @@
   "legLow": "कम हिट",
   "legFall": "गिरावट",
   "ofTotal": "इनपुट का {0}",
-  "sessionFallback": "सत्र {0}…{1}"
+  "sessionFallback": "सत्र {0}…{1}",
+  "pseudoLight": "नकली हल्का"
 }

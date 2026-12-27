@@ -146,5 +146,6 @@
   "legLow": "Low hit",
   "legFall": "Drop",
   "ofTotal": "{0} of input",
-  "sessionFallback": "Session {0}…{1}"
+  "sessionFallback": "Session {0}…{1}",
+  "pseudoLight": "Pseudo-light"
 }

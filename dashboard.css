@@ -13,6 +13,13 @@
   --thumb:#3e4b60;--thumb-hover:#758aaa;--soft:#101722;--hover:#1d293b;
   --active:#abc2ff;--accent:#7f9eff;--edge:#30476e;
 }
+:root[data-theme=gray]{
+  color-scheme:dark;
+  --bg:#121212;--panel:#202226;--ink:#e8eaed;--line:#3a3d42;--mut:#a3a7ad;
+  --blue:#8ab4f8;--green:#81c995;--low:#f0a57a;--sub:#2a3446;
+  --thumb:#4b4f55;--thumb-hover:#8a8f96;--soft:#17181b;--hover:#2a2c30;
+  --active:#b6c9ff;--accent:#8ab4f8;--edge:#46506a;
+}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.55 'Segoe UI','Microsoft YaHei UI',sans-serif;font-variant-numeric:tabular-nums}
 button,select,input{font:inherit;color:inherit;background:var(--panel);padding:6px 10px;border-radius:8px;border:1px solid var(--line);min-width:0;font-size:13px;transition:background-color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}

@@ -146,5 +146,6 @@
   "legLow": "Žemas pataikymas",
   "legFall": "Kritimas",
   "ofTotal": "{0} įvesties",
-  "sessionFallback": "Seansas {0}…{1}"
+  "sessionFallback": "Seansas {0}…{1}",
+  "pseudoLight": "Pseudošviesus"
 }

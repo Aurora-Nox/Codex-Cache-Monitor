@@ -146,5 +146,6 @@
   "legLow": "Lav treff",
   "legFall": "Fall",
   "ofTotal": "{0} av inndata",
-  "sessionFallback": "Økt {0}…{1}"
+  "sessionFallback": "Økt {0}…{1}",
+  "pseudoLight": "Pseudolys"
 }

@@ -146,5 +146,6 @@
   "legLow": "低ヒット",
   "legFall": "急落",
   "ofTotal": "入力の {0}",
-  "sessionFallback": "セッション {0}…{1}"
+  "sessionFallback": "セッション {0}…{1}",
+  "pseudoLight": "疑似ライト"
 }

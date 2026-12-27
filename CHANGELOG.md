@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Theme selector now offers four choices: follow system, light, pseudo-light (neutral charcoal palette) and dark.
 - Front end split into `dashboard.html` (template), `dashboard.css` and `dashboard.js`; `monitor.py` inlines them into a single page per request, while `index.html` remains the generated static file.
 - README trimmed; detailed rules moved to `docs/`.
 - Commands: no CLI flags changed. `dashboard()` now also requires `dashboard.css` and `dashboard.js` next to `dashboard.html`.

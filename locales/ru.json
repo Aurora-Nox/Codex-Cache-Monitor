@@ -146,5 +146,6 @@
   "legLow": "Мало попаданий",
   "legFall": "Падение",
   "ofTotal": "{0} входа",
-  "sessionFallback": "Сеанс {0}…{1}"
+  "sessionFallback": "Сеанс {0}…{1}",
+  "pseudoLight": "Псевдосветлая"
 }
