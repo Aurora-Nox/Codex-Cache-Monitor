@@ -245,9 +245,20 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
 #compactDetails[open]>summary::before{transform:rotate(90deg)}
 .sum-title{font-weight:600;font-size:15px}
 #compactDetails[open]>summary{border-bottom:1px solid var(--line)}
-.compact-body{padding:14px 20px 16px}
+.compact-body{padding:16px 20px 18px}
 #cutSummary b{font-weight:600}
-.cmp-after td:first-child{color:var(--ink)}
+.compact-body .row{margin-bottom:12px}
+#cutlabel{display:inline-block;padding:2px 9px;border-radius:6px;background:var(--hover);color:var(--mut);font-size:12px}
+#cutNote{margin-top:12px;line-height:1.65}
+.cmp-table{width:auto;min-width:min(100%,500px);border-collapse:collapse}
+.cmp-table th,.cmp-table td{padding:9px 30px 9px 0;border:0;background:none;text-align:left;font-size:13px;white-space:nowrap}
+.cmp-table thead th{padding-top:0;font-size:12px;font-weight:500;color:var(--mut);border-bottom:1px solid var(--line)}
+.cmp-table tbody th{width:140px;font-weight:400;color:var(--mut)}
+.cmp-table td{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.cmp-table td.low{color:var(--low)}
+.cmp-table td.green{color:var(--green)}
+.cmp-table tr:hover td{background:none}
+.cmp-table th:last-child,.cmp-table td:last-child{padding-inline-end:0}
 .help-body{counter-reset:help;padding-top:2px}
 .help-body p{position:relative;counter-increment:help;margin:0 0 16px;padding-inline-start:32px;font-size:13px;line-height:1.85;color:var(--ink)}
 .help-body p:last-child{margin-bottom:0}
@@ -674,7 +685,7 @@ function render(){
   if(cut){
     const owner=data.cutOwners?.at(-1);
     const sample=last[5]?r.filter(x=>x[5]===owner):r;
-    text('cutlabel',fmt(cut)+' · '+(last[5]?ownerName(owner):translate('all')));
+    text('cutlabel',translate('sample')+' · '+(last[5]?ownerName(owner):translate('all')));
     const before=sample.filter(x=>x[0]<=cut),after=sample.filter(x=>x[0]>cut);
     const n=Math.min(10,before.length,after.length);
     if(cut!==shownCut){$('compactDetails').open=false;shownCut=cut}
@@ -686,16 +697,18 @@ function render(){
       const missBefore=sb.u/n,missAfter=sa.u/n;
       const missCls=missAfter>missBefore?'low':missAfter<missBefore?'green':'';
       $('cutSummary').replaceChildren(document.createTextNode(fmt(cut)+' · '+translate('rate')+' '+pct(sb.c,sb.i)+' → '),el('b',pct(sa.c,sa.i),rateCls));
-      const t=el('table');
+      const t=el('table',null,'cmp-table');
       const htr=el('tr');
-      for(const x of [translate('sample'),translate('avgInput'),translate('avgMiss'),translate('rate')])htr.append(el('th',x));
+      htr.append(el('th',''),el('th',translate('before',n)),el('th',translate('after',n)));
       t.append(htr);
-      for(const [name,b] of [['before',sb],['after',sa]]){
-        const isAfter=name==='after',tr=el('tr',null,isAfter?'cmp-after':'');
-        tr.append(el('td',translate(isAfter?'after':'before',n)));
-        tr.append(el('td',num(Math.round(b.i/n))));
-        tr.append(el('td',num(Math.round(b.u/n)),isAfter?missCls:''));
-        tr.append(el('td',pct(b.c,b.i),isAfter?rateCls:''));
+      const cmpRows=[
+        [translate('avgInput'),num(Math.round(sb.i/n)),num(Math.round(sa.i/n)),''],
+        [translate('avgMiss'),num(Math.round(sb.u/n)),num(Math.round(sa.u/n)),missCls],
+        [translate('rate'),pct(sb.c,sb.i),pct(sa.c,sa.i),rateCls]
+      ];
+      for(const [label,bv,av,cls] of cmpRows){
+        const tr=el('tr');
+        tr.append(el('th',label),el('td',bv),el('td',av,cls));
         t.append(tr);
       }
       $('compare').append(t);
