@@ -147,5 +147,7 @@
   "legFall": "Fall",
   "ofTotal": "{0} av indata",
   "sessionFallback": "Session {0}…{1}",
-  "pseudoLight": "Pseudoljus"
+  "pseudoLight": "Pseudoljus",
+  "rowFilter": "Filtrera efter modell, flagga eller agent",
+  "rateAll": "Alla träffrekvenser"
 }

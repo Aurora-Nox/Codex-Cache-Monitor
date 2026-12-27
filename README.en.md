@@ -32,13 +32,13 @@ Requires Python 3.11 or newer and existing Codex session usage logs on the machi
 - **Windows**: double-click `打开监控面板.cmd`, or run `py -3 -I -B monitor.py --open` in the project directory.
 - **Other systems**: run `python3 -I -B monitor.py --open` in the project directory. Primarily tested on Windows.
 
-The server listens on `http://127.0.0.1:18741/` only. Drop `--open` to start the server without opening a browser. It exits after about 30 minutes without requests; when started in a terminal, Ctrl+C also stops it.
+The server listens on `http://127.0.0.1:18741/` by default. Drop `--open` to start without opening a browser; `--host` / `--port` (or `CODEX_MONITOR_HOST` / `CODEX_MONITOR_PORT`) change the bind address and port, and the Host/Origin checks follow the configured values automatically. It exits after about 30 minutes without requests; in a terminal, Ctrl+C also stops it.
 
 ## Usage
 
 1. Search by session name, agent nickname or ID; sort by recent activity, uncached input, total input or hit rate.
 2. Use **Scope** to switch between all agents combined, main agent only and subagents only. Use **Range** to switch between the entire session, the last 10 / 50 / 100 requests, since the last compaction, today, the last 7 days, or custom dates. The selected range is highlighted by background; per-range hit rates live in button tooltips and the summary cards. The page refreshes every 10 seconds while visible; **Pause** in the header stops auto-refresh and is remembered.
-3. Click a number under **Drop diagnosis** to filter request details; click it again or **Clear filter** to reset. Details can also be sorted by uncached input. **Export CSV** exports every matching row (not just the current page) as UTF-8 with BOM, ready for Excel.
+3. Click a number under **Drop diagnosis** to filter request details; click it again or **Clear filter** to reset. Details can also be sorted by uncached input, searched by keyword (model, flag or agent) and filtered by hit-rate band (`< 50%` / `50–90%` / `≥ 90%`). **Export CSV** applies the active filter, search, band and sort, and exports every matching row (not just the current page) as UTF-8 with BOM, ready for Excel.
 4. The chart switches between **Hit rate** and **Input tokens**. The input view draws input tokens per request with the global compaction threshold (orange dashed line) and the model context window (grey dotted line); the tooltip shows the percentage of the compaction threshold.
 5. **Compaction before/after** is collapsed into one summary line (compaction time and hit rates); expand it for average input, average uncached input and hit rate over up to 10 requests on each side. Tasks on the two sides may differ.
 
@@ -82,11 +82,17 @@ Common commands: `python -I -B monitor.py --open` to start and open a browser, `
 
 ## Maintaining translations
 
-Each language is one UTF-8 JSON file in `locales/`; `name` is the language's own name. To add a language, append its code to `LANGUAGES` in `monitor.py`, use `en.json` as the field reference and keep placeholders like `{0}`. Run `python -I -B monitor.py --check-locales` to validate file list, duplicate keys, missing fields, empty values and placeholders. It only reads language packs, never session data. The server assembles `dashboard.html`, `dashboard.css`, `dashboard.js` and the language packs into one page on each request, so edits appear after a refresh. `index.html` is a generated file for older local servers — do not edit it directly; run `python -I -B monitor.py --build-static` after changing the template or translations.
+Each language is one UTF-8 JSON file in `locales/`; `name` is the language's own name. To add a language, append its code to `LANGUAGES` in `monitor.py`, use `en.json` as the field reference and keep placeholders like `{0}`. Run `python -I -B monitor.py --check-locales` to validate file list, duplicate keys, missing fields, empty values and placeholders. It only reads language packs, never session data. The server assembles `dashboard.html`, `dashboard.css`, `dashboard.data.js`, `dashboard.chart.js`, `dashboard.js` and the language packs into one page on each request, so edits appear after a refresh. `index.html` is a generated file for older local servers — do not edit it directly; run `python -I -B monitor.py --build-static` after changing the template or translations.
 
 ### Validation
 
-Run `python -B -m unittest` to check log processing and the static page. During development, `node --test test_diagnostics.cjs` covers drop rules, grouping, estimates and compaction boundaries. Node.js is not needed to run the dashboard. GitHub Actions (`.github/workflows/ci.yml`) runs these checks and `--check-locales` on every push.
+Run `python -B -m unittest` to check log processing, the generated page, CLI arguments and the API schema. Front-end and tooling dev dependencies (jsdom, ESLint) are installed with `npm ci`:
+
+- `npm run lint`: ESLint over the split front-end scripts and tests;
+- `npm run test:node`: pure-function tests for drop rules, grouping, estimates, compaction, detail filtering and CSV;
+- `npm run test:ui`: jsdom smoke test for rendering, range switching, drop filter, detail search/rate bands, theme switching and CSV export.
+
+Node.js is not needed to run the dashboard. GitHub Actions (`.github/workflows/ci.yml`) runs all of the above plus `--check-locales` on Ubuntu and Windows.
 
 ## Contributing
 

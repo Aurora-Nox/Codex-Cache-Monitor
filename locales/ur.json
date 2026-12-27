@@ -147,5 +147,7 @@
   "legFall": "گراوٹ",
   "ofTotal": "ان پٹ کا {0}",
   "sessionFallback": "سیشن {0}…{1}",
-  "pseudoLight": "فرضی ہلکا"
+  "pseudoLight": "فرضی ہلکا",
+  "rowFilter": "ماڈل، نشان یا ایجنٹ سے فلٹر کریں",
+  "rateAll": "تمام ہٹ ریٹس"
 }

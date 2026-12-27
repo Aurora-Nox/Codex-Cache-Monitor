@@ -147,5 +147,7 @@
   "legFall": "Keskin pasayish",
   "ofTotal": "Kirishning {0}",
   "sessionFallback": "Seans {0}…{1}",
-  "pseudoLight": "Pseudo-yorug'"
+  "pseudoLight": "Pseudo-yorug'",
+  "rowFilter": "Model, belgi yoki agent bo'yicha filtrlash",
+  "rateAll": "Barcha urish darajalari"
 }

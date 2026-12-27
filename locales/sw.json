@@ -147,5 +147,7 @@
   "legFall": "Kushuka",
   "ofTotal": "{0} ya ingizo",
   "sessionFallback": "Kipindi {0}…{1}",
-  "pseudoLight": "Pseudo-mwanga"
+  "pseudoLight": "Pseudo-mwanga",
+  "rowFilter": "Chuja kwa modeli, alama au wakala",
+  "rateAll": "Viwango vyote vya hit"
 }

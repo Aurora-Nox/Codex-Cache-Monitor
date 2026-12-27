@@ -147,5 +147,7 @@
   "legFall": "Pad",
   "ofTotal": "{0} ulaza",
   "sessionFallback": "Sesija {0}…{1}",
-  "pseudoLight": "Pseudo-svijetla"
+  "pseudoLight": "Pseudo-svijetla",
+  "rowFilter": "Filtriraj po modelu, oznaci ili agentu",
+  "rateAll": "Sve stope pogodaka"
 }

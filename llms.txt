@@ -21,8 +21,8 @@
 ## Quick facts
 
 - Requirements: Python 3.11+ and existing Codex usage logs.
-- Start: `python -I -B monitor.py --open` (Windows: double-click `打开监控面板.cmd`). Listens on `http://127.0.0.1:18741/` only; exits after about 30 minutes without requests.
+- Start: `python -I -B monitor.py --open` (Windows: double-click `打开监控面板.cmd`). Listens on `http://127.0.0.1:18741/` by default; `--host` / `--port` or `CODEX_MONITOR_HOST` / `CODEX_MONITOR_PORT` override it. Exits after about 30 minutes without requests.
 - Data: reads `sessions/*/*/*/rollout-*.jsonl`, `session_index.jsonl` and `config.toml` under `CODEX_HOME` (default `~/.codex`).
 - API: `GET /api` or `GET /api/<session-uuid>?scope=main|all|children`, header `X-Local-Monitor: 1`, JSON described by `docs/api-schema.json`.
-- Tests: `python -B -m unittest`, `node --test test_diagnostics.cjs`, `python -I -B monitor.py --check-locales`.
+- Tests: `python -B -m unittest`, `python -I -B monitor.py --check-locales`, `npm ci && npm run lint && npm run test:node && npm run test:ui`.
 - Build static page: `python -I -B monitor.py --build-static` regenerates single-file `index.html` from `dashboard.html` + `dashboard.css` + `dashboard.js` + `locales/`.

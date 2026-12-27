@@ -147,5 +147,7 @@
   "legFall": "Kritums",
   "ofTotal": "{0} no ievades",
   "sessionFallback": "Sesija {0}…{1}",
-  "pseudoLight": "Pseidogaišs"
+  "pseudoLight": "Pseidogaišs",
+  "rowFilter": "Filtrēt pēc modeļa, atzīmes vai aģenta",
+  "rateAll": "Visi trāpījumu līmeņi"
 }

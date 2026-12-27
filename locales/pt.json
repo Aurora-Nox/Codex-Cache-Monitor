@@ -147,5 +147,7 @@
   "legFall": "Queda",
   "ofTotal": "{0} da entrada",
   "sessionFallback": "Sessão {0}…{1}",
-  "pseudoLight": "Pseudoclaro"
+  "pseudoLight": "Pseudoclaro",
+  "rowFilter": "Filtrar por modelo, marca ou agente",
+  "rateAll": "Todas as taxas"
 }

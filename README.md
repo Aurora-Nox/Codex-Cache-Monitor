@@ -36,13 +36,13 @@
 - **Windows**：双击 `打开监控面板.cmd`，或在项目目录运行 `py -3 -I -B monitor.py --open`。
 - **其他系统**：在项目目录运行 `python3 -I -B monitor.py --open`。主要在 Windows 环境验证。
 
-服务仅监听 `http://127.0.0.1:18741/`。省略 `--open` 可仅启动服务，不自动打开浏览器。服务在约 30 分钟无人访问后退出；在终端中启动时也可按 Ctrl+C 停止。
+服务默认只监听 `http://127.0.0.1:18741/`。省略 `--open` 可仅启动服务，不自动打开浏览器；`--host` / `--port`（或环境变量 `CODEX_MONITOR_HOST` / `CODEX_MONITOR_PORT`）可修改监听地址与端口，Host/Origin 校验会自动跟随配置。服务在约 30 分钟无人访问后退出；在终端中启动时也可按 Ctrl+C 停止。
 
 ## 使用方法
 
 1. 按会话名称、智能体昵称或 ID 搜索，或按最近活跃、未缓存输入、总输入及命中率排序。
 2. 用「范围」切换全部汇总、仅主智能体或仅子智能体，用「区间」切换全会话、最近 10 / 50 / 100 次请求、最近一次压缩之后，或按本机时间选「今天」「近 7 天」「自选日期」；选中状态用底色标出，各区间命中率在按钮悬停提示和上方卡片中查看。页面在前台每 10 秒刷新，顶栏的「暂停刷新」可暂停自动更新并记住状态，再点一次继续。
-3. 点击「掉点诊断」里的数字即可筛选明细，再点一次或点「清除筛选」取消；明细还能按未缓存输入从高到低排序。明细右上角「导出 CSV」按当前筛选和排序导出全部匹配行（不只当前页），UTF-8 带 BOM，可直接用 Excel 打开。
+3. 点击「掉点诊断」里的数字即可筛选明细，再点一次或点「清除筛选」取消；明细还能按未缓存输入从高到低排序。明细工具栏可按关键词（模型、标记、智能体）搜索并按命中率区间（`< 50%` / `50–90%` / `≥ 90%`）筛选；「导出 CSV」会同时应用当前筛选、搜索、区间与排序，导出全部匹配行（不只当前页），UTF-8 带 BOM，可直接用 Excel 打开。
 4. 图表右上角可切换「命中率」与「输入量」。输入量视图按请求绘制输入 Token，并叠加全局压缩阈值（橙色虚线）与模型上下文窗口（灰色点线）；悬停提示会显示占压缩阈值百分比。
 5. 「最近一次压缩前后」默认折叠成一行摘要（压缩时间与前后命中率），点开可查看两侧各最多 10 次请求的平均输入、平均未缓存输入和命中率；样本的任务可能不同。
 
@@ -86,11 +86,17 @@
 
 ## 维护翻译
 
-每种语言对应 `locales/` 中一个 UTF-8 JSON 文件，`name` 是该语言的本地名称。新增语言时将语言代码加入 `monitor.py` 的 `LANGUAGES`，以 `en.json` 为字段参考，保留 `{0}` 等占位符。运行 `python -I -B monitor.py --check-locales` 检查文件清单、重复键、缺失字段、空值和占位符。校验只读语言包，不读取会话数据。新版服务每次请求都会读取 `dashboard.html` 模板、`dashboard.css`、`dashboard.js` 与语言包并内联成单页，修改后刷新即可。`index.html` 是供旧版本机服务使用的生成文件，请勿直接编辑。修改模板或翻译后执行 `python -I -B monitor.py --build-static` 同步该文件。
+每种语言对应 `locales/` 中一个 UTF-8 JSON 文件，`name` 是该语言的本地名称。新增语言时将语言代码加入 `monitor.py` 的 `LANGUAGES`，以 `en.json` 为字段参考，保留 `{0}` 等占位符。运行 `python -I -B monitor.py --check-locales` 检查文件清单、重复键、缺失字段、空值和占位符。校验只读语言包，不读取会话数据。新版服务每次请求都会读取 `dashboard.html` 模板、`dashboard.css`、`dashboard.data.js`、`dashboard.chart.js`、`dashboard.js` 与语言包并内联成单页，修改后刷新即可。`index.html` 是供旧版本机服务使用的生成文件，请勿直接编辑。修改模板或翻译后执行 `python -I -B monitor.py --build-static` 同步该文件。
 
 ### 验证
 
-执行 `python -B -m unittest` 检查日志处理和静态页面。开发时可使用 `node --test test_diagnostics.cjs` 验证降幅、分组、估算及压缩边界。日常运行监控无需 Node.js。上述检查与 `--check-locales` 由 GitHub Actions（`.github/workflows/ci.yml`）在每次推送时自动执行。
+执行 `python -B -m unittest` 检查日志处理、静态页面、CLI 参数与 API Schema。前端与小工具的开发依赖（jsdom、ESLint）通过 `npm ci` 安装：
+
+- `npm run lint`：ESLint 检查拆分后的前端脚本与测试；
+- `npm run test:node`：纯函数诊断测试（降幅、分组、估算、压缩边界、明细筛选、CSV）；
+- `npm run test:ui`：jsdom 前端冒烟测试（渲染、区间切换、掉点筛选、明细搜索/命中率区间、主题、CSV 导出）。
+
+日常运行监控无需 Node.js。上述检查与 `--check-locales` 由 GitHub Actions（`.github/workflows/ci.yml`）在 Ubuntu 与 Windows 上自动执行。
 
 ## 参与贡献
 

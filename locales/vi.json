@@ -147,5 +147,7 @@
   "legFall": "Giảm mạnh",
   "ofTotal": "{0} đầu vào",
   "sessionFallback": "Phiên {0}…{1}",
-  "pseudoLight": "Giả sáng"
+  "pseudoLight": "Giả sáng",
+  "rowFilter": "Lọc theo mô hình, nhãn hoặc tác nhân",
+  "rateAll": "Tất cả tỷ lệ trúng"
 }

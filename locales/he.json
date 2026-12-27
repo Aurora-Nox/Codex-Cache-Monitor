@@ -147,5 +147,7 @@
   "legFall": "צניחה",
   "ofTotal": "{0} מהקלט",
   "sessionFallback": "הפעלה {0}…{1}",
-  "pseudoLight": "בהיר מדומה"
+  "pseudoLight": "בהיר מדומה",
+  "rowFilter": "סינון לפי מודל, תגית או סוכן",
+  "rateAll": "כל שיעורי הפגיעה"
 }

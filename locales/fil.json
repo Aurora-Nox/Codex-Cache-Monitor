@@ -147,5 +147,7 @@
   "legFall": "Pagbagsak",
   "ofTotal": "{0} ng input",
   "sessionFallback": "Sesyon {0}…{1}",
-  "pseudoLight": "Pseudo-liwanag"
+  "pseudoLight": "Pseudo-liwanag",
+  "rowFilter": "I-filter ayon sa modelo, flag o ahente",
+  "rateAll": "Lahat ng hit rate"
 }

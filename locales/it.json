@@ -147,5 +147,7 @@
   "legFall": "Calo",
   "ofTotal": "{0} dell'input",
   "sessionFallback": "Sessione {0}…{1}",
-  "pseudoLight": "Pseudo-chiaro"
+  "pseudoLight": "Pseudo-chiaro",
+  "rowFilter": "Filtra per modello, flag o agente",
+  "rateAll": "Tutti i tassi"
 }

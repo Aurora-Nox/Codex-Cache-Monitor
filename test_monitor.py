@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from monitor import Store, dashboard
+from monitor import Store, dashboard, parse_args
 
 
 def validate_schema(schema, value, path='$'):
@@ -117,6 +117,37 @@ class Groups(unittest.TestCase):
             validate_schema(schema, self.store.report(key, scope))
         with self.assertRaises(AssertionError):
             validate_schema(schema, {'sessions': []})
+
+
+class Cli(unittest.TestCase):
+    def test_parse_args(self):
+        self.assertEqual(parse_args([]), ('127.0.0.1', 18741, set()))
+        self.assertEqual(parse_args(['--port', '19000', '--open']), ('127.0.0.1', 19000, {'--open'}))
+        self.assertEqual(parse_args(['--host=0.0.0.0', '--port=19001', '--build-static']),
+                         ('0.0.0.0', 19001, {'--build-static'}))
+        self.assertEqual(parse_args(['--help']), ('127.0.0.1', 18741, {'--help'}))
+        for bad in (['--port', '0'], ['--port', '70000'], ['--port', 'x'], ['--port'],
+                    ['--host', 'a/b'], ['--bogus'], ['--host']):
+            with self.assertRaises(ValueError, msg=bad):
+                parse_args(bad)
+
+    def test_parse_args_environment(self):
+        import os
+        old = os.environ.get('CODEX_MONITOR_PORT'), os.environ.get('CODEX_MONITOR_HOST')
+        try:
+            os.environ['CODEX_MONITOR_PORT'] = '18888'
+            os.environ['CODEX_MONITOR_HOST'] = '127.0.0.1'
+            self.assertEqual(parse_args([])[:2], ('127.0.0.1', 18888))
+            self.assertEqual(parse_args(['--port', '18889'])[:2], ('127.0.0.1', 18889))
+            os.environ['CODEX_MONITOR_PORT'] = 'bad'
+            with self.assertRaises(ValueError):
+                parse_args([])
+        finally:
+            for key, value in zip(('CODEX_MONITOR_PORT', 'CODEX_MONITOR_HOST'), old):
+                if value is None:
+                    os.environ.pop(key, None)
+                else:
+                    os.environ[key] = value
 
 
 if __name__ == '__main__':

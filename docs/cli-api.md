@@ -8,9 +8,12 @@
 |---|---|
 | `python -I -B monitor.py`（或 Windows 双击 `打开监控面板.cmd`） | 仅启动本机服务 `http://127.0.0.1:18741/`，不自动打开浏览器 |
 | `python -I -B monitor.py --open` | 启动服务并打开默认浏览器 |
-| `python -I -B monitor.py --build-static` | 用 `dashboard.html`、`dashboard.css`、`dashboard.js` 与 `locales/` 重建单文件 `index.html` 后退出 |
+| `python -I -B monitor.py --host 127.0.0.1 --port 18800` | 修改监听地址或端口（也支持 `--host=…`、`--port=…`；默认 `127.0.0.1:18741`，Host/Origin 校验自动跟随） |
+| `python -I -B monitor.py --help` | 打印用法后退出 |
+| `python -I -B monitor.py --build-static` | 用 `dashboard.html`、`dashboard.css`、`dashboard.data.js`、`dashboard.chart.js`、`dashboard.js` 与 `locales/` 重建单文件 `index.html` 后退出 |
 | `python -I -B monitor.py --check-locales` | 校验 `locales/` 的语言清单、字段与占位符后退出 |
 | `CODEX_HOME`（环境变量） | 覆盖 Codex 数据目录，默认 `~/.codex` |
+| `CODEX_MONITOR_HOST` / `CODEX_MONITOR_PORT` | 监听地址/端口的默认值，命令行参数优先 |
 
 Windows 启动脚本依次尝试 uv 托管的 Python ≥ 3.11、`py -3`、`uv python find --system ">=3.11"`、PATH 中的 `python`。
 
@@ -22,7 +25,7 @@ Windows 启动脚本依次尝试 uv 托管的 Python ≥ 3.11、`py -3`、`uv py
 
 | 请求 | 说明 |
 |---|---|
-| `GET /` | 返回内联 CSS、JS 与语言包的 `dashboard.html` 单页；带 CSP、`nosniff`、`no-referrer`、`no-store` 响应头 |
+| `GET /` | 返回内联 CSS、三个 JS 文件（`data → chart → main`）与语言包的 `dashboard.html` 单页；带 CSP、`nosniff`、`no-referrer`、`no-store` 响应头 |
 | `GET /health` | 返回 `codex-local-monitor-v1`，用于二次启动探测已有实例 |
 | `GET /api` 或 `GET /api/<session-uuid>?scope=main\|all\|children` | 需要请求头 `X-Local-Monitor: 1`；返回当前会话数据；非法路径 404 |
 

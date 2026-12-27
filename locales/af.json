@@ -147,5 +147,7 @@
   "legFall": "Daling",
   "ofTotal": "{0} van inset",
   "sessionFallback": "Sessie {0}…{1}",
-  "pseudoLight": "Pseudo-lig"
+  "pseudoLight": "Pseudo-lig",
+  "rowFilter": "Filtreer volgens model, merker of agent",
+  "rateAll": "Alle treftempos"
 }

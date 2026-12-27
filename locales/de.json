@@ -147,5 +147,7 @@
   "legFall": "Abfall",
   "ofTotal": "{0} der Eingabe",
   "sessionFallback": "Sitzung {0}…{1}",
-  "pseudoLight": "Pseudo-hell"
+  "pseudoLight": "Pseudo-hell",
+  "rowFilter": "Nach Modell, Markierung oder Agent filtern",
+  "rateAll": "Alle Trefferquoten"
 }

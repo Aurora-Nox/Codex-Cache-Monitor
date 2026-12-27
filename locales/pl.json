@@ -147,5 +147,7 @@
   "legFall": "Spadek",
   "ofTotal": "{0} wejścia",
   "sessionFallback": "Sesja {0}…{1}",
-  "pseudoLight": "Pseudojasny"
+  "pseudoLight": "Pseudojasny",
+  "rowFilter": "Filtruj wg modelu, znacznika lub agenta",
+  "rateAll": "Wszystkie wskaźniki"
 }

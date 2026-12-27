@@ -10,10 +10,14 @@ Thanks for taking a look. Bug reports, translation fixes and focused improvement
 |---|---|
 | `monitor.py` | Python standard-library HTTP server, log reader and `/api` |
 | `dashboard.html` | Page shell and markup; `monitor.py` inlines CSS, JS and locales into it |
-| `dashboard.css` / `dashboard.js` | Front-end styles and logic (no external libraries, no build step) |
+| `dashboard.css` | Front-end styles (no external libraries, no build step) |
+| `dashboard.data.js` | Pure data layer: state constants, metrics, ranges, causes, CSV and detail-row matching |
+| `dashboard.chart.js` | Canvas chart drawing and pointer handling |
+| `dashboard.js` | DOM rendering, dialogs and event wiring; served after the other two scripts |
 | `locales/*.json` | 50 UI languages (UTF-8 JSON, same keys as `en.json`) |
-| `test_monitor.py` | Backend tests with synthetic logs; also validates the generated page and `docs/api-schema.json` |
-| `test_diagnostics.cjs` | Pure-function tests for metrics, ranges, causes and CSV quoting |
+| `test_monitor.py` | Backend tests with synthetic logs; also validates CLI parsing, the generated page and `docs/api-schema.json` |
+| `test_diagnostics.cjs` | Pure-function tests for metrics, ranges, causes, CSV quoting and detail filtering |
+| `test_ui.cjs` | jsdom DOM smoke tests: render, range switch, drop filter, detail search, theme and CSV export |
 | `index.html` | Generated single-file page for older local servers — do not edit by hand |
 | `docs/` | CLI/API reference, JSON Schema, methodology, screenshots |
 
@@ -22,8 +26,13 @@ Thanks for taking a look. Bug reports, translation fixes and focused improvement
 ```bash
 python -I -B monitor.py --check-locales
 python -B -m unittest -v
-node --test test_diagnostics.cjs
+npm ci
+npm run lint
+npm run test:node
+npm run test:ui
 ```
+
+`package.json` / `package-lock.json` hold development-only tooling (jsdom, ESLint, globals); the dashboard itself still has no runtime dependencies.
 
 After changing `dashboard.html`, `dashboard.css`, `dashboard.js` or `locales/`, rebuild the static page before committing:
 
@@ -45,8 +54,8 @@ Run the server locally with `python -I -B monitor.py --open` (or `打开监控�
 ## 简体中文
 
 - 欢迎提交问题与聚焦的改动；Bug、翻译修正尤其欢迎。
-- 结构：`monitor.py` 负责 HTTP 服务与日志读取；`dashboard.html` 是页面模板，`dashboard.css` / `dashboard.js` 为纯静态样式与逻辑，`monitor.py` 每次请求将其与语言包内联成单页；`index.html` 是生成文件，不要手改。
-- 改完代码至少跑三条校验：`python -I -B monitor.py --check-locales`、`python -B -m unittest -v`、`node --test test_diagnostics.cjs`；改动 `dashboard.*` 或语言包后执行 `python -I -B monitor.py --build-static` 重建 `index.html`。
+- 结构：`monitor.py` 负责 HTTP 服务与日志读取；`dashboard.html` 是页面模板，`dashboard.css` 为样式，`dashboard.data.js`（纯数据层）/ `dashboard.chart.js`（图表）向下兼容 `dashboard.js`（DOM 与启动），`monitor.py` 每次请求按 `data → chart → main` 与语言包内联成单页；`index.html` 是生成文件，不要手改。
+- 改完代码至少跑：`python -I -B monitor.py --check-locales`、`python -B -m unittest -v`、`npm ci && npm run lint && npm run test:node && npm run test:ui`；改动 `dashboard.*` 或语言包后执行 `python -I -B monitor.py --build-static` 重建 `index.html`。
 - 约束：不引入第三方依赖（运行时只用 Python 标准库）；只读本机日志、不返回对话正文、只监听 `127.0.0.1`；保持 50 个语言包键集合与占位符一致；中英文 README 与 `docs/` 同步更新；测试与截图只用虚构数据。
 
 ## License

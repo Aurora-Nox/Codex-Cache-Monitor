@@ -29,6 +29,12 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Install dev tooling
+        run: npm ci
+
+      - name: Lint front-end and tests
+        run: npm run lint
+
       - name: Check locales
         run: python -I -B monitor.py --check-locales
 
@@ -36,4 +42,7 @@ jobs:
         run: python -B -m unittest -v
 
       - name: Diagnostics tests
-        run: node --test test_diagnostics.cjs
+        run: npm run test:node
+
+      - name: UI smoke tests
+        run: npm run test:ui

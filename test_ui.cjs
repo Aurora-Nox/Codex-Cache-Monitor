@@ -1,0 +1,153 @@
+// DOM smoke tests for the assembled dashboard page. Uses jsdom (dev dependency only) and synthetic data.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+const { JSDOM, VirtualConsole } = require('jsdom');
+
+const ROOT = '11111111-1111-4111-8111-111111111111';
+const SUB = '22222222-2222-4222-8222-222222222222';
+
+function payload() {
+  const base = 1766880000000;
+  const rows = [];
+  const rates = [0.9, 0.92, 0.88, 0.91, 0.45, 0.89, 0.9, 0.91, 0.87, 0.93, 0.35];
+  for (let i = 0; i < 11; i++) {
+    const inp = 1000 + i * 100;
+    rows.push([base + i * 60000, inp, Math.round(inp * rates[i]), 3 + i, i < 6 ? 'gpt-6.2' : 'gpt-6.3', ROOT]);
+  }
+  rows.push([base + 11 * 60000, 500, 470, 5, 'gpt-6.3', SUB]);
+  const rsum = rows.filter(r => r[5] === ROOT);
+  const ssum = rows.filter(r => r[5] === SUB);
+  const sum = (arr, k) => arr.reduce((a, r) => a + r[k], 0);
+  const session = (id, name, rr, depth, parent) => ({
+    id, name, fallback: false, root: ROOT, parent, depth,
+    time: rr.at(-1)[0], count: rr.length, inp: sum(rr, 1), cache: sum(rr, 2), out: sum(rr, 3),
+    model: rr.at(-1)[4], window: 258400, bad: 0, legacy: false,
+  });
+  const sessions = [session(SUB, 'Researcher', ssum, 1, ROOT), session(ROOT, 'Demo Session', rsum, 0, null)];
+  return {
+    sessions, selected: ROOT, scope: 'all', rows,
+    cuts: [base + 7 * 60000 + 30000], cutOwners: [ROOT],
+    config: { threshold: 300000 }, systemLanguage: 'en-US', errors: 0,
+  };
+}
+
+function canvasContext() {
+  const gradient = { addColorStop() {} };
+  return {
+    scale() {}, beginPath() {}, moveTo() {}, lineTo() {}, stroke() {}, fill() {}, arc() {},
+    fillText() {}, setLineDash() {}, closePath() {}, rect() {}, clearRect() {}, fillRect() {},
+    save() {}, restore() {}, createLinearGradient: () => gradient,
+    measureText: () => ({ width: 10 }),
+  };
+}
+
+async function waitFor(fn, timeout = 4000) {
+  const start = Date.now();
+  while (Date.now() - start < timeout) {
+    if (fn()) return true;
+    await new Promise(resolve => setTimeout(resolve, 20));
+  }
+  throw new Error('waitFor timeout');
+}
+
+test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
+  const html = readFileSync(join(__dirname, 'index.html'), 'utf8');
+  const blobs = [];
+  const downloads = [];
+  const vc = new VirtualConsole();
+  vc.on('jsdomError', () => {});
+  const dom = new JSDOM(html, {
+    url: `http://127.0.0.1:18741/#${ROOT}`,
+    runScripts: 'dangerously',
+    pretendToBeVisual: true,
+    virtualConsole: vc,
+    beforeParse(window) {
+      const data = payload();
+      window.fetch = async () => ({ ok: true, json: async () => data });
+      window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
+      window.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
+      window.setInterval = () => 0;
+      Object.defineProperty(window.HTMLCanvasElement.prototype, 'clientWidth', { get: () => 640 });
+      Object.defineProperty(window.HTMLCanvasElement.prototype, 'clientHeight', { get: () => 222 });
+      window.HTMLCanvasElement.prototype.getContext = () => canvasContext();
+      window.URL.createObjectURL = blob => { blobs.push(blob); return 'blob:smoke'; };
+      window.URL.revokeObjectURL = () => {};
+      window.HTMLAnchorElement.prototype.click = function click() {
+        downloads.push({ download: this.download, href: this.href });
+      };
+    },
+  });
+  const { window } = dom;
+  const { document } = window;
+  const $ = id => document.getElementById(id);
+  const click = el => el.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+
+  try {
+    await waitFor(() => $('title').textContent === 'Demo Session' && $('rows').children.length > 0);
+    assert.equal($('detail').hidden, false);
+    assert.equal($('rows').children.length, 10);
+    assert.equal($('page').textContent, '1 / 2');
+    assert.equal($('owner').hidden, false);
+    assert.match($('size').textContent, /12/);
+
+    // Range switch: entire session keeps all 12 rows (10 per page).
+    click(document.querySelector('#period button[data-n="0"]'));
+    assert.match($('size').textContent, /12/);
+    assert.equal($('rows').children.length, 10);
+
+    // Drop filter: two weak rows in synthetic data, chip toggles it off.
+    const weakBtn = document.querySelector('#signals button[data-signal="weak"]');
+    click(weakBtn);
+    assert.equal($('filterChip').hidden, false);
+    assert.equal($('rows').children.length, 2);
+    assert.match($('size').textContent, /2/);
+    click($('filterChip'));
+    assert.equal($('filterChip').hidden, true);
+    assert.match($('size').textContent, /12/);
+
+    // Detail search + hit-rate band.
+    const search = $('rowSearch');
+    search.value = 'gpt-6.3';
+    search.dispatchEvent(new window.Event('input', { bubbles: true }));
+    assert.equal($('rows').children.length, 6);
+    const band = $('rateBand');
+    band.value = 'low';
+    band.dispatchEvent(new window.Event('change', { bubbles: true }));
+    assert.equal($('rows').children.length, 1);
+
+    // CSV export honours the search/band filters and includes a UTF-8 BOM.
+    $('exportCsv').click();
+    assert.equal(blobs.length, 1);
+    assert.equal(downloads.length, 1);
+    assert.match(downloads[0].download, /^codex-cache-[0-9a-f]{8}-\d{8}T\d{6}\.csv$/);
+    // Blob.text() strips a UTF-8 BOM, so inspect the raw bytes for EF BB BF.
+    const bytes = Buffer.from(await blobs[0].arrayBuffer());
+    assert.deepEqual([...bytes.subarray(0, 3)], [0xEF, 0xBB, 0xBF]);
+    const csv = bytes.toString('utf8').replace(/^\uFEFF/, '');
+    const lines = csv.trimEnd().split('\r\n');
+    assert.equal(lines.length, 2); // header + the one filtered row
+    assert.match(lines[0], /Time/);
+    assert.match(lines[1], /gpt-6\.3/);
+
+    // Clearing filters restores all rows.
+    search.value = '';
+    search.dispatchEvent(new window.Event('input', { bubbles: true }));
+    band.value = 'all';
+    band.dispatchEvent(new window.Event('change', { bubbles: true }));
+    assert.equal($('rows').children.length, 10);
+
+    // Theme selector: pseudo-light palette applies and persists.
+    const theme = $('theme');
+    theme.value = 'gray';
+    theme.dispatchEvent(new window.Event('change', { bubbles: true }));
+    assert.equal(document.documentElement.dataset.theme, 'gray');
+    assert.equal(window.localStorage.getItem('codex-cache-monitor.theme'), 'gray');
+    theme.value = 'dark';
+    theme.dispatchEvent(new window.Event('change', { bubbles: true }));
+    assert.equal(document.documentElement.dataset.theme, 'dark');
+  } finally {
+    window.close();
+  }
+});

@@ -147,5 +147,7 @@
   "legFall": "गिरावट",
   "ofTotal": "इनपुट का {0}",
   "sessionFallback": "सत्र {0}…{1}",
-  "pseudoLight": "नकली हल्का"
+  "pseudoLight": "नकली हल्का",
+  "rowFilter": "मॉडल, फ़्लैग या एजेंट से फ़िल्टर करें",
+  "rateAll": "सभी हिट दरें"
 }

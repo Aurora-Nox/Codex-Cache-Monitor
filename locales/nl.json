@@ -147,5 +147,7 @@
   "legFall": "Daling",
   "ofTotal": "{0} van invoer",
   "sessionFallback": "Sessie {0}…{1}",
-  "pseudoLight": "Pseudolicht"
+  "pseudoLight": "Pseudolicht",
+  "rowFilter": "Filteren op model, markering of agent",
+  "rateAll": "Alle trefferpercentages"
 }

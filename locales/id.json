@@ -147,5 +147,7 @@
   "legFall": "Turun",
   "ofTotal": "{0} dari input",
   "sessionFallback": "Sesi {0}…{1}",
-  "pseudoLight": "Semu terang"
+  "pseudoLight": "Semu terang",
+  "rowFilter": "Saring menurut model, tanda, atau agen",
+  "rateAll": "Semua rasio hit"
 }

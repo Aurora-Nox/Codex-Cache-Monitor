@@ -4,11 +4,11 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 
-const source = readFileSync(join(__dirname,'dashboard.js'),'utf8');
-const logic = source.slice(source.indexOf('const targetHit='),source.indexOf('let diagnostics;'));
-const { analyze, summarizeGroups, checkRules, selectRows, timeRange, csvCell } = new Function(
-  logic + '\nreturn {analyze,summarizeGroups,checkRules,selectRows,timeRange,csvCell};'
-)();
+const source = readFileSync(join(__dirname,'dashboard.data.js'),'utf8');
+const logic = source.slice(source.indexOf('const targetHit='));
+const { analyze, summarizeGroups, checkRules, selectRows, timeRange, csvCell, matchDetailRow } = new Function('translate',
+  logic + '\nreturn {analyze,summarizeGroups,checkRules,selectRows,timeRange,csvCell,matchDetailRow};'
+)(k=>k);
 const rows = [
   [10,10000,9000,1,'x','A'],
   [12,14000,14000,2,'x','B'],
@@ -97,4 +97,16 @@ test('csv cell quoting',()=>{
   assert.equal(csvCell('+cmd'),"'+cmd");
   assert.equal(csvCell('-2'),"'-2");
   assert.equal(csvCell('@SUM(A1)'),"'@SUM(A1)");
+});
+test('detail row search and hit-rate bands',()=>{
+  const rs=[[1,1000,900,1,'gpt-6.2','A'],[2,1000,600,1,'gpt-6.3','A'],[3,1000,300,1,'gpt-6.3','A'],[4,1000,0,1,'gpt-6.3','A']];
+  const {metrics}=analyze(rs,'A',[],[],()=>[]);
+  const keep=(q,band)=>rs.filter(r=>matchDetailRow(r,metrics.get(r),q,band,'A')).map(r=>r[0]);
+  assert.deepEqual(keep('', 'all'),[1,2,3,4]);
+  assert.deepEqual(keep('', 'low'),[3,4]);
+  assert.deepEqual(keep('', 'mid'),[2]);
+  assert.deepEqual(keep('', 'high'),[1]);
+  assert.deepEqual(keep('gpt-6.2', 'all'),[1]);
+  assert.deepEqual(keep('gpt-6.3 50%', 'low'),[3]);
+  assert.deepEqual(keep('a', 'high'),[1]);
 });

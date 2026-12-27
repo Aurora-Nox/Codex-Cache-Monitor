@@ -147,5 +147,7 @@
   "legFall": "骤降",
   "ofTotal": "占总输入 {0}",
   "sessionFallback": "会话 {0}…{1}",
-  "pseudoLight": "伪浅色"
+  "pseudoLight": "伪浅色",
+  "rowFilter": "筛选模型 / 标记 / 智能体",
+  "rateAll": "全部命中率"
 }

@@ -9,7 +9,6 @@ from datetime import datetime
 DIR = Path(__file__).resolve().parent
 HOME = Path(os.environ.get('CODEX_HOME') or (Path.home()/'.codex'))
 HOST,PORT='127.0.0.1',18741
-ORIGIN=f'http://{HOST}:{PORT}'
 ID=re.compile(r'[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}')
 TAGS=(b'"session_meta"', b'"token_usage_record"', b'"token_count"', b'"compacted"', b'"turn_context"')
 
@@ -212,7 +211,7 @@ def load_languages(folder):
 def dashboard():
     template = (DIR / 'dashboard.html').read_text('utf-8')
     css = (DIR / 'dashboard.css').read_text('utf-8')
-    js = (DIR / 'dashboard.js').read_text('utf-8')
+    js = '\n'.join((DIR / name).read_text('utf-8') for name in ('dashboard.data.js', 'dashboard.chart.js', 'dashboard.js'))
     packs = load_languages(DIR / 'locales')
     payload = json.dumps(packs, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     template = template.replace('/*__CSS__*/', css, 1).replace('/*__JS__*/', js, 1)
@@ -235,7 +234,8 @@ class Handler(BaseHTTPRequestHandler):
     lock=Lock()
     def log_message(self,*args):pass
     def do_GET(self):
-        if self.headers.get('Host')!=f'{HOST}:{PORT}' or self.headers.get('Origin',ORIGIN)!=ORIGIN or self.headers.get('Sec-Fetch-Site','none') not in ('same-origin','none'):
+        origin=self.server.origin
+        if self.headers.get('Host')!=f'{self.server.host}:{self.server.port}' or self.headers.get('Origin',origin)!=origin or self.headers.get('Sec-Fetch-Site','none') not in ('same-origin','none'):
             self.send_error(403);return
         request=urlsplit(self.path)
         path=request.path
@@ -254,26 +254,68 @@ class Handler(BaseHTTPRequestHandler):
     def setup(self):
         super().setup();self.connection.settimeout(4)
 
+def parse_args(argv):
+    def env_port():
+        raw=os.environ.get('CODEX_MONITOR_PORT','18741')
+        if not raw.isdigit() or not 1<=int(raw)<=65535:raise ValueError('CODEX_MONITOR_PORT must be between 1 and 65535')
+        return int(raw)
+    host=os.environ.get('CODEX_MONITOR_HOST','127.0.0.1')
+    port=env_port()
+    flags=set()
+    args=list(argv)
+    i=0
+    while i<len(args):
+        a=args[i];i+=1
+        val=None
+        if '=' in a and a.startswith('--'):
+            a,val=a.split('=',1)
+        if a in ('-h','--help'):
+            flags.add('--help');continue
+        if a in ('--host','--port'):
+            if val is None:
+                if i>=len(args):raise ValueError(f'{a} requires a value')
+                val=args[i];i+=1
+            if a=='--host':
+                if not val or any(c in val for c in ' \t\r\n/'):raise ValueError('invalid host')
+                host=val
+            else:
+                if not val.isdigit() or not 1<=int(val)<=65535:raise ValueError('--port must be an integer between 1 and 65535')
+                port=int(val)
+        elif a in ('--open','--build-static','--check-locales'):
+            flags.add(a)
+        else:raise ValueError(f'unknown argument: {a}')
+    return host,port,flags
+
 if __name__=='__main__':
-    if '--build-static' in sys.argv:
+    try:host,port,flags=parse_args(sys.argv[1:])
+    except ValueError as e:sys.exit(f'error: {e}')
+    if '--help' in flags:
+        print('usage: python -I -B monitor.py [--host HOST] [--port PORT] [--open] [--build-static] [--check-locales]')
+        sys.exit(0)
+    if '--build-static' in flags:
         (DIR / 'index.html').write_bytes(dashboard())
         print('Built index.html for legacy local servers')
         sys.exit(0)
-    if '--check-locales' in sys.argv:
+    if '--check-locales' in flags:
         packs = load_languages(DIR / 'locales')
         print(f'OK: {len(packs)} languages, {len(packs["en"])-1} messages each')
         sys.exit(0)
-    url=ORIGIN+'/'
-    try:server=ThreadingHTTPServer((HOST,PORT),Handler)
+    origin=f'http://{host}:{port}';url=origin+'/'
+    try:server=ThreadingHTTPServer((host,port),Handler)
     except OSError:
         from http.client import HTTPConnection
-        probe=HTTPConnection(HOST,PORT,timeout=2);probe.request('GET','/health')
-        if probe.getresponse().read(64)!=b'codex-local-monitor-v1':sys.exit('Port 18741 is already in use.')
-        if '--open' in sys.argv:webbrowser.open(url)
+        ok=False
+        try:
+            probe=HTTPConnection(host,port,timeout=2);probe.request('GET','/health')
+            ok=probe.getresponse().read(64)==b'codex-local-monitor-v1'
+        except OSError:pass
+        if not ok:sys.exit(f'Port {port} is already in use.')
+        if '--open' in flags:webbrowser.open(url)
         sys.exit()
     with server:
+        server.host=host;server.port=port;server.origin=origin
         server.store=Store(HOME);server.timeout=2;server.last=time.monotonic()
-        if '--open' in sys.argv:webbrowser.open(url)
+        if '--open' in flags:webbrowser.open(url)
         try:
             while time.monotonic()-server.last < 1800:server.handle_request()
         except KeyboardInterrupt:pass

@@ -8,9 +8,12 @@ English | [简体中文](cli-api.md) | [Back to README](../README.en.md)
 |---|---|
 | `python -I -B monitor.py` (or double-click `打开监控面板.cmd` on Windows) | Start the local server at `http://127.0.0.1:18741/` without opening a browser |
 | `python -I -B monitor.py --open` | Start the server and open the default browser |
-| `python -I -B monitor.py --build-static` | Rebuild the single-file `index.html` from `dashboard.html`, `dashboard.css`, `dashboard.js` + `locales/` and exit |
+| `python -I -B monitor.py --host 127.0.0.1 --port 18800` | Change the bind address or port (`--host=…`, `--port=…` also work; default `127.0.0.1:18741`; Host/Origin checks follow automatically) |
+| `python -I -B monitor.py --help` | Print usage and exit |
+| `python -I -B monitor.py --build-static` | Rebuild the single-file `index.html` from `dashboard.html`, `dashboard.css`, `dashboard.data.js`, `dashboard.chart.js`, `dashboard.js` + `locales/` and exit |
 | `python -I -B monitor.py --check-locales` | Validate language list, fields and placeholders in `locales/` and exit |
 | `CODEX_HOME` (environment variable) | Override the Codex data directory (default `~/.codex`) |
+| `CODEX_MONITOR_HOST` / `CODEX_MONITOR_PORT` | Default bind address/port; command-line flags take precedence |
 
 The Windows launcher tries uv-managed Python ≥ 3.11, then `py -3`, `uv python find --system ">=3.11"`, then `python` on PATH.
 
@@ -22,7 +25,7 @@ The server listens on `127.0.0.1:18741` only and checks `Host`, `Origin` and `Se
 
 | Request | Description |
 |---|---|
-| `GET /` | Serves `dashboard.html` with CSS, JS and language packs inlined, plus CSP, `nosniff`, `no-referrer` and `no-store` headers |
+| `GET /` | Serves `dashboard.html` with CSS, the three JS files (`data → chart → main`) and language packs inlined, plus CSP, `nosniff`, `no-referrer` and `no-store` headers |
 | `GET /health` | Returns `codex-local-monitor-v1`; used to detect an existing instance on second launch |
 | `GET /api` or `GET /api/<session-uuid>?scope=main\|all\|children` | Requires header `X-Local-Monitor: 1`; returns dashboard data; invalid paths return 404 |
 

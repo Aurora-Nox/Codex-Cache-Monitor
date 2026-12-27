@@ -147,5 +147,7 @@
   "legFall": "Kritimas",
   "ofTotal": "{0} įvesties",
   "sessionFallback": "Seansas {0}…{1}",
-  "pseudoLight": "Pseudošviesus"
+  "pseudoLight": "Pseudošviesus",
+  "rowFilter": "Filtruoti pagal modelį, žymę ar agentą",
+  "rateAll": "Visi pataikymo rodikliai"
 }

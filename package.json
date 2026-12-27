@@ -1,0 +1,15 @@
+{
+  "name": "codex-cache-monitor-dev",
+  "private": true,
+  "description": "Development tooling only (lint and DOM smoke tests). The app itself has zero runtime dependencies.",
+  "scripts": {
+    "lint": "eslint dashboard.data.js dashboard.chart.js dashboard.js test_diagnostics.cjs test_ui.cjs",
+    "test:node": "node --test test_diagnostics.cjs",
+    "test:ui": "node --test test_ui.cjs"
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "jsdom": "^31.3.0"
+  }
+}

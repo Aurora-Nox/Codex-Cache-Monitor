@@ -147,5 +147,7 @@
   "legFall": "Pudotus",
   "ofTotal": "{0} syötteestä",
   "sessionFallback": "Istunto {0}…{1}",
-  "pseudoLight": "Näennäisvaalea"
+  "pseudoLight": "Näennäisvaalea",
+  "rowFilter": "Suodata mallin, merkinnän tai agentin mukaan",
+  "rateAll": "Kaikki osumaprosentit"
 }

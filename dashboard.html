@@ -80,6 +80,8 @@
 </dialog>
 <section id="compact" class="box"><details id="compactDetails"><summary><strong class="sum-title" data-i18n="comparison">最近一次压缩前后</strong><small id="cutSummary"></small></summary><div class="compact-body"><div id="compare" class="scroll"></div><div class="note" id="cutNote"></div></div></details></section>
 <section id="details" class="box"><div class="row"><h2><span data-i18n="details">请求明细</span> <small id="size"></small></h2><div class="flex tools">
+<input id="rowSearch" type="search" data-placeholder="rowFilter" data-aria-label="rowFilter" autocomplete="off">
+<select id="rateBand" data-aria-label="rate"><option value="all" data-i18n="rateAll">全部命中率</option><option value="low">&lt; 50%</option><option value="mid">50–90%</option><option value="high">≥ 90%</option></select>
 <button type="button" id="editGroups" aria-haspopup="dialog" data-i18n="editGroups"></button>
 <button type="button" id="filterChip" hidden></button>
 <button type="button" id="exportCsv" data-i18n="export">导出 CSV</button>

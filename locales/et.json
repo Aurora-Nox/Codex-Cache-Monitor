@@ -147,5 +147,7 @@
   "legFall": "Langus",
   "ofTotal": "{0} sisendist",
   "sessionFallback": "Seans {0}…{1}",
-  "pseudoLight": "Pseudohele"
+  "pseudoLight": "Pseudohele",
+  "rowFilter": "Filtreeri mudeli, märgise või agendi järgi",
+  "rateAll": "Kõik tabamuste määrad"
 }

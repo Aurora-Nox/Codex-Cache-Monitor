@@ -147,5 +147,7 @@
   "legFall": "ลดลง",
   "ofTotal": "{0} ของอินพุต",
   "sessionFallback": "เซสชัน {0}…{1}",
-  "pseudoLight": "เสมือนสว่าง"
+  "pseudoLight": "เสมือนสว่าง",
+  "rowFilter": "กรองตามโมเดล แฟล็ก หรือเอเจนต์",
+  "rateAll": "อัตราแคชทั้งหมด"
 }

@@ -147,5 +147,7 @@
   "legFall": "افت",
   "ofTotal": "{0} ورودی",
   "sessionFallback": "نشست {0}…{1}",
-  "pseudoLight": "شبه‌روشن"
+  "pseudoLight": "شبه‌روشن",
+  "rowFilter": "فیلتر بر اساس مدل، نشانه یا عامل",
+  "rateAll": "همه نرخ‌های برخورد"
 }

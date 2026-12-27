@@ -147,5 +147,7 @@
   "legFall": "Fald",
   "ofTotal": "{0} af input",
   "sessionFallback": "Session {0}…{1}",
-  "pseudoLight": "Pseudolys"
+  "pseudoLight": "Pseudolys",
+  "rowFilter": "Filtrer efter model, flag eller agent",
+  "rateAll": "Alle træfprocenter"
 }

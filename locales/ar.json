@@ -147,5 +147,7 @@
   "legFall": "هبوط",
   "ofTotal": "{0} من الإدخال",
   "sessionFallback": "الجلسة {0}…{1}",
-  "pseudoLight": "شبه فاتح"
+  "pseudoLight": "شبه فاتح",
+  "rowFilter": "تصفية حسب الطراز أو العلامة أو الوكيل",
+  "rateAll": "كل نسب الإصابة"
 }

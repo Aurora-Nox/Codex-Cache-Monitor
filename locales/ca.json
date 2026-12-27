@@ -147,5 +147,7 @@
   "legFall": "Caiguda",
   "ofTotal": "{0} de l'entrada",
   "sessionFallback": "Sessió {0}…{1}",
-  "pseudoLight": "Pseudo-clar"
+  "pseudoLight": "Pseudo-clar",
+  "rowFilter": "Filtra per model, marca o agent",
+  "rateAll": "Totes les taxes d'encert"
 }

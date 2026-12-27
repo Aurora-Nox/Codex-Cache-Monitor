@@ -147,5 +147,7 @@
   "legFall": "驟降",
   "ofTotal": "占總輸入 {0}",
   "sessionFallback": "對話 {0}…{1}",
-  "pseudoLight": "偽淺色"
+  "pseudoLight": "偽淺色",
+  "rowFilter": "篩選模型 / 標記 / 代理",
+  "rateAll": "全部命中率"
 }

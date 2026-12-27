@@ -147,5 +147,7 @@
   "legFall": "급락",
   "ofTotal": "입력의 {0}",
   "sessionFallback": "세션 {0}…{1}",
-  "pseudoLight": "유사 라이트"
+  "pseudoLight": "유사 라이트",
+  "rowFilter": "모델·표시·에이전트로 필터",
+  "rateAll": "모든 적중률"
 }

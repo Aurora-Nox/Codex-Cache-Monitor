@@ -147,5 +147,7 @@
   "legFall": "Pokles",
   "ofTotal": "{0} vstupu",
   "sessionFallback": "Relácia {0}…{1}",
-  "pseudoLight": "Pseudosvetlý"
+  "pseudoLight": "Pseudosvetlý",
+  "rowFilter": "Filtrovať podľa modelu, značky alebo agenta",
+  "rateAll": "Všetky miery zásahu"
 }

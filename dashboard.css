@@ -240,6 +240,8 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
 .flags span.cause{color:var(--ink);background:var(--hover)}
 #status.paused:before{background:var(--mut)}
 #exportCsv{font-size:12px;padding:4px 9px}
+#rowSearch{width:176px;font-size:12px;padding:4px 8px;color:var(--ink)}
+#rateBand{font-size:12px;padding:4px 8px;color:var(--mut)}
 
 .title-row{display:flex;align-items:center;gap:10px;min-width:0}
 .title-row h1{min-width:0}

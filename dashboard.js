@@ -1,6 +1,4 @@
-'use strict';
-const $=s=>document.getElementById(s), num=n=>n.toLocaleString('en-US'),short=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':num(n),pct=(c,i)=>i?(100*c/i).toFixed(1)+'%':'—',pct2=(c,i)=>i?(100*c/i).toFixed(2)+'%':'—', el=(name,text,cls)=>{let e=document.createElement(name);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e},text=(id,v)=>$(id).textContent=v;
-let key=location.hash.slice(1).match(/^[0-9a-f-]{36}$/)?.[0]||'',data=null,period=50,filtered="showAll",page=0,view=[],hover=-1,seq=0,customRange=null,paused=false,chartView='rate',shownCut=null;
+let key=location.hash.slice(1).match(/^[0-9a-f-]{36}$/)?.[0]||'',data=null,period=50,filtered="showAll",page=0,view=[],hover=-1,seq=0,customRange=null,paused=false,chartView='rate',shownCut=null,rowQuery='',rateBand='all';
 const pauseKey='codex-cache-monitor.paused';
 try{paused=localStorage.getItem(pauseKey)==='1'}catch{}
 const packs=/*LANGUAGE_PACKS*/{};
@@ -165,7 +163,6 @@ zoneSelect.onchange=()=>{
   if(data)render();
   if(lastUpdate!==null)showState();
 };
-const stats=a=>{let i=0,c=0,o=0,low=0;for(let r of a){i+=r[1];c+=r[2];o+=r[3];if(r[2]/r[1]<.05)low++}return {i,c,o,low,n:a.length,u:i-c}};
 const expanded=new Map(),searchExpanded=new Map();
 let byId=new Map(), families=new Map(), scope='all';
 function groupSessions(){
@@ -191,7 +188,7 @@ function ownerName(id){
   return s.root===id?translate('mainAgent'):sessionName(s);
 }
 function selectSession(id,mode){
-  page=0;filtered="showAll";$('rowSort').value='time';
+  page=0;filtered="showAll";$('rowSort').value='time';rowQuery='';rateBand='all';$('rowSearch').value='';$('rateBand').value='all';
   expanded.set(byId.get(id)?.root||id,true);
   load(id,mode);
 }
@@ -356,122 +353,6 @@ function render(){
 }
 // Metrics are always compared with the same agent's preceding request,
 // even when that request falls just outside the selected range.
-const targetHit=.90, minInputDrop=4000, minRateDrop=.30;
-const signalIds=['weak','zero','fall','shrink'];
-const ruleKey=id=>'codex-cache-monitor.groups.v1.'+id;
-function readRules(id){
-  try{
-    const rules=JSON.parse(localStorage.getItem(ruleKey(id))||'[]');
-    return Array.isArray(rules)?rules.filter(x=>x&&typeof x.name==='string'&&x.name.trim()&&
-      Number.isSafeInteger(x.from)&&x.from>0&&(x.to===null||Number.isSafeInteger(x.to)&&x.to>=x.from)&&
-      (x.gap===null||Number.isFinite(x.gap)&&x.gap>=0)):[];
-  }catch{return []}
-}
-function analyze(rows,selected,cuts,cutOwners,lookup){
-  const agents=new Map(),metrics=new Map(),events=new Map();
-  cuts.forEach((t,j)=>{
-    const id=cutOwners?.[j]||selected;
-    if(!events.has(id))events.set(id,[]);
-    events.get(id).push(t);
-  });
-  for(const r of rows){
-    const id=r[5]||selected;
-    if(!agents.has(id))agents.set(id,{rows:[],cuts:events.get(id)||[],cut:0,rules:lookup(id),pos:0});
-    const a=agents.get(id),prev=a.rows.at(-1),n=a.rows.push(r);
-    let compact=false;
-    while(a.cut<a.cuts.length&&a.cuts[a.cut]<r[0]){a.cut++;compact=true}
-    const delta=prev?r[1]-prev[1]:null;
-    const rate=r[2]/r[1],change=prev?rate-prev[2]/prev[1]:null;
-    const comparable=prev&&!compact&&prev[4]===r[4];
-    const modelSwitch=!!prev&&prev[4]!==r[4];
-    const jump=!!prev&&delta>=minInputDrop;
-    const reasons=[];
-    if(!prev)reasons.push('first');
-    else{
-      if(compact)reasons.push('compact');
-      if(modelSwitch)reasons.push('model');
-      if(jump)reasons.push('jump');
-    }
-    let rule=a.rules[a.pos];
-    while(rule&&rule.to!==null&&n>rule.to)rule=a.rules[++a.pos];
-    if(rule&&(n<rule.from||a.rows[rule.from-1]?.[0]!==rule.start))rule=null;
-    const extra=rule?.gap==null?null:Math.max(0,targetHit*r[1]-r[2])*rule.gap/1e6;
-    metrics.set(r,{n,compact,delta,rate,change,rule,extra,prevModel:prev?prev[4]:'',modelSwitch,jump,first:!prev,reasons,
-      zero:r[2]===0,weak:rate<.5,below:rate<.05,
-      shrink:!!comparable&&delta<=-minInputDrop,fall:!!comparable&&change<=-minRateDrop+1e-10});
-  }
-  return {agents,metrics};
-}
-function summarizeGroups(rows,metrics){
-  const groups=new Map();
-  for(const row of rows){
-    const m=metrics.get(row),name=m.rule?.name||'';
-    if(!groups.has(name))groups.set(name,{name,i:0,c:0,n:0,zero:0,weak:0,extra:0,priced:0});
-    const g=groups.get(name);
-    g.i+=row[1];g.c+=row[2];g.n++;g.zero+=Number(m.zero);g.weak+=Number(m.weak);
-    if(m.extra!==null){g.priced++;g.extra+=m.extra}
-  }
-  return [...groups.values()].sort((a,b)=>Number(!a.name)-Number(!b.name));
-}
-function checkRules(rules,rows){
-  let end=0;
-  rules.sort((a,b)=>a.from-b.from);
-  for(const r of rules){
-    if(!r.name||!Number.isSafeInteger(r.from)||r.from<=end||r.from>rows.length||
-        (r.to!==null&&(!Number.isSafeInteger(r.to)||r.to<r.from||r.to>rows.length))||
-        (r.gap!==null&&(!Number.isFinite(r.gap)||r.gap<0)))return false;
-    r.start=rows[r.from-1][0];
-    end=r.to??Infinity;
-  }
-  return true;
-}
-function csvCell(v){let str=String(v??'');if(typeof v==='string'&&/^[=+\-@\t\r]/.test(str))str="'"+str;return /[",\r\n]/.test(str)?'"'+str.replaceAll('"','""')+'"':str}
-function timeRange(preset,custom,now=new Date()){
-  if(preset==='custom')return [custom?.from??0,custom?.to??Infinity];
-  if(preset==='today'||preset==='week'){
-    const y=now.getFullYear(),m=now.getMonth(),d=now.getDate();
-    return [new Date(y,m,d-(preset==='week'?6:0)).getTime(),Infinity];
-  }
-  return [0,Infinity];
-}
-function selectRows(rows,cuts,period,custom,now){
-  if(period==='today'||period==='week'||period==='custom'){
-    const [from,to]=timeRange(period,custom,now);
-    return rows.filter(r=>r[0]>=from&&r[0]<=to);
-  }
-  return period===-1?rows.filter(x=>x[0]>cuts.at(-1)):period?rows.slice(-period):rows;
-}
-let diagnostics;
-const dollars=n=>n===null?'—':n>0&&n<.0001?'< $0.0001':'$'+n.toFixed(4);
-function signalLabel(id){
-  if(id==='weak')return translate('rate')+' < 50%';
-  if(id==='zero')return translate('rate')+' = 0%';
-  if(id==='shrink')return translate('sigDrop',num(minInputDrop));
-  if(id==='fall')return translate('sigFall','30 '+translate('points'));
-  return translate(id);
-}
-function causeLabel(id){return translate(id==='compact'?'causeCompact':id==='model'?'causeModel':id==='first'?'causeFirst':'causeJump')}
-function causeLine(r,m){
-  const items=m.reasons.map(id=>id==='model'&&m.prevModel?causeLabel(id)+' '+m.prevModel+'→'+(r[4]||'?'):causeLabel(id));
-  return translate('causes',items.join(' · '));
-}
-function rowFlags(m){
-  const out=[];
-  if(m.compact)out.push([translate('compaction'),'']);
-  if(m.zero||m.weak)out.push([m.zero?'0%':'< 50%','low']);
-  if(m.fall)out.push(['↓ '+(-m.change*100).toFixed(1)+' '+translate('points'),'low']);
-  if(m.shrink)out.push([translate('input')+' ↓','low']);
-  if((m.weak||m.fall)&&m.reasons.length)for(const id of m.reasons)out.push([causeLabel(id),'cause']);
-  return out;
-}
-function diagnosticTitle(m){
-  const labels=[];
-  if(m.compact)labels.push(translate('compaction'));
-  if(m.zero||m.weak)labels.push(signalLabel(m.zero?'zero':'weak'));
-  if(m.fall)labels.push(translate('rate')+' ↓ '+(-100*m.change).toFixed(1)+' '+translate('points'));
-  if(m.shrink)labels.push(translate('input')+' ↓ '+num(-m.delta));
-  return labels.join(' · ');
-}
 function renderDiagnostics(){
   diagnostics=analyze(data.rows,key,data.cuts,data.cutOwners,readRules);
   const {metrics,agents}=diagnostics;
@@ -585,9 +466,18 @@ window.addEventListener('storage',e=>{
 function filterRows(id){
   filtered=id;page=0;table();
 }
+function detailRows(){
+  const {metrics}=diagnostics;
+  const q=rowQuery.trim().toLowerCase();
+  return view.filter(r=>{
+    const m=metrics.get(r);
+    if(filtered!=='showAll'&&!m[filtered])return false;
+    return matchDetailRow(r,m,q,rateBand,r[5]?ownerName(r[5]):'');
+  }).reverse();
+}
 function table(){
   const {metrics}=diagnostics;
-  const rows=view.filter(r=>filtered==='showAll'||metrics.get(r)[filtered]).reverse();
+  const rows=detailRows();
   if($('rowSort').value==='miss')rows.sort((a,b)=>(b[1]-b[2])-(a[1]-a[2]));
   const max=Math.max(1,Math.ceil(rows.length/10));
   page=Math.min(page,max-1);
@@ -633,85 +523,6 @@ function table(){
   text('page',`${page+1} / ${max}`);$('prev').disabled=page<=0;$('next').disabled=page>=max-1;
 }
 
-const plot=$('plot'),tip=$('tip');
-function chartWindow(){const lastRow=view.at(-1);const s=byId.get(lastRow?.[5]||key);return s?.window||0}
-function updateChartUI(){
-  const tokens=chartView==='tokens';
-  text('chartHeading',translate(tokens?'chartTokens':'chart'));
-  $('legendRate').hidden=tokens;
-  $('legendTokens').hidden=!tokens;
-  for(const b of $('chartView').children)b.setAttribute('aria-pressed',String(b.dataset.view===chartView));
-  const thr=data?.config?.threshold,win=data?chartWindow():0;
-  text('legendThreshold',translate('threshold')+' '+(thr?num(thr):translate('unset')));
-  text('legendWindow',translate('window')+' '+(win?num(win):'—'));
-}
-function tipText(r){
-  const m=diagnostics.metrics.get(r);
-  let out=(r[5]?ownerName(r[5])+'\n':'')+`${fmt(r[0])}   ·   ${pct2(r[2],r[1])}\n${translate('input')} ${num(r[1])}　${translate('cache')} ${num(r[2])}\n${translate('miss')} ${num(r[1]-r[2])}`;
-  if(chartView==='tokens'&&data.config.threshold)out+='\n'+translate('shareThreshold',(100*r[1]/data.config.threshold).toFixed(0)+'%');
-  const dt=diagnosticTitle(m);if(dt)out+='\n'+dt;
-  if((m.weak||m.fall)&&m.reasons.length)out+='\n'+causeLine(r,m);
-  return out;
-}
-function draw(){
-  const w=plot.clientWidth,h=plot.clientHeight;
-  if(!w||!h)return;
-  const d=devicePixelRatio||1;
-  plot.width=w*d;plot.height=h*d;
-  const c=plot.getContext('2d');c.scale(d,d);
-  const style=getComputedStyle(document.body),color=k=>style.getPropertyValue('--'+k).trim();
-  const N=view.length,tokens=chartView==='tokens';
-  const thr=data?.config?.threshold||0,win=chartWindow();
-  const maxInput=N?Math.max(...view.map(r=>r[1])):0;
-  const top=tokens?((Math.max(maxInput,thr,win)*1.06)||1):1;
-  const x=j=>N==1?w/2:42+(w-54)*j/(N-1);
-  const yv=v=>tokens?12+(h-43)*(1-v/top):12+(h-43)*(1-v);
-  const Y=j=>tokens?yv(view[j][1]):yv(view[j][2]/view[j][1]);
-  c.font='12px Segoe UI, sans-serif';c.fillStyle=color('mut');
-  for(const f of [0,.25,.5,.75,1]){
-    const v=tokens?top*f:f;
-    c.strokeStyle=color('line');c.beginPath();c.moveTo(42,yv(v));c.lineTo(w-12,yv(v));c.stroke();
-    c.fillText(tokens?short(Math.round(v)):(v*100)+'%',3,yv(v)+4);
-  }
-  if(!N)return;
-  const labels=Math.min(w>650?5:w>450?3:2,N);
-  for(let j=0;j<labels;j++){
-    const i=Math.round((N-1)*j/Math.max(labels-1,1));
-    c.textAlign=N===1?'center':!j?'left':j===labels-1?'right':'center';
-    c.fillText(fmt(view[i][0],false),x(i),h-7);
-  }
-  for(const t of data.cuts){
-    const i=view.findIndex(a=>a[0]>t);if(i<=0)continue;
-    c.beginPath();c.strokeStyle=color('green');c.setLineDash([4,4]);
-    const x0=(x(i-1)+x(i))/2;c.moveTo(x0,8);c.lineTo(x0,yv(0));c.stroke();c.setLineDash([]);
-  }
-  const grad=c.createLinearGradient(0,0,0,h);
-  grad.addColorStop(0,color('blue')+(tokens?'33':'40'));grad.addColorStop(1,color('blue')+'00');
-  c.fillStyle=grad;c.strokeStyle=color('blue');c.lineWidth=N>250?1:2;c.lineJoin='round';
-  if(tokens){
-    if(thr){c.beginPath();c.strokeStyle=color('low');c.setLineDash([6,4]);c.lineWidth=1;c.moveTo(42,yv(thr));c.lineTo(w-12,yv(thr));c.stroke();c.setLineDash([])}
-    if(win){c.beginPath();c.strokeStyle=color('mut');c.setLineDash([2,4]);c.lineWidth=1;c.moveTo(42,yv(win));c.lineTo(w-12,yv(win));c.stroke();c.setLineDash([])}
-  }
-  c.strokeStyle=color('blue');c.lineWidth=N>250?1:2;c.beginPath();
-  for(let j=0;j<N;j++)c.lineTo(x(j),Y(j));
-  c.stroke();
-  c.lineTo(x(N-1),yv(0));c.lineTo(x(0),yv(0));c.closePath();c.fill();
-  for(let j=0;j<N;j++){
-    const m=diagnostics.metrics.get(view[j]),bad=m.weak||m.fall;
-    if(!bad&&N>12&&j!==hover&&j!==N-1)continue;
-    c.beginPath();c.fillStyle=color(bad?'low':'blue');
-    c.arc(x(j),Y(j),j===hover?5:N>200?1.6:3.6,0,7);c.fill();
-  }
-  if(hover>=0&&hover<N){
-    const r=view[hover];
-    c.lineWidth=1;c.strokeStyle=color('mut');c.beginPath();c.moveTo(x(hover),8);c.lineTo(x(hover),yv(0));c.stroke();
-    tip.hidden=false;tip.textContent=tipText(r);
-    tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(hover)+(x(hover)>w/2?-tip.offsetWidth-12:12)))+'px';
-  }
-}
-plot.onpointermove=e=>{if(!view.length)return;hover=Math.max(0,Math.min(view.length-1,Math.round((e.offsetX-42)/(plot.clientWidth-54)*(view.length-1))));draw()};
-plot.onpointerleave=()=>{hover=-1;tip.hidden=true;draw()};
-new ResizeObserver(draw).observe(plot);
 const systemDark=matchMedia('(prefers-color-scheme: dark)');
 const theme=$('theme'), themeKey='codex-cache-monitor.theme';
 function applyTheme(){
@@ -807,7 +618,7 @@ async function load(target=key,mode=scope){
 function exportCsv(){
   if(!diagnostics)return;
   const {metrics}=diagnostics;
-  const rows=view.filter(r=>filtered==='showAll'||metrics.get(r)[filtered]).reverse();
+  const rows=detailRows();
   if($('rowSort').value==='miss')rows.sort((a,b)=>(b[1]-b[2])-(a[1]-a[2]));
   const head=[translate('time').replace('↓','').trim(),translate('agent'),translate('input'),translate('deltaCol'),translate('cache'),translate('miss'),translate('output'),translate('rate'),translate('flag'),'model'];
   const lines=[head];
@@ -850,7 +661,7 @@ $('applyRange').onclick=()=>{
   if(from>to){const swap=from;from=to;to=swap}
   customRange={from,to};period='custom';page=0;$('customRange').hidden=true;render();
 };
-$('filterChip').onclick=()=>filterRows('showAll');$('rowSort').onchange=()=>{page=0;table()};$('prev').onclick=()=>{page--;table()};$('next').onclick=()=>{page++;table()};
+$('filterChip').onclick=()=>filterRows('showAll');$('rowSearch').oninput=()=>{rowQuery=$('rowSearch').value;page=0;table()};$('rateBand').onchange=()=>{rateBand=$('rateBand').value;page=0;table()};$('rowSort').onchange=()=>{page=0;table()};$('prev').onclick=()=>{page--;table()};$('next').onclick=()=>{page++;table()};
 $('exportCsv').onclick=exportCsv;
 $('chartView').onclick=e=>{const b=e.target.closest('button[data-view]');if(!b)return;chartView=b.dataset.view;hover=-1;tip.hidden=true;updateChartUI();draw()};
 $('helpButton').onclick=()=>$('helpDialog').showModal();

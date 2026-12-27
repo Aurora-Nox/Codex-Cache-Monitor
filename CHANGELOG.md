@@ -15,14 +15,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `docs/api-schema.json` (JSON Schema 2020-12) for the `/api` response, validated against real reports in `test_monitor.py`.
 - `docs/cli-api.md` / `docs/cli-api.en.md` (command line, HTTP routes and JSON fields), `docs/methodology.md` / `docs/methodology.en.md` (metric rules and price formula).
 - `llms.txt`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, issue forms and a pull request template.
+- Detail toolbar keyword search (model, flag, agent) and hit-rate band filter (`< 50%`, `50–90%`, `≥ 90%`); CSV export applies the same filters.
+- Configurable bind address and port via `--host` / `--port` (also `--host=`, `--port=`) or `CODEX_MONITOR_HOST` / `CODEX_MONITOR_PORT`; Host/Origin checks follow the configured values.
+- ESLint config plus jsdom UI smoke test (`test_ui.cjs`) and CLI argument tests, all running in CI on Ubuntu and Windows.
 - Centered SVG logo, light-theme and pseudo-light screenshots, a three-theme demo GIF, social preview image, and README/Release/CI/language badges.
 
 ### Changed
 
 - Theme selector now offers four choices: follow system, light, pseudo-light (neutral charcoal palette) and dark.
-- Front end split into `dashboard.html` (template), `dashboard.css` and `dashboard.js`; `monitor.py` inlines them into a single page per request, while `index.html` remains the generated static file.
+- Front end split into `dashboard.html` (template), `dashboard.css`, `dashboard.data.js` (pure logic), `dashboard.chart.js` (canvas) and `dashboard.js` (DOM, dialogs, boot); `monitor.py` concatenates and inlines them (`data → chart → main`) into a single page per request, while `index.html` remains the generated static file.
 - README trimmed; detailed rules moved to `docs/`.
-- Commands: no CLI flags changed. `dashboard()` now also requires `dashboard.css` and `dashboard.js` next to `dashboard.html`.
+- `dashboard()` now also requires `dashboard.css`, `dashboard.data.js`, `dashboard.chart.js` and `dashboard.js` next to `dashboard.html`.
 
 ### Fixed
 

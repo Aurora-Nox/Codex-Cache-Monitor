@@ -147,5 +147,7 @@
   "legFall": "Zuhanás",
   "ofTotal": "A bemenet {0}-a",
   "sessionFallback": "Munkamenet {0}…{1}",
-  "pseudoLight": "Ál-világos"
+  "pseudoLight": "Ál-világos",
+  "rowFilter": "Szűrés modell, jelölés vagy ügynök szerint",
+  "rateAll": "Minden találati arány"
 }

@@ -147,5 +147,7 @@
   "legFall": "Padec",
   "ofTotal": "{0} vhoda",
   "sessionFallback": "Seja {0}…{1}",
-  "pseudoLight": "Psevdo-svetla"
+  "pseudoLight": "Psevdo-svetla",
+  "rowFilter": "Filtriraj po modelu, oznaki ali agentu",
+  "rateAll": "Vse stopnje zadetkov"
 }

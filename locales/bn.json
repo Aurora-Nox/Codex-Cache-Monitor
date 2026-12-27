@@ -147,5 +147,7 @@
   "legFall": "পতন",
   "ofTotal": "ইনপুটের {0}",
   "sessionFallback": "সেশন {0}…{1}",
-  "pseudoLight": "সিউডো-লাইট"
+  "pseudoLight": "সিউডো-লাইট",
+  "rowFilter": "মডেল, ফ্ল্যাগ বা এজেন্ট দিয়ে ফিল্টার",
+  "rateAll": "সব হিট রেট"
 }

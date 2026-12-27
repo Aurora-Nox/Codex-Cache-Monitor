@@ -147,5 +147,7 @@
   "legFall": "Düşüş",
   "ofTotal": "Girdinin {0}'i",
   "sessionFallback": "Oturum {0}…{1}",
-  "pseudoLight": "Sözde açık"
+  "pseudoLight": "Sözde açık",
+  "rowFilter": "Model, işaret veya ajana göre filtrele",
+  "rateAll": "Tüm isabet oranları"
 }

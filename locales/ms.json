@@ -147,5 +147,7 @@
   "legFall": "Jatuh",
   "ofTotal": "{0} daripada input",
   "sessionFallback": "Sesi {0}…{1}",
-  "pseudoLight": "Semu cerah"
+  "pseudoLight": "Semu cerah",
+  "rowFilter": "Tapis mengikut model, tanda atau ejen",
+  "rateAll": "Semua kadar hit"
 }
