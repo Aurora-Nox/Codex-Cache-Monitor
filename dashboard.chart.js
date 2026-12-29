@@ -6,7 +6,7 @@ function updateChartUI(){
   plot.setAttribute('aria-label',translate(tokens?'chartTokens':'chartAlt')+' · '+translate('details'));
   $('legendRate').hidden=tokens;
   $('legendTokens').hidden=!tokens;
-  for(const b of $('chartView').children)b.setAttribute('aria-pressed',String(b.dataset.view===state.chartView));
+  selectSegment($('chartView'),$('chartView').querySelector('[data-view="'+state.chartView+'"]'));
   const thr=state.data?.config?.threshold,win=state.data?chartWindow():0;
   text('legendThreshold',translate('threshold')+' '+(thr?num(thr):translate('unset')));
   text('legendWindow',translate('window')+' '+(win?num(win):'—'));
@@ -316,7 +316,7 @@ function renderHistory(totals){
 function updateHistoryMode(){
   const metric=state.historyMetric,previous=state.data.overview.previous;
   $('historyPanel').dataset.metric=metric;
-  for(const b of $('historyMode').children)b.setAttribute('aria-pressed',String(b.dataset.metric===metric));
+  selectSegment($('historyMode'),$('historyMode').querySelector('[data-metric="'+metric+'"]'));
   historyPlot.setAttribute('aria-label',translate('usageTrends')+' · '+translate(historyLabels[metric]));
   if(previous?.[0]){
     const value=historyValue(previous,metric);
@@ -411,9 +411,19 @@ function drawHistory(){
   }
   historyFocus(index);
 }
+// Animate the persistent SVG so a ResizeObserver redraw cannot restart the bars.
+function animateHistory(){
+  if($('historyPanel').hidden)return;
+  if(state.historyMetric==='hit')reveal(historyGraph);
+  else motion(historyGraph,[{'--rise':'0'},{'--rise':'1'}],350);
+}
 $('historyMode').onclick=e=>{
   const metric=e.target.closest('button[data-metric]')?.dataset.metric;
-  if(metric){state.historyMetric=metric;updateHistoryMode()}
+  if(metric&&metric!==state.historyMetric){
+    state.historyMetric=metric;
+    updateHistoryMode();
+    animateHistory();
+  }
 };
 function pointHistory(e){
   const rect=historyGraph.getBoundingClientRect();

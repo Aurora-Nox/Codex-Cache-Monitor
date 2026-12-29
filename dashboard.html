@@ -32,7 +32,13 @@
 <span id="status" role="status">正在读取</span>
 <button type="button" id="pause" aria-pressed="false"><svg class="icon pause-glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-pause"/></svg><svg class="icon resume-glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-play"/></svg><span id="pauseLabel"></span></button>
 <button type="button" id="refresh" data-title="refresh"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-refresh"/></svg><span data-i18n="refresh"></span></button>
-<button type="button" id="settingsButton" aria-haspopup="dialog" aria-controls="settingsDialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-settings"/></svg><span data-i18n="settings"></span></button></div></header>
+<button type="button" id="settingsButton" aria-haspopup="dialog" aria-controls="settingsDialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-settings"/></svg><span data-i18n="settings"></span></button></div>
+<div id="windowControls" hidden dir="ltr">
+  <button type="button" data-command="minimize"><svg aria-hidden="true" viewBox="0 0 12 12"><path d="M1 6.5h10"/></svg></button>
+  <button type="button" data-command="maximize"><svg aria-hidden="true" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1"/></svg></button>
+  <button type="button" data-command="restore"><svg aria-hidden="true" viewBox="0 0 12 12"><path d="M3.5 3.5v-2h7v7h-2"/><rect x="1.5" y="3.5" width="7" height="7" rx=".8"/></svg></button>
+  <button type="button" data-command="close"><svg aria-hidden="true" viewBox="0 0 12 12"><path d="m1.5 1.5 9 9m0-9-9 9"/></svg></button>
+</div></header>
 <dialog id="settingsDialog" aria-labelledby="settingsHeading">
 <div class="row"><h2 id="settingsHeading" data-i18n="settings">设置</h2><button type="button" id="closeSettings" aria-label="Esc"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-close"/></svg></button></div>
 <h3 id="themeLabel" data-i18n="theme"></h3>

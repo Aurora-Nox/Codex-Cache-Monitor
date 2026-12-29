@@ -41,6 +41,9 @@ def exercise(folder, reopen):
                 def invoke(action):
                     window.native.Invoke(Action(action))
                 assert tray.icon.Visible
+                wait_for(lambda: window.evaluate_js("!document.getElementById('windowControls').hidden"))
+                def caption_button(name):
+                    window.evaluate_js(f"document.querySelector('[data-command={name}]').click()")
                 if reopen:
                     assert not window.native.Visible
                     assert tray.state['token_limit'] == 463 and tray.state['hit_limit'] == 40
@@ -101,8 +104,9 @@ def exercise(folder, reopen):
                     invoke(tray.open_item.PerformClick)
                     assert window.native.Visible
                     invoke(tray.close_item.PerformClick)
-                    invoke(window.native.Close)
-                    assert not window.native.Visible and not window.native.IsDisposed
+                    caption_button('close')
+                    wait_for(lambda: not window.native.Visible)
+                    assert not window.native.IsDisposed
                     invoke(tray.open_item.PerformClick)
                     assert window.native.Visible
                     with patch('windows_tray.startup_entry', return_value=None), patch('windows_tray.set_startup') as register:
@@ -118,12 +122,22 @@ def exercise(folder, reopen):
             window.evaluate_js("document.querySelector('[data-theme-choice=dark]').click()")
             window.resize(960, 640)
             wait_for(lambda: abs(window.width - 960) <= 1)
-            window.maximize()
+            if sys.platform == 'win32':
+                caption_button('maximize')
+            else:
+                window.maximize()
             assert window.events.maximized.wait(5)
-            window.restore()
+            if sys.platform == 'win32':
+                wait_for(lambda: window.evaluate_js("document.documentElement.classList.contains('maximized')"))
+                caption_button('restore')
+            else:
+                window.restore()
             assert window.events.restored.wait(5)
             window.events.restored.clear()
-            window.minimize()
+            if sys.platform == 'win32':
+                caption_button('minimize')
+            else:
+                window.minimize()
             assert window.events.minimized.wait(5)
             with desktop.single_instance(folder) as other:
                 assert other is None

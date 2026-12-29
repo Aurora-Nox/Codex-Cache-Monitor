@@ -55,6 +55,23 @@ const state={
   expanded:new Map(),searchExpanded:new Map(),
 };
 const pauseKey='codex-cache-monitor.paused';
+window.addEventListener('pywebviewready',async()=>{
+  const command=/** @type {any} */(window).pywebview?.api?.window_command;
+  if(!command)return;
+  const controls=$('windowControls'),root=document.documentElement;
+  const labels=await command('labels');
+  if(!labels)return;
+  controls.querySelectorAll('button').forEach(button=>{
+    button.title=labels[button.dataset.command];
+    button.setAttribute('aria-label',button.title);
+    button.onclick=()=>command(button.dataset.command);
+  });
+  new ResizeObserver(()=>root.style.setProperty('--bar-height',document.querySelector('header').offsetHeight+'px'))
+    .observe(document.querySelector('header'));
+  controls.hidden=false;
+  root.classList.add('desktop');
+  command('ready');
+},{once:true});
 try{state.paused=localStorage.getItem(pauseKey)==='1'}catch{}
 const packs=/*LANGUAGE_PACKS*/{};
 const locales=Object.keys(packs);
@@ -254,6 +271,34 @@ function ownerName(id){
   if(!s)return '—';
   return s.root===id?translate('mainAgent'):sessionName(s);
 }
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function motion(node,frames,duration){
+  if(!node?.animate||reducedMotion.matches||document.hidden)return;
+  return node.animate(frames,{duration,easing:'cubic-bezier(.2,.7,.3,1)'});
+}
+function reveal(node){
+  motion(node,[{opacity:.48,transform:'translateY(3px)'},{opacity:1,transform:'none'}],180);
+}
+// Measure the buttons, not the label length. Segments can wrap or run right to left.
+function selectSegment(group,next){
+  const previous=group.querySelector('[aria-pressed=true]');
+  if(previous===next&&next)return;
+  const from=previous?.getBoundingClientRect();
+  previous?.classList.remove('sliding');
+  for(const button of group.children){
+    if(!button.classList.contains('back'))button.setAttribute('aria-pressed',String(button===next));
+  }
+  if(!from?.width||!next||reducedMotion.matches)return;
+  const to=next.getBoundingClientRect();
+  if(!to.width||!to.height)return;
+  // Keep the highlight on its own row when translated options wrap.
+  const start=Math.abs(from.top-to.top)<2
+    ?'translateX('+(from.left-to.left)+'px) scaleX('+from.width/to.width+')'
+    :'scaleX(.92)';
+  next.style.setProperty('--slide-from',start);
+  next.classList.add('sliding');
+  next.onanimationend=()=>next.style.removeProperty('--slide-from');
+}
 function selectSession(id,mode,bounds=null){
   state.brush=null;state.selectedRow="";state.page=0;state.filtered="showAll";$('rowSort').value='time';state.rowQuery='';state.rateBand='all';$('rowSearch').value='';$('rateBand').value='all';
   state.expanded.set(state.byId.get(id)?.root||id,true);
@@ -266,10 +311,17 @@ function sessions(){
   const compare=(a,b)=>order(b)-order(a);
   const matches=x=>normalize(x.name+' '+x.id+' '+sessionName(x)).includes(needle);
   const list=$('list'),top=list.scrollTop;
+  const oldRates=new Map();
+  for(const meter of list.querySelectorAll('.meter[data-root]')){
+    oldRates.set(meter.dataset.root,meter.style.getPropertyValue('--fill'));
+  }
+  const previous=list.querySelector('.session.active')?.dataset.session;
   list.replaceChildren();
   text('count',state.families.size);
   function entry(s,label,mode,active){
     const b=el('button',null,'session'+(active?' active':''));
+    b.dataset.session=s.id;
+    if(active&&s.id!==previous)reveal(b);
     b.type='button';
     b.title=label+' · '+s.id;
     if(active)b.setAttribute('aria-current','true');
@@ -283,7 +335,16 @@ function sessions(){
     const rate=s.inp?s.cache/s.inp:0;
     const meter=el('span',null,'meter');
     meter.setAttribute('aria-hidden','true');
-    meter.style.setProperty('--fill',Math.min(100,Math.max(0,100*rate))+'%');
+    const fill=Math.min(100,Math.max(0,100*rate))+'%';
+    meter.style.setProperty('--fill',fill);
+    if(mode==='all'){
+      meter.dataset.root=s.id;
+      const old=oldRates.get(s.id);
+      if(old&&old!==fill){
+        meter.style.setProperty('--old-fill',old);
+        meter.classList.add('changed');
+      }
+    }
     b.classList.toggle('weak',rate<.5);
     sub.append(el('span',value),meter,el('b',pct(s.cache,s.inp)));
     b.setAttribute('aria-label',label+' · '+value+' · '+translate('rate')+' '+pct(s.cache,s.inp));
@@ -312,22 +373,35 @@ function sessions(){
     toggle.append(el('b',num(children.length)));
     toggle.classList.toggle('selected',selected&&state.data.scope==='children');
     toggle.setAttribute('aria-expanded',String(open));
-    toggle.onclick=()=>{
-      (searchChild?state.searchExpanded:state.expanded).set(id,!open);
-      sessions();
-      $('toggle-'+id)?.focus({preventScroll:true});
-    };
     toggle.id='toggle-'+id;
     box.append(toggle);
-    if(!open)continue;
-    const branch=el('div',null,'branch');
-    for(const c of children){
-      if(searchChild&&!matches(c))continue;
-      const child=entry(c,ownerName(c.id),'main',state.scope!=='overview'&&state.key===c.id);
-      if(c.depth>1)child.title=(state.byId.get(c.parent)?.name||root.name)+' › '+child.title;
-      branch.append(child);
+    function addBranch(){
+      const branch=el('div',null,'branch');
+      for(const c of children){
+        if(searchChild&&!matches(c))continue;
+        const child=entry(c,ownerName(c.id),'main',state.scope!=='overview'&&state.key===c.id);
+        if(c.depth>1)child.title=(state.byId.get(c.parent)?.name||root.name)+' › '+child.title;
+        branch.append(child);
+      }
+      box.append(branch);
+      return branch;
     }
-    box.append(branch);
+    if(open)addBranch();
+    toggle.onclick=()=>{
+      const expand=toggle.getAttribute('aria-expanded')!=='true';
+      (searchChild?state.searchExpanded:state.expanded).set(id,expand);
+      toggle.setAttribute('aria-expanded',String(expand));
+      const current=box.querySelector('.branch');
+      const height=current?.getBoundingClientRect().height||0;
+      const branch=current||addBranch();
+      branch.inert=!expand;
+      for(const effect of branch.getAnimations?.()||[])effect.cancel();
+      const slide=motion(branch,[{height:height+'px'},{height:(expand?branch.scrollHeight:0)+'px'}],200);
+      if(!expand){
+        if(slide)slide.onfinish=()=>{if(branch.inert)branch.remove()};
+        else branch.remove();
+      }
+    };
   }
   if(!list.childElementCount){
     const empty=el('div',null,'empty-list');
@@ -344,6 +418,7 @@ function sessions(){
 }
 function renderScope(s){
   const panel=$('scope'),root=state.byId.get(s.root||s.id),members=state.families.get(root.id);
+  const oldMode=panel.querySelector('[aria-pressed=true]')?.dataset.scope;
   panel.replaceChildren();
   panel.hidden=members.length<2;
   $('scopeWrap').hidden=panel.hidden;
@@ -359,10 +434,11 @@ function renderScope(s){
     const b=el('button',translate(label)+(mode==='children'?' ('+(members.length-1)+')':''));
     b.type='button';
     b.dataset.scope=mode;
-    b.setAttribute('aria-pressed',String(s.id===root.id&&state.data.scope===mode));
+    b.setAttribute('aria-pressed',String(mode===oldMode));
     b.onclick=()=>selectSession(root.id,mode);
     panel.append(b);
   }
+  selectSegment(panel,s.id===root.id?panel.querySelector('[data-scope="'+state.data.scope+'"]'):null);
 }
 const compactNumber=new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:2});
 function metricValue(id,value){
@@ -433,11 +509,9 @@ function renderBreakdown(){
   const agents=group==='agents',models=group==='models';
   const items=state.data.overview[group];
   const total=overviewTotals(state.data.overview.items).i;
-  for(const button of $('overviewGroup').children){
-    const active=button.dataset.group===group;
-    button.setAttribute('aria-pressed',String(active));
-    if(active)text('overviewGroupLabel',button.textContent);
-  }
+  const selected=$('overviewGroup').querySelector('[data-group="'+group+'"]');
+  selectSegment($('overviewGroup'),selected);
+  text('overviewGroupLabel',selected.textContent);
   const sort=$('overviewSort').value;
   const order=s=>sort==='rate'?s.cache/s.inp:sort==='unc'?s.inp-s.cache:s[sort];
   const sorted=[...items].sort((a,b)=>order(b)-order(a)||b.time-a.time);
@@ -506,7 +580,7 @@ function renderOverview(){
   const {from,to,items}=state.data.overview;
   const a=overviewTotals(items);
   text('overviewDate',dateSpan(from,to-1)+' · '+Intl.DateTimeFormat().resolvedOptions().timeZone);
-  for(const b of $('overviewPeriod').children)b.setAttribute('aria-pressed',String(state.overviewPeriod===b.dataset.range));
+  selectSegment($('overviewPeriod'),$('overviewPeriod').querySelector('[data-range="'+state.overviewPeriod+'"]'));
   text('globalPeriodLabel',translate(({week:'week7',month:'days30'})[state.overviewPeriod]||state.overviewPeriod));
   text('globalHit',pct(a.c,a.i));
   metricValue('globalMiss',a.u);
@@ -533,6 +607,7 @@ $('overviewGroup').onclick=e=>{
   state.overviewGroup=group;
   state.overviewPage=0;
   renderBreakdown();
+  reveal($('overviewRows'));
 };
 $('overviewSort').onchange=()=>{state.overviewPage=0;renderBreakdown()};
 $('overviewPrev').onclick=()=>{state.overviewPage--;renderBreakdown()};
@@ -549,8 +624,7 @@ function render(){
   if(!state.data)return;
   const global=!!state.data.overview;
   $('overview').hidden=!global;
-  $('showOverview').setAttribute('aria-pressed',String(global));
-  $('showSession').setAttribute('aria-pressed',String(!global));
+  selectSegment($('views'),$(global?'showOverview':'showSession'));
   if(global){
     $('detail').hidden=true;
     state.view=[];state.hover=-1;chartGeometry=null;
@@ -652,14 +726,16 @@ function render(){
 function renderDiagnostics(){
   diagnostics=analyze(state.data.rows,state.key,state.data.cuts,state.data.cutOwners,readRules);
   const {metrics,agents}=diagnostics;
+  let selectedPeriod=null;
   for(const b of $('period').children){
     const raw=b.dataset.n,p=/^-?\d+$/.test(raw)?Number(raw):raw;
     const s=stats(selectRows(state.data.rows,state.data.cuts,p,state.customRange));
     b.replaceChildren(el('span',translate(b.dataset.i18n)));
     b.disabled=p===-1&&!state.data.cuts.length;
-    b.setAttribute('aria-pressed',String(!state.brush&&String(p)===String(state.period)));
+    if(!state.brush&&String(p)===String(state.period))selectedPeriod=b;
     b.title=translate('records',num(s.n))+' · '+pct(s.c,s.i);
   }
+  selectSegment($('period'),selectedPeriod);
   text('chartSignal',translate('legLow')+' / '+translate('legFall'));
   $('legendRate').title=signalLabel('weak')+' / '+signalLabel('fall');
   $('signals').replaceChildren();
@@ -992,6 +1068,8 @@ async function load(target=state.key,mode=state.scope,period=state.overviewPerio
     const clockRange=['today','week','custom'].includes(String(state.period))&&!state.brush;
     const global=!!d.overview;
     const switching=!!state.data&&global!==!!state.data.overview;
+    const enterOverview=global&&(!state.data||switching||state.overviewPeriod!==period);
+    const enterDetail=!global&&(switching||state.key!==d.selected||state.data?.scope!==d.scope);
     const changed=syncZone()||languageChanged||!state.data||state.key!==d.selected||state.data.scope!==d.scope||state.overviewPeriod!==period||
       !!drill||JSON.stringify(d.overview)!==JSON.stringify(state.data.overview)||
       JSON.stringify(state.data.sessions)!==JSON.stringify(d.sessions)||state.data.cuts.length!==d.cuts.length||
@@ -1023,6 +1101,12 @@ async function load(target=state.key,mode=state.scope,period=state.overviewPerio
       if(state.key)history.replaceState(null,'','#'+(global?'overview':state.key));
       if(!global&&state.period===-1&&!d.cuts.length)state.period=50;
       groupSessions();sessions();render();
+      if(enterDetail)reveal($('detail'));
+      if(switching&&global)reveal($('overview'));
+      if(enterOverview){
+        animateHistory();
+        if(!$('mix').hidden)motion($('mix'),[{'--sweep':'0%'},{'--sweep':'100%'}],400);
+      }
       if(switching){
         resetSidebar();
         const origin=global&&state.lastSession?Array.from($('overviewRows').children)
@@ -1098,7 +1182,15 @@ $('applyRange').onclick=()=>{
 };
 $('filterChip').onclick=()=>filterRows('showAll');$('rowSearch').oninput=()=>{state.rowQuery=$('rowSearch').value;state.page=0;table()};$('rateBand').onchange=()=>{state.rateBand=$('rateBand').value;state.page=0;table()};$('rowSort').onchange=()=>{state.page=0;table()};$('prev').onclick=()=>{state.page--;table()};$('next').onclick=()=>{state.page++;table()};
 $('exportCsv').onclick=exportCsv;
-$('chartView').onclick=e=>{const b=e.target.closest('button[data-view]');if(!b)return;cancelBrush();state.chartView=b.dataset.view;state.hover=-1;tip.hidden=true;updateChartUI();syncChartCursor();draw()};
+$('chartView').onclick=e=>{
+  const b=e.target.closest('button[data-view]');
+  if(!b||b.dataset.view===state.chartView)return;
+  cancelBrush();
+  state.chartView=b.dataset.view;
+  state.hover=-1;tip.hidden=true;
+  updateChartUI();syncChartCursor();draw();
+  reveal(plot);
+};
 $('helpButton').onclick=()=>$('helpDialog').showModal();
 $('closeHelp').onclick=()=>$('helpDialog').close();
 $('sideToggle').onclick=()=>{

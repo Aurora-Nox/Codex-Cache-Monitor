@@ -137,6 +137,8 @@ def run_window(webview, folder, request, home, *, background=False):
                     print(f'Tray unavailable: {exc}', file=sys.stderr)
 
         if sys.platform == 'win32':
+            from windows_frame import attach_frame
+            window.events.before_show += lambda: attach_frame(window, server.origin)
             window.events.before_show += attach_tray
 
         def resize(width, height):
