@@ -5,7 +5,7 @@ import sys
 import winreg
 from datetime import datetime
 from queue import SimpleQueue
-from threading import Thread
+from concurrent.futures import ThreadPoolExecutor
 
 from alerts import due_alerts
 
@@ -64,6 +64,7 @@ class Tray:
         self.timer = Forms.Timer()
         self.timer.Tick += self.poll
         self.pending = False
+        self.reader = ThreadPoolExecutor(max_workers=1, thread_name_prefix='usage')
         self.results = SimpleQueue()
         self.settings = None
         try:
@@ -158,7 +159,7 @@ class Tray:
                 return
         if not self.pending:
             self.pending = True
-            Thread(target=self.sample, daemon=True).start()
+            self.reader.submit(self.sample)
         self.timer.Interval = 100
 
     def notify(self, body):
@@ -230,6 +231,7 @@ class Tray:
 
     def dispose(self, *_):
         self.timer.Dispose()
+        self.reader.shutdown(wait=False, cancel_futures=True)
         if self.settings:
             self.settings.form.Close()
         if self.overlay:

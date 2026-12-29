@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-29
+
+- Add a standalone Windows desktop app with saved window size, single-instance activation, tray controls and optional sign-in startup.
+- Show today's deduplicated usage, hit rate and latest recorded model in a movable floating monitor. Add opt-in daily thresholds with notification deduplication across restarts.
+- Share one background reader between alerts and the widget. Skip unchanged renders and isolate Windows loopback listeners.
+- Retain the three browser builds and include checksums for all four downloads.
+
 ## [1.5.0] - 2026-12-29
 
 ### Added
@@ -118,7 +125,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Guard against rendering before the first API response arrives (e.g. `storage` events firing while `data` is still `null`).
 - Custom date panel re-opens with empty bounds for an open-ended range instead of showing a stale end date.
 
-[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v2.0.0
 [1.5.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.5.0
 [1.4.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.4.0
 [1.3.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.3.0

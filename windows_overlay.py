@@ -119,13 +119,18 @@ class Overlay:
             self.form.Hide()
 
     def render(self, data):
+        if data == getattr(self, '_previous', False):
+            return
+        self._previous = data
         partial = data is None or data['errors']
         self.dot.ForeColor = Color.Orange if partial else self.rate.ForeColor
         self.tip.SetToolTip(self.dot, ('数据可能不完整' if self.zh else 'Data may be incomplete')
                             if partial else ('实时更新' if self.zh else 'Live'))
         rate = data['hit'] if data else None
         self.total.Text = compact(data['tokens']) if data else '—'
-        self.tip.SetToolTip(self.total, f"{data['tokens']:,} tokens" if data else '')
+        hint = ('今日输入与输出合计' if self.zh else 'Input + output today')
+        self.tip.SetToolTip(self.total, f"{hint}  {data['tokens']:,}" if data else '')
+        self.tip.SetToolTip(self.rate, '缓存输入 ÷ 总输入' if self.zh else 'Cached input ÷ total input')
         self.rate.Text = f'{rate:.1%}' if rate is not None else '—'
         self.fill.Width = round(self.track.Width * (rate or 0))
         if data is None:

@@ -47,12 +47,23 @@ class AlertSettings:
         form.ClientSize = Size(px(460), px(285))
         form.Font = Font('Microsoft YaHei UI' if zh else 'Segoe UI', px(14), GraphicsUnit.Pixel)
         form.BackColor = Color.White
-        heading = control(Forms.Label, '今日用量' if zh else 'Today’s usage', 20, 18, 410, 32)
+        heading = control(Forms.Label, '今日用量' if zh else 'Today’s usage', 20, 18, 240, 32)
         heading.Font = Font(form.Font.FontFamily, px(19), FontStyle.Bold, GraphicsUnit.Pixel)
+        heading.ForeColor = Color.FromArgb(25, 45, 75)
+        status = control(Forms.Label, '', 266, 22, 172, 24)
+        from System.Drawing import ContentAlignment
+        status.TextAlign = ContentAlignment.MiddleRight
+        def summary(*_):
+            count = int(self.tokens.Checked) + int(self.hit.Checked)
+            status.Text = (f'已开启 {count} 项' if zh else f'{count} enabled') if count else ('提醒已关闭' if zh else 'Alerts off')
+            status.ForeColor = Color.Teal if count else Color.DimGray
         self.tokens, self.limit = rule(62, 'Token 总量达到' if zh else 'Total tokens reach',
                                        state['token_alert'], state['token_limit'], 999999999999)
         self.hit, self.minimum = rule(108, '缓存命中率低于 (%)' if zh else 'Cache hit rate below (%)',
                                        state['hit_alert'], state['hit_limit'], 100)
+        self.tokens.CheckedChanged += summary
+        self.hit.CheckedChanged += summary
+        summary()
         note = ('按本地日期统计所有会话，每项每天最多提醒一次。\n程序在托盘运行时也会检查。' if zh else
                 'Across all sessions, once per rule per local day. Checks continue while the app runs in the tray.')
         hint = control(Forms.Label, note, 20, 157, 420, 55)

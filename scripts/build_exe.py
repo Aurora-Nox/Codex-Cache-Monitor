@@ -22,7 +22,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--asset', help='copy the built binary to release/<ASSET>')
     parser.add_argument('--distpath', type=Path, default=ROOT / 'dist', help='binary output folder')
-    parser.add_argument('--desktop', action='store_true', help='build the optional desktop preview')
+    parser.add_argument('--desktop', action='store_true', help='build the optional desktop app')
     args = parser.parse_args()
 
     separator = ';' if os.name == 'nt' else ':'

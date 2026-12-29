@@ -16,6 +16,9 @@ jobs:
         include:
           - os: windows-latest
             asset: codex-cache-monitor-windows-x64.exe
+          - os: windows-latest
+            desktop: true
+            asset: codex-cache-monitor-desktop-windows-x64.exe
           - os: ubuntu-latest
             asset: codex-cache-monitor-linux-x64
           - os: macos-latest
@@ -32,9 +35,17 @@ jobs:
       - name: Install PyInstaller
         run: python -m pip install pyinstaller
       - name: Build single-file executable
+        if: ${{ !matrix.desktop }}
         run: python scripts/build_exe.py --asset "${{ matrix.asset }}"
       - name: Smoke test executable
+        if: ${{ !matrix.desktop }}
         run: python scripts/smoke_exe.py "release/${{ matrix.asset }}"
+      - name: Build and verify Windows desktop
+        if: matrix.desktop
+        run: |
+          python -m pip install -r requirements-desktop.txt
+          python scripts/build_exe.py --desktop --asset "${{ matrix.asset }}"
+          python scripts/smoke_windows.py "release/${{ matrix.asset }}"
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.asset }}
@@ -46,6 +57,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           path: release
@@ -63,7 +75,9 @@ jobs:
           PY
       - uses: softprops/action-gh-release@v3
         with:
+          body_path: docs/release-notes.md
           files: |
+            release/codex-cache-monitor-desktop-windows-x64.exe
             release/codex-cache-monitor-windows-x64.exe
             release/codex-cache-monitor-linux-x64
             release/codex-cache-monitor-macos-arm64

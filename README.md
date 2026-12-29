@@ -15,7 +15,7 @@
 
 在本机浏览器中查看 Codex 会话的缓存命中率、未缓存输入量和上下文压缩记录。支持 60 种界面语言，使用 Python 标准库，无需额外依赖或 API Key。只读本机日志，不联网、不上传数据。
 
-**v1.5 排查示例**　选择「近 7 天」，在「用量趋势」里点「未缓存」，找出用量上升的日期。再按未缓存输入排序，从「智能体排行」打开对应智能体，查看每条请求的模型和命中率。
+**Windows 桌面版**　从 [Releases](https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/latest) 下载 `codex-cache-monitor-desktop-windows-x64.exe`。右键托盘图标可开启悬浮窗或设置每日用量提醒。Linux、macOS 和 Windows 也可使用浏览器版。
 
 ![Codex Cache Monitor 中文界面截图（示意数据）](docs/screenshot.png)
 
@@ -47,7 +47,7 @@
 
 服务默认只监听 `http://127.0.0.1:18741/`。省略 `--open` 可仅启动服务，不自动打开浏览器；`--host` / `--port`（或环境变量 `CODEX_MONITOR_HOST` / `CODEX_MONITOR_PORT`）可修改监听地址与端口，Host/Origin 校验会自动跟随配置。服务在约 30 分钟无人访问后退出；在终端中启动时也可按 Ctrl+C 停止。
 
-### V2.0 桌面预览版
+### V2.0 Windows 桌面版
 
 Windows 用户可双击本地构建的 `dist/CodexCacheMonitorDesktop.exe`。需要系统安装 Microsoft Edge WebView2 运行时。桌面版和浏览器版可以同时使用，各自保存界面偏好。重复启动桌面版会唤回已有窗口。重新打开时会恢复窗口大小和最大化状态。
 
