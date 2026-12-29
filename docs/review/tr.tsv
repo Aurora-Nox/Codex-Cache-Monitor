@@ -146,7 +146,7 @@ legLow	Low hit	Düşük isabet
 legFall	Drop	Düşüş	
 ofTotal	{0} of input	Girdinin {0}'i	
 sessionFallback	Session {0}…{1}	Oturum {0}…{1}	
-pseudoLight	Pseudo-light	Sözde açık	
+pseudoLight	Graphite	Grafit	
 rowFilter	Filter by model, flag or agent	Model, işaret veya ajana göre filtrele	
 rateAll	All hit rates	Tüm isabet oranları	
 locate	Latest request	Son istek	
@@ -157,3 +157,4 @@ brushHint	Drag to select a range	Aralık seçmek için sürükleyin
 impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	{1} isteğin düşük isabetli veya keskin düşüşlü {0} tanesi önbelleksiz girdinin {2} kadarını oluşturdu.	
 noDrops	No low hit rates or sharp drops in this range.	Düşük isabet veya keskin düşüş yok.	
 returnTo	First return to {0}	{0} düzeyine ilk dönüş	
+firstRequestHint	Send a request in Codex, then refresh this page.	Codex’te bir istek gönderip bu sayfayı yenileyin.	

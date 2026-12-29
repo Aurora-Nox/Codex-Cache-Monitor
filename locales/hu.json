@@ -147,7 +147,7 @@
   "legFall": "Zuhanás",
   "ofTotal": "A bemenet {0}-a",
   "sessionFallback": "Munkamenet {0}…{1}",
-  "pseudoLight": "Ál-világos",
+  "pseudoLight": "Grafit",
   "rowFilter": "Szűrés modell, jelölés vagy ügynök szerint",
   "rateAll": "Minden találati arány",
   "locate": "Utolsó kérés",
@@ -157,5 +157,6 @@
   "brushHint": "Húzással jelöljön ki egy tartományt",
   "impactText": "Az összesen {1} kérésből {0} alacsony vagy hirtelen csökkenő találati arányú kérés adta a nem gyorsítótárazott bemenet {2} részét.",
   "noDrops": "Nincs alacsony találati arány vagy hirtelen esés.",
-  "returnTo": "Első visszatérés erre a szintre: {0}"
+  "returnTo": "Első visszatérés erre a szintre: {0}",
+  "firstRequestHint": "Küldjön egy kérést a Codexben, majd frissítse ezt az oldalt."
 }

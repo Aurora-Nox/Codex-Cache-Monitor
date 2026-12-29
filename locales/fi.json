@@ -147,7 +147,7 @@
   "legFall": "Pudotus",
   "ofTotal": "{0} syötteestä",
   "sessionFallback": "Istunto {0}…{1}",
-  "pseudoLight": "Näennäisvaalea",
+  "pseudoLight": "Grafiitti",
   "rowFilter": "Suodata mallin, merkinnän tai agentin mukaan",
   "rateAll": "Kaikki osumaprosentit",
   "locate": "Viimeisin pyyntö",
@@ -157,5 +157,6 @@
   "brushHint": "Valitse jakso vetämällä",
   "impactText": "Matala tai jyrkästi laskenut osumaprosentti havaittiin {0} pyynnössä kaikkiaan {1} pyynnöstä. Niiden osuus välimuistin ulkopuolisesta syötteestä oli {2}.",
   "noDrops": "Ei matalaa osumaprosenttia eikä jyrkkää laskua.",
-  "returnTo": "Ensimmäinen paluu tasolle {0}"
+  "returnTo": "Ensimmäinen paluu tasolle {0}",
+  "firstRequestHint": "Lähetä pyyntö Codexissa ja päivitä sitten tämä sivu."
 }

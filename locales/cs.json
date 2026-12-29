@@ -147,7 +147,7 @@
   "legFall": "Pokles",
   "ofTotal": "{0} vstupu",
   "sessionFallback": "Relace {0}…{1}",
-  "pseudoLight": "Pseudosvětlý",
+  "pseudoLight": "Grafitová",
   "rowFilter": "Filtrovat podle modelu, značky nebo agenta",
   "rateAll": "Všechny míry zásahu",
   "locate": "Poslední požadavek",
@@ -157,5 +157,6 @@
   "brushHint": "Tažením vyberte rozsah",
   "impactText": "Požadavky s nízkou úspěšností nebo prudkým poklesem ({0} z {1}) tvoří {2} vstupu mimo mezipaměť.",
   "noDrops": "Žádná nízká úspěšnost ani prudký pokles.",
-  "returnTo": "První návrat na {0}"
+  "returnTo": "První návrat na {0}",
+  "firstRequestHint": "Odešlete požadavek v Codexu a obnovte tuto stránku."
 }

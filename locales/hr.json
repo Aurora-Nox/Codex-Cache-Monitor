@@ -147,7 +147,7 @@
   "legFall": "Pad",
   "ofTotal": "{0} ulaza",
   "sessionFallback": "Sesija {0}…{1}",
-  "pseudoLight": "Pseudo-svijetla",
+  "pseudoLight": "Grafitna",
   "rowFilter": "Filtriraj po modelu, oznaci ili agentu",
   "rateAll": "Sve stope pogodaka",
   "locate": "Zadnji zahtjev",
@@ -157,5 +157,6 @@
   "brushHint": "Povucite za odabir raspona",
   "impactText": "Od {1} zahtjeva, njih {0} s niskom stopom pogodaka ili naglim padom čini {2} ulaza izvan predmemorije.",
   "noDrops": "Nema niske stope pogodaka ni naglog pada.",
-  "returnTo": "Prvi povratak na {0}"
+  "returnTo": "Prvi povratak na {0}",
+  "firstRequestHint": "Pošaljite zahtjev u Codexu pa osvježite ovu stranicu."
 }

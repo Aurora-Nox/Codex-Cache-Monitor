@@ -147,7 +147,7 @@
   "legFall": "Langus",
   "ofTotal": "{0} sisendist",
   "sessionFallback": "Seans {0}…{1}",
-  "pseudoLight": "Pseudohele",
+  "pseudoLight": "Grafiit",
   "rowFilter": "Filtreeri mudeli, märgise või agendi järgi",
   "rateAll": "Kõik tabamuste määrad",
   "locate": "Viimane päring",
@@ -157,5 +157,6 @@
   "brushHint": "Vahemiku valimiseks lohista",
   "impactText": "{1} päringust oli {0} madala tabavuse või järsu langusega ja andis {2} puhverdamata sisendist.",
   "noDrops": "Madalat tabavust ega järsku langust ei olnud.",
-  "returnTo": "Esimene naasmine tasemele {0}"
+  "returnTo": "Esimene naasmine tasemele {0}",
+  "firstRequestHint": "Saada Codexis päring ja värskenda seejärel lehte."
 }

@@ -146,7 +146,7 @@ legLow	Low hit	Wenig Treffer
 legFall	Drop	Abfall	
 ofTotal	{0} of input	{0} der Eingabe	
 sessionFallback	Session {0}…{1}	Sitzung {0}…{1}	
-pseudoLight	Pseudo-light	Pseudo-hell	
+pseudoLight	Graphite	Graphit	
 rowFilter	Filter by model, flag or agent	Nach Modell, Markierung oder Agent filtern	
 rateAll	All hit rates	Alle Trefferquoten	
 locate	Latest request	Letzte Anfrage	
@@ -157,3 +157,4 @@ brushHint	Drag to select a range	Bereich durch Ziehen auswählen
 impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	{0} von {1} Anfragen mit niedriger oder stark gesunkener Trefferquote verursachten {2} der ungecachten Eingabe.	
 noDrops	No low hit rates or sharp drops in this range.	Keine niedrigen Trefferquoten oder starken Einbrüche.	
 returnTo	First return to {0}	Erstmals wieder bei {0}	
+firstRequestHint	Send a request in Codex, then refresh this page.	Sende eine Anfrage in Codex und aktualisiere dann diese Seite.	

@@ -147,7 +147,7 @@
   "legFall": "Düşüş",
   "ofTotal": "Girdinin {0}'i",
   "sessionFallback": "Oturum {0}…{1}",
-  "pseudoLight": "Sözde açık",
+  "pseudoLight": "Grafit",
   "rowFilter": "Model, işaret veya ajana göre filtrele",
   "rateAll": "Tüm isabet oranları",
   "locate": "Son istek",
@@ -157,5 +157,6 @@
   "brushHint": "Aralık seçmek için sürükleyin",
   "impactText": "{1} isteğin düşük isabetli veya keskin düşüşlü {0} tanesi önbelleksiz girdinin {2} kadarını oluşturdu.",
   "noDrops": "Düşük isabet veya keskin düşüş yok.",
-  "returnTo": "{0} düzeyine ilk dönüş"
+  "returnTo": "{0} düzeyine ilk dönüş",
+  "firstRequestHint": "Codex’te bir istek gönderip bu sayfayı yenileyin."
 }

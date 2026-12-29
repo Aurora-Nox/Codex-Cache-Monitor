@@ -147,7 +147,7 @@
   "legFall": "Fall",
   "ofTotal": "{0} av indata",
   "sessionFallback": "Session {0}…{1}",
-  "pseudoLight": "Pseudoljus",
+  "pseudoLight": "Grafit",
   "rowFilter": "Filtrera efter modell, flagga eller agent",
   "rateAll": "Alla träffrekvenser",
   "locate": "Senaste begäran",
@@ -157,5 +157,6 @@
   "brushHint": "Dra för att välja intervall",
   "impactText": "{0} av {1} anrop hade låg eller kraftigt fallande träffgrad och stod för {2} av indata utanför cachen.",
   "noDrops": "Ingen låg träffgrad eller kraftig nedgång.",
-  "returnTo": "Första återgång till {0}"
+  "returnTo": "Första återgång till {0}",
+  "firstRequestHint": "Skicka en begäran i Codex och uppdatera sedan sidan."
 }

@@ -146,7 +146,7 @@ legLow	Low hit	แคชต่ำ
 legFall	Drop	ลดลง	
 ofTotal	{0} of input	{0} ของอินพุต	
 sessionFallback	Session {0}…{1}	เซสชัน {0}…{1}	
-pseudoLight	Pseudo-light	เสมือนสว่าง	
+pseudoLight	Graphite	กราไฟต์	
 rowFilter	Filter by model, flag or agent	กรองตามโมเดล แฟล็ก หรือเอเจนต์	
 rateAll	All hit rates	อัตราแคชทั้งหมด	
 locate	Latest request	คำขอล่าสุด	
@@ -157,3 +157,4 @@ brushHint	Drag to select a range	ลากเพื่อเลือกช่�
 impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	จาก {1} คำขอ มี {0} คำขอที่มีอัตราพบแคชต่ำหรือลดฮวบ คิดเป็น {2} ของอินพุตที่ไม่อยู่ในแคช	
 noDrops	No low hit rates or sharp drops in this range.	ไม่มีอัตราพบแคชต่ำหรือการลดฮวบ	
 returnTo	First return to {0}	กลับถึง {0} ครั้งแรก	
+firstRequestHint	Send a request in Codex, then refresh this page.	ส่งคำขอใน Codex แล้วรีเฟรชหน้านี้	

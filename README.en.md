@@ -21,7 +21,7 @@ Light theme (sample data):
 
 <img src="docs/screenshot-light.png" alt="Codex Cache Monitor light theme (sample data)" width="760">
 
-Theme loop (dark → light → pseudo-light, sample data):
+Theme loop (dark → light → Graphite, sample data):
 
 <img src="docs/theme-demo.gif" alt="Three-theme demo" width="760">
 
@@ -39,6 +39,7 @@ The server listens on `http://127.0.0.1:18741/` by default. Drop `--open` to sta
 
 ## Usage
 
+- **Metric cards** group the selected requests in sequence into up to 32 buckets. Each sparkline shows the weighted hit rate or mean tokens per request on its own scale. Narrow cards and ranges with fewer than two requests omit sparklines. Hover or focus abbreviated totals for exact values. Sidebar bars show lifetime session hit rates.
 - **Previous range** shows changes in percentage points for hit rate and token differences for inputs. Hover for prior values and timestamps.
 - **Select a range** by dragging horizontally on either chart. The cards, diagnosis and details update together. With the chart focused, use Shift + Left/Right, then Enter to apply or Esc to cancel. The ↶ button restores the original range.
 - **Switches and recovery**. Purple diamonds mark model changes within an agent. Click the legend to filter those requests. Expand the last compaction to see the benchmark and individual post-compaction hit rates.
@@ -67,7 +68,7 @@ The sidebar groups sessions under the main session; totals include the main agen
 
 ### Theme and sidebar
 
-Open **Settings** in the header to choose time zone, theme and language. Theme choices are follow system, light, pseudo-light and dark (default: follow system); charts redraw on change. Pseudo-light is the neutral charcoal palette that resembles browser auto-dark rendering, alongside the built-in light and dark palettes.
+Open **Settings** to choose the time zone, display density and language. Select a theme preview to follow the system (default) or use Light, Dark or Graphite. Graphite preserves the previous pseudo-light preference.
 
 Drag the divider between the sidebar and charts to resize the sidebar; double-click to reset. With Tab on the divider, Left/Right adjust it and Enter resets it. Theme and sidebar width are remembered locally. On narrow screens the session list moves above the chart and starts collapsed; click the Sessions heading to expand.
 

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Metric sparklines, session hit-rate bars, chart crosshairs, theme previews and a retry action when the service is unavailable.
+
 - Compare weighted hit rates and input counts against the preceding request or calendar range.
 - Drag on either chart or use Shift + arrow keys to select an inclusive range for diagnosis, details and export.
 - Show the uncached share of distinct low-hit or falling requests, filter same-agent model transitions, and inspect the first return to a pre-compaction benchmark.
@@ -18,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Refresh the toolbar, sidebar, settings and loading/empty states. Rename the neutral gray palette to Graphite while retaining saved preferences. Show previous-range differences on each card and respect reduced motion.
 - Prioritize cache hit rate and uncached input in the summary. Wrap controls on narrow screens.
 
 ## [1.3.0] - 2026-12-28

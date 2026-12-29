@@ -147,7 +147,7 @@
   "legFall": "Drop",
   "ofTotal": "{0} of input",
   "sessionFallback": "Session {0}…{1}",
-  "pseudoLight": "Pseudo-light",
+  "pseudoLight": "Graphite",
   "rowFilter": "Filter by model, flag or agent",
   "rateAll": "All hit rates",
   "locate": "Last request",
@@ -157,5 +157,6 @@
   "brushHint": "Drag to choose range",
   "impactText": "For {1} requests, {0} get low hit rate or sharp drop. Dem make up {2} of input wey no dey cache.",
   "noDrops": "No low hit rate or sharp drop for here.",
-  "returnTo": "First time e reach {0} again"
+  "returnTo": "First time e reach {0} again",
+  "firstRequestHint": "Send request for Codex, then refresh dis page."
 }

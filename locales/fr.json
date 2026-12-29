@@ -147,7 +147,7 @@
   "legFall": "Chute",
   "ofTotal": "{0} de l'entrée",
   "sessionFallback": "Session {0}…{1}",
-  "pseudoLight": "Pseudo-clair",
+  "pseudoLight": "Graphite",
   "rowFilter": "Filtrer par modèle, marqueur ou agent",
   "rateAll": "Tous les taux",
   "locate": "Dernière requête",
@@ -157,5 +157,6 @@
   "brushHint": "Faites glisser pour sélectionner",
   "impactText": "Sur {1} requêtes, les {0} à taux faible ou en forte baisse représentent {2} des entrées non mises en cache.",
   "noDrops": "Aucun taux faible ni chute brutale sur cette période.",
-  "returnTo": "Premier retour à {0}"
+  "returnTo": "Premier retour à {0}",
+  "firstRequestHint": "Envoyez une requête dans Codex, puis actualisez cette page."
 }

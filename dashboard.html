@@ -1,36 +1,70 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title data-i18n="title">Codex 缓存监控</title><style>
 /*__CSS__*/
 </style>
-<header><div class="bar"><div class="brand"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l3-8 5 14 3-9 2 3h3"/></svg></div><strong data-i18n="title">Codex 缓存监控</strong>
+<svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<path id="ic-wave" d="M2 13h4l3-9 5 16 3-10 2 3h3"/>
+<path id="ic-pause" d="M8 5v14M16 5v14"/>
+<path id="ic-play" d="M6 4l13 8-13 8z"/>
+<path id="ic-refresh" d="M20 10a8.4 8.4 0 1 0-2 8M20 4v6h-6"/>
+<path id="ic-settings" d="M3 7h8m4 0h6M3 17h4m4 0h10M15 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M11 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/>
+<path id="ic-lock" d="M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM8 10V7a4 4 0 1 1 8 0v3M12 14v3"/>
+<path id="ic-folder" d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/>
+<path id="ic-target" d="M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5m0 5 9-9m-4 0v4h4"/>
+<path id="ic-miss" d="M4 12a8 8 0 1 0 8-8M4 5l7 7M4 10V5h5"/>
+<path id="ic-stack" d="M2 7l10-5 10 5-10 5L2 7zm0 5 10 5 10-5M2 17l10 5 10-5"/>
+<path id="ic-cache" d="M20 6c0 4-16 4-16 0s16-4 16 0v6M4 6v12c0 2 4 3 7 3M4 12c0 2 4 3 8 3m2 3 2.5 2.5L22 15"/>
+<path id="ic-chart" d="M3 4v16h18M7 14l4-5 4 3 6-7"/>
+<path id="ic-list" d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/>
+<path id="ic-export" d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+<path id="ic-cross" d="M12 2v5m0 10v5M2 12h5m10 0h5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 11v2"/>
+<path id="ic-search" d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/>
+<path id="ic-close" d="M6 6l12 12M18 6 6 18"/>
+<path id="ic-check" d="M4 12l5 5L20 6"/>
+<path id="ic-help" d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1-1.5 2.4m0 3h.01"/>
+<path id="ic-empty" d="M4 5h16l2 10v5H2v-5L4 5zm-2 10h6l2 2h4l2-2h6"/>
+<path id="ic-grid" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>
+<path id="ic-dense" d="M4 5h16M4 10h16M4 15h16M4 20h16"/>
+<path id="ic-clock" d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2"/>
+<path id="ic-globe" d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18"/>
+<path id="ic-brush" d="M3 9V4h5M16 4h5v5M3 15v5h5m8 0h5v-5M8 12h8m-6-2-2 2 2 2m4-4 2 2-2 2"/>
+</defs></svg>
+<header><div class="bar"><div class="brand"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-wave"/></svg></div><strong data-i18n="title">Codex 缓存监控</strong>
 <span id="status" role="status">正在读取</span>
-<button type="button" id="pause" aria-pressed="false">暂停刷新</button>
-<button type="button" id="refresh" data-title="refresh"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span data-i18n="refresh">刷新</span></button>
-<button type="button" id="settingsButton" aria-haspopup="dialog" aria-controls="settingsDialog" data-i18n="settings">设置</button></div></header>
+<button type="button" id="pause" aria-pressed="false"><svg class="icon pause-glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-pause"/></svg><svg class="icon resume-glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-play"/></svg><span id="pauseLabel"></span></button>
+<button type="button" id="refresh" data-title="refresh"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-refresh"/></svg><span data-i18n="refresh"></span></button>
+<button type="button" id="settingsButton" aria-haspopup="dialog" aria-controls="settingsDialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-settings"/></svg><span data-i18n="settings"></span></button></div></header>
 <dialog id="settingsDialog" aria-labelledby="settingsHeading">
-<div class="row"><h2 id="settingsHeading" data-i18n="settings">设置</h2><button type="button" id="closeSettings" aria-label="Esc">×</button></div>
+<div class="row"><h2 id="settingsHeading" data-i18n="settings">设置</h2><button type="button" id="closeSettings" aria-label="Esc"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-close"/></svg></button></div>
+<h3 id="themeLabel" data-i18n="theme"></h3>
+<select id="theme" hidden data-aria-label="theme">
+<option value="auto" data-i18n="system">跟随系统</option>
+<option value="light" data-i18n="light">浅色</option>
+<option value="gray" data-i18n="pseudoLight">石墨灰</option>
+<option value="dark" data-i18n="dark">深色</option>
+</select>
+<div id="palettes" role="group" aria-labelledby="themeLabel">
+<button type="button" data-theme-choice="auto"><i aria-hidden="true"><i></i></i><span data-i18n="system"></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-check"/></svg></button>
+<button type="button" data-theme-choice="light"><i aria-hidden="true"><i></i></i><span data-i18n="light"></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-check"/></svg></button>
+<button type="button" data-theme-choice="dark"><i aria-hidden="true"><i></i></i><span data-i18n="dark"></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-check"/></svg></button>
+<button type="button" data-theme-choice="gray"><i aria-hidden="true"><i></i></i><span data-i18n="pseudoLight"></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-check"/></svg></button>
+</div>
 <div class="pref">
-<label class="field"><span data-i18n="zone">时区</span><select id="timezone">
+<label class="field"><span class="with-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-clock"/></svg><span data-i18n="zone"></span></span><select id="timezone">
 <option value="auto" data-i18n="system">跟随系统</option>
 <option value="Asia/Shanghai" data-i18n="beijing">北京时间 (UTC+8)</option>
 <option value="UTC" data-i18n="utc">UTC 标准时间</option>
 </select></label>
-<label class="field"><span data-i18n="theme">主题</span><select id="theme">
-<option value="auto" data-i18n="system">跟随系统</option>
-<option value="light" data-i18n="light">浅色</option>
-<option value="gray" data-i18n="pseudoLight">伪浅色</option>
-<option value="dark" data-i18n="dark">深色</option>
-</select></label>
+<div class="seg" id="density" role="group">
+<button type="button" data-density="comfortable"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-grid"/></svg><span data-i18n="comfortable"></span></button>
+<button type="button" data-density="compact"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-dense"/></svg><span data-i18n="dense"></span></button>
 </div>
-<div class="seg" id="density">
-<button type="button" data-density="comfortable" data-i18n="comfortable"></button>
-<button type="button" data-density="compact" data-i18n="dense"></button>
 </div>
-<h3 data-i18n="language">语言</h3>
+<h3 class="with-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-globe"/></svg><span data-i18n="language"></span><small id="languageCount"></small></h3>
 <input id="languageSearch" type="search" data-placeholder="languageSearch" data-aria-label="languageSearch" autocomplete="off">
 <div id="languageChoices"></div><p id="noLanguage" hidden></p>
 </dialog>
 <dialog id="helpDialog" aria-labelledby="helpHeading">
-<div class="row"><h2 id="helpHeading" data-i18n="help">如何看这些数字？</h2><button type="button" id="closeHelp" aria-label="Esc">×</button></div>
+<div class="row"><h2 id="helpHeading" data-i18n="help">如何看这些数字？</h2><button type="button" id="closeHelp" aria-label="Esc"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-close"/></svg></button></div>
 <div class="help-body">
 <p data-i18n="helpRate">命中率 = 区间缓存输入之和 ÷ 总输入之和。侧栏显示各会话累计值。低于 50% 会标为低命中，但不一定代表故障。图表横轴为请求顺序。</p>
 <p data-i18n="helpWindow">最后一次请求输入是模型上报的请求量，不是实时上下文占用。压缩设定读自全局配置，不表示运行中的客户端已加载。压缩前后对比独立于上方区间筛选。</p>
@@ -39,11 +73,17 @@
 <p data-i18n="comparisonRule">降幅只与同一智能体的上一条记录比较，跳过压缩及模型切换。各项可重叠。</p>
 </div>
 </dialog>
-<div id="notice" hidden></div><main><aside id="sidebar"><div class="row"><h2><button type="button" id="sideToggle" class="side-toggle" aria-expanded="true" aria-controls="list"><span data-i18n="sessions">会话</span> <small id="count"></small></button></h2><svg class="searchicon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="搜索会话" data-placeholder="search" aria-label="搜索会话" data-aria-label="search"><select id="sort" aria-label="排列会话" data-aria-label="sort"><option value="time" data-i18n="recent">最近活跃</option><option value="unc" data-i18n="mostUncached">未缓存输入最多</option><option value="inp" data-i18n="mostInput">总输入最多</option><option value="rate" data-i18n="highest">命中率最高</option></select></div><div id="list"></div>
+<div id="notice" role="status" hidden></div>
+<section id="welcome" aria-busy="true" role="status" aria-live="polite">
+<div class="welcome-art"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-empty"/></svg></div>
+<strong id="welcomeTitle">正在读取</strong>
+<p id="welcomeHint" hidden></p>
+<button id="retry" type="button" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-refresh"/></svg><span data-i18n="refresh"></span></button></section>
+<main hidden><aside id="sidebar"><div class="row"><h2><button type="button" id="sideToggle" class="side-toggle" aria-expanded="true" aria-controls="list"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-folder"/></svg><span data-i18n="sessions">会话</span> <small id="count"></small></button></h2><svg class="icon searchicon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-search"/></svg><input id="search" type="search" placeholder="搜索会话" data-placeholder="search" aria-label="搜索会话" data-aria-label="search"><select id="sort" aria-label="排列会话" data-aria-label="sort"><option value="time" data-i18n="recent">最近活跃</option><option value="unc" data-i18n="mostUncached">未缓存输入最多</option><option value="inp" data-i18n="mostInput">总输入最多</option><option value="rate" data-i18n="highest">命中率最高</option></select></div><div id="list"></div>
 <div id="splitter" role="separator" tabindex="0" aria-orientation="vertical"
      aria-controls="sidebar" data-aria-label="resizeSidebar" aria-valuemin="270"
      aria-valuemax="480" aria-valuenow="306"></div></aside>
-<div id="detail" hidden><div class="intro"><div class="title-row"><h1 id="title"></h1><button type="button" id="helpButton" aria-haspopup="dialog" aria-controls="helpDialog" data-aria-label="help" data-title="help">?</button></div><div class="flex note" id="meta"></div></div>
+<div id="detail" hidden><div class="intro"><div class="title-row"><h1 id="title"></h1><button type="button" id="helpButton" aria-haspopup="dialog" aria-controls="helpDialog" data-aria-label="help" data-title="help"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-help"/></svg></button></div><div class="flex note" id="meta"></div><div id="trend" hidden></div></div>
 <div class="controls">
 <div class="control" id="scopeWrap" hidden><span class="glabel" data-i18n="scopeLabel">范围</span><div class="seg" id="scope"></div></div>
 <div class="control"><span class="glabel" data-i18n="periodLabel">区间</span><div class="seg" id="period"><button type="button" data-n="0" data-i18n="all" aria-pressed="false">全会话</button><button type="button" data-n="10" data-i18n="ten" aria-pressed="false">近 10 次</button><button type="button" data-n="50" data-i18n="fifty" aria-pressed="false">近 50 次</button><button type="button" data-n="100" data-i18n="hundred" aria-pressed="false">近 100 次</button><button type="button" data-n="-1" data-i18n="since" aria-pressed="false">最近压缩后</button><button type="button" data-n="today" data-i18n="today" aria-pressed="false">今天</button><button type="button" data-n="week" data-i18n="week7" aria-pressed="false">近 7 天</button><button type="button" data-n="custom" data-i18n="custom" aria-pressed="false">自选日期</button></div></div>
@@ -58,24 +98,24 @@
   <button type="button" id="resetBrush"></button>
 </div>
 <div class="cards">
-  <div class="card"><span data-i18n="hit">缓存命中率</span><strong id="hit"></strong><small id="ratio"></small></div>
-  <div class="card"><span data-i18n="uncached">未缓存输入 Token</span><strong id="unc"></strong><small id="average"></small></div>
-  <div class="card"><span data-i18n="total">总输入 Token</span><strong id="input"></strong><small id="sumHint"></small></div>
-  <div class="card"><span data-i18n="cached">已缓存输入 Token</span><strong id="cache"></strong><small id="cachePct"></small></div>
+  <div class="card metric-hit"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-target"/></svg><span data-i18n="hit"></span><svg class="spark" viewBox="0 0 64 22" aria-hidden="true" preserveAspectRatio="none"><path/></svg></div><strong id="hit"></strong><small id="ratio"></small><div id="diff-hit" class="change" hidden></div></div>
+  <div class="card metric-uncached"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-miss"/></svg><span data-i18n="uncached"></span><svg class="spark" viewBox="0 0 64 22" aria-hidden="true" preserveAspectRatio="none"><path/></svg></div><strong id="unc"></strong><small id="average"></small><div id="diff-uncached" class="change" hidden></div></div>
+  <div class="card metric-total"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-stack"/></svg><span data-i18n="total"></span><svg class="spark" viewBox="0 0 64 22" aria-hidden="true" preserveAspectRatio="none"><path/></svg></div><strong id="input"></strong><small id="sumHint"></small><div id="diff-total" class="change" hidden></div></div>
+  <div class="card metric-cached"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-cache"/></svg><span data-i18n="cached"></span><svg class="spark" viewBox="0 0 64 22" aria-hidden="true" preserveAspectRatio="none"><path/></svg></div><strong id="cache"></strong><small id="cachePct"></small><div id="diff-cached" class="change" hidden></div></div>
 </div>
-<div id="trend" hidden></div>
-<section class="box"><div class="row"><h2 id="chartHeading">请求命中率</h2><div class="flex tools chart-tools"><div class="seg seg-sm" id="chartView"><button type="button" data-view="rate" data-i18n="viewRate" aria-pressed="true">命中率</button><button type="button" data-view="tokens" data-i18n="viewTokens" aria-pressed="false">输入量</button></div><button type="button" id="switches" hidden aria-pressed="false"></button><small id="legendRate"><span class="low">●</span> <span id="chartSignal"></span>　 <span class="green">┊</span> <span data-i18n="compaction">上下文压缩</span></small><small id="legendTokens" hidden><span class="low">┈</span> <span id="legendThreshold"></span>　 <span class="muted-dash">┈</span> <span id="legendWindow"></span></small></div></div><div class="chart"><canvas aria-describedby="brushHint" id="plot" tabindex="0" role="slider" aria-orientation="horizontal" aria-controls="details" aria-keyshortcuts="ArrowLeft ArrowRight Home End Enter Space" aria-label="按请求顺序绘制的缓存命中率折线图"></canvas><div id="tip" hidden></div></div><div class="flex note chart-caption"><span id="brushHint" data-i18n="brushHint"></span>
+
+<section id="chartPanel" class="box"><div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-chart"/></svg><span id="chartHeading">请求命中率</span></h2><div class="flex tools chart-tools"><div class="seg seg-sm" id="chartView"><button type="button" data-view="rate" data-i18n="viewRate" aria-pressed="true">命中率</button><button type="button" data-view="tokens" data-i18n="viewTokens" aria-pressed="false">输入量</button></div><button type="button" id="switches" hidden aria-pressed="false"></button><small id="legendRate"><span class="low">●</span> <span id="chartSignal"></span>　 <span class="green">┊</span> <span data-i18n="compaction">上下文压缩</span></small><small id="legendTokens" hidden><span class="low">┈</span> <span id="legendThreshold"></span>　 <span class="muted-dash">┈</span> <span id="legendWindow"></span></small></div></div><div class="chart"><canvas aria-describedby="brushHint" id="plot" tabindex="0" role="slider" aria-orientation="horizontal" aria-controls="details" aria-keyshortcuts="ArrowLeft ArrowRight Home End Enter Space" aria-label="按请求顺序绘制的缓存命中率折线图"></canvas><div id="emptyChart" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-chart"/></svg><span data-i18n="empty"></span></div><div id="tip" hidden></div></div><div class="flex note chart-caption"><span class="with-icon" id="brushHint"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-brush"/></svg><span data-i18n="brushHint"></span></span>
 <span id="liveRange" role="status"></span></div>
 <div class="flex info note"><div class="flex" id="latest"></div>
-  <button type="button" id="locate" aria-controls="details" data-i18n="locate"></button>
+  <button type="button" id="locate" aria-controls="details"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-cross"/></svg><span data-i18n="locate"></span></button>
 </div>
 <div id="excluded" class="note" hidden>
   <span id="excludedText" role="status"></span>
   <button type="button" id="reveal" data-i18n="clearFilter"></button>
-  <button type="button" id="dismiss" aria-label="Esc">×</button>
+  <button type="button" id="dismiss" aria-label="Esc"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-close"/></svg></button>
 </div></section>
 <section id="diagnosis" class="box">
-  <div class="row"><h2 data-i18n="signals"></h2></div>
+  <div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-wave"/></svg><span data-i18n="signals"></span></h2></div>
   <div class="note" id="impact"></div>
   <div id="signals"></div>
   <div id="groupBlock" hidden>
@@ -89,7 +129,7 @@
 </section>
 <dialog id="rules" aria-labelledby="rulesTitle">
   <form id="ruleForm">
-    <div class="row"><h2 id="rulesTitle" data-i18n="editGroups"></h2><button type="button" id="cancelRules" aria-label="Esc">×</button></div>
+    <div class="row"><h2 id="rulesTitle" data-i18n="editGroups"></h2><button type="button" id="cancelRules" aria-label="Esc"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-close"/></svg></button></div>
     <select id="ruleOwner" data-aria-label="agent"></select>
     <p id="rulesScope" class="badge"></p>
     <p class="note" id="ruleHelp"></p>
@@ -102,16 +142,16 @@
   </form>
 </dialog>
 <section id="compact" class="box"><details id="compactDetails"><summary><strong class="sum-title" data-i18n="comparison">最近一次压缩前后</strong><small id="cutSummary"></small><span id="recovery" hidden></span></summary><div class="compact-body"><div id="compare" class="scroll"></div><div id="recoveryDetail" hidden></div><div class="note" id="cutNote"></div></div></details></section>
-<section id="details" class="box"><div class="row"><h2><span data-i18n="details">请求明细</span> <small id="size"></small></h2><div class="flex tools">
+<section id="details" class="box"><div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-list"/></svg><span data-i18n="details">请求明细</span> <small id="size"></small></h2><div class="flex tools">
 <input id="rowSearch" type="search" data-placeholder="rowFilter" data-aria-label="rowFilter" autocomplete="off">
 <select id="rateBand" data-aria-label="rate"><option value="all" data-i18n="rateAll">全部命中率</option><option value="low">&lt; 50%</option><option value="mid">50–90%</option><option value="high">≥ 90%</option></select>
-<button type="button" id="editGroups" aria-haspopup="dialog" data-i18n="editGroups"></button>
+<button type="button" id="editGroups" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-settings"/></svg><span data-i18n="editGroups"></span></button>
 <button type="button" id="filterChip" hidden></button>
-<button type="button" id="exportCsv" data-i18n="export">导出 CSV</button>
+<button type="button" id="exportCsv"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-export"/></svg><span data-i18n="export"></span></button>
 <select id="rowSort" data-aria-label="details"><option value="time" data-i18n="time"></option><option value="miss" data-i18n="mostUncached"></option></select>
 </div></div><div class="scroll"><table><thead><tr><th id="timeLabel"></th><th id="owner" data-i18n="agent" hidden></th><th data-i18n="input">输入</th><th data-i18n="deltaCol" data-title="deltaHint">较上一条</th><th data-i18n="cache">缓存</th><th data-i18n="miss">未缓存</th><th data-i18n="output">输出</th><th data-i18n="rate">命中率</th><th id="flagsHead" data-i18n="flag">标记</th><th id="detailsGroup" data-i18n="group"></th><th id="detailsExtra" data-i18n="estimate"></th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button type="button" id="prev" data-i18n="prev">上一页</button><small id="page"></small><button type="button" id="next" data-i18n="next">下一页</button></div></section>
 <details><summary data-i18n="help">如何看这些数字？</summary><p data-i18n="helpRate">命中率 = 区间缓存输入之和 ÷ 总输入之和。侧栏显示各会话累计值。低于 50% 会标为低命中，但不一定代表故障。图表横轴为请求顺序。</p><p data-i18n="helpWindow">最后一次请求输入是模型上报的请求量，不是实时上下文占用。压缩设定读自全局配置，不表示运行中的客户端已加载。压缩前后对比独立于上方区间筛选。</p><p data-i18n="helpUsage">只显示本机 sessions 中有用量记录的会话，优先使用 token_usage_record，旧日志按去重的 token_count 估算。没有中转站扣费数据，不估算余额。</p><p data-i18n="helpLocal">仅监听本机 127.0.0.1。前台每 10 秒检查日志，约 30 分钟无访问后服务自动退出。之后可双击「打开监控面板.cmd」重新打开。</p></details></div></main>
-<footer><div class="foot"><span data-i18n="local">本机只读</span></div></footer>
+<footer><div class="foot"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-lock"/></svg><span data-i18n="local">本机只读</span></div></footer>
 <script>
 /*__JS__*/
 </script></html>

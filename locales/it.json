@@ -147,7 +147,7 @@
   "legFall": "Calo",
   "ofTotal": "{0} dell'input",
   "sessionFallback": "Sessione {0}…{1}",
-  "pseudoLight": "Pseudo-chiaro",
+  "pseudoLight": "Grafite",
   "rowFilter": "Filtra per modello, flag o agente",
   "rateAll": "Tutti i tassi",
   "locate": "Ultima richiesta",
@@ -157,5 +157,6 @@
   "brushHint": "Trascina per selezionare",
   "impactText": "Su {1} richieste, le {0} con tasso basso o in forte calo rappresentano il {2} degli input non in cache.",
   "noDrops": "Nessun tasso basso o calo brusco.",
-  "returnTo": "Primo ritorno al {0}"
+  "returnTo": "Primo ritorno al {0}",
+  "firstRequestHint": "Invia una richiesta in Codex, poi aggiorna questa pagina."
 }

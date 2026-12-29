@@ -147,7 +147,7 @@
   "legFall": "Scădere",
   "ofTotal": "{0} din intrare",
   "sessionFallback": "Sesiune {0}…{1}",
-  "pseudoLight": "Pseudo-luminos",
+  "pseudoLight": "Grafit",
   "rowFilter": "Filtrează după model, marcaj sau agent",
   "rateAll": "Toate ratele",
   "locate": "Ultima cerere",
@@ -157,5 +157,6 @@
   "brushHint": "Trage pentru a selecta intervalul",
   "impactText": "Din {1} cereri, cele {0} cu rată mică sau scădere bruscă reprezintă {2} din intrările din afara cache-ului.",
   "noDrops": "Nicio rată mică sau scădere bruscă.",
-  "returnTo": "Prima revenire la {0}"
+  "returnTo": "Prima revenire la {0}",
+  "firstRequestHint": "Trimite o cerere în Codex, apoi reîncarcă pagina."
 }

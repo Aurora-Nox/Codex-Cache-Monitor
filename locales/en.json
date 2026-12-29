@@ -147,7 +147,7 @@
   "legFall": "Drop",
   "ofTotal": "{0} of input",
   "sessionFallback": "Session {0}…{1}",
-  "pseudoLight": "Pseudo-light",
+  "pseudoLight": "Graphite",
   "rowFilter": "Filter by model, flag or agent",
   "rateAll": "All hit rates",
   "locate": "Latest request",
@@ -157,5 +157,6 @@
   "brushHint": "Drag to select a range",
   "impactText": "{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.",
   "noDrops": "No low hit rates or sharp drops in this range.",
-  "returnTo": "First return to {0}"
+  "returnTo": "First return to {0}",
+  "firstRequestHint": "Send a request in Codex, then refresh this page."
 }

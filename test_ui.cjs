@@ -88,6 +88,19 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
   try {
     await waitFor(() => $('title').textContent === 'Demo Session' && $('rows').children.length > 0);
     assert.equal($('detail').hidden, false);
+    assert.equal($('welcome').hidden,true);
+    assert.equal(document.querySelector('main').hidden,false);
+    assert.equal(document.querySelectorAll('.card .spark path[d]').length,4);
+    assert.equal(document.querySelectorAll('.session .meter').length,2);
+    assert.equal($('emptyChart').hidden,true);
+    $('search').value='missing-session';
+    $('search').dispatchEvent(new window.Event('input'));
+    click(document.querySelector('.empty-list button'));
+    assert.equal($('search').value,'');
+    assert.equal(document.querySelectorAll('.session').length,2);
+    click($('pause'));
+    assert.equal($('pause').getAttribute('aria-pressed'),'true');
+    assert.equal($('pause').querySelectorAll('svg').length,2);
     assert.equal($('rows').children.length, 10);
     assert.equal($('page').textContent, '1 / 2');
     assert.equal($('owner').hidden, false);
@@ -146,6 +159,7 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
     assert.equal($('rows').children.length,4);
     assert.equal($('trend').hidden,false);
     assert.match($('trend').textContent,/Previous range/);
+    assert.equal(document.querySelectorAll('.change:not([hidden]) b').length,4);
     assert.equal($('liveRange').textContent,'');
     click($('resetBrush'));
     assert.equal($('selection').hidden,true);
@@ -227,6 +241,8 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
     $('rangeFrom').value='2099-01-01';
     click($('applyRange'));
     assert.equal($('locate').disabled,true);
+    assert.equal($('emptyChart').hidden,false);
+    assert.equal(document.querySelectorAll('.spark:not([hidden])').length,0);
     assert.equal($('plot').tabIndex,-1);
     assert.equal($('peak'),null);
     pick(42);
@@ -236,16 +252,60 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
     assert.equal($('locate').disabled,false);
     assert.equal($('plot').tabIndex,0);
 
-    // Theme selector: pseudo-light palette applies and persists.
+    // The Graphite preview retains the previously stored gray value.
     const theme = $('theme');
-    theme.value = 'gray';
-    theme.dispatchEvent(new window.Event('change', { bubbles: true }));
+    const graphite=document.querySelector('[data-theme-choice="gray"]');
+    assert.equal(graphite.textContent,'Graphite');
+    click(graphite.querySelector('i'));
+    assert.equal(graphite.getAttribute('aria-pressed'),'true');
+    assert.equal(theme.value,'gray');
     assert.equal(document.documentElement.dataset.theme, 'gray');
     assert.equal(window.localStorage.getItem('codex-cache-monitor.theme'), 'gray');
     theme.value = 'dark';
     theme.dispatchEvent(new window.Event('change', { bubbles: true }));
     assert.equal(document.documentElement.dataset.theme, 'dark');
+    assert.equal(graphite.getAttribute('aria-pressed'),'false');
+    assert.equal(document.querySelectorAll('#palettes [aria-pressed="true"]').length,1);
   } finally {
     window.close();
   }
+});
+
+test('loading, first-use hint, retry, offline snapshot and large numbers', async () => {
+  const html=readFileSync(join(__dirname,'index.html'),'utf8');
+  let finish;
+  const dom=new JSDOM(html,{
+    url:'http://127.0.0.1:18741/',runScripts:'dangerously',virtualConsole:new VirtualConsole(),
+    beforeParse(window){
+      window.fetch=()=>new Promise(resolve=>{finish=resolve});
+      window.matchMedia=()=>({matches:false});
+      window.ResizeObserver=class { observe(){} };
+      window.setInterval=()=>0;
+    }
+  });
+  const {window}=dom;
+  const $=id=>window.document.getElementById(id);
+  try{
+    assert.equal($('welcome').getAttribute('aria-busy'),'true');
+    finish({ok:true,json:async()=>({...payload(),sessions:[],rows:[],selected:null})});
+    await waitFor(()=>!$('retry').hidden);
+    assert.match($('welcomeHint').textContent,/Send a request/);
+    $('retry').click();
+    finish({ok:false});
+    await waitFor(()=>$('status').classList.contains('offline'));
+    assert.equal($('welcome').hidden,false);
+    const data=payload();
+    data.rows[0][1]=1234567890;
+    $('retry').click();
+    finish({ok:true,json:async()=>data});
+    await waitFor(()=>$('welcome').hidden);
+    assert.equal($('input').tabIndex,0);
+    assert.equal($('input').querySelector('.exact').textContent,$('input').title);
+    assert.equal($('notice').hidden,true);
+    $('refresh').click();
+    finish({ok:false});
+    await waitFor(()=>!$('notice').hidden);
+    assert.equal($('welcome').hidden,true);
+    assert.equal($('title').textContent,'Demo Session');
+  }finally{window.close()}
 });

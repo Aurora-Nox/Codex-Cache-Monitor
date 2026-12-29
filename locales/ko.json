@@ -147,7 +147,7 @@
   "legFall": "급락",
   "ofTotal": "입력의 {0}",
   "sessionFallback": "세션 {0}…{1}",
-  "pseudoLight": "유사 라이트",
+  "pseudoLight": "그래파이트",
   "rowFilter": "모델·표시·에이전트로 필터",
   "rateAll": "모든 적중률",
   "locate": "최근 요청",
@@ -157,5 +157,6 @@
   "brushHint": "드래그하여 구간 선택",
   "impactText": "요청 {1}건 중 적중률이 낮거나 급락한 {0}건이 미캐시 입력의 {2}를 차지합니다.",
   "noDrops": "이 구간에는 낮은 적중률이나 급락이 없습니다.",
-  "returnTo": "처음 {0}까지 회복"
+  "returnTo": "처음 {0}까지 회복",
+  "firstRequestHint": "Codex에서 요청을 보낸 후 이 페이지를 새로고침하세요."
 }

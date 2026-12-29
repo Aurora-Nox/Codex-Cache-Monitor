@@ -147,7 +147,7 @@
   "legFall": "急落",
   "ofTotal": "入力の {0}",
   "sessionFallback": "セッション {0}…{1}",
-  "pseudoLight": "疑似ライト",
+  "pseudoLight": "グラファイト",
   "rowFilter": "モデル・フラグ・エージェントで絞り込み",
   "rateAll": "すべての命中率",
   "locate": "最新のリクエスト",
@@ -157,5 +157,6 @@
   "brushHint": "ドラッグで範囲を選択",
   "impactText": "{1} 件中、低ヒット率または急落の {0} 件が未キャッシュ入力の {2} を占めます。",
   "noDrops": "この区間に低ヒット率や急落はありません。",
-  "returnTo": "初めて {0} に回復"
+  "returnTo": "初めて {0} に回復",
+  "firstRequestHint": "Codex でリクエストを送信してから、このページを更新してください。"
 }

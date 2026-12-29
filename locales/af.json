@@ -147,7 +147,7 @@
   "legFall": "Daling",
   "ofTotal": "{0} van inset",
   "sessionFallback": "Sessie {0}…{1}",
-  "pseudoLight": "Pseudo-lig",
+  "pseudoLight": "Grafiet",
   "rowFilter": "Filtreer volgens model, merker of agent",
   "rateAll": "Alle treftempos",
   "locate": "Jongste versoek",
@@ -157,5 +157,6 @@
   "brushHint": "Sleep om te kies",
   "impactText": "{0} van {1} versoeke met ’n lae trefkoers of skerp daling het {2} van die invoer buite die kas uitgemaak.",
   "noDrops": "Geen lae trefkoers of skerp daling nie.",
-  "returnTo": "Eerste terugkeer na {0}"
+  "returnTo": "Eerste terugkeer na {0}",
+  "firstRequestHint": "Gebruik Codex om ’n versoek te stuur en verfris dan hierdie bladsy."
 }

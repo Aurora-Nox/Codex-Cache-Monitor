@@ -146,7 +146,7 @@ legLow	Low hit	Hit sithik
 legFall	Drop	Mudhun	
 ofTotal	{0} of input	{0} saka input	
 sessionFallback	Session {0}…{1}	Sesi {0}…{1}	
-pseudoLight	Pseudo-light	Semu padhang	
+pseudoLight	Graphite	Grafit	
 rowFilter	Filter by model, flag or agent	Saring miturut model, tandha, utawa agen	
 rateAll	All hit rates	Kabeh tingkat hit	
 locate	Latest request	Panjaluk pungkasan	
@@ -157,3 +157,4 @@ brushHint	Drag to select a range	Seret kanggo milih rentang
 impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	Saka {1} panjaluk, {0} sing tingkat hité endhek utawa mudhun drastis nyumbang {2} input tanpa cache.	
 noDrops	No low hit rates or sharp drops in this range.	Ora ana hit endhek utawa mudhun drastis.	
 returnTo	First return to {0}	Bali sepisanan menyang {0}	
+firstRequestHint	Send a request in Codex, then refresh this page.	Kirim panjaluk ing Codex, banjur segerake kaca iki.	

@@ -147,7 +147,7 @@
   "legFall": "Turun",
   "ofTotal": "{0} dari input",
   "sessionFallback": "Sesi {0}…{1}",
-  "pseudoLight": "Semu terang",
+  "pseudoLight": "Grafit",
   "rowFilter": "Saring menurut model, tanda, atau agen",
   "rateAll": "Semua rasio hit",
   "locate": "Permintaan terbaru",
@@ -157,5 +157,6 @@
   "brushHint": "Seret untuk memilih rentang",
   "impactText": "Dari {1} permintaan, {0} dengan tingkat hit rendah atau turun tajam menyumbang {2} masukan tanpa cache.",
   "noDrops": "Tidak ada tingkat hit rendah atau penurunan tajam.",
-  "returnTo": "Pertama kembali ke {0}"
+  "returnTo": "Pertama kembali ke {0}",
+  "firstRequestHint": "Kirim permintaan di Codex, lalu muat ulang halaman ini."
 }

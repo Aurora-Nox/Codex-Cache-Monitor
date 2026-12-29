@@ -20,6 +20,24 @@ function tipText(r){
   else if(m.modelSwitch)out+='\n'+translate('causeModel')+' · '+m.prevModel+' → '+r[4];
   return out+'\n↵ '+translate('details');
 }
+// Each pixel group represents a contiguous bucket of requests. Token lines
+// show the bucket mean; the hit rate is weighted by its input token count.
+function drawSparks(view){
+  const n=Math.min(32,view.length);
+  const buckets=[];
+  for(let i=0;i<n;i++){
+    const a=stats(view.slice(Math.floor(i*view.length/n),Math.floor((i+1)*view.length/n)));
+    buckets.push([a.i?a.c/a.i:0,a.u/a.n,a.i/a.n,a.c/a.n]);
+  }
+  document.querySelectorAll('.spark').forEach((svg,index)=>{
+    svg.toggleAttribute('hidden',n<2);
+    if(n<2)return;
+    const values=buckets.map(b=>b[index]);
+    const max=index===0?1:Math.max(...values,1);
+    const points=values.map((v,i)=>(1+62*i/(n-1)).toFixed(2)+','+(20-v/max*18).toFixed(2));
+    svg.querySelector('path').setAttribute('d','M'+points.join(' L'));
+  });
+}
 function draw(){
   const w=plot.clientWidth,h=plot.clientHeight;
   if(!w||!h)return;
@@ -34,18 +52,21 @@ function draw(){
   const x=j=>N==1?w/2:42+(w-54)*j/(N-1);
   const yv=v=>tokens?12+(h-43)*(1-v/top):12+(h-43)*(1-v);
   const Y=j=>tokens?yv(state.view[j][1]):yv(state.view[j][2]/state.view[j][1]);
+  if(!N)return;
   c.font='12px Segoe UI, sans-serif';c.fillStyle=color('mut');
   for(const f of [0,.25,.5,.75,1]){
     const v=tokens?top*f:f;
-    c.strokeStyle=color('line');c.beginPath();c.moveTo(42,yv(v));c.lineTo(w-12,yv(v));c.stroke();
+    c.setLineDash(f?[3,5]:[]);c.strokeStyle=color('line');c.beginPath();c.moveTo(42,yv(v));c.lineTo(w-12,yv(v));c.stroke();
     c.fillText(tokens?short(Math.round(v)):(v*100)+'%',3,yv(v)+4);
   }
-  if(!N)return;
+  c.setLineDash([]);
+  const sameDay=fmt(state.view[0][0],false).slice(0,5)===fmt(state.view[N-1][0],false).slice(0,5)&&state.view[N-1][0]-state.view[0][0]<86400000;
   const labels=Math.min(w>650?5:w>450?3:2,N);
   for(let j=0;j<labels;j++){
     const i=Math.round((N-1)*j/Math.max(labels-1,1));
     c.textAlign=N===1?'center':!j?'left':j===labels-1?'right':'center';
-    c.fillText(fmt(state.view[i][0],false),x(i),h-7);
+    const stamp=fmt(state.view[i][0],false);
+    c.fillText(sameDay?stamp.slice(6):stamp,x(i),h-7);
   }
   for(const t of state.data.cuts){
     const i=state.view.findIndex(a=>a[0]>t);if(i<=0)continue;
@@ -53,7 +74,8 @@ function draw(){
     const x0=(x(i-1)+x(i))/2;c.moveTo(x0,8);c.lineTo(x0,yv(0));c.stroke();c.setLineDash([]);
   }
   const grad=c.createLinearGradient(0,0,0,h);
-  grad.addColorStop(0,color('blue')+(tokens?'33':'40'));grad.addColorStop(1,color('blue')+'00');
+  grad.addColorStop(0,color('blue')+(tokens?'34':'48'));
+  grad.addColorStop(.7,color('blue')+'0e');grad.addColorStop(1,color('blue')+'00');
   c.fillStyle=grad;c.strokeStyle=color('blue');c.lineWidth=N>250?1:2;c.lineJoin='round';
   if(tokens){
     if(thr){c.beginPath();c.strokeStyle=color('low');c.setLineDash([6,4]);c.lineWidth=1;c.moveTo(42,yv(thr));c.lineTo(w-12,yv(thr));c.stroke();c.setLineDash([])}
@@ -66,8 +88,13 @@ function draw(){
   for(let j=0;j<N;j++){
     const m=diagnostics.metrics.get(state.view[j]),bad=m.weak||m.fall;
     if(!bad&&N>12&&j!==state.hover&&j!==N-1)continue;
-    c.beginPath();c.fillStyle=color(bad?'low':'blue');
-    c.arc(x(j),Y(j),j===state.hover?5:N>200?1.6:3.6,0,7);c.fill();
+    const paint=color(bad?'low':'blue'),size=j===state.hover?5:N>200?1.6:3.8;
+    if(j===state.hover||j===N-1&&N<200){
+      c.beginPath();c.fillStyle=paint+'33';c.arc(x(j),Y(j),size+4.5,0,7);c.fill();
+    }
+    c.beginPath();c.fillStyle=paint;
+    c.arc(x(j),Y(j),size,0,7);c.fill();
+    if(N<=200){c.lineWidth=1.4;c.strokeStyle=color('panel');c.stroke()}
   }
   // A diamond is a model transition for this agent, not a low-hit signal.
   for(let j=0;j<N;j++){
@@ -90,7 +117,9 @@ function draw(){
   }
   if(state.hover>=0&&state.hover<N){
     const r=state.view[state.hover];
-    c.lineWidth=1;c.strokeStyle=color('mut');c.beginPath();c.moveTo(x(state.hover),8);c.lineTo(x(state.hover),yv(0));c.stroke();
+    c.lineWidth=1;c.strokeStyle=color('mut');c.setLineDash([3,4]);c.beginPath();
+    c.moveTo(x(state.hover),8);c.lineTo(x(state.hover),yv(0));
+    c.moveTo(42,Y(state.hover));c.lineTo(w-12,Y(state.hover));c.stroke();c.setLineDash([]);
     tip.hidden=false;tip.textContent=tipText(r);
     tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(state.hover)+(x(state.hover)>w/2?-tip.offsetWidth-12:12)))+'px';
   }

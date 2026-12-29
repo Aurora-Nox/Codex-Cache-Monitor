@@ -147,7 +147,7 @@
   "legFall": "Kushuka",
   "ofTotal": "{0} ya ingizo",
   "sessionFallback": "Kipindi {0}…{1}",
-  "pseudoLight": "Pseudo-mwanga",
+  "pseudoLight": "Kijivu cha grafiti",
   "rowFilter": "Chuja kwa modeli, alama au wakala",
   "rateAll": "Viwango vyote vya hit",
   "locate": "Ombi la mwisho",
@@ -157,5 +157,6 @@
   "brushHint": "Buruta ili kuchagua kipindi",
   "impactText": "Kati ya maombi {1}, maombi {0} yenye kiwango cha chini au anguko la ghafla yalichangia {2} ya ingizo lisilo kwenye akiba.",
   "noDrops": "Hakuna kiwango cha chini au anguko la ghafla.",
-  "returnTo": "Mara ya kwanza kurudi {0}"
+  "returnTo": "Mara ya kwanza kurudi {0}",
+  "firstRequestHint": "Tuma ombi katika Codex, kisha upakie ukurasa huu upya."
 }

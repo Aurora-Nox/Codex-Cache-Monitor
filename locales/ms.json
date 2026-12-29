@@ -147,7 +147,7 @@
   "legFall": "Jatuh",
   "ofTotal": "{0} daripada input",
   "sessionFallback": "Sesi {0}…{1}",
-  "pseudoLight": "Semu cerah",
+  "pseudoLight": "Grafit",
   "rowFilter": "Tapis mengikut model, tanda atau ejen",
   "rateAll": "Semua kadar hit",
   "locate": "Permintaan terkini",
@@ -157,5 +157,6 @@
   "brushHint": "Seret untuk memilih julat",
   "impactText": "Daripada {1} permintaan, {0} dengan kadar rendah atau penurunan mendadak menyumbang {2} input tanpa cache.",
   "noDrops": "Tiada kadar rendah atau penurunan mendadak.",
-  "returnTo": "Kali pertama kembali ke {0}"
+  "returnTo": "Kali pertama kembali ke {0}",
+  "firstRequestHint": "Hantar permintaan dalam Codex, kemudian muat semula halaman ini."
 }

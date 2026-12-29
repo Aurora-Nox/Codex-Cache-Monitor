@@ -146,7 +146,7 @@ legLow	Low hit	ዝቅተኛ ምት
 legFall	Drop	ውድቀት	
 ofTotal	{0} of input	የግብዓት {0}	
 sessionFallback	Session {0}…{1}	ክፍለ ጊዜ {0}…{1}	
-pseudoLight	Pseudo-light	አስመሳይ ብርሃን	
+pseudoLight	Graphite	ግራፋይት	
 rowFilter	Filter by model, flag or agent	በሞዴል፣ ምልክት ወይም ወኪል አጣራ	
 rateAll	All hit rates	ሁሉም የምት መጠኖች	
 locate	Latest request	የመጨረሻው ጥያቄ	
@@ -157,3 +157,4 @@ brushHint	Drag to select a range	ክልል ለመምረጥ ይጎትቱ
 impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	ከ{1} ጥያቄዎች {0} ዝቅተኛ መጠን ወይም ከፍተኛ ቅናሽ ነበራቸው። ከመሸጎጫ ውጭ ካለው ግቤት {2} ይይዛሉ።	
 noDrops	No low hit rates or sharp drops in this range.	ዝቅተኛ መጠን ወይም ከፍተኛ ቅናሽ የለም።	
 returnTo	First return to {0}	ወደ {0} የመጀመሪያ መመለስ	
+firstRequestHint	Send a request in Codex, then refresh this page.	በCodex ጥያቄ ይላኩና ይህን ገጽ ያድሱ።	

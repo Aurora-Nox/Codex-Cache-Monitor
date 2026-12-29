@@ -147,7 +147,7 @@
   "legFall": "Giảm mạnh",
   "ofTotal": "{0} đầu vào",
   "sessionFallback": "Phiên {0}…{1}",
-  "pseudoLight": "Giả sáng",
+  "pseudoLight": "Xám than chì",
   "rowFilter": "Lọc theo mô hình, nhãn hoặc tác nhân",
   "rateAll": "Tất cả tỷ lệ trúng",
   "locate": "Yêu cầu mới nhất",
@@ -157,5 +157,6 @@
   "brushHint": "Kéo để chọn khoảng",
   "impactText": "Trong {1} yêu cầu, {0} yêu cầu có tỷ lệ trúng thấp hoặc giảm mạnh chiếm {2} đầu vào không được lưu đệm.",
   "noDrops": "Không có tỷ lệ trúng thấp hay giảm mạnh.",
-  "returnTo": "Lần đầu trở lại {0}"
+  "returnTo": "Lần đầu trở lại {0}",
+  "firstRequestHint": "Gửi một yêu cầu trong Codex rồi làm mới trang này."
 }

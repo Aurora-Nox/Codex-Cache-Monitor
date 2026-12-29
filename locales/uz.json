@@ -147,7 +147,7 @@
   "legFall": "Keskin pasayish",
   "ofTotal": "Kirishning {0}",
   "sessionFallback": "Seans {0}…{1}",
-  "pseudoLight": "Pseudo-yorug'",
+  "pseudoLight": "Grafit",
   "rowFilter": "Model, belgi yoki agent bo'yicha filtrlash",
   "rateAll": "Barcha urish darajalari",
   "locate": "Oxirgi so‘rov",
@@ -157,5 +157,6 @@
   "brushHint": "Oraliqni tanlash uchun torting",
   "impactText": "{1} ta so‘rovdan {0} tasida ko‘rsatkich past yoki keskin tushgan. Bular keshlanmagan kirishning {2} qismini tashkil qiladi.",
   "noDrops": "Past ko‘rsatkich yoki keskin tushish yo‘q.",
-  "returnTo": "Ilk bor {0} ga qaytish"
+  "returnTo": "Ilk bor {0} ga qaytish",
+  "firstRequestHint": "Codex’da so‘rov yuboring, keyin bu sahifani yangilang."
 }

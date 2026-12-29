@@ -147,7 +147,7 @@
   "legFall": "Caiguda",
   "ofTotal": "{0} de l'entrada",
   "sessionFallback": "Sessió {0}…{1}",
-  "pseudoLight": "Pseudo-clar",
+  "pseudoLight": "Grafit",
   "rowFilter": "Filtra per model, marca o agent",
   "rateAll": "Totes les taxes d'encert",
   "locate": "Última sol·licitud",
@@ -157,5 +157,6 @@
   "brushHint": "Arrossega per seleccionar",
   "impactText": "De {1} peticions, les {0} amb taxa baixa o caiguda sobtada sumen el {2} de l’entrada sense memòria cau.",
   "noDrops": "Cap taxa baixa ni caiguda sobtada.",
-  "returnTo": "Primer retorn al {0}"
+  "returnTo": "Primer retorn al {0}",
+  "firstRequestHint": "Envia una petició a Codex i actualitza aquesta pàgina."
 }

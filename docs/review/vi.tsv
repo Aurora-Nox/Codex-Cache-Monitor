@@ -146,7 +146,7 @@ legLow	Low hit	Trúng thấp
 legFall	Drop	Giảm mạnh	
 ofTotal	{0} of input	{0} đầu vào	
 sessionFallback	Session {0}…{1}	Phiên {0}…{1}	
-pseudoLight	Pseudo-light	Giả sáng	
+pseudoLight	Graphite	Xám than chì	
 rowFilter	Filter by model, flag or agent	Lọc theo mô hình, nhãn hoặc tác nhân	
 rateAll	All hit rates	Tất cả tỷ lệ trúng	
 locate	Latest request	Yêu cầu mới nhất	
@@ -157,3 +157,4 @@ brushHint	Drag to select a range	Kéo để chọn khoảng
 impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	Trong {1} yêu cầu, {0} yêu cầu có tỷ lệ trúng thấp hoặc giảm mạnh chiếm {2} đầu vào không được lưu đệm.	
 noDrops	No low hit rates or sharp drops in this range.	Không có tỷ lệ trúng thấp hay giảm mạnh.	
 returnTo	First return to {0}	Lần đầu trở lại {0}	
+firstRequestHint	Send a request in Codex, then refresh this page.	Gửi một yêu cầu trong Codex rồi làm mới trang này.	

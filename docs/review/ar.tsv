@@ -146,7 +146,7 @@ legLow	Low hit	إصابة منخفضة
 legFall	Drop	هبوط	
 ofTotal	{0} of input	{0} من الإدخال	
 sessionFallback	Session {0}…{1}	الجلسة {0}…{1}	
-pseudoLight	Pseudo-light	شبه فاتح	
+pseudoLight	Graphite	رمادي غرافيتي	
 rowFilter	Filter by model, flag or agent	تصفية حسب النموذج أو العلامة أو الوكيل	
 rateAll	All hit rates	كل نسب الإصابة	
 locate	Latest request	أحدث طلب	
@@ -157,3 +157,4 @@ brushHint	Drag to select a range	اسحب لتحديد نطاق
 impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	من أصل {1} طلبًا، ساهمت الطلبات ذات النسبة المنخفضة أو الهبوط الحاد وعددها {0} في {2} من المدخلات غير المخزنة مؤقتًا.	
 noDrops	No low hit rates or sharp drops in this range.	لا توجد نسب منخفضة أو انخفاضات حادة في هذه الفترة.	
 returnTo	First return to {0}	أول عودة إلى {0}	
+firstRequestHint	Send a request in Codex, then refresh this page.	أرسل طلبًا في Codex ثم حدّث هذه الصفحة.	

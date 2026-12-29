@@ -146,7 +146,7 @@ legLow	Low hit	Ƙarancin samu
 legFall	Drop	Faɗuwa	
 ofTotal	{0} of input	{0} na shigarwa	
 sessionFallback	Session {0}…{1}	Zama {0}…{1}	
-pseudoLight	Pseudo-light	Kusan haske	
+pseudoLight	Graphite	Toka mai duhu	
 rowFilter	Filter by model, flag or agent	Tace da samfuri, alama ko wakili	
 rateAll	All hit rates	Dukan adadin samu	
 locate	Latest request	Buƙata ta ƙarshe	
@@ -157,3 +157,4 @@ brushHint	Drag to select a range	Ja don zaɓar zango
 impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	Cikin buƙatu {1}, {0} masu ƙarancin nasara ko faɗuwa kwatsam sun samar da {2} na shigarwar da ba a ajiye ba.	
 noDrops	No low hit rates or sharp drops in this range.	Babu ƙarancin nasara ko faɗuwa kwatsam.	
 returnTo	First return to {0}	Komawa {0} na farko	
+firstRequestHint	Send a request in Codex, then refresh this page.	Aika buƙata a Codex sannan ka sabunta wannan shafin.	

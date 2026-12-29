@@ -147,7 +147,7 @@
   "legFall": "Daling",
   "ofTotal": "{0} van invoer",
   "sessionFallback": "Sessie {0}…{1}",
-  "pseudoLight": "Pseudolicht",
+  "pseudoLight": "Grafiet",
   "rowFilter": "Filteren op model, markering of agent",
   "rateAll": "Alle trefferpercentages",
   "locate": "Laatste verzoek",
@@ -157,5 +157,6 @@
   "brushHint": "Sleep om een bereik te kiezen",
   "impactText": "{0} van {1} verzoeken hadden een lage of sterk gedaalde hitratio en vormden {2} van de ongecachete invoer.",
   "noDrops": "Geen lage hitratio of scherpe daling.",
-  "returnTo": "Eerste terugkeer naar {0}"
+  "returnTo": "Eerste terugkeer naar {0}",
+  "firstRequestHint": "Stuur een verzoek in Codex en vernieuw daarna deze pagina."
 }

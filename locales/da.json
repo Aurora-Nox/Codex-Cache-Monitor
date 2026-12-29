@@ -147,7 +147,7 @@
   "legFall": "Fald",
   "ofTotal": "{0} af input",
   "sessionFallback": "Session {0}…{1}",
-  "pseudoLight": "Pseudolys",
+  "pseudoLight": "Grafit",
   "rowFilter": "Filtrer efter model, flag eller agent",
   "rateAll": "Alle træfprocenter",
   "locate": "Seneste anmodning",
@@ -157,5 +157,6 @@
   "brushHint": "Træk for at vælge interval",
   "impactText": "{0} af {1} kald med lav eller kraftigt faldende træfprocent stod for {2} af input uden cache.",
   "noDrops": "Ingen lav træfprocent eller kraftige fald.",
-  "returnTo": "Første retur til {0}"
+  "returnTo": "Første retur til {0}",
+  "firstRequestHint": "Send en anmodning i Codex, og opdater derefter siden."
 }

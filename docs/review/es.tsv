@@ -146,7 +146,7 @@ legLow	Low hit	Bajo
 legFall	Drop	Caída	
 ofTotal	{0} of input	{0} de la entrada	
 sessionFallback	Session {0}…{1}	Sesión {0}…{1}	
-pseudoLight	Pseudo-light	Pseudoclaro	
+pseudoLight	Graphite	Grafito	
 rowFilter	Filter by model, flag or agent	Filtrar por modelo, marca o agente	
 rateAll	All hit rates	Todas las tasas	
 locate	Latest request	Última solicitud	
@@ -157,3 +157,4 @@ brushHint	Drag to select a range	Arrastra para seleccionar
 impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	De {1} solicitudes, las {0} con tasa baja o caída brusca suman el {2} de la entrada sin caché.	
 noDrops	No low hit rates or sharp drops in this range.	No hubo tasas bajas ni caídas bruscas.	
 returnTo	First return to {0}	Primer retorno al {0}	
+firstRequestHint	Send a request in Codex, then refresh this page.	Envía una solicitud en Codex y luego actualiza esta página.	

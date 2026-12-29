@@ -147,7 +147,7 @@
   "legFall": "Abfall",
   "ofTotal": "{0} der Eingabe",
   "sessionFallback": "Sitzung {0}…{1}",
-  "pseudoLight": "Pseudo-hell",
+  "pseudoLight": "Graphit",
   "rowFilter": "Nach Modell, Markierung oder Agent filtern",
   "rateAll": "Alle Trefferquoten",
   "locate": "Letzte Anfrage",
@@ -157,5 +157,6 @@
   "brushHint": "Bereich durch Ziehen auswählen",
   "impactText": "{0} von {1} Anfragen mit niedriger oder stark gesunkener Trefferquote verursachten {2} der ungecachten Eingabe.",
   "noDrops": "Keine niedrigen Trefferquoten oder starken Einbrüche.",
-  "returnTo": "Erstmals wieder bei {0}"
+  "returnTo": "Erstmals wieder bei {0}",
+  "firstRequestHint": "Sende eine Anfrage in Codex und aktualisiere dann diese Seite."
 }

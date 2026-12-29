@@ -147,7 +147,7 @@
   "legFall": "Pagbagsak",
   "ofTotal": "{0} ng input",
   "sessionFallback": "Sesyon {0}…{1}",
-  "pseudoLight": "Pseudo-liwanag",
+  "pseudoLight": "Grapayt",
   "rowFilter": "I-filter ayon sa modelo, flag o ahente",
   "rateAll": "Lahat ng hit rate",
   "locate": "Pinakabagong kahilingan",
@@ -157,5 +157,6 @@
   "brushHint": "I-drag upang pumili ng saklaw",
   "impactText": "Sa {1} kahilingan, {0} ang may mababa o biglang bumagsak na hit rate at bumubuo ng {2} ng input na wala sa cache.",
   "noDrops": "Walang mababang hit rate o biglang pagbaba.",
-  "returnTo": "Unang pagbalik sa {0}"
+  "returnTo": "Unang pagbalik sa {0}",
+  "firstRequestHint": "Magpadala ng kahilingan sa Codex at i-refresh ang pahinang ito."
 }

@@ -147,7 +147,7 @@
   "legFall": "Caída",
   "ofTotal": "{0} de la entrada",
   "sessionFallback": "Sesión {0}…{1}",
-  "pseudoLight": "Pseudoclaro",
+  "pseudoLight": "Grafito",
   "rowFilter": "Filtrar por modelo, marca o agente",
   "rateAll": "Todas las tasas",
   "locate": "Última solicitud",
@@ -157,5 +157,6 @@
   "brushHint": "Arrastra para seleccionar",
   "impactText": "De {1} solicitudes, las {0} con tasa baja o caída brusca suman el {2} de la entrada sin caché.",
   "noDrops": "No hubo tasas bajas ni caídas bruscas.",
-  "returnTo": "Primer retorno al {0}"
+  "returnTo": "Primer retorno al {0}",
+  "firstRequestHint": "Envía una solicitud en Codex y luego actualiza esta página."
 }

@@ -146,7 +146,7 @@ legLow	Low hit	저적중
 legFall	Drop	급락	
 ofTotal	{0} of input	입력의 {0}	
 sessionFallback	Session {0}…{1}	세션 {0}…{1}	
-pseudoLight	Pseudo-light	유사 라이트	
+pseudoLight	Graphite	그래파이트	
 rowFilter	Filter by model, flag or agent	모델·표시·에이전트로 필터	
 rateAll	All hit rates	모든 적중률	
 locate	Latest request	최근 요청	
@@ -157,3 +157,4 @@ brushHint	Drag to select a range	드래그하여 구간 선택
 impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	요청 {1}건 중 적중률이 낮거나 급락한 {0}건이 미캐시 입력의 {2}를 차지합니다.	
 noDrops	No low hit rates or sharp drops in this range.	이 구간에는 낮은 적중률이나 급락이 없습니다.	
 returnTo	First return to {0}	처음 {0}까지 회복	
+firstRequestHint	Send a request in Codex, then refresh this page.	Codex에서 요청을 보낸 후 이 페이지를 새로고침하세요.	

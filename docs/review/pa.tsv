@@ -146,7 +146,7 @@ legLow	Low hit	ਘੱਟ ਹਿੱਟ
 legFall	Drop	ਗਿਰਾਵਟ	
 ofTotal	{0} of input	ਇਨਪੁਟ ਦਾ {0}	
 sessionFallback	Session {0}…{1}	ਸੈਸ਼ਨ {0}…{1}	
-pseudoLight	Pseudo-light	ਸੂਡੋ-ਹਲਕਾ	
+pseudoLight	Graphite	ਗ੍ਰੈਫਾਈਟ	
 rowFilter	Filter by model, flag or agent	ਮਾਡਲ, ਫਲੈਗ ਜਾਂ ਏਜੰਟ ਨਾਲ ਫਿਲਟਰ ਕਰੋ	
 rateAll	All hit rates	ਸਾਰੇ ਹਿੱਟ ਰੇਟ	
 locate	Latest request	ਆਖਰੀ ਬੇਨਤੀ	
@@ -157,3 +157,4 @@ brushHint	Drag to select a range	ਸਮਾਂ ਚੁਣਨ ਲਈ ਖਿੱਚ�
 impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	{1} ਵਿੱਚੋਂ {0} ਬੇਨਤੀਆਂ ਦੀ ਹਿੱਟ ਦਰ ਘੱਟ ਸੀ ਜਾਂ ਤੇਜ਼ੀ ਨਾਲ ਡਿੱਗੀ। ਬਿਨਾਂ ਕੈਸ਼ ਵਾਲੇ ਇਨਪੁੱਟ ਵਿੱਚ ਇਨ੍ਹਾਂ ਦਾ ਹਿੱਸਾ {2} ਸੀ।	
 noDrops	No low hit rates or sharp drops in this range.	ਘੱਟ ਹਿੱਟ ਦਰ ਜਾਂ ਤੇਜ਼ ਗਿਰਾਵਟ ਨਹੀਂ ਹੈ।	
 returnTo	First return to {0}	ਪਹਿਲੀ ਵਾਰ {0} ਉੱਤੇ ਵਾਪਸੀ	
+firstRequestHint	Send a request in Codex, then refresh this page.	Codex ਵਿੱਚ ਬੇਨਤੀ ਭੇਜੋ, ਫਿਰ ਇਸ ਪੰਨੇ ਨੂੰ ਰਿਫ਼ਰੈਸ਼ ਕਰੋ।	

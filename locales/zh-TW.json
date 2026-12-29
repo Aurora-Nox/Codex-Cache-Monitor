@@ -147,7 +147,7 @@
   "legFall": "驟降",
   "ofTotal": "占總輸入 {0}",
   "sessionFallback": "對話 {0}…{1}",
-  "pseudoLight": "偽淺色",
+  "pseudoLight": "石墨灰",
   "rowFilter": "篩選模型 / 標記 / 代理",
   "rateAll": "全部命中率",
   "locate": "前往最新請求",
@@ -157,5 +157,6 @@
   "brushHint": "拖曳選取區間",
   "impactText": "{1} 次請求中有 {0} 次低命中或驟降，佔未快取輸入的 {2}。",
   "noDrops": "此區間沒有低命中或驟降請求。",
-  "returnTo": "首次達到壓縮前基準 {0}"
+  "returnTo": "首次達到壓縮前基準 {0}",
+  "firstRequestHint": "在 Codex 中送出一次請求，完成後回到這裡重新整理。"
 }

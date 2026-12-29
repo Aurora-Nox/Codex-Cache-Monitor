@@ -147,7 +147,7 @@
   "legFall": "Spadek",
   "ofTotal": "{0} wejścia",
   "sessionFallback": "Sesja {0}…{1}",
-  "pseudoLight": "Pseudojasny",
+  "pseudoLight": "Grafitowy",
   "rowFilter": "Filtruj wg modelu, znacznika lub agenta",
   "rateAll": "Wszystkie wskaźniki",
   "locate": "Ostatnie żądanie",
@@ -157,5 +157,6 @@
   "brushHint": "Przeciągnij, aby wybrać zakres",
   "impactText": "Żądania z niską trafnością lub nagłym spadkiem ({0} z {1}) odpowiadają za {2} danych wejściowych spoza pamięci podręcznej.",
   "noDrops": "Brak niskiej trafności i nagłych spadków.",
-  "returnTo": "Pierwszy powrót do {0}"
+  "returnTo": "Pierwszy powrót do {0}",
+  "firstRequestHint": "Wyślij żądanie w Codex, a następnie odśwież tę stronę."
 }

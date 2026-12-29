@@ -147,7 +147,7 @@
   "legFall": "Faɗuwa",
   "ofTotal": "{0} na shigarwa",
   "sessionFallback": "Zama {0}…{1}",
-  "pseudoLight": "Kusan haske",
+  "pseudoLight": "Toka mai duhu",
   "rowFilter": "Tace da samfuri, alama ko wakili",
   "rateAll": "Dukan adadin samu",
   "locate": "Buƙata ta ƙarshe",
@@ -157,5 +157,6 @@
   "brushHint": "Ja don zaɓar zango",
   "impactText": "Cikin buƙatu {1}, {0} masu ƙarancin nasara ko faɗuwa kwatsam sun samar da {2} na shigarwar da ba a ajiye ba.",
   "noDrops": "Babu ƙarancin nasara ko faɗuwa kwatsam.",
-  "returnTo": "Komawa {0} na farko"
+  "returnTo": "Komawa {0} na farko",
+  "firstRequestHint": "Aika buƙata a Codex sannan ka sabunta wannan shafin."
 }

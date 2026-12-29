@@ -147,7 +147,7 @@
   "legFall": "Padec",
   "ofTotal": "{0} vhoda",
   "sessionFallback": "Seja {0}…{1}",
-  "pseudoLight": "Psevdo-svetla",
+  "pseudoLight": "Grafitna",
   "rowFilter": "Filtriraj po modelu, oznaki ali agentu",
   "rateAll": "Vse stopnje zadetkov",
   "locate": "Zadnja zahteva",
@@ -157,5 +157,6 @@
   "brushHint": "Povlecite za izbiro razpona",
   "impactText": "Zahteve z nizkim deležem zadetkov ali močnim padcem ({0} od {1}) predstavljajo {2} vnosa izven predpomnilnika.",
   "noDrops": "Ni nizkega deleža zadetkov ali močnega padca.",
-  "returnTo": "Prva vrnitev na {0}"
+  "returnTo": "Prva vrnitev na {0}",
+  "firstRequestHint": "Pošljite zahtevo v Codexu in osvežite to stran."
 }

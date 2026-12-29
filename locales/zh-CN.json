@@ -147,7 +147,7 @@
   "legFall": "骤降",
   "ofTotal": "占总输入 {0}",
   "sessionFallback": "会话 {0}…{1}",
-  "pseudoLight": "伪浅色",
+  "pseudoLight": "石墨灰",
   "rowFilter": "筛选模型 / 标记 / 智能体",
   "rateAll": "全部命中率",
   "locate": "定位最新请求",
@@ -157,5 +157,6 @@
   "brushHint": "拖动框选区间",
   "impactText": "{1} 次请求中有 {0} 次低命中或骤降，占未缓存输入的 {2}。",
   "noDrops": "本区间没有低命中或骤降请求。",
-  "returnTo": "首次达到压缩前基准 {0}"
+  "returnTo": "首次达到压缩前基准 {0}",
+  "firstRequestHint": "在 Codex 里发送一次请求，完成后回到这里刷新。"
 }
