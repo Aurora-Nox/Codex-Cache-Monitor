@@ -158,5 +158,12 @@
   "impactText": "Daripada {1} permintaan, {0} dengan kadar rendah atau penurunan mendadak menyumbang {2} input tanpa cache.",
   "noDrops": "Tiada kadar rendah atau penurunan mendadak.",
   "returnTo": "Kali pertama kembali ke {0}",
-  "firstRequestHint": "Hantar permintaan dalam Codex, kemudian muat semula halaman ini."
+  "firstRequestHint": "Hantar permintaan dalam Codex, kemudian muat semula halaman ini.",
+  "overview": "Gambaran keseluruhan",
+  "sessionAnalysis": "Analisis sesi",
+  "yesterday": "Semalam",
+  "days30": "30 hari lepas",
+  "requests": "Permintaan",
+  "lifetime": "Sepanjang masa",
+  "inputMix": "Pecahan input"
 }

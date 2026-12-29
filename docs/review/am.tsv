@@ -158,3 +158,10 @@ impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting fo
 noDrops	No low hit rates or sharp drops in this range.	ዝቅተኛ መጠን ወይም ከፍተኛ ቅናሽ የለም።	
 returnTo	First return to {0}	ወደ {0} የመጀመሪያ መመለስ	
 firstRequestHint	Send a request in Codex, then refresh this page.	በCodex ጥያቄ ይላኩና ይህን ገጽ ያድሱ።	
+overview	Overview	አጠቃላይ እይታ	
+sessionAnalysis	Session analysis	የክፍለ ጊዜ ትንተና	
+yesterday	Yesterday	ትናንት	
+days30	Last 30 days	ያለፉት 30 ቀናት	
+requests	Requests	ጥያቄዎች	
+lifetime	All time	ሁልጊዜ	
+inputMix	Input breakdown	የግቤት ክፍፍል	

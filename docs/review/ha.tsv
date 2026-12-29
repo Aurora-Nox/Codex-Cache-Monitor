@@ -158,3 +158,10 @@ impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting fo
 noDrops	No low hit rates or sharp drops in this range.	Babu ƙarancin nasara ko faɗuwa kwatsam.	
 returnTo	First return to {0}	Komawa {0} na farko	
 firstRequestHint	Send a request in Codex, then refresh this page.	Aika buƙata a Codex sannan ka sabunta wannan shafin.	
+overview	Overview	Taƙaitaccen bayani	
+sessionAnalysis	Session analysis	Nazarin zama	
+yesterday	Yesterday	Jiya	
+days30	Last 30 days	Kwanaki 30 da suka wuce	
+requests	Requests	Buƙatu	
+lifetime	All time	Duk lokaci	
+inputMix	Input breakdown	Rarrabuwar shigarwa	

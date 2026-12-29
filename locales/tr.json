@@ -158,5 +158,12 @@
   "impactText": "{1} isteğin düşük isabetli veya keskin düşüşlü {0} tanesi önbelleksiz girdinin {2} kadarını oluşturdu.",
   "noDrops": "Düşük isabet veya keskin düşüş yok.",
   "returnTo": "{0} düzeyine ilk dönüş",
-  "firstRequestHint": "Codex’te bir istek gönderip bu sayfayı yenileyin."
+  "firstRequestHint": "Codex’te bir istek gönderip bu sayfayı yenileyin.",
+  "overview": "Genel bakış",
+  "sessionAnalysis": "Oturum analizi",
+  "yesterday": "Dün",
+  "days30": "Son 30 gün",
+  "requests": "İstekler",
+  "lifetime": "Tüm zamanlar",
+  "inputMix": "Girdi dağılımı"
 }

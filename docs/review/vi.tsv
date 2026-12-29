@@ -158,3 +158,10 @@ impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting fo
 noDrops	No low hit rates or sharp drops in this range.	Không có tỷ lệ trúng thấp hay giảm mạnh.	
 returnTo	First return to {0}	Lần đầu trở lại {0}	
 firstRequestHint	Send a request in Codex, then refresh this page.	Gửi một yêu cầu trong Codex rồi làm mới trang này.	
+overview	Overview	Tổng quan	
+sessionAnalysis	Session analysis	Phân tích phiên	
+yesterday	Yesterday	Hôm qua	
+days30	Last 30 days	30 ngày qua	
+requests	Requests	Yêu cầu	
+lifetime	All time	Mọi thời điểm	
+inputMix	Input breakdown	Phân bổ đầu vào	

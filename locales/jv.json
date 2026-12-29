@@ -158,5 +158,12 @@
   "impactText": "Saka {1} panjaluk, {0} sing tingkat hité endhek utawa mudhun drastis nyumbang {2} input tanpa cache.",
   "noDrops": "Ora ana hit endhek utawa mudhun drastis.",
   "returnTo": "Bali sepisanan menyang {0}",
-  "firstRequestHint": "Kirim panjaluk ing Codex, banjur segerake kaca iki."
+  "firstRequestHint": "Kirim panjaluk ing Codex, banjur segerake kaca iki.",
+  "overview": "Ringkesan",
+  "sessionAnalysis": "Analisis sesi",
+  "yesterday": "Wingi",
+  "days30": "30 dina kepungkur",
+  "requests": "Panjaluk",
+  "lifetime": "Kabeh wektu",
+  "inputMix": "Rincian input"
 }

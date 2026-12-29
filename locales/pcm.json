@@ -158,5 +158,12 @@
   "impactText": "For {1} requests, {0} get low hit rate or sharp drop. Dem make up {2} of input wey no dey cache.",
   "noDrops": "No low hit rate or sharp drop for here.",
   "returnTo": "First time e reach {0} again",
-  "firstRequestHint": "Send request for Codex, then refresh dis page."
+  "firstRequestHint": "Send request for Codex, then refresh dis page.",
+  "overview": "Overview",
+  "sessionAnalysis": "Check session",
+  "yesterday": "Yesterday",
+  "days30": "Last 30 days",
+  "requests": "Requests",
+  "lifetime": "All time",
+  "inputMix": "How input share"
 }

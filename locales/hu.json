@@ -158,5 +158,12 @@
   "impactText": "Az összesen {1} kérésből {0} alacsony vagy hirtelen csökkenő találati arányú kérés adta a nem gyorsítótárazott bemenet {2} részét.",
   "noDrops": "Nincs alacsony találati arány vagy hirtelen esés.",
   "returnTo": "Első visszatérés erre a szintre: {0}",
-  "firstRequestHint": "Küldjön egy kérést a Codexben, majd frissítse ezt az oldalt."
+  "firstRequestHint": "Küldjön egy kérést a Codexben, majd frissítse ezt az oldalt.",
+  "overview": "Áttekintés",
+  "sessionAnalysis": "Munkamenet elemzése",
+  "yesterday": "Tegnap",
+  "days30": "Elmúlt 30 nap",
+  "requests": "Kérések",
+  "lifetime": "Teljes időszak",
+  "inputMix": "Bemenet megoszlása"
 }

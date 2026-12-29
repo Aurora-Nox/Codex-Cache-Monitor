@@ -158,5 +158,12 @@
   "impactText": "Trong {1} yêu cầu, {0} yêu cầu có tỷ lệ trúng thấp hoặc giảm mạnh chiếm {2} đầu vào không được lưu đệm.",
   "noDrops": "Không có tỷ lệ trúng thấp hay giảm mạnh.",
   "returnTo": "Lần đầu trở lại {0}",
-  "firstRequestHint": "Gửi một yêu cầu trong Codex rồi làm mới trang này."
+  "firstRequestHint": "Gửi một yêu cầu trong Codex rồi làm mới trang này.",
+  "overview": "Tổng quan",
+  "sessionAnalysis": "Phân tích phiên",
+  "yesterday": "Hôm qua",
+  "days30": "30 ngày qua",
+  "requests": "Yêu cầu",
+  "lifetime": "Mọi thời điểm",
+  "inputMix": "Phân bổ đầu vào"
 }

@@ -158,5 +158,12 @@
   "impactText": "{0} af {1} kald med lav eller kraftigt faldende træfprocent stod for {2} af input uden cache.",
   "noDrops": "Ingen lav træfprocent eller kraftige fald.",
   "returnTo": "Første retur til {0}",
-  "firstRequestHint": "Send en anmodning i Codex, og opdater derefter siden."
+  "firstRequestHint": "Send en anmodning i Codex, og opdater derefter siden.",
+  "overview": "Overblik",
+  "sessionAnalysis": "Sessionsanalyse",
+  "yesterday": "I går",
+  "days30": "Seneste 30 dage",
+  "requests": "Anmodninger",
+  "lifetime": "Hele perioden",
+  "inputMix": "Fordeling af input"
 }

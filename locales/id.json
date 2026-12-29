@@ -158,5 +158,12 @@
   "impactText": "Dari {1} permintaan, {0} dengan tingkat hit rendah atau turun tajam menyumbang {2} masukan tanpa cache.",
   "noDrops": "Tidak ada tingkat hit rendah atau penurunan tajam.",
   "returnTo": "Pertama kembali ke {0}",
-  "firstRequestHint": "Kirim permintaan di Codex, lalu muat ulang halaman ini."
+  "firstRequestHint": "Kirim permintaan di Codex, lalu muat ulang halaman ini.",
+  "overview": "Ringkasan",
+  "sessionAnalysis": "Analisis sesi",
+  "yesterday": "Kemarin",
+  "days30": "30 hari terakhir",
+  "requests": "Permintaan",
+  "lifetime": "Sepanjang waktu",
+  "inputMix": "Rincian input"
 }

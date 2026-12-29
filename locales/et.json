@@ -158,5 +158,12 @@
   "impactText": "{1} päringust oli {0} madala tabavuse või järsu langusega ja andis {2} puhverdamata sisendist.",
   "noDrops": "Madalat tabavust ega järsku langust ei olnud.",
   "returnTo": "Esimene naasmine tasemele {0}",
-  "firstRequestHint": "Saada Codexis päring ja värskenda seejärel lehte."
+  "firstRequestHint": "Saada Codexis päring ja värskenda seejärel lehte.",
+  "overview": "Ülevaade",
+  "sessionAnalysis": "Seansi analüüs",
+  "yesterday": "Eile",
+  "days30": "Viimased 30 päeva",
+  "requests": "Päringud",
+  "lifetime": "Kogu aeg",
+  "inputMix": "Sisendi jaotus"
 }

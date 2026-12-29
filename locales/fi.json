@@ -158,5 +158,12 @@
   "impactText": "Matala tai jyrkästi laskenut osumaprosentti havaittiin {0} pyynnössä kaikkiaan {1} pyynnöstä. Niiden osuus välimuistin ulkopuolisesta syötteestä oli {2}.",
   "noDrops": "Ei matalaa osumaprosenttia eikä jyrkkää laskua.",
   "returnTo": "Ensimmäinen paluu tasolle {0}",
-  "firstRequestHint": "Lähetä pyyntö Codexissa ja päivitä sitten tämä sivu."
+  "firstRequestHint": "Lähetä pyyntö Codexissa ja päivitä sitten tämä sivu.",
+  "overview": "Yleiskatsaus",
+  "sessionAnalysis": "Istuntoanalyysi",
+  "yesterday": "Eilen",
+  "days30": "Viimeiset 30 päivää",
+  "requests": "Pyynnöt",
+  "lifetime": "Koko ajalta",
+  "inputMix": "Syötteen jakauma"
 }

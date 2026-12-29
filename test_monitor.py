@@ -117,6 +117,38 @@ class Groups(unittest.TestCase):
         self.assertEqual([r[1] for r in self.store.report(self.a)['rows']], [30, 20])
         self.assertNotIn(self.main, self.store.summaries)
 
+    def test_overview_preserves_group_dedup_date_bounds_and_refresh(self):
+        self.log(self.main, requests=[(1,'r1',100), (4,'r4',60)])
+        self.log(self.a, self.main, 'North', [(1,'r1',100), (3,'r3',20)])
+        self.log(self.b, requests=[(2,'r2',30)])
+        base = 1767225600000
+        def report(start, end):
+            return self.store.report('', bounds=(base+start*1000, base+end*1000))
+        data = report(1,4)
+        schema = json.loads(Path(__file__).with_name('docs').joinpath('api-schema.json').read_text('utf8'))
+        validate_schema(schema, data)
+        self.assertEqual(data['rows'], [])
+        self.assertNotIn('private text', json.dumps(data))
+        by_id = {item['id']: item for item in data['overview']['items']}
+        self.assertEqual(len(by_id), 2)
+        self.assertEqual(by_id[self.main], dict(id=self.main, count=2, inp=120, cache=60,
+                                               out=2, time=base+3000))
+        self.assertEqual(report(3,4)['overview']['items'][0]['inp'], 20)
+        self.assertEqual(report(5,6)['overview']['items'], [])
+        self.log(self.b, requests=[(2,'r2',30), (5,'r5',90)])
+        self.assertEqual(report(5,6)['overview']['items'][0]['inp'], 90)
+        (self.folder / f'rollout-{self.b}.jsonl').unlink()
+        self.store.last = 0
+        self.assertEqual(report(5,6)['overview']['items'], [])
+        self.assertNotIn(self.b, self.store.range_cache)
+
+    def test_overview_query(self):
+        self.assertEqual(monitor.overview_bounds('from=10&to=21'), (10,21))
+        for bad in ('', 'from=1', 'to=3', 'from=2&to=2', 'from=5&to=2', 'from=x&to=4',
+                    'from=1&from=1&to=5', 'from=1&to=999999999999999'):
+            with self.assertRaises(ValueError, msg=bad):
+                monitor.overview_bounds(bad)
+
     def test_missing_parent_and_cycle(self):
         self.log(self.a, self.b, 'North', [(1,'a',10)])
         self.assertEqual(self.store.report(self.a,'children')['scope'], 'main')

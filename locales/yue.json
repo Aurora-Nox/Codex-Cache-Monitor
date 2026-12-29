@@ -158,5 +158,12 @@
   "impactText": "{1} 次請求入面有 {0} 次低命中或急跌，佔未快取輸入嘅 {2}。",
   "noDrops": "呢段冇低命中或急跌。",
   "returnTo": "首次達到壓縮前基準 {0}",
-  "firstRequestHint": "喺 Codex 發送一次請求，再重新整理呢個頁面。"
+  "firstRequestHint": "喺 Codex 發送一次請求，再重新整理呢個頁面。",
+  "overview": "整體概覽",
+  "sessionAnalysis": "工作階段分析",
+  "yesterday": "尋日",
+  "days30": "近 30 日",
+  "requests": "請求數",
+  "lifetime": "累計",
+  "inputMix": "輸入分佈"
 }

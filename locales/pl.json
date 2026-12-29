@@ -158,5 +158,12 @@
   "impactText": "Żądania z niską trafnością lub nagłym spadkiem ({0} z {1}) odpowiadają za {2} danych wejściowych spoza pamięci podręcznej.",
   "noDrops": "Brak niskiej trafności i nagłych spadków.",
   "returnTo": "Pierwszy powrót do {0}",
-  "firstRequestHint": "Wyślij żądanie w Codex, a następnie odśwież tę stronę."
+  "firstRequestHint": "Wyślij żądanie w Codex, a następnie odśwież tę stronę.",
+  "overview": "Przegląd",
+  "sessionAnalysis": "Analiza sesji",
+  "yesterday": "Wczoraj",
+  "days30": "Ostatnie 30 dni",
+  "requests": "Żądania",
+  "lifetime": "Cały okres",
+  "inputMix": "Podział wejścia"
 }

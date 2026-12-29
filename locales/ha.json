@@ -158,5 +158,12 @@
   "impactText": "Cikin buƙatu {1}, {0} masu ƙarancin nasara ko faɗuwa kwatsam sun samar da {2} na shigarwar da ba a ajiye ba.",
   "noDrops": "Babu ƙarancin nasara ko faɗuwa kwatsam.",
   "returnTo": "Komawa {0} na farko",
-  "firstRequestHint": "Aika buƙata a Codex sannan ka sabunta wannan shafin."
+  "firstRequestHint": "Aika buƙata a Codex sannan ka sabunta wannan shafin.",
+  "overview": "Taƙaitaccen bayani",
+  "sessionAnalysis": "Nazarin zama",
+  "yesterday": "Jiya",
+  "days30": "Kwanaki 30 da suka wuce",
+  "requests": "Buƙatu",
+  "lifetime": "Duk lokaci",
+  "inputMix": "Rarrabuwar shigarwa"
 }

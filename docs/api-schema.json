@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Aurora-Nox/Codex-Cache-Monitor/blob/main/docs/api-schema.json",
   "title": "Codex Cache Monitor /api response",
-  "description": "Response body of GET /api or GET /api/<session-uuid>?scope=main|all|children. The request must include the header X-Local-Monitor: 1 and come from 127.0.0.1:18741.",
+  "description": "Response body of GET /api/overview?from=<ms>&to=<ms>, GET /api or GET /api/<session-uuid>?scope=main|all|children. The request must include the header X-Local-Monitor: 1 and come from 127.0.0.1:18741.",
   "type": "object",
   "required": [
     "sessions",
@@ -120,7 +120,8 @@
       "enum": [
         "main",
         "all",
-        "children"
+        "children",
+        "overview"
       ]
     },
     "rows": {
@@ -194,6 +195,64 @@
       "type": "integer",
       "minimum": 0,
       "description": "Number of log files that could not be read"
+    },
+    "overview": {
+      "type": "object",
+      "description": "Only for /api/overview. Milliseconds since epoch, inclusive from and exclusive to. Each active root includes all descendants.",
+      "required": [
+        "from",
+        "to",
+        "items"
+      ],
+      "properties": {
+        "from": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "to": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "count",
+              "inp",
+              "cache",
+              "out",
+              "time"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "inp": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "cache": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "out": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "time": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

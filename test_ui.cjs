@@ -309,3 +309,64 @@ test('loading, first-use hint, retry, offline snapshot and large numbers', async
     assert.equal($('title').textContent,'Demo Session');
   }finally{window.close()}
 });
+
+test('overview opens by default, supports empty ranges and drills into the same dates', async()=>{
+  const html=readFileSync(join(__dirname,'index.html'),'utf8');
+  const now=Date.now(),today=new Date().setHours(0,0,0,0);
+  const data=payload();
+  data.rows.forEach((r,i)=>{r[0]=i===0?today-1:now});
+  data.cuts=[];data.cutOwners=[];
+  const input=data.rows.slice(1).reduce((v,r)=>v+r[1],0);
+  let fail=false;
+  const dom=new JSDOM(html,{
+    url:'http://127.0.0.1:18741/',runScripts:'dangerously',virtualConsole:new VirtualConsole(),
+    beforeParse(window){
+      window.matchMedia=()=>({matches:false});
+      window.ResizeObserver=class {observe(){}};
+      window.setInterval=()=>0;
+      window.fetch=async path=>{
+        if(fail)return {ok:false};
+        const url=new URL(path,'http://localhost');
+        if(url.pathname==='/api/overview'){
+          const from=Number(url.searchParams.get('from')),to=Number(url.searchParams.get('to'));
+          const items=from===today?[{id:ROOT,count:11,inp:input,cache:input/2,out:200,time:now}]:[];
+          return {ok:true,json:async()=>({...data,scope:'overview',rows:[],overview:{from,to,items}})};
+        }
+        return {ok:true,json:async()=>data};
+      };
+    }
+  });
+  const {window}=dom,$=id=>window.document.getElementById(id);
+  const range=k=>window.document.querySelector('[data-range='+k+']');
+  try{
+    await waitFor(()=>!$('overview').hidden);
+    assert.equal($('detail').hidden,true);
+    assert.equal($('globalHit').textContent,'50.0%');
+    assert.equal($('globalCount').textContent,'1');
+    assert.equal($('globalInput').textContent,input.toLocaleString('en-US'));
+    range('yesterday').click();
+    await waitFor(()=>!$('overviewEmpty').hidden);
+    assert.equal($('globalHit').textContent,'—');
+    assert.equal($('mix').hidden,true);
+    range('today').click();
+    await waitFor(()=>$('overviewRows').firstElementChild);
+    fail=true;
+    range('month').click();
+    await waitFor(()=>!$('notice').hidden);
+    assert.equal(range('today').getAttribute('aria-pressed'),'true');
+    assert.equal($('globalHit').textContent,'50.0%');
+    fail=false;
+    $('overviewRows').firstElementChild.click();
+    await waitFor(()=>!$('detail').hidden);
+    assert.equal($('overview').hidden,true);
+    assert.equal($('input').textContent,input.toLocaleString('en-US'));
+    assert.equal(window.location.hash,'#'+ROOT);
+    $('showOverview').click();
+    await waitFor(()=>!$('overview').hidden);
+    assert.equal(window.location.hash,'#overview');
+    assert.equal(range('today').getAttribute('aria-pressed'),'true');
+    $('showSession').click();
+    await waitFor(()=>!$('detail').hidden);
+    assert.equal($('title').textContent,'Demo Session');
+  }finally{window.close()}
+});

@@ -158,5 +158,12 @@
   "impactText": "Požadavky s nízkou úspěšností nebo prudkým poklesem ({0} z {1}) tvoří {2} vstupu mimo mezipaměť.",
   "noDrops": "Žádná nízká úspěšnost ani prudký pokles.",
   "returnTo": "První návrat na {0}",
-  "firstRequestHint": "Odešlete požadavek v Codexu a obnovte tuto stránku."
+  "firstRequestHint": "Odešlete požadavek v Codexu a obnovte tuto stránku.",
+  "overview": "Přehled",
+  "sessionAnalysis": "Analýza relace",
+  "yesterday": "Včera",
+  "days30": "Posledních 30 dní",
+  "requests": "Požadavky",
+  "lifetime": "Celé období",
+  "inputMix": "Rozložení vstupu"
 }

@@ -86,6 +86,17 @@ function checkRules(rules,rows){
   return true;
 }
 function csvCell(v){let str=String(v??'');if(typeof v==='string'&&/^[=+\-@\t\r]/.test(str))str="'"+str;return /[",\r\n]/.test(str)?'"'+str.replaceAll('"','""')+'"':str}
+// Local calendar boundaries avoid 24-hour assumptions across clock changes.
+function overviewBounds(period,now=new Date()){
+  const y=now.getFullYear(),m=now.getMonth(),d=now.getDate();
+  const offset={today:0,yesterday:1,week:6,month:29}[period];
+  return {from:new Date(y,m,d-offset).getTime(),to:new Date(y,m,d+(period==='yesterday'?0:1)).getTime()};
+}
+function overviewTotals(items){
+  let n=0,i=0,c=0,o=0;
+  for(const s of items){n+=s.count;i+=s.inp;c+=s.cache;o+=s.out}
+  return {n,i,c,o,u:i-c};
+}
 function timeRange(preset,custom,now=new Date()){
   if(preset==='custom')return [custom?.from??0,custom?.to??Infinity];
   if(preset==='today'||preset==='week'){

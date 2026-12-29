@@ -32,6 +32,7 @@ The server listens on `127.0.0.1:18741` only and checks `Host`, `Origin` and `Se
 | `GET /` | Serves `dashboard.html` with CSS, the three JS files (`data → chart → main`) and language packs inlined, plus CSP, `nosniff`, `no-referrer` and `no-store` headers |
 | `GET /health` | Returns `codex-local-monitor-v1`; used to detect an existing instance on second launch |
 | `GET /api` or `GET /api/<session-uuid>?scope=main\|all\|children` | Requires header `X-Local-Monitor: 1`; returns dashboard data; invalid paths return 404 |
+| `GET /api/overview?from=<ms>&to=<ms>` | Requires `X-Local-Monitor: 1`. Supply each bound once in Unix milliseconds, start inclusive and end exclusive. Invalid or reversed bounds return 400. |
 
 ## `/api` JSON fields
 
@@ -41,7 +42,8 @@ Full JSON Schema: [api-schema.json](api-schema.json).
 |---|---|---|
 | `sessions` | array of objects | `id`, `name`, `fallback`, `root`, `parent`, `depth`, `time` (ms), `count`, `inp`, `cache`, `out`, `model`, `window`, `bad`, `legacy` |
 | `selected` | string or `null` | Selected session ID |
-| `scope` | string | `main` (main agent only), `all` (combined), `children` (subagents only) |
+| `scope` | string | `main` (main agent only), `all` (combined), `children` (subagents only), `overview` |
+| `overview` | object | For `scope=overview` only. Returns `from`, `to` and `items`. Each active root includes `id, count, inp, cache, out, time` (latest request in range). `sessions` retains lifetime totals, while `rows`, `cuts` and `cutOwners` are empty. |
 | `rows` | array | `[timestamp_ms, input_tokens, cached_input_tokens, output_tokens, model, owner_id?]` ascending by time; `owner_id` present only for `all`/`children` |
 | `cuts` / `cutOwners` | arrays | Compaction timestamps (ms) and the owning agent ID for each compaction; same length |
 | `config` | object | `threshold`: global compaction threshold, absent or `0` when unset |

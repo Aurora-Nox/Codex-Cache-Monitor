@@ -158,3 +158,10 @@ impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting fo
 noDrops	No low hit rates or sharp drops in this range.	Tidak ada tingkat hit rendah atau penurunan tajam.	
 returnTo	First return to {0}	Pertama kembali ke {0}	
 firstRequestHint	Send a request in Codex, then refresh this page.	Kirim permintaan di Codex, lalu muat ulang halaman ini.	
+overview	Overview	Ringkasan	
+sessionAnalysis	Session analysis	Analisis sesi	
+yesterday	Yesterday	Kemarin	
+days30	Last 30 days	30 hari terakhir	
+requests	Requests	Permintaan	
+lifetime	All time	Sepanjang waktu	
+inputMix	Input breakdown	Rincian input	

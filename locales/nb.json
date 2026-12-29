@@ -158,5 +158,12 @@
   "impactText": "{0} av {1} forespørsler med lav eller brått fallende treffrate sto for {2} av inndata utenfor hurtigbufferen.",
   "noDrops": "Ingen lav treffrate eller brå fall.",
   "returnTo": "Første retur til {0}",
-  "firstRequestHint": "Send en forespørsel i Codex og oppdater siden."
+  "firstRequestHint": "Send en forespørsel i Codex og oppdater siden.",
+  "overview": "Oversikt",
+  "sessionAnalysis": "Øktanalyse",
+  "yesterday": "I går",
+  "days30": "Siste 30 dager",
+  "requests": "Forespørsler",
+  "lifetime": "Hele perioden",
+  "inputMix": "Fordeling av inndata"
 }

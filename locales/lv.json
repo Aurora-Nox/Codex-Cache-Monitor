@@ -158,5 +158,12 @@
   "impactText": "No {1} pieprasījumiem {0} bija ar zemu trāpījumu līmeni vai strauju kritumu un veidoja {2} ievades ārpus kešatmiņas.",
   "noDrops": "Nav zema trāpījumu līmeņa vai strauja krituma.",
   "returnTo": "Pirmā atgriešanās līdz {0}",
-  "firstRequestHint": "Nosūtiet pieprasījumu Codex un atsvaidziniet šo lapu."
+  "firstRequestHint": "Nosūtiet pieprasījumu Codex un atsvaidziniet šo lapu.",
+  "overview": "Pārskats",
+  "sessionAnalysis": "Sesijas analīze",
+  "yesterday": "Vakar",
+  "days30": "Pēdējās 30 dienas",
+  "requests": "Pieprasījumi",
+  "lifetime": "Visu laiku",
+  "inputMix": "Ievades sadalījums"
 }

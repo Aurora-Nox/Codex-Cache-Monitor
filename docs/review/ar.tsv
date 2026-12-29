@@ -158,3 +158,10 @@ impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting fo
 noDrops	No low hit rates or sharp drops in this range.	لا توجد نسب منخفضة أو انخفاضات حادة في هذه الفترة.	
 returnTo	First return to {0}	أول عودة إلى {0}	
 firstRequestHint	Send a request in Codex, then refresh this page.	أرسل طلبًا في Codex ثم حدّث هذه الصفحة.	
+overview	Overview	نظرة عامة	
+sessionAnalysis	Session analysis	تحليل الجلسة	
+yesterday	Yesterday	أمس	
+days30	Last 30 days	آخر 30 يومًا	
+requests	Requests	الطلبات	
+lifetime	All time	كل الوقت	
+inputMix	Input breakdown	تفصيل المدخلات	

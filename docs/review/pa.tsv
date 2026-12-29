@@ -158,3 +158,10 @@ impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting fo
 noDrops	No low hit rates or sharp drops in this range.	ਘੱਟ ਹਿੱਟ ਦਰ ਜਾਂ ਤੇਜ਼ ਗਿਰਾਵਟ ਨਹੀਂ ਹੈ।	
 returnTo	First return to {0}	ਪਹਿਲੀ ਵਾਰ {0} ਉੱਤੇ ਵਾਪਸੀ	
 firstRequestHint	Send a request in Codex, then refresh this page.	Codex ਵਿੱਚ ਬੇਨਤੀ ਭੇਜੋ, ਫਿਰ ਇਸ ਪੰਨੇ ਨੂੰ ਰਿਫ਼ਰੈਸ਼ ਕਰੋ।	
+overview	Overview	ਸਮੁੱਚੀ ਝਲਕ	
+sessionAnalysis	Session analysis	ਸੈਸ਼ਨ ਵਿਸ਼ਲੇਸ਼ਣ	
+yesterday	Yesterday	ਬੀਤਿਆ ਕੱਲ੍ਹ	
+days30	Last 30 days	ਪਿਛਲੇ 30 ਦਿਨ	
+requests	Requests	ਬੇਨਤੀਆਂ	
+lifetime	All time	ਸਾਰਾ ਸਮਾਂ	
+inputMix	Input breakdown	ਇਨਪੁੱਟ ਦਾ ਵੇਰਵਾ	

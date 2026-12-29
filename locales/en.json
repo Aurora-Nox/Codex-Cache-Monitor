@@ -158,5 +158,12 @@
   "impactText": "{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.",
   "noDrops": "No low hit rates or sharp drops in this range.",
   "returnTo": "First return to {0}",
-  "firstRequestHint": "Send a request in Codex, then refresh this page."
+  "firstRequestHint": "Send a request in Codex, then refresh this page.",
+  "overview": "Overview",
+  "sessionAnalysis": "Session analysis",
+  "yesterday": "Yesterday",
+  "days30": "Last 30 days",
+  "requests": "Requests",
+  "lifetime": "All time",
+  "inputMix": "Input breakdown"
 }

@@ -158,5 +158,12 @@
   "impactText": "Das {1} solicitações, as {0} com taxa baixa ou queda brusca representam {2} da entrada sem cache.",
   "noDrops": "Nenhuma taxa baixa ou queda brusca.",
   "returnTo": "Primeiro retorno a {0}",
-  "firstRequestHint": "Envie uma solicitação no Codex e depois atualize esta página."
+  "firstRequestHint": "Envie uma solicitação no Codex e depois atualize esta página.",
+  "overview": "Visão geral",
+  "sessionAnalysis": "Análise da sessão",
+  "yesterday": "Ontem",
+  "days30": "Últimos 30 dias",
+  "requests": "Solicitações",
+  "lifetime": "Todo o período",
+  "inputMix": "Composição da entrada"
 }

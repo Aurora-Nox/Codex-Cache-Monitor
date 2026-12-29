@@ -45,6 +45,12 @@ The server listens on `http://127.0.0.1:18741/` by default. Drop `--open` to sta
 
 ## Usage
 
+**Overview (v1.5 development build)** opens by default. Pick today, yesterday, the last 7 days or the last 30 days to see request count, weighted hit rate, input breakdown and output across sessions. The sidebar shows lifetime figures. Each row on the right represents an active main session including its subagents. Click a row to inspect requests for the same dates. Select Overview to return. Existing session links still open Session analysis directly.
+
+The date range uses the browser’s local calendar, shown below the heading. The time zone setting controls displayed timestamps. See [methodology](docs/methodology.en.md).
+
+### Session analysis
+
 - **Metric cards** group the selected requests in sequence into up to 32 buckets. Each sparkline shows the weighted hit rate or mean tokens per request on its own scale. Narrow cards and ranges with fewer than two requests omit sparklines. Hover or focus abbreviated totals for exact values. Sidebar bars show lifetime session hit rates.
 - **Previous range** shows changes in percentage points for hit rate and token differences for inputs. Hover for prior values and timestamps.
 - **Select a range** by dragging horizontally on either chart. The cards, diagnosis and details update together. With the chart focused, use Shift + Left/Right, then Enter to apply or Esc to cancel. The ↶ button restores the original range.

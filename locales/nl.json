@@ -158,5 +158,12 @@
   "impactText": "{0} van {1} verzoeken hadden een lage of sterk gedaalde hitratio en vormden {2} van de ongecachete invoer.",
   "noDrops": "Geen lage hitratio of scherpe daling.",
   "returnTo": "Eerste terugkeer naar {0}",
-  "firstRequestHint": "Stuur een verzoek in Codex en vernieuw daarna deze pagina."
+  "firstRequestHint": "Stuur een verzoek in Codex en vernieuw daarna deze pagina.",
+  "overview": "Overzicht",
+  "sessionAnalysis": "Sessieanalyse",
+  "yesterday": "Gisteren",
+  "days30": "Afgelopen 30 dagen",
+  "requests": "Verzoeken",
+  "lifetime": "Alle tijd",
+  "inputMix": "Verdeling van invoer"
 }

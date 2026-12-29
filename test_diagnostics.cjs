@@ -6,8 +6,8 @@ const { join } = require('node:path');
 
 const source = readFileSync(join(__dirname,'dashboard.data.js'),'utf8');
 const logic = source.slice(source.indexOf('const stats='));
-const { stats, previousRows, changes, impactStats, firstReturn, brushAnchor, brushRows, analyze, summarizeGroups, checkRules, selectRows, timeRange, csvCell, matchDetailRow } = new Function('translate',
-  logic + '\nreturn {stats,previousRows,changes,impactStats,firstReturn,brushAnchor,brushRows,analyze,summarizeGroups,checkRules,selectRows,timeRange,csvCell,matchDetailRow};'
+const { stats, overviewBounds, overviewTotals, previousRows, changes, impactStats, firstReturn, brushAnchor, brushRows, analyze, summarizeGroups, checkRules, selectRows, timeRange, csvCell, matchDetailRow } = new Function('translate',
+  logic + '\nreturn {stats,overviewBounds,overviewTotals,previousRows,changes,impactStats,firstReturn,brushAnchor,brushRows,analyze,summarizeGroups,checkRules,selectRows,timeRange,csvCell,matchDetailRow};'
 )(k=>k);
 const rows = [
   [10,10000,9000,1,'x','A'],
@@ -159,4 +159,17 @@ test('brushed endpoints survive reloads and distinguish simultaneous agent reque
   const brush={from:brushAnchor(r,r[1]),to:brushAnchor(r,r[2])};
   assert.deepEqual(brushRows([...structuredClone(r),[3,1,1]],brush),r.slice(1,3));
   assert.deepEqual(brushRows(r.slice(0,2),brush),[]);
+});
+
+test('overview uses local calendar boundaries and token-weighted totals',()=>{
+  const now=new Date(2024,2,1,16,30);
+  const midnight=(m,d)=>new Date(2024,m,d).getTime();
+  for(const [period,from,to] of [
+    ['today',midnight(2,1),midnight(2,2)],['yesterday',midnight(1,29),midnight(2,1)],
+    ['week',midnight(1,24),midnight(2,2)],['month',midnight(1,1),midnight(2,2)]
+  ])assert.deepEqual(overviewBounds(period,now),{from,to});
+  const totals=overviewTotals([{count:4,inp:900,cache:810,out:77},{count:1,inp:100,cache:0,out:12}]);
+  assert.deepEqual(totals,{n:5,i:1000,c:810,o:89,u:190});
+  assert.equal(totals.c/totals.i,.81);
+  assert.deepEqual(overviewTotals([]),{n:0,i:0,c:0,o:0,u:0});
 });

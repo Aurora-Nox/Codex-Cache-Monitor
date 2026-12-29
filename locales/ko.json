@@ -158,5 +158,12 @@
   "impactText": "요청 {1}건 중 적중률이 낮거나 급락한 {0}건이 미캐시 입력의 {2}를 차지합니다.",
   "noDrops": "이 구간에는 낮은 적중률이나 급락이 없습니다.",
   "returnTo": "처음 {0}까지 회복",
-  "firstRequestHint": "Codex에서 요청을 보낸 후 이 페이지를 새로고침하세요."
+  "firstRequestHint": "Codex에서 요청을 보낸 후 이 페이지를 새로고침하세요.",
+  "overview": "전체 개요",
+  "sessionAnalysis": "세션 분석",
+  "yesterday": "어제",
+  "days30": "최근 30일",
+  "requests": "요청 수",
+  "lifetime": "전체 기간",
+  "inputMix": "입력 구성"
 }

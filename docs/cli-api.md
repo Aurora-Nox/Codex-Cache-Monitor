@@ -32,6 +32,7 @@ Windows 启动脚本依次尝试 uv 托管的 Python ≥ 3.11、`py -3`、`uv py
 | `GET /` | 返回内联 CSS、三个 JS 文件（`data → chart → main`）与语言包的 `dashboard.html` 单页；带 CSP、`nosniff`、`no-referrer`、`no-store` 响应头 |
 | `GET /health` | 返回 `codex-local-monitor-v1`，用于二次启动探测已有实例 |
 | `GET /api` 或 `GET /api/<session-uuid>?scope=main\|all\|children` | 需要请求头 `X-Local-Monitor: 1`；返回当前会话数据；非法路径 404 |
+| `GET /api/overview?from=<ms>&to=<ms>` | 需要请求头 `X-Local-Monitor: 1`。起止参数各提供一次，单位为 Unix 毫秒，包含起点、不包含终点。无效或倒置区间返回 400。 |
 
 ## `/api` 返回字段
 
@@ -41,7 +42,8 @@ Windows 启动脚本依次尝试 uv 托管的 Python ≥ 3.11、`py -3`、`uv py
 |---|---|---|
 | `sessions` | 对象数组 | `id`、`name`、`fallback`、`root`、`parent`、`depth`、`time`（毫秒）、`count`、`inp`、`cache`、`out`、`model`、`window`、`bad`、`legacy` |
 | `selected` | 字符串或 `null` | 当前选中的会话 ID |
-| `scope` | 字符串 | `main`（仅主智能体）、`all`（全部汇总）、`children`（仅子智能体） |
+| `scope` | 字符串 | `main`（仅主智能体）、`all`（全部汇总）、`children`（仅子智能体）、`overview`（全局概览） |
+| `overview` | 对象 | 仅在 `scope=overview` 时返回。含 `from`、`to` 和 `items`。每个活跃主会话一项，含 `id, count, inp, cache, out, time`，time 为区间内最后请求的时间。`sessions` 保留累计值，`rows`、`cuts` 和 `cutOwners` 为空数组。 |
 | `rows` | 数组 | `[timestamp_ms, input_tokens, cached_input_tokens, output_tokens, model, owner_id?]`，按时间升序；`owner_id` 仅在 `all`/`children` 下出现 |
 | `cuts` / `cutOwners` | 数组 | 上下文压缩时间戳（毫秒）及每次压缩所属智能体 ID，两数组等长 |
 | `config` | 对象 | `threshold`：全局压缩阈值，未设置时缺省或为 `0` |

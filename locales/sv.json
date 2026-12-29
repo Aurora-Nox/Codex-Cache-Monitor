@@ -158,5 +158,12 @@
   "impactText": "{0} av {1} anrop hade låg eller kraftigt fallande träffgrad och stod för {2} av indata utanför cachen.",
   "noDrops": "Ingen låg träffgrad eller kraftig nedgång.",
   "returnTo": "Första återgång till {0}",
-  "firstRequestHint": "Skicka en begäran i Codex och uppdatera sedan sidan."
+  "firstRequestHint": "Skicka en begäran i Codex och uppdatera sedan sidan.",
+  "overview": "Översikt",
+  "sessionAnalysis": "Sessionsanalys",
+  "yesterday": "I går",
+  "days30": "Senaste 30 dagarna",
+  "requests": "Förfrågningar",
+  "lifetime": "Alla tider",
+  "inputMix": "Fördelning av indata"
 }

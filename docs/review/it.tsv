@@ -158,3 +158,10 @@ impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting fo
 noDrops	No low hit rates or sharp drops in this range.	Nessun tasso basso o calo brusco.	
 returnTo	First return to {0}	Primo ritorno al {0}	
 firstRequestHint	Send a request in Codex, then refresh this page.	Invia una richiesta in Codex, poi aggiorna questa pagina.	
+overview	Overview	Panoramica	
+sessionAnalysis	Session analysis	Analisi sessione	
+yesterday	Yesterday	Ieri	
+days30	Last 30 days	Ultimi 30 giorni	
+requests	Requests	Richieste	
+lifetime	All time	Sempre	
+inputMix	Input breakdown	Ripartizione input	

@@ -27,6 +27,10 @@
  * @property {any} lastUpdate
  * @property {Map<string, any>} byId
  * @property {Map<string, any[]>} families
+ * @property {string} overviewPeriod
+ * @property {number} overviewPage
+ * @property {string} lastSession
+ * @property {string} lastScope
  * @property {string} scope
  * @property {any} editor
  * @property {number} preferredWidth
@@ -41,7 +45,8 @@ const state={
   brush:null,brushing:null,skipClick:false,customRange:null,paused:false,chartView:'rate',shownCut:null,rowQuery:'',rateBand:'all',
   locale:null,languageMode:'auto',systemLanguage:'',
   savedZone:undefined,clock:null,lastUpdate:null,
-  byId:new Map(),families:new Map(),scope:'all',
+  byId:new Map(),families:new Map(),scope:/^#[0-9a-f-]{36}$/.test(location.hash)?'all':'overview',
+  overviewPeriod:'today',overviewPage:0,lastSession:'',lastScope:'all',
   editor:undefined,preferredWidth:0,drag:null,
   expanded:new Map(),searchExpanded:new Map(),
 };
@@ -220,7 +225,7 @@ syncZone();
 zoneSelect.onchange=()=>{
   try{localStorage.setItem(zoneKey,zoneSelect.value)}catch{}
   syncZone();
-  if(state.data)render();
+  if(state.data){sessions();render()}
   if(state.lastUpdate!==null)showState();
 };
 function groupSessions(){
@@ -245,10 +250,10 @@ function ownerName(id){
   if(!s)return '—';
   return s.root===id?translate('mainAgent'):sessionName(s);
 }
-function selectSession(id,mode){
+function selectSession(id,mode,bounds=null){
   state.brush=null;state.selectedRow="";state.page=0;state.filtered="showAll";$('rowSort').value='time';state.rowQuery='';state.rateBand='all';$('rowSearch').value='';$('rateBand').value='all';
   state.expanded.set(state.byId.get(id)?.root||id,true);
-  load(id,mode);
+  load(id,mode,state.overviewPeriod,bounds);
 }
 function sessions(){
   if(!state.data)return;
@@ -292,12 +297,12 @@ function sessions(){
   }
   for(const g of groups.sort(compare)){
     const {root,children,id}=g, box=el('div',null,'family');
-    const selected=state.key===id;
+    const selected=state.scope!=='overview'&&state.key===id;
     box.append(entry(g,sessionName(root),'all',selected));
     list.append(box);
     if(!children.length)continue;
     const searchChild=Boolean(needle&&!matches(root));
-    const open=searchChild?(state.searchExpanded.get(id)??true):(state.expanded.get(id)??(state.byId.get(state.key)?.root===id));
+    const open=searchChild?(state.searchExpanded.get(id)??true):(state.expanded.get(id)??(state.scope!=='overview'&&state.byId.get(state.key)?.root===id));
     const toggle=el('button',translate('subagents'),'disclosure');
     toggle.type='button';
     toggle.append(el('b',num(children.length)));
@@ -314,7 +319,7 @@ function sessions(){
     const branch=el('div',null,'branch');
     for(const c of children){
       if(searchChild&&!matches(c))continue;
-      const child=entry(c,ownerName(c.id),'main',state.key===c.id);
+      const child=entry(c,ownerName(c.id),'main',state.scope!=='overview'&&state.key===c.id);
       if(c.depth>1)child.title=(state.byId.get(c.parent)?.name||root.name)+' › '+child.title;
       branch.append(child);
     }
@@ -419,8 +424,101 @@ function renderRecovery(before,after,owner){
 $('resetBrush').onclick=()=>{
   state.brush=null;state.page=0;render();plot.focus({preventScroll:true});
 };
+function overviewSessions(){
+  const items=state.data.overview.items;
+  const sort=$('overviewSort').value;
+  const order=s=>sort==='rate'?s.cache/s.inp:sort==='unc'?s.inp-s.cache:s[sort];
+  const sorted=[...items].sort((a,b)=>order(b)-order(a)||b.time-a.time);
+  const size=10,pages=Math.ceil(items.length/size);
+  const page=state.overviewPage=Math.max(0,Math.min(pages-1,state.overviewPage));
+  const max=items.reduce((v,s)=>Math.max(v,s.inp),1);
+  text('globalCount',num(items.length));
+  $('overviewEmpty').hidden=!!items.length;
+  $('overviewHead').hidden=!items.length;
+  $('overviewPager').hidden=pages<=1;
+  $('overviewPrev').disabled=!page;
+  $('overviewNext').disabled=page+1>=pages;
+  text('overviewPage',(page+1)+' / '+pages);
+  const list=$('overviewRows');
+  list.replaceChildren();
+  const fields=['requests','input','miss','output','rate'];
+  for(const s of sorted.slice(page*size,(page+1)*size)){
+    const name=sessionName(state.byId.get(s.id));
+    const b=el('button',null,'session-grid');
+    b.type='button';
+    b.title=name+' · '+fmt(s.time);
+    const title=el('span'),track=el('span',null,'usage-track');
+    track.setAttribute('aria-hidden','true');
+    for(const value of [s.cache,s.inp-s.cache]){
+      const fill=el('i');
+      fill.style.width=100*value/max+'%';
+      track.append(fill);
+    }
+    title.append(el('strong',name),track);
+    b.append(title);
+    const values=[num(s.count),num(s.inp),num(s.inp-s.cache),num(s.out),pct(s.cache,s.inp)];
+    b.setAttribute('aria-label',name+' · '+fields.map((field,i)=>translate(field)+' '+values[i]).join(' · '));
+    values.forEach((v,i)=>{
+      const cell=el('span');
+      if(i===4)cell.className='rate-cell'+(s.cache/s.inp<.5?' weak':'');
+      cell.append(el('small',translate(fields[i])),el('bdi',v));
+      b.append(cell);
+    });
+    b.onclick=()=>selectSession(s.id,'all',state.data.overview);
+    list.append(b);
+  }
+}
+function dateSpan(from,to){
+  const localDate=t=>new Date(t).toLocaleDateString('sv-SE');
+  const day=localDate(from),end=localDate(to);
+  return day===end?day:day+' – '+end;
+}
+function renderOverview(){
+  const {from,to,items}=state.data.overview;
+  const a=overviewTotals(items);
+  text('overviewDate',dateSpan(from,to-1)+' · '+Intl.DateTimeFormat().resolvedOptions().timeZone);
+  for(const b of $('overviewPeriod').children)b.setAttribute('aria-pressed',String(state.overviewPeriod===b.dataset.range));
+  text('globalPeriodLabel',translate(({week:'week7',month:'days30'})[state.overviewPeriod]||state.overviewPeriod));
+  text('globalHit',pct(a.c,a.i));
+  metricValue('globalMiss',a.u);
+  metricValue('globalInput',a.i);
+  metricValue('globalOutput',a.o);
+  text('globalHitNote',translate('requests')+' · '+num(a.n));
+  text('globalMissNote',a.i?translate('ofTotal',pct(a.u,a.i)):'—');
+  for(const [id,value] of Object.entries({globalInputNote:a.i,globalOutputNote:a.o})){
+    text(id,translate('average')+' '+(a.n?num(Math.round(value/a.n)):'—'));
+  }
+  $('mix').hidden=!a.n;
+  text('globalVolume',num(a.i)+' '+translate('tokenUnit'));
+  $('globalFill').style.width=(a.i?100*a.c/a.i:0)+'%';
+  $('globalFill').style.borderWidth=a.c&&a.u?'2px':'0';
+  text('globalCached',num(a.c)+' · '+pct(a.c,a.i));
+  text('globalUncached',num(a.u)+' · '+pct(a.u,a.i));
+  overviewSessions();
+}
+$('overviewSort').onchange=()=>{state.overviewPage=0;overviewSessions()};
+$('overviewPrev').onclick=()=>{state.overviewPage--;overviewSessions()};
+$('overviewNext').onclick=()=>{state.overviewPage++;overviewSessions()};
+$('showOverview').onclick=()=>load('','overview');
+$('showSession').onclick=()=>{
+  if(state.scope==='overview')selectSession(state.byId.has(state.lastSession)?state.lastSession:state.key,state.lastScope);
+};
+$('overviewPeriod').onclick=e=>{
+  const range=e.target.closest('button[data-range]')?.dataset.range;
+  if(range)load('','overview',range);
+};
 function render(){
   if(!state.data)return;
+  const global=!!state.data.overview;
+  $('overview').hidden=!global;
+  $('showOverview').setAttribute('aria-pressed',String(global));
+  $('showSession').setAttribute('aria-pressed',String(!global));
+  if(global){
+    $('detail').hidden=true;
+    state.view=[];state.hover=-1;chartGeometry=null;
+    renderOverview();
+    return;
+  }
   let s=state.data.sessions.find(x=>x.id===state.key);
   $('detail').hidden=!s;
   if(!s)return;
@@ -444,7 +542,9 @@ function render(){
     text('selectedRange',fmt(state.view[0][0])+' – '+fmt(state.view.at(-1)[0])+' · '+translate('records',num(a.n)));
     text('resetBrush','↶ '+translate(periodKey));
   }
-  text('ratio',state.brush?translate('records',num(a.n)):translate(periodKey)+(state.period===a.n?'':' · '+translate('records',num(a.n))));
+  const rangeLabel=state.period==='custom'&&state.customRange?.from&&Number.isFinite(state.customRange.to)
+    ?dateSpan(state.customRange.from,state.customRange.to):translate(periodKey);
+  text('ratio',state.brush?translate('records',num(a.n)):rangeLabel+(state.period===a.n?'':' · '+translate('records',num(a.n))));
   renderTrend(r,now);
   drawSparks(state.view);
   $('emptyChart').hidden=!!a.n;
@@ -832,19 +932,24 @@ splitter.onkeydown=e=>{
     saveWidth(keys[e.key]);
   }
 };
-async function load(target=state.key,mode=state.scope){
+async function load(target=state.key,mode=state.scope,period=state.overviewPeriod,drill=null){
   const id=++state.seq;
   $('refresh').setAttribute('aria-busy','true');
   if(!$('welcome').hidden)$('welcome').setAttribute('aria-busy','true');
   try{
-    const path='/api'+(target?'/'+target:'')+'?scope='+mode;
+    const bounds=overviewBounds(period);
+    const path=mode==='overview'?'/api/overview?from='+bounds.from+'&to='+bounds.to:
+      '/api'+(target?'/'+target:'')+'?scope='+mode;
     const res=await fetch(path,{headers:{'X-Local-Monitor':'1'},cache:'no-store'});
     if(!res.ok)throw Error();
     const d=await res.json();
     if(id!==state.seq)return;
     const languageChanged=syncLanguage(d.systemLanguage);
     const clockRange=['today','week','custom'].includes(String(state.period))&&!state.brush;
-    const changed=syncZone()||languageChanged||!state.data||state.key!==d.selected||state.data.scope!==d.scope||
+    const global=!!d.overview;
+    const switching=!!state.data&&global!==!!state.data.overview;
+    const changed=syncZone()||languageChanged||!state.data||state.key!==d.selected||state.data.scope!==d.scope||state.overviewPeriod!==period||
+      !!drill||JSON.stringify(d.overview)!==JSON.stringify(state.data.overview)||
       JSON.stringify(state.data.sessions)!==JSON.stringify(d.sessions)||state.data.cuts.length!==d.cuts.length||
       state.data.config.threshold!==d.config.threshold||
       (clockRange&&new Date(state.lastUpdate).toDateString()!==new Date().toDateString());
@@ -852,13 +957,33 @@ async function load(target=state.key,mode=state.scope){
     // Keep row identities consistent with the rendered view on unchanged polls.
     if(changed)state.data=d;
     else state.data.errors=d.errors;
-    state.key=d.selected||'';state.scope=mode;
-    if(changed){
-      if(state.key)history.replaceState(null,'','#'+state.key);
-      if(state.period===-1&&!d.cuts.length)state.period=50;
-      groupSessions();sessions();render();
+    state.key=d.selected||'';
+    state.scope=global?'overview':mode==='overview'?'all':mode;
+    if(global){
+      if(state.overviewPeriod!==period)state.overviewPage=0;
+      state.overviewPeriod=period;
+    }else{
+      state.lastSession=state.key;
+      state.lastScope=state.scope;
+      if(drill){
+        state.period='custom';
+        state.customRange={from:drill.from,to:drill.to-1};
+        $('customRange').hidden=true;
+      }
     }
-    else if(clockRange&&state.view.length)renderTrend(state.data.rows,new Date());
+    if(changed){
+      if(state.key)history.replaceState(null,'','#'+(global?'overview':state.key));
+      if(!global&&state.period===-1&&!d.cuts.length)state.period=50;
+      groupSessions();sessions();render();
+      if(switching){
+        resetSidebar();
+        const heading=global?$('overview').querySelector('h1'):$('title');
+        heading.tabIndex=-1;
+        heading.focus({preventScroll:true});
+        document.documentElement.scrollTop=0;
+      }
+    }
+    else if(!global&&clockRange&&state.view.length)renderTrend(state.data.rows,new Date());
     state.lastUpdate=Date.now();showState();
   }catch(error){
     if(id!==state.seq)return;
@@ -925,7 +1050,13 @@ $('sideToggle').onclick=()=>{
   const collapsed=$('sidebar').classList.toggle('collapsed');
   $('sideToggle').setAttribute('aria-expanded',String(!collapsed));
 };
-if(matchMedia('(max-width:920px)').matches){$('sidebar').classList.add('collapsed');$('sideToggle').setAttribute('aria-expanded','false')}
+const narrowSidebar=matchMedia('(max-width:920px)');
+function resetSidebar(){
+  $('sidebar').classList.toggle('collapsed',narrowSidebar.matches);
+  $('sideToggle').setAttribute('aria-expanded',String(!narrowSidebar.matches));
+}
+resetSidebar();
+narrowSidebar.onchange=resetSidebar;
 $('pause').onclick=()=>{
   state.paused=!state.paused;
   try{localStorage.setItem(pauseKey,state.paused?'1':'0')}catch{}

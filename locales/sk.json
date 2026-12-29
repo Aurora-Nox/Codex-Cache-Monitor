@@ -158,5 +158,12 @@
   "impactText": "Požiadavky s nízkou úspešnosťou alebo prudkým poklesom ({0} z {1}) tvoria {2} vstupu mimo vyrovnávacej pamäte.",
   "noDrops": "Žiadna nízka úspešnosť ani prudký pokles.",
   "returnTo": "Prvý návrat na {0}",
-  "firstRequestHint": "Odošlite požiadavku v Codexe a potom obnovte túto stránku."
+  "firstRequestHint": "Odošlite požiadavku v Codexe a potom obnovte túto stránku.",
+  "overview": "Prehľad",
+  "sessionAnalysis": "Analýza relácie",
+  "yesterday": "Včera",
+  "days30": "Posledných 30 dní",
+  "requests": "Požiadavky",
+  "lifetime": "Celé obdobie",
+  "inputMix": "Rozdelenie vstupu"
 }

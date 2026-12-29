@@ -158,5 +158,12 @@
   "impactText": "Su {1} richieste, le {0} con tasso basso o in forte calo rappresentano il {2} degli input non in cache.",
   "noDrops": "Nessun tasso basso o calo brusco.",
   "returnTo": "Primo ritorno al {0}",
-  "firstRequestHint": "Invia una richiesta in Codex, poi aggiorna questa pagina."
+  "firstRequestHint": "Invia una richiesta in Codex, poi aggiorna questa pagina.",
+  "overview": "Panoramica",
+  "sessionAnalysis": "Analisi sessione",
+  "yesterday": "Ieri",
+  "days30": "Ultimi 30 giorni",
+  "requests": "Richieste",
+  "lifetime": "Sempre",
+  "inputMix": "Ripartizione input"
 }

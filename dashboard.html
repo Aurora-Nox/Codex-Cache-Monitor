@@ -79,10 +79,43 @@
 <strong id="welcomeTitle">正在读取</strong>
 <p id="welcomeHint" hidden></p>
 <button id="retry" type="button" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-refresh"/></svg><span data-i18n="refresh"></span></button></section>
-<main hidden><aside id="sidebar"><div class="row"><h2><button type="button" id="sideToggle" class="side-toggle" aria-expanded="true" aria-controls="list"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-folder"/></svg><span data-i18n="sessions">会话</span> <small id="count"></small></button></h2><svg class="icon searchicon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-search"/></svg><input id="search" type="search" placeholder="搜索会话" data-placeholder="search" aria-label="搜索会话" data-aria-label="search"><select id="sort" aria-label="排列会话" data-aria-label="sort"><option value="time" data-i18n="recent">最近活跃</option><option value="unc" data-i18n="mostUncached">未缓存输入最多</option><option value="inp" data-i18n="mostInput">总输入最多</option><option value="rate" data-i18n="highest">命中率最高</option></select></div><div id="list"></div>
+<main hidden><aside id="sidebar"><nav id="views">
+<button type="button" id="showOverview" aria-controls="overview"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-grid"/></svg><span data-i18n="overview"></span></button>
+<button type="button" id="showSession" aria-controls="detail"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-chart"/></svg><span data-i18n="sessionAnalysis"></span></button>
+</nav>
+<div class="row"><h2><button type="button" id="sideToggle" class="side-toggle" aria-expanded="true" aria-controls="list"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-folder"/></svg><span data-i18n="sessions">会话</span> <small id="count"></small></button></h2><svg class="icon searchicon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-search"/></svg><input id="search" type="search" placeholder="搜索会话" data-placeholder="search" aria-label="搜索会话" data-aria-label="search"><select id="sort" aria-label="排列会话" data-aria-label="sort"><option value="time" data-i18n="recent">最近活跃</option><option value="unc" data-i18n="mostUncached">未缓存输入最多</option><option value="inp" data-i18n="mostInput">总输入最多</option><option value="rate" data-i18n="highest">命中率最高</option></select></div><div id="sideLifetime" class="note" data-i18n="lifetime"></div><div id="list"></div>
 <div id="splitter" role="separator" tabindex="0" aria-orientation="vertical"
      aria-controls="sidebar" data-aria-label="resizeSidebar" aria-valuemin="270"
      aria-valuemax="480" aria-valuenow="306"></div></aside>
+<div id="overview" hidden>
+<div class="row overview-head"><div><h1 data-i18n="overview"></h1>
+<div class="with-icon note"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-clock"/></svg><span id="overviewDate"></span></div></div>
+<div class="seg" id="overviewPeriod" role="group" data-aria-label="periodLabel">
+<button type="button" data-range="today" data-i18n="today"></button>
+<button type="button" data-range="yesterday" data-i18n="yesterday"></button>
+<button type="button" data-range="week" data-i18n="week7"></button>
+<button type="button" data-range="month" data-i18n="days30"></button>
+</div></div>
+<div class="cards" aria-live="polite"><div class="card metric-hit"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-target"/></svg><span data-i18n="hit"></span></div><strong id="globalHit"></strong><small id="globalHitNote"></small></div>
+<div class="card metric-uncached"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-miss"/></svg><span data-i18n="uncached"></span></div><strong id="globalMiss"></strong><small id="globalMissNote"></small></div>
+<div class="card metric-total"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-stack"/></svg><span data-i18n="total"></span></div><strong id="globalInput"></strong><small id="globalInputNote"></small></div>
+<div class="card metric-cached"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-wave"/></svg><span data-i18n="output"></span></div><strong id="globalOutput"></strong><small id="globalOutputNote"></small></div>
+</div>
+<section class="box" id="mix">
+<div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-stack"/></svg><span data-i18n="inputMix"></span></h2><small id="globalVolume"></small></div>
+<div class="split" aria-hidden="true"><i id="globalFill"></i></div>
+<div class="row"><span class="mix-key"><i></i><span data-i18n="cached"></span><b id="globalCached"></b></span>
+<span class="mix-key miss-key"><i></i><span data-i18n="uncached"></span><b id="globalUncached"></b></span></div>
+</section>
+<section class="box" id="breakdown">
+<div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-folder"/></svg><span data-i18n="sessions"></span><small id="globalCount"></small><small id="globalPeriodLabel"></small></h2>
+<select id="overviewSort" data-aria-label="sort"><option value="inp" data-i18n="mostInput"></option><option value="unc" data-i18n="mostUncached"></option><option value="rate" data-i18n="highest"></option><option value="time" data-i18n="recent"></option></select></div>
+<div id="overviewEmpty" role="status" data-i18n="empty" hidden></div>
+<div id="overviewHead" class="session-grid"><span data-i18n="sessions"></span><span data-i18n="requests"></span><span data-i18n="input"></span><span data-i18n="miss"></span><span data-i18n="output"></span><span data-i18n="rate"></span></div>
+<div id="overviewRows"></div>
+<div class="overview-pager" id="overviewPager" hidden><button type="button" id="overviewPrev" data-i18n="prev"></button><small id="overviewPage"></small><button type="button" id="overviewNext" data-i18n="next"></button></div>
+</section>
+</div>
 <div id="detail" hidden><div class="intro"><div class="title-row"><h1 id="title"></h1><button type="button" id="helpButton" aria-haspopup="dialog" aria-controls="helpDialog" data-aria-label="help" data-title="help"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-help"/></svg></button></div><div class="flex note" id="meta"></div><div id="trend" hidden></div></div>
 <div class="controls">
 <div class="control" id="scopeWrap" hidden><span class="glabel" data-i18n="scopeLabel">范围</span><div class="seg" id="scope"></div></div>

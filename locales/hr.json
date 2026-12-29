@@ -158,5 +158,12 @@
   "impactText": "Od {1} zahtjeva, njih {0} s niskom stopom pogodaka ili naglim padom čini {2} ulaza izvan predmemorije.",
   "noDrops": "Nema niske stope pogodaka ni naglog pada.",
   "returnTo": "Prvi povratak na {0}",
-  "firstRequestHint": "Pošaljite zahtjev u Codexu pa osvježite ovu stranicu."
+  "firstRequestHint": "Pošaljite zahtjev u Codexu pa osvježite ovu stranicu.",
+  "overview": "Pregled",
+  "sessionAnalysis": "Analiza sesije",
+  "yesterday": "Jučer",
+  "days30": "Zadnjih 30 dana",
+  "requests": "Zahtjevi",
+  "lifetime": "Sve vrijeme",
+  "inputMix": "Raspodjela ulaza"
 }

@@ -158,3 +158,10 @@ impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting fo
 noDrops	No low hit rates or sharp drops in this range.	この区間に低ヒット率や急落はありません。	
 returnTo	First return to {0}	初めて {0} に回復	
 firstRequestHint	Send a request in Codex, then refresh this page.	Codex でリクエストを送信してから、このページを更新してください。	
+overview	Overview	全体の概要	
+sessionAnalysis	Session analysis	セッション分析	
+yesterday	Yesterday	昨日	
+days30	Last 30 days	過去30日間	
+requests	Requests	リクエスト数	
+lifetime	All time	全期間	
+inputMix	Input breakdown	入力の内訳	

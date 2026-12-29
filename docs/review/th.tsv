@@ -158,3 +158,10 @@ impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting fo
 noDrops	No low hit rates or sharp drops in this range.	ไม่มีอัตราพบแคชต่ำหรือการลดฮวบ	
 returnTo	First return to {0}	กลับถึง {0} ครั้งแรก	
 firstRequestHint	Send a request in Codex, then refresh this page.	ส่งคำขอใน Codex แล้วรีเฟรชหน้านี้	
+overview	Overview	ภาพรวม	
+sessionAnalysis	Session analysis	วิเคราะห์เซสชัน	
+yesterday	Yesterday	เมื่อวาน	
+days30	Last 30 days	30 วันที่ผ่านมา	
+requests	Requests	คำขอ	
+lifetime	All time	ทั้งหมด	
+inputMix	Input breakdown	สัดส่วนอินพุต	

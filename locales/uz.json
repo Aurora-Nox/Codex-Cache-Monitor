@@ -158,5 +158,12 @@
   "impactText": "{1} ta so‘rovdan {0} tasida ko‘rsatkich past yoki keskin tushgan. Bular keshlanmagan kirishning {2} qismini tashkil qiladi.",
   "noDrops": "Past ko‘rsatkich yoki keskin tushish yo‘q.",
   "returnTo": "Ilk bor {0} ga qaytish",
-  "firstRequestHint": "Codex’da so‘rov yuboring, keyin bu sahifani yangilang."
+  "firstRequestHint": "Codex’da so‘rov yuboring, keyin bu sahifani yangilang.",
+  "overview": "Umumiy ko‘rinish",
+  "sessionAnalysis": "Seans tahlili",
+  "yesterday": "Kecha",
+  "days30": "Oxirgi 30 kun",
+  "requests": "So‘rovlar",
+  "lifetime": "Barcha vaqt",
+  "inputMix": "Kirish tarkibi"
 }

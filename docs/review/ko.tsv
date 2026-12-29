@@ -158,3 +158,10 @@ impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting fo
 noDrops	No low hit rates or sharp drops in this range.	이 구간에는 낮은 적중률이나 급락이 없습니다.	
 returnTo	First return to {0}	처음 {0}까지 회복	
 firstRequestHint	Send a request in Codex, then refresh this page.	Codex에서 요청을 보낸 후 이 페이지를 새로고침하세요.	
+overview	Overview	전체 개요	
+sessionAnalysis	Session analysis	세션 분석	
+yesterday	Yesterday	어제	
+days30	Last 30 days	최근 30일	
+requests	Requests	요청 수	
+lifetime	All time	전체 기간	
+inputMix	Input breakdown	입력 구성	

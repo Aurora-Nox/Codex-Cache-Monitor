@@ -158,3 +158,10 @@ impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting fo
 noDrops	No low hit rates or sharp drops in this range.	Ora ana hit endhek utawa mudhun drastis.	
 returnTo	First return to {0}	Bali sepisanan menyang {0}	
 firstRequestHint	Send a request in Codex, then refresh this page.	Kirim panjaluk ing Codex, banjur segerake kaca iki.	
+overview	Overview	Ringkesan	
+sessionAnalysis	Session analysis	Analisis sesi	
+yesterday	Yesterday	Wingi	
+days30	Last 30 days	30 dina kepungkur	
+requests	Requests	Panjaluk	
+lifetime	All time	Kabeh wektu	
+inputMix	Input breakdown	Rincian input	

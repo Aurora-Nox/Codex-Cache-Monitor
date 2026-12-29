@@ -158,5 +158,12 @@
   "impactText": "Kati ya maombi {1}, maombi {0} yenye kiwango cha chini au anguko la ghafla yalichangia {2} ya ingizo lisilo kwenye akiba.",
   "noDrops": "Hakuna kiwango cha chini au anguko la ghafla.",
   "returnTo": "Mara ya kwanza kurudi {0}",
-  "firstRequestHint": "Tuma ombi katika Codex, kisha upakie ukurasa huu upya."
+  "firstRequestHint": "Tuma ombi katika Codex, kisha upakie ukurasa huu upya.",
+  "overview": "Muhtasari",
+  "sessionAnalysis": "Uchambuzi wa kipindi",
+  "yesterday": "Jana",
+  "days30": "Siku 30 zilizopita",
+  "requests": "Maombi",
+  "lifetime": "Muda wote",
+  "inputMix": "Mgawanyo wa ingizo"
 }

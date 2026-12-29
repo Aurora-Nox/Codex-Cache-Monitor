@@ -6,7 +6,7 @@ from threading import Lock
 from urllib.parse import urlsplit, parse_qs
 from datetime import datetime
 
-__version__ = '1.4.0'
+__version__ = '1.5.0-dev'
 FROZEN = bool(getattr(sys, 'frozen', False))
 
 
@@ -91,7 +91,15 @@ class Rollout:
     def rows(self):return self.records or self.legacy
 
 class Store:
-    def __init__(self,home):self.home=home;self.logs={};self.last=0;self.names={};self.errors=0; self.cfg={}; self.summaries={}
+    def __init__(self, home):
+        self.home = home
+        self.logs = {}
+        self.last = 0
+        self.names = {}
+        self.errors = 0
+        self.cfg = {}
+        self.summaries = {}
+        self.range_cache = {}
     def update(self):
         if self.last and time.monotonic()-self.last<1.5:return
         self.errors=0;active=set();names={}
@@ -147,7 +155,31 @@ class Store:
                 result[uid] = (rows, sum(r[1] for r in rows), sum(r[2] for r in rows), sum(r[3] for r in rows))
         return result
 
-    def report(self, key, scope='main'):
+    def overview(self, bounds):
+        """One entry per active root, after the same deduplication as scope=all."""
+        start, end = bounds
+        items = []
+        for root, (_, members) in self.summaries.items():
+            cached = self.range_cache.get(root)
+            if cached is None or cached[0] != bounds:
+                count = inp = cache = out = latest = 0
+                for rows, *_ in members.values():
+                    for stamp, i, c, o, model in rows:
+                        if start <= stamp < end:
+                            count += 1
+                            inp += i
+                            cache += c
+                            out += o
+                            latest = max(latest, stamp)
+                item = dict(id=root, count=count, inp=inp, cache=cache, out=out, time=latest)
+                self.range_cache[root] = (bounds, item)
+            else:
+                item = cached[1]
+            if item['count']:
+                items.append(item)
+        return {'from': start, 'to': end, 'items': items}
+
+    def report(self, key, scope='main', bounds=None):
         self.update()
         sessions, rows_by_id, groups = [], {}, {}
         order, trees = [], {}
@@ -165,8 +197,11 @@ class Store:
             signature = tuple(sorted(tree))
             cached = self.summaries.get(root)
             if cached is None or cached[0] != signature:
+                self.range_cache.pop(root, None)
                 cached = (signature, self.summarize(signature))
             summaries[root] = cached
+        for root in self.range_cache.keys() - summaries.keys():
+            del self.range_cache[root]
         self.summaries = summaries
 
         for depth, root, uid in sorted(order):
@@ -187,6 +222,10 @@ class Store:
         sessions.sort(key=lambda x: x['time'], reverse=True)
         if key not in rows_by_id:
             key = sessions[0]['root'] if sessions else None
+        if bounds is not None:
+            return dict(sessions=sessions, selected=key, scope='overview', rows=[], cuts=[], cutOwners=[],
+                        overview=self.overview(bounds), config=self.cfg,
+                        systemLanguage=system_language(), errors=self.errors)
         members = groups.get(key, [])
         if scope not in ('all', 'children') or len(members) < 2:
             scope = 'main'
@@ -328,6 +367,18 @@ def system_language():
             return value.replace('_', '-')
     return ''
 
+def overview_bounds(query):
+    params = parse_qs(query, keep_blank_values=True)
+    for field in ('from', 'to'):
+        values = params.get(field, [])
+        if len(values) != 1 or not re.fullmatch(r'[0-9]{1,15}', values[0]):
+            raise ValueError('expected epoch milliseconds')
+    start, end = int(params['from'][0]), int(params['to'][0])
+    if not start < end <= 253402300800000:
+        raise ValueError('invalid date range')
+    return start, end
+
+
 class Handler(BaseHTTPRequestHandler):
     lock=Lock()
     def log_message(self,*args):pass
@@ -338,10 +389,17 @@ class Handler(BaseHTTPRequestHandler):
         request=urlsplit(self.path)
         path=request.path
         if path=='/':body=dashboard();kind='text/html'
-        elif path=='/api' or (path.startswith('/api/') and ID.fullmatch(path[5:])):
+        elif path in ('/api', '/api/overview') or (path.startswith('/api/') and ID.fullmatch(path[5:])):
             if self.headers.get('X-Local-Monitor')!='1':self.send_error(403);return
+            bounds = None
+            if path == '/api/overview':
+                try:
+                    bounds = overview_bounds(request.query)
+                except ValueError:
+                    self.send_error(400);return
             with self.lock:
-                body=json.dumps(self.server.store.report(path[5:], parse_qs(request.query).get('scope', ['main'])[0]),ensure_ascii=False,separators=(',',':')).encode('utf-8');kind='application/json'
+                data = self.server.store.report(path[5:], parse_qs(request.query).get('scope', ['main'])[0], bounds)
+                body=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode('utf-8');kind='application/json'
         elif path=='/health':body=b'codex-local-monitor-v1';kind='text/plain'
         else:self.send_error(404);return
         self.server.last=time.monotonic();self.send_response(200)

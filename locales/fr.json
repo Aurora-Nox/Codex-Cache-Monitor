@@ -158,5 +158,12 @@
   "impactText": "Sur {1} requêtes, les {0} à taux faible ou en forte baisse représentent {2} des entrées non mises en cache.",
   "noDrops": "Aucun taux faible ni chute brutale sur cette période.",
   "returnTo": "Premier retour à {0}",
-  "firstRequestHint": "Envoyez une requête dans Codex, puis actualisez cette page."
+  "firstRequestHint": "Envoyez une requête dans Codex, puis actualisez cette page.",
+  "overview": "Vue d’ensemble",
+  "sessionAnalysis": "Analyse de session",
+  "yesterday": "Hier",
+  "days30": "30 derniers jours",
+  "requests": "Requêtes",
+  "lifetime": "Tout l’historique",
+  "inputMix": "Répartition des entrées"
 }

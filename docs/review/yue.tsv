@@ -158,3 +158,10 @@ impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting fo
 noDrops	No low hit rates or sharp drops in this range.	呢段冇低命中或急跌。	
 returnTo	First return to {0}	首次達到壓縮前基準 {0}	
 firstRequestHint	Send a request in Codex, then refresh this page.	喺 Codex 發送一次請求，再重新整理呢個頁面。	
+overview	Overview	整體概覽	
+sessionAnalysis	Session analysis	工作階段分析	
+yesterday	Yesterday	尋日	
+days30	Last 30 days	近 30 日	
+requests	Requests	請求數	
+lifetime	All time	累計	
+inputMix	Input breakdown	輸入分佈	

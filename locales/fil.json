@@ -158,5 +158,12 @@
   "impactText": "Sa {1} kahilingan, {0} ang may mababa o biglang bumagsak na hit rate at bumubuo ng {2} ng input na wala sa cache.",
   "noDrops": "Walang mababang hit rate o biglang pagbaba.",
   "returnTo": "Unang pagbalik sa {0}",
-  "firstRequestHint": "Magpadala ng kahilingan sa Codex at i-refresh ang pahinang ito."
+  "firstRequestHint": "Magpadala ng kahilingan sa Codex at i-refresh ang pahinang ito.",
+  "overview": "Pangkalahatan",
+  "sessionAnalysis": "Pagsusuri ng session",
+  "yesterday": "Kahapon",
+  "days30": "Nakaraang 30 araw",
+  "requests": "Mga kahilingan",
+  "lifetime": "Lahat ng panahon",
+  "inputMix": "Hati ng input"
 }

@@ -158,5 +158,12 @@
   "impactText": "ከ{1} ጥያቄዎች {0} ዝቅተኛ መጠን ወይም ከፍተኛ ቅናሽ ነበራቸው። ከመሸጎጫ ውጭ ካለው ግቤት {2} ይይዛሉ።",
   "noDrops": "ዝቅተኛ መጠን ወይም ከፍተኛ ቅናሽ የለም።",
   "returnTo": "ወደ {0} የመጀመሪያ መመለስ",
-  "firstRequestHint": "በCodex ጥያቄ ይላኩና ይህን ገጽ ያድሱ።"
+  "firstRequestHint": "በCodex ጥያቄ ይላኩና ይህን ገጽ ያድሱ።",
+  "overview": "አጠቃላይ እይታ",
+  "sessionAnalysis": "የክፍለ ጊዜ ትንተና",
+  "yesterday": "ትናንት",
+  "days30": "ያለፉት 30 ቀናት",
+  "requests": "ጥያቄዎች",
+  "lifetime": "ሁልጊዜ",
+  "inputMix": "የግቤት ክፍፍል"
 }

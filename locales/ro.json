@@ -158,5 +158,12 @@
   "impactText": "Din {1} cereri, cele {0} cu rată mică sau scădere bruscă reprezintă {2} din intrările din afara cache-ului.",
   "noDrops": "Nicio rată mică sau scădere bruscă.",
   "returnTo": "Prima revenire la {0}",
-  "firstRequestHint": "Trimite o cerere în Codex, apoi reîncarcă pagina."
+  "firstRequestHint": "Trimite o cerere în Codex, apoi reîncarcă pagina.",
+  "overview": "Prezentare generală",
+  "sessionAnalysis": "Analiza sesiunii",
+  "yesterday": "Ieri",
+  "days30": "Ultimele 30 de zile",
+  "requests": "Cereri",
+  "lifetime": "Tot timpul",
+  "inputMix": "Distribuția intrărilor"
 }

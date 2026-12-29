@@ -158,5 +158,12 @@
   "impactText": "Mažo pataikymo rodiklio ar staigaus kritimo užklausos ({0} iš {1}) sudaro {2} neįrašytos į podėlį įvesties.",
   "noDrops": "Nėra žemo rodiklio ar staigaus kritimo.",
   "returnTo": "Pirmas grįžimas iki {0}",
-  "firstRequestHint": "Išsiųskite užklausą per Codex ir atnaujinkite šį puslapį."
+  "firstRequestHint": "Išsiųskite užklausą per Codex ir atnaujinkite šį puslapį.",
+  "overview": "Apžvalga",
+  "sessionAnalysis": "Seanso analizė",
+  "yesterday": "Vakar",
+  "days30": "Pastarosios 30 dienų",
+  "requests": "Užklausos",
+  "lifetime": "Visas laikas",
+  "inputMix": "Įvesties sudėtis"
 }

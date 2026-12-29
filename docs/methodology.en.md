@@ -10,6 +10,13 @@ Use `?` next to the session title to open the short methodology dialog at any ti
 
 The sidebar shows totals per session; details show 10 rows per page, newest first by **Time ↓**, and can be sorted by **Most uncached input**.
 
+## Overview
+
+- Today and yesterday follow browser-local midnights. The 7-day and 30-day ranges include today, starting 6 or 29 calendar days ago and ending before tomorrow. Calendar boundaries accommodate daylight saving. Changing the timestamp display zone leaves the ranges intact.
+- Each request uses its own timestamp. A child can make its parent session active even if the parent has no requests in the range. Response IDs are deduplicated within each tree. Separate roots remain independent. The existing legacy estimates still apply.
+- Divide total cached input by total input to get the weighted rate. An empty range shows a dash. Uncached input is the difference between total and cached input. Each session bar is scaled to the largest input in the range, with separate colors for cached and uncached input.
+- Sidebar search filters navigation only. Select an overview row for combined session details on the same dates. Select Overview to return. A direct session link still opens its details.
+
 ## Comparisons and chart selection
 
 - The last 10, 50 or 100 requests, a chart selection and the range since the latest compaction use the immediately preceding equal number of requests, even outside the original chart. The two samples do not overlap. Full sessions, incomplete count windows and missing input on either side omit the comparison.

@@ -158,5 +158,12 @@
   "impactText": "Zahteve z nizkim deležem zadetkov ali močnim padcem ({0} od {1}) predstavljajo {2} vnosa izven predpomnilnika.",
   "noDrops": "Ni nizkega deleža zadetkov ali močnega padca.",
   "returnTo": "Prva vrnitev na {0}",
-  "firstRequestHint": "Pošljite zahtevo v Codexu in osvežite to stran."
+  "firstRequestHint": "Pošljite zahtevo v Codexu in osvežite to stran.",
+  "overview": "Pregled",
+  "sessionAnalysis": "Analiza seje",
+  "yesterday": "Včeraj",
+  "days30": "Zadnjih 30 dni",
+  "requests": "Zahteve",
+  "lifetime": "Ves čas",
+  "inputMix": "Porazdelitev vnosa"
 }

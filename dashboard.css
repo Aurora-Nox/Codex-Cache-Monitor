@@ -366,7 +366,7 @@ dialog .row>button:hover{color:var(--ink);background:var(--hover)}
 @media(max-width:920px){
   .side-toggle{cursor:pointer}
   .side-toggle::after{display:inline-block}
-  #sidebar.collapsed #search,#sidebar.collapsed #sort,#sidebar.collapsed .searchicon,#sidebar.collapsed #list{display:none}
+  #sidebar.collapsed #sideLifetime,#sidebar.collapsed #search,#sidebar.collapsed #sort,#sidebar.collapsed .searchicon,#sidebar.collapsed #list{display:none}
   #sidebar.collapsed .row{margin-bottom:0;grid-template-columns:1fr}
   #sidebar.collapsed{padding-bottom:10px}
 }
@@ -437,3 +437,56 @@ footer .icon{width:14px;height:14px}
 }
 @keyframes turn{to{transform:rotate(360deg)}}
 @media(forced-colors:active){#palettes [aria-pressed=true]{outline:2px solid Highlight}}
+
+/* Global overview */
+#sideLifetime{margin:0 8px 4px;overflow-wrap:anywhere}
+#views{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding-bottom:13px;margin:0 1px 14px;border-bottom:1px solid var(--line)}
+#views button{display:flex;align-items:center;justify-content:center;gap:7px;overflow-wrap:anywhere;padding:9px 5px;color:var(--mut);border-color:transparent;font-weight:500;line-height:1.35}
+#views [aria-pressed=true]{background:var(--sub);border-color:var(--edge);color:var(--active)}
+@media(min-width:921px){#list{max-height:max(160px,calc(100dvh - 335px))}}
+#overview{min-width:0;container-type:inline-size}
+.overview-head{margin:3px 0 19px;gap:12px}
+.overview-head .note{margin-top:6px}
+#overviewDate{overflow-wrap:anywhere}
+#overviewPeriod{flex-wrap:wrap;gap:3px}
+#overviewPeriod button{padding:7px 13px;justify-content:center;flex:1 1 auto;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#overview .card small{overflow-wrap:anywhere}
+.split{height:13px;border-radius:6px;background:var(--low);margin:18px 0 12px;overflow:hidden}
+.split i{display:block;background:var(--green);height:100%;border-inline-end:2px solid var(--panel)}
+.mix-key{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--mut);font-size:13px}
+.mix-key i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--green)}
+.miss-key i{background:var(--low)}
+.mix-key b{color:var(--ink);font-weight:500;direction:ltr}
+#breakdown select{max-width:100%;font-size:12px}
+#globalCount{color:var(--mut);background:var(--hover);padding:1px 7px;border-radius:6px}
+#overviewEmpty{text-align:center;padding:45px 10px;color:var(--mut)}
+.session-grid{display:grid;grid-template-columns:minmax(0,2.4fr) .7fr 1.15fr 1.1fr .9fr .8fr 13px;gap:14px;align-items:center;text-align:end;padding:13px 12px;overflow-wrap:anywhere}
+#overviewHead{font-size:12px;color:var(--mut);background:var(--soft);margin-top:15px;border-radius:8px;padding-block:9px}
+.session-grid>:first-child{text-align:start;min-width:0}
+button.session-grid{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:13px}
+button.session-grid:hover{border-bottom-color:var(--line);border-radius:8px}
+button.session-grid:last-child{border:0}
+button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
+.session-grid strong{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-weight:500;font-size:14px}
+.session-grid bdi{direction:ltr}
+.session-grid .usage-track{display:flex;height:5px;margin-top:9px;max-width:230px;background:var(--line);border-radius:4px;overflow:hidden}
+.usage-track i{background:var(--green)}
+.usage-track i+i{background:var(--low)}
+.session-grid .rate-cell{color:var(--green);font-weight:600}
+.session-grid .rate-cell.weak{color:var(--low)}
+.session-grid small{display:none}
+.overview-pager{display:flex;justify-content:center;gap:12px;align-items:center;margin-top:12px}
+:root[data-density=compact] button.session-grid{padding-block:8px}
+@container (max-width:780px){
+  #overviewHead{display:none}
+  button.session-grid{grid-template-columns:repeat(3,minmax(0,1fr));text-align:start;gap:8px 10px;padding-inline:3px}
+  .session-grid>:first-child{grid-column:1/3}
+  .session-grid>:nth-child(6){grid-column:3;grid-row:1;text-align:end}
+  .session-grid small{display:block;margin-bottom:2px;font-size:11px}
+  button.session-grid:after{display:none}
+  .session-grid .usage-track{max-width:none}
+  .session-grid>:nth-child(2){grid-column:1/-1;grid-row:3;display:flex;align-items:center;gap:6px;color:var(--mut);font-size:12px}
+  .session-grid>:nth-child(2) small{margin:0}
+  #overviewPeriod{width:100%}
+  #overviewPeriod button{padding:7px}
+}

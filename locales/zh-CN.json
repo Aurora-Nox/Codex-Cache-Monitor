@@ -158,5 +158,12 @@
   "impactText": "{1} 次请求中有 {0} 次低命中或骤降，占未缓存输入的 {2}。",
   "noDrops": "本区间没有低命中或骤降请求。",
   "returnTo": "首次达到压缩前基准 {0}",
-  "firstRequestHint": "在 Codex 里发送一次请求，完成后回到这里刷新。"
+  "firstRequestHint": "在 Codex 里发送一次请求，完成后回到这里刷新。",
+  "overview": "全局概览",
+  "sessionAnalysis": "会话分析",
+  "yesterday": "昨天",
+  "days30": "近 30 天",
+  "requests": "请求数",
+  "lifetime": "累计",
+  "inputMix": "输入构成"
 }
