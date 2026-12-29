@@ -7,8 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-30
+
 ### Changed
 
+- Windows desktop controls now sit in the title bar. Refined menus, scrollbars and chart transitions respect reduced motion.
 - Overview and session analysis share a single metrics strip, consistent spacing and collapsible comparisons. Desktop users can collapse the sidebar and keep that preference.
 - Rankings show five entries by default. Expand the count to page through the full list.
 - Open the range picker from the session heading. Expand a request timestamp to inspect its delta, cached input, output, flags and optional group estimates.
@@ -136,7 +139,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Guard against rendering before the first API response arrives (e.g. `storage` events firing while `data` is still `null`).
 - Custom date panel re-opens with empty bounds for an open-ended range instead of showing a stale end date.
 
-[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v2.1.0
 [2.0.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v2.0.0
 [1.5.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.5.0
 [1.4.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.4.0
