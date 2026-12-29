@@ -15,15 +15,21 @@ English | [简体中文](README.md)
 
 A local-only dashboard for Codex session cache hit rates, uncached input and context compaction records, shown in your own browser. 60 UI languages, Python standard library only, no extra dependencies and no API key. It reads local logs only — nothing is sent over the network.
 
+**Tracing a drop in v1.4** — Select the last 50 requests and compare their hit rate with the preceding 50. Drag across a dip in the chart, then use Cache diagnostics to open the flagged request with the most uncached input. Check for a nearby model switch or context compaction. The markers show timing alone and cannot establish the cause.
+
 ![Codex Cache Monitor dashboard, English UI (sample data)](docs/screenshot-en.png)
 
-Light theme (sample data):
+<details>
+<summary>See the light theme and three-theme demo</summary>
+
 
 <img src="docs/screenshot-light.png" alt="Codex Cache Monitor light theme (sample data)" width="760">
 
 Theme loop (dark → light → Graphite, sample data):
 
 <img src="docs/theme-demo.gif" alt="Three-theme demo" width="760">
+
+</details>
 
 ## Quick start
 
@@ -104,6 +110,8 @@ Run `python -B -m unittest` to check log processing, the generated page, CLI arg
 - `npm run typecheck`: TypeScript `checkJs` reads the JSDoc types in the concatenated front-end scripts (no build output);
 - `npm run test:node`: pure-function tests for drop rules, grouping, estimates, compaction, detail filtering and CSV;
 - `npm run test:ui`: jsdom smoke test for rendering, range switching, drop filter, detail search/rate bands, theme switching and CSV export.
+
+The optional benchmark, `python -B scripts/benchmark.py`, generates 200,000 requests across 100 synthetic sessions in a temporary directory. It measures first load, unchanged polls and single-record appends, including scanning, aggregation and JSON serialization. HTTP transfer and browser rendering are excluded.
 
 Node.js is not needed to run the dashboard. GitHub Actions (`.github/workflows/ci.yml`) runs all of the above plus `--check-locales` on Ubuntu and Windows.
 

@@ -15,9 +15,13 @@
 
 在本机浏览器中查看 Codex 会话的缓存命中率、未缓存输入量和上下文压缩记录。支持 60 种界面语言，使用 Python 标准库，无需额外依赖或 API Key。只读本机日志，不联网、不上传数据。
 
+**v1.4 排查示例**　想知道命中率为何下降，可以先选「近 50 次」，查看与前 50 次相比少了多少个百分点。拖选曲线上的低谷，在「掉点诊断」里点击未缓存输入最多的异常请求，查看它是否紧邻模型切换或上下文压缩。图上标记仅说明时间上的关联。
+
 ![Codex Cache Monitor 中文界面截图（示意数据）](docs/screenshot.png)
 
-英文界面（示意数据）：
+<details>
+<summary>查看英文界面、浅色主题和三种主题切换演示</summary>
+
 
 <img src="docs/screenshot-en.png" alt="Codex Cache Monitor 英文界面截图（示意数据）" width="760">
 
@@ -28,6 +32,8 @@
 三种主题循环演示（深色 → 浅色 → 石墨灰，示意数据）：
 
 <img src="docs/theme-demo.gif" alt="三种主题切换演示" width="760">
+
+</details>
 
 ## 快速启动
 
@@ -108,6 +114,8 @@
 - `npm run typecheck`：TypeScript `checkJs` 读取 JSDoc 类型，对拼接后的前端脚本做静态类型检查（不产生构建产物）；
 - `npm run test:node`：纯函数诊断测试（降幅、分组、估算、压缩边界、明细筛选、CSV）；
 - `npm run test:ui`：jsdom 前端冒烟测试（渲染、区间切换、掉点筛选、明细搜索/命中率区间、主题、CSV 导出）。
+
+可选性能测试 `python -B scripts/benchmark.py` 在临时目录生成 100 个模拟会话、共 20 万条请求，分别测量首次读取、无变化轮询和追加一条请求后的耗时。计时包含日志扫描、汇总和 JSON 序列化，不包含 HTTP 传输及浏览器渲染。
 
 日常运行监控无需 Node.js。上述检查与 `--check-locales` 由 GitHub Actions（`.github/workflows/ci.yml`）在 Ubuntu 与 Windows 上自动执行。
 

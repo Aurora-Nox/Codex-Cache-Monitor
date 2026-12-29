@@ -39,7 +39,7 @@ npm run test:ui
 
 The standalone binaries are built by `scripts/build_exe.py` and smoke-tested by `scripts/smoke_exe.py`; `.github/workflows/release.yml` runs both for Windows, Linux and macOS on `v*` tags (or manually via workflow_dispatch).
 
-After changing `dashboard.html`, `dashboard.css`, `dashboard.js` or `locales/`, rebuild the static page before committing:
+After changing `dashboard.html`, `dashboard.css`, `dashboard.js` `dashboard.data.js`, `dashboard.chart.js` or `locales/`, rebuild the static page before committing:
 
 ```bash
 python -I -B monitor.py --build-static
@@ -49,7 +49,7 @@ Run the server locally with `python -I -B monitor.py --open` (or `打开监控�
 
 ## Guidelines
 
-- **No new dependencies.** The app must run on Python standard library alone; Node.js is only used to run `test_diagnostics.cjs`.
+- **No new dependencies.** The app must run on Python standard library alone; Node.js is used for development checks only.
 - **Read-only and local.** Never send log contents anywhere, never return conversation text, never expose the server beyond `127.0.0.1`.
 - **Translations:** add new keys to every one of the 60 files in `locales/`, keep the key set identical to `en.json`, and keep `{0}`-style placeholders in the same count. `--check-locales` validates file list, duplicate keys, empty values and placeholders. Follow [docs/glossary.md](docs/glossary.md) / `docs/glossary.json`; run `--audit-locales` before and after a wording change; update the row in [docs/translations.md](docs/translations.md) when you review a language (statuses: source / native-reviewed / ai-reviewed / machine-draft). Priority-language worksheets live in `docs/review/<code>.tsv`.
 - **Keep both READMEs in sync** (`README.md` is the primary reference, `README.en.md` the concise translation); `llms.txt` and `docs/` should mention changed commands or API fields.

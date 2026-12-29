@@ -7,10 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-29
+
 ### Added
 
 - Metric sparklines, session hit-rate bars, chart crosshairs, theme previews and a retry action when the service is unavailable.
-
 - Compare weighted hit rates and input counts against the preceding request or calendar range.
 - Drag on either chart or use Shift + arrow keys to select an inclusive range for diagnosis, details and export.
 - Show the uncached share of distinct low-hit or falling requests, filter same-agent model transitions, and inspect the first return to a pre-compaction benchmark.
@@ -22,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Refresh the toolbar, sidebar, settings and loading/empty states. Rename the neutral gray palette to Graphite while retaining saved preferences. Show previous-range differences on each card and respect reduced motion.
 - Prioritize cache hit rate and uncached input in the summary. Wrap controls on narrow screens.
+- Reuse summaries for unchanged session trees and the chart background during pointer and keyboard interaction.
+- Update screenshots and the theme demo. All 60 language packs now contain 159 messages.
+- Run executable smoke tests in an empty temporary Codex home. Add a repeatable synthetic log benchmark.
 
 ## [1.3.0] - 2026-12-28
 
@@ -98,7 +102,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Guard against rendering before the first API response arrives (e.g. `storage` events firing while `data` is still `null`).
 - Custom date panel re-opens with empty bounds for an open-ended range instead of showing a stale end date.
 
-[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.4.0
 [1.3.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.3.0
 [1.2.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.2.0
 [1.1.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.1.0
