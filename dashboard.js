@@ -460,7 +460,9 @@ function renderBreakdown(){
     const b=el(models?'div':'button',null,'session-grid');
     const title=el('span',null,'usage-name'),label=el('span');
     let description=name;
-    label.append(el('strong',name));
+    const heading=el('strong',name);
+    heading.dir='auto';
+    label.append(heading);
     if(agents){
       title.append(el('span',String(++rank),'usage-rank'));
       const root=session?.root===s.id?ownerName(s.id):sessionName(state.byId.get(session?.root));
@@ -482,6 +484,7 @@ function renderBreakdown(){
     if(!models){
       b.type='button';
       b.setAttribute('aria-label',b.title+' · '+fields.map((field,i)=>translate(field)+' '+values[i]).join(' · '));
+      b.dataset.session=s.id;
       b.onclick=()=>selectSession(s.id,agents?'main':'all',state.data.overview);
     }
     values.forEach((v,i)=>{
@@ -516,7 +519,8 @@ function renderOverview(){
   }
   $('mix').hidden=!a.n;
   text('globalVolume',num(a.i)+' '+translate('tokenUnit'));
-  $('globalFill').style.width=(a.i?100*a.c/a.i:0)+'%';
+  text('mixHit',pct(a.c,a.i));
+  $('mix').style.setProperty('--cached-share',(a.i?100*a.c/a.i:0)+'%');
   $('globalFill').style.borderWidth=a.c&&a.u?'2px':'0';
   text('globalCached',num(a.c)+' · '+pct(a.c,a.i));
   text('globalUncached',num(a.u)+' · '+pct(a.u,a.i));
@@ -558,7 +562,6 @@ function render(){
   if(!s)return;
   renderScope(s);
   const r=state.data.rows,last=r.at(-1),cut=state.data.cuts.at(-1),total=stats(r);
-  const models=[...new Set(r.map(row=>row[4]).filter(Boolean))];
   const now=new Date();
   cancelBrush();
   state.view=state.brush?brushRows(r,state.brush):[];
@@ -568,7 +571,9 @@ function render(){
   }
   const a=stats(state.view);
   text('title',sessionName(s));
-  $('meta').replaceChildren(el('span',models.join(' · ')||s.model||translate('model'),'badge'),el('span',translate('meta',num(total.n),state.data.cuts.length,fmt(last[0]))));
+  const models=[...new Set(state.view.map(row=>row[4]||translate('model')))];
+  const summary=el('span',translate('meta',num(total.n),state.data.cuts.length,fmt(last[0])));
+  $('meta').replaceChildren(...models.map(name=>el('bdi',name,'badge')),summary);
   const periodKey=state.period==='today'?'today':state.period==='week'?'week7':state.period==='custom'?'custom':state.period===-1?'since':state.period===0?'all':state.period===10?'ten':state.period===50?'fifty':state.period===100?'hundred':'all';
   text('hit',pct(a.c,a.i));
   $('selection').hidden=!state.brush;
@@ -854,6 +859,7 @@ function table(rows=detailRows()){
       tr.setAttribute('aria-current','true');tr.tabIndex=-1;
     }
     tr.title=(m.modelSwitch?m.prevModel+' → ':'')+(r[4]?r[4]+' · ':'')+'#'+m.n;
+    time.append(el('bdi',r[4]||translate('model'),'request-model'));
     tr.append(time);
     if(showOwner&&r[5]){const td=el('td',ownerName(r[5]),'owner');td.title=td.textContent;tr.append(td)}
     const delta=m.delta===null?'—':(m.delta>0?'+':'')+num(m.delta);
@@ -1019,10 +1025,17 @@ async function load(target=state.key,mode=state.scope,period=state.overviewPerio
       groupSessions();sessions();render();
       if(switching){
         resetSidebar();
+        const origin=global&&state.lastSession?Array.from($('overviewRows').children)
+          .find(row=>row.dataset.session===state.lastSession):null;
         const heading=global?$('overview').querySelector('h1'):$('title');
         heading.tabIndex=-1;
-        heading.focus({preventScroll:true});
-        document.documentElement.scrollTop=0;
+        if(origin){
+          origin.focus({preventScroll:true});
+          origin.scrollIntoView?.({block:'center'});
+        }else{
+          heading.focus({preventScroll:true});
+          document.documentElement.scrollTop=0;
+        }
       }
     }
     else if(global&&d.overview.series)refreshHistoryTime();

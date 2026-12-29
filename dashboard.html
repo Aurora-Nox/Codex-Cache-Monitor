@@ -101,6 +101,7 @@
 <div class="card metric-total"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-stack"/></svg><span data-i18n="total"></span></div><strong id="globalInput"></strong><small id="globalInputNote"></small><div class="change" id="changeInput" hidden></div></div>
 <div class="card metric-cached"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-wave"/></svg><span data-i18n="output"></span></div><strong id="globalOutput"></strong><small id="globalOutputNote"></small><div class="change" id="changeOutput" hidden></div></div>
 </div>
+<div class="overview-charts">
 <section id="historyPanel" class="box" hidden>
 <div class="row">
 <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-chart"/></svg><span data-i18n="usageTrends"></span></h2>
@@ -118,10 +119,12 @@
 </section>
 <section class="box" id="mix">
 <div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-stack"/></svg><span data-i18n="inputMix"></span></h2><small id="globalVolume"></small></div>
+<div class="mix-ring" aria-hidden="true"><span data-i18n="hit"></span><strong id="mixHit"></strong></div>
 <div class="split" aria-hidden="true"><i id="globalFill"></i></div>
 <div class="row"><span class="mix-key"><i></i><span data-i18n="cached"></span><b id="globalCached"></b></span>
 <span class="mix-key miss-key"><i></i><span data-i18n="uncached"></span><b id="globalUncached"></b></span></div>
 </section>
+</div>
 <section class="box" id="breakdown">
 <div class="row"><div class="seg" id="overviewGroup" role="group" data-aria-label="scopeLabel">
 <button type="button" data-group="items" data-i18n="sessions"></button>
@@ -129,7 +132,7 @@
 <button type="button" data-group="models" data-i18n="modelComparison"></button>
 </div>
 <div class="flex"><small id="globalCount"></small><small id="globalPeriodLabel"></small>
-<select id="overviewSort" data-aria-label="sort"><option value="inp" data-i18n="mostInput"></option><option value="unc" data-i18n="mostUncached"></option><option value="rate" data-i18n="highest"></option><option value="time" data-i18n="recent"></option></select></div></div>
+<select id="overviewSort" aria-labelledby="overviewGroupLabel"><option value="inp" data-i18n="mostInput"></option><option value="unc" data-i18n="mostUncached"></option><option value="rate" data-i18n="highest"></option><option value="time" data-i18n="recent"></option></select></div></div>
 <div id="overviewEmpty" role="status" data-i18n="empty" hidden></div>
 <div id="overviewHead" class="session-grid"><span id="overviewGroupLabel"></span><span data-i18n="requests"></span><span data-i18n="input"></span><span data-i18n="miss"></span><span data-i18n="output"></span><span data-i18n="rate"></span><span data-i18n="inputShare"></span></div>
 <div id="overviewRows"></div>

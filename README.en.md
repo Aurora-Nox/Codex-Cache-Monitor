@@ -15,7 +15,7 @@ English | [简体中文](README.md)
 
 A local-only dashboard for Codex session cache hit rates, uncached input and context compaction records, shown in your own browser. 60 UI languages, Python standard library only, no extra dependencies and no API key. It reads local logs only — nothing is sent over the network.
 
-**Tracing a drop in v1.4** — Select the last 50 requests and compare their hit rate with the preceding 50. Drag across a dip in the chart, then use Cache diagnostics to open the flagged request with the most uncached input. Check for a nearby model switch or context compaction. The markers show timing alone and cannot establish the cause.
+**Investigate a spike in v1.5** — Select the last 7 days and chart uncached input. Sort Agent ranking by uncached input, open an agent and check each request’s model and hit rate.
 
 ![Codex Cache Monitor dashboard, English UI (sample data)](docs/screenshot-en.png)
 
@@ -45,11 +45,13 @@ The server listens on `http://127.0.0.1:18741/` by default. Drop `--open` to sta
 
 ## Usage
 
-**Overview (v1.5 development build)** opens by default. Pick today, yesterday, the last 7 days or the last 30 days to see request count, weighted hit rate, input breakdown and output across sessions. The sidebar shows lifetime figures. Each row in Sessions represents an active main session including its subagents. Click a row to inspect requests for the same dates. Select Overview to return. Existing session links still open Session analysis directly.
+**Overview** opens by default. Pick today, yesterday, the last 7 days or the last 30 days to see request count, weighted hit rate, input breakdown and output across sessions. The sidebar shows lifetime figures. Each row in Sessions represents an active main session including its subagents. Click a row to inspect requests for the same dates. Select Overview to return. Existing session links still open Session analysis directly.
 
 The date range uses the browser’s local calendar, shown below the heading. The time zone setting controls displayed timestamps. See [methodology](docs/methodology.en.md).
 
 **Agent ranking and model comparison** separate usage by agent or by model. Select an agent to inspect only its own requests on the same dates. Model comparison groups requests across sessions by the model used for each request. Input share uses total input across the selected dates, regardless of sort order or page.
+
+**Model names** follow the selected dates, request range or chart selection. Each request shows its model below its timestamp. The monitor uses the usage record first, then the turn context, then Unknown model. A gateway may log an alias. The logs cannot verify the underlying model.
 
 **Usage trends** show hourly totals for today and yesterday and daily totals for 7 or 30 days. Choose input, uncached input, output or hit rate. Hover, tap or use the arrow keys, Home and End on the focused chart to inspect a period. Card deltas use the previous range shown below the chart.
 

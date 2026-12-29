@@ -453,11 +453,27 @@ footer .icon{width:14px;height:14px}
 #overviewPeriod button{padding:7px 13px;justify-content:center;flex:1 1 auto;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 #overview .card small{overflow-wrap:anywhere}
 .split{height:13px;border-radius:6px;background:var(--low);margin:18px 0 12px;overflow:hidden}
-.split i{display:block;background:var(--green);height:100%;border-inline-end:2px solid var(--panel)}
+.split i{width:var(--cached-share);display:block;background:var(--green);height:100%;border-inline-end:2px solid var(--panel)}
 .mix-key{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--mut);font-size:13px}
 .mix-key i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--green)}
 .miss-key i{background:var(--low)}
 .mix-key b{color:var(--ink);font-weight:500;direction:ltr}
+.mix-ring{display:none}
+.request-model{display:block;margin-top:2px;color:var(--mut);font-size:11px;font-weight:400;line-height:1.4;max-width:155px;white-space:normal;overflow-wrap:anywhere}
+#rows tr[aria-current] .request-model{color:inherit}
+@container (min-width:940px){
+  .overview-charts{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(285px,1fr);gap:12px}
+  #mix{display:flex;flex-direction:column;gap:12px}
+  #mix .row{margin:0;overflow-wrap:anywhere}
+  #mix .split{display:none}
+  .mix-ring{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:center;margin-block:auto;width:clamp(155px,16cqw,186px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--green) var(--cached-share),var(--low) 0);color:var(--mut);font-size:12px;text-align:center}
+  .mix-ring:before{content:'';position:absolute;z-index:-1;inset:14px;border-radius:50%;background:var(--panel)}
+  .mix-ring span{max-width:70%;overflow-wrap:anywhere;line-height:1.2}
+  .mix-ring strong{font-size:26px;line-height:1.4;color:var(--ink);font-weight:600;direction:ltr}
+  #mix .row:last-child{display:grid;gap:9px;grid-template-columns:1fr}
+  .mix-key{font-size:12px}
+  .mix-key b{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+}
 #overviewGroup{flex-wrap:wrap}
 #overviewGroup button{white-space:normal;overflow-wrap:anywhere;justify-content:center;flex:1 1 auto;max-width:100%}
 #breakdown .flex{min-width:0;max-width:100%;overflow-wrap:anywhere}
@@ -470,14 +486,16 @@ footer .icon{width:14px;height:14px}
 #overviewRows .session-grid{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:13px}
 button.session-grid:hover{border-bottom-color:var(--line);border-radius:8px}
 #overviewRows .session-grid:last-child{border:0}
+button.session-grid:dir(rtl):after{transform:scaleX(-1)}
 button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
 .usage-name{display:flex;align-items:center;gap:10px}
 .usage-name>span{min-width:0}
 .usage-rank{flex:0 0 25px;text-align:center;border-radius:6px;background:var(--soft);font-weight:600;color:var(--mut);padding-block:3px}
 .session-grid:nth-child(-n+3) .usage-rank{color:var(--active);background:var(--sub)}
 .usage-parent{display:block;margin-top:3px;font-size:12px;color:var(--mut);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#overviewRows div.session-grid strong{white-space:normal;overflow-wrap:anywhere}
 .session-grid strong{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-weight:500;font-size:14px}
-.session-grid bdi{direction:ltr}
+.session-grid bdi{direction:ltr;font-variant-numeric:tabular-nums}
 .session-grid .usage-track{display:flex;height:5px;margin-top:5px;background:var(--line);border-radius:4px;overflow:hidden}
 .usage-track i{background:var(--green)}
 .usage-track i+i{background:var(--low)}
@@ -633,6 +651,7 @@ button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
 <div class="card metric-total"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-stack"/></svg><span data-i18n="total"></span></div><strong id="globalInput"></strong><small id="globalInputNote"></small><div class="change" id="changeInput" hidden></div></div>
 <div class="card metric-cached"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-wave"/></svg><span data-i18n="output"></span></div><strong id="globalOutput"></strong><small id="globalOutputNote"></small><div class="change" id="changeOutput" hidden></div></div>
 </div>
+<div class="overview-charts">
 <section id="historyPanel" class="box" hidden>
 <div class="row">
 <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-chart"/></svg><span data-i18n="usageTrends"></span></h2>
@@ -650,10 +669,12 @@ button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
 </section>
 <section class="box" id="mix">
 <div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-stack"/></svg><span data-i18n="inputMix"></span></h2><small id="globalVolume"></small></div>
+<div class="mix-ring" aria-hidden="true"><span data-i18n="hit"></span><strong id="mixHit"></strong></div>
 <div class="split" aria-hidden="true"><i id="globalFill"></i></div>
 <div class="row"><span class="mix-key"><i></i><span data-i18n="cached"></span><b id="globalCached"></b></span>
 <span class="mix-key miss-key"><i></i><span data-i18n="uncached"></span><b id="globalUncached"></b></span></div>
 </section>
+</div>
 <section class="box" id="breakdown">
 <div class="row"><div class="seg" id="overviewGroup" role="group" data-aria-label="scopeLabel">
 <button type="button" data-group="items" data-i18n="sessions"></button>
@@ -661,7 +682,7 @@ button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
 <button type="button" data-group="models" data-i18n="modelComparison"></button>
 </div>
 <div class="flex"><small id="globalCount"></small><small id="globalPeriodLabel"></small>
-<select id="overviewSort" data-aria-label="sort"><option value="inp" data-i18n="mostInput"></option><option value="unc" data-i18n="mostUncached"></option><option value="rate" data-i18n="highest"></option><option value="time" data-i18n="recent"></option></select></div></div>
+<select id="overviewSort" aria-labelledby="overviewGroupLabel"><option value="inp" data-i18n="mostInput"></option><option value="unc" data-i18n="mostUncached"></option><option value="rate" data-i18n="highest"></option><option value="time" data-i18n="recent"></option></select></div></div>
 <div id="overviewEmpty" role="status" data-i18n="empty" hidden></div>
 <div id="overviewHead" class="session-grid"><span id="overviewGroupLabel"></span><span data-i18n="requests"></span><span data-i18n="input"></span><span data-i18n="miss"></span><span data-i18n="output"></span><span data-i18n="rate"></span><span data-i18n="inputShare"></span></div>
 <div id="overviewRows"></div>
@@ -1892,7 +1913,9 @@ function renderBreakdown(){
     const b=el(models?'div':'button',null,'session-grid');
     const title=el('span',null,'usage-name'),label=el('span');
     let description=name;
-    label.append(el('strong',name));
+    const heading=el('strong',name);
+    heading.dir='auto';
+    label.append(heading);
     if(agents){
       title.append(el('span',String(++rank),'usage-rank'));
       const root=session?.root===s.id?ownerName(s.id):sessionName(state.byId.get(session?.root));
@@ -1914,6 +1937,7 @@ function renderBreakdown(){
     if(!models){
       b.type='button';
       b.setAttribute('aria-label',b.title+' · '+fields.map((field,i)=>translate(field)+' '+values[i]).join(' · '));
+      b.dataset.session=s.id;
       b.onclick=()=>selectSession(s.id,agents?'main':'all',state.data.overview);
     }
     values.forEach((v,i)=>{
@@ -1948,7 +1972,8 @@ function renderOverview(){
   }
   $('mix').hidden=!a.n;
   text('globalVolume',num(a.i)+' '+translate('tokenUnit'));
-  $('globalFill').style.width=(a.i?100*a.c/a.i:0)+'%';
+  text('mixHit',pct(a.c,a.i));
+  $('mix').style.setProperty('--cached-share',(a.i?100*a.c/a.i:0)+'%');
   $('globalFill').style.borderWidth=a.c&&a.u?'2px':'0';
   text('globalCached',num(a.c)+' · '+pct(a.c,a.i));
   text('globalUncached',num(a.u)+' · '+pct(a.u,a.i));
@@ -1990,7 +2015,6 @@ function render(){
   if(!s)return;
   renderScope(s);
   const r=state.data.rows,last=r.at(-1),cut=state.data.cuts.at(-1),total=stats(r);
-  const models=[...new Set(r.map(row=>row[4]).filter(Boolean))];
   const now=new Date();
   cancelBrush();
   state.view=state.brush?brushRows(r,state.brush):[];
@@ -2000,7 +2024,9 @@ function render(){
   }
   const a=stats(state.view);
   text('title',sessionName(s));
-  $('meta').replaceChildren(el('span',models.join(' · ')||s.model||translate('model'),'badge'),el('span',translate('meta',num(total.n),state.data.cuts.length,fmt(last[0]))));
+  const models=[...new Set(state.view.map(row=>row[4]||translate('model')))];
+  const summary=el('span',translate('meta',num(total.n),state.data.cuts.length,fmt(last[0])));
+  $('meta').replaceChildren(...models.map(name=>el('bdi',name,'badge')),summary);
   const periodKey=state.period==='today'?'today':state.period==='week'?'week7':state.period==='custom'?'custom':state.period===-1?'since':state.period===0?'all':state.period===10?'ten':state.period===50?'fifty':state.period===100?'hundred':'all';
   text('hit',pct(a.c,a.i));
   $('selection').hidden=!state.brush;
@@ -2286,6 +2312,7 @@ function table(rows=detailRows()){
       tr.setAttribute('aria-current','true');tr.tabIndex=-1;
     }
     tr.title=(m.modelSwitch?m.prevModel+' → ':'')+(r[4]?r[4]+' · ':'')+'#'+m.n;
+    time.append(el('bdi',r[4]||translate('model'),'request-model'));
     tr.append(time);
     if(showOwner&&r[5]){const td=el('td',ownerName(r[5]),'owner');td.title=td.textContent;tr.append(td)}
     const delta=m.delta===null?'—':(m.delta>0?'+':'')+num(m.delta);
@@ -2451,10 +2478,17 @@ async function load(target=state.key,mode=state.scope,period=state.overviewPerio
       groupSessions();sessions();render();
       if(switching){
         resetSidebar();
+        const origin=global&&state.lastSession?Array.from($('overviewRows').children)
+          .find(row=>row.dataset.session===state.lastSession):null;
         const heading=global?$('overview').querySelector('h1'):$('title');
         heading.tabIndex=-1;
-        heading.focus({preventScroll:true});
-        document.documentElement.scrollTop=0;
+        if(origin){
+          origin.focus({preventScroll:true});
+          origin.scrollIntoView?.({block:'center'});
+        }else{
+          heading.focus({preventScroll:true});
+          document.documentElement.scrollTop=0;
+        }
       }
     }
     else if(global&&d.overview.series)refreshHistoryTime();

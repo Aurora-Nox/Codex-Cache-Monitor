@@ -104,6 +104,8 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
     assert.equal($('rows').children.length, 10);
     assert.equal($('page').textContent, '1 / 2');
     assert.equal($('owner').hidden, false);
+    assert.deepEqual(Array.from($('meta').querySelectorAll('.badge'),x=>x.textContent),['gpt-6.2','gpt-6.3']);
+    assert.equal($('rows').firstElementChild.querySelector('.request-model').textContent,'gpt-6.3');
     assert.match($('size').textContent, /12/);
 
     // The largest uncached anomaly is request 11. The chart can also
@@ -315,6 +317,8 @@ test('overview opens by default, supports empty ranges and drills into the same 
   const now=Date.now(),today=new Date().setHours(0,0,0,0);
   const data=payload();
   data.rows.forEach((r,i)=>{r[0]=i===0?today-1:now});
+  data.rows[0][4]='outside-range';
+  data.rows[1][4]='';
   data.cuts=[];data.cutOwners=[];
   const input=data.rows.slice(1).reduce((v,r)=>v+r[1],0);
   let fail=false;
@@ -393,6 +397,8 @@ test('overview opens by default, supports empty ranges and drills into the same 
     await waitFor(()=>!$('detail').hidden);
     assert.equal($('overview').hidden,true);
     assert.equal($('input').textContent,input.toLocaleString('en-US'));
+    assert.doesNotMatch($('meta').textContent,/outside-range/);
+    assert.match($('meta').textContent,/Unknown model/);
     assert.equal(window.location.hash,'#'+ROOT);
     $('showOverview').click();
     await waitFor(()=>!$('overview').hidden);

@@ -452,11 +452,27 @@ footer .icon{width:14px;height:14px}
 #overviewPeriod button{padding:7px 13px;justify-content:center;flex:1 1 auto;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 #overview .card small{overflow-wrap:anywhere}
 .split{height:13px;border-radius:6px;background:var(--low);margin:18px 0 12px;overflow:hidden}
-.split i{display:block;background:var(--green);height:100%;border-inline-end:2px solid var(--panel)}
+.split i{width:var(--cached-share);display:block;background:var(--green);height:100%;border-inline-end:2px solid var(--panel)}
 .mix-key{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--mut);font-size:13px}
 .mix-key i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--green)}
 .miss-key i{background:var(--low)}
 .mix-key b{color:var(--ink);font-weight:500;direction:ltr}
+.mix-ring{display:none}
+.request-model{display:block;margin-top:2px;color:var(--mut);font-size:11px;font-weight:400;line-height:1.4;max-width:155px;white-space:normal;overflow-wrap:anywhere}
+#rows tr[aria-current] .request-model{color:inherit}
+@container (min-width:940px){
+  .overview-charts{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(285px,1fr);gap:12px}
+  #mix{display:flex;flex-direction:column;gap:12px}
+  #mix .row{margin:0;overflow-wrap:anywhere}
+  #mix .split{display:none}
+  .mix-ring{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:center;margin-block:auto;width:clamp(155px,16cqw,186px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--green) var(--cached-share),var(--low) 0);color:var(--mut);font-size:12px;text-align:center}
+  .mix-ring:before{content:'';position:absolute;z-index:-1;inset:14px;border-radius:50%;background:var(--panel)}
+  .mix-ring span{max-width:70%;overflow-wrap:anywhere;line-height:1.2}
+  .mix-ring strong{font-size:26px;line-height:1.4;color:var(--ink);font-weight:600;direction:ltr}
+  #mix .row:last-child{display:grid;gap:9px;grid-template-columns:1fr}
+  .mix-key{font-size:12px}
+  .mix-key b{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+}
 #overviewGroup{flex-wrap:wrap}
 #overviewGroup button{white-space:normal;overflow-wrap:anywhere;justify-content:center;flex:1 1 auto;max-width:100%}
 #breakdown .flex{min-width:0;max-width:100%;overflow-wrap:anywhere}
@@ -469,14 +485,16 @@ footer .icon{width:14px;height:14px}
 #overviewRows .session-grid{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:13px}
 button.session-grid:hover{border-bottom-color:var(--line);border-radius:8px}
 #overviewRows .session-grid:last-child{border:0}
+button.session-grid:dir(rtl):after{transform:scaleX(-1)}
 button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
 .usage-name{display:flex;align-items:center;gap:10px}
 .usage-name>span{min-width:0}
 .usage-rank{flex:0 0 25px;text-align:center;border-radius:6px;background:var(--soft);font-weight:600;color:var(--mut);padding-block:3px}
 .session-grid:nth-child(-n+3) .usage-rank{color:var(--active);background:var(--sub)}
 .usage-parent{display:block;margin-top:3px;font-size:12px;color:var(--mut);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#overviewRows div.session-grid strong{white-space:normal;overflow-wrap:anywhere}
 .session-grid strong{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-weight:500;font-size:14px}
-.session-grid bdi{direction:ltr}
+.session-grid bdi{direction:ltr;font-variant-numeric:tabular-nums}
 .session-grid .usage-track{display:flex;height:5px;margin-top:5px;background:var(--line);border-radius:4px;overflow:hidden}
 .usage-track i{background:var(--green)}
 .usage-track i+i{background:var(--low)}

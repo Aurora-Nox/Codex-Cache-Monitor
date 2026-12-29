@@ -45,10 +45,10 @@ def main():
 
     with tempfile.TemporaryDirectory() as home:
         os.environ['CODEX_HOME'] = home
-        check_binary(binary)
+        check_binary(binary, Path(home))
 
 
-def check_binary(binary):
+def check_binary(binary, folder):
     version = run_flag(binary, '--version')
     if not version.startswith('Codex Cache Monitor '):
         raise AssertionError(f'unexpected --version output: {version!r}')
@@ -88,6 +88,33 @@ def check_binary(binary):
         if data['sessions'] or data['rows']:
             raise AssertionError('expected an isolated empty home')
         print(f'http: /health ok, / {len(page)} bytes, /api {len(data["sessions"])} sessions')
+        # Exercise packaged log discovery and per-request model attribution after startup.
+        logs = folder / 'sessions/2026/01/01'
+        logs.mkdir(parents=True, exist_ok=True)
+        uid = '11111111-1111-4111-8111-111111111111'
+        with (logs / f'rollout-{uid}.jsonl').open('w', encoding='utf8') as stream:
+            for rid, model, amount in [('a', 'alpha', 100), ('b', 'beta', 300), ('b', 'beta', 300)]:
+                usage = dict(input_tokens=amount, cached_input_tokens=50, output_tokens=5)
+                event = dict(type='token_usage_record', timestamp='2026-01-01T00:00:01Z',
+                             payload=dict(response_id=rid, model=model, usage=usage))
+                print(json.dumps(event), file=stream)
+        start = 1767225600000
+        url = base + f'/api/overview?from={start}&to={start+2000}&until={start+2000}' \
+            f'&edges={start},{start+2000}&priorFrom={start-2000}&priorTo={start}'
+        for _ in range(25):
+            _, body = fetch(url, {'X-Local-Monitor': '1'})
+            result = json.loads(body)
+            if result['overview']['items']:
+                break
+            time.sleep(.2)
+        view = result['overview']
+        if result['rows'] or view['series'] != [[2, 400, 100, 10]]:
+            raise AssertionError('unexpected overview trend or raw requests')
+        if view['items'] != view['agents'] or view['agents'][0]['id'] != uid:
+            raise AssertionError('agent attribution failed')
+        if {m['model']: m['inp'] for m in view['models']} != {'alpha': 100, 'beta': 300}:
+            raise AssertionError('model split failed')
+        print('http: /api/overview synthetic rollup, deduplication and model switch ok')
     finally:
         proc.terminate()
         try:
