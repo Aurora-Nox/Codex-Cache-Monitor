@@ -1,0 +1,140 @@
+"""Windows notification area integration. All UI callbacks run on the Forms thread."""
+from pathlib import Path
+import subprocess
+import sys
+import winreg
+
+RUN_KEY = r'Software\Microsoft\Windows\CurrentVersion\Run'
+VALUE = 'CodexCacheMonitorDesktop'
+
+
+def startup_command():
+    if getattr(sys, 'frozen', False):
+        args = [sys.executable]
+    else:
+        launcher = Path(sys.executable).with_name('pythonw.exe')
+        if not launcher.is_file():
+            raise FileNotFoundError(str(launcher))
+        args = [str(launcher), str(Path(__file__).resolve().with_name('desktop.py'))]
+    command = subprocess.list2cmdline([*args, '--background'])
+    if len(command.encode('utf-16-le')) > 520:
+        raise ValueError('The startup path is too long. Move the app to a shorter path.')
+    return command
+
+
+def startup_entry():
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as key:
+            return winreg.QueryValueEx(key, VALUE)[0]
+    except FileNotFoundError:
+        return None
+
+
+def set_startup(enabled):
+    command = startup_command()
+    current = startup_entry()
+    if current is not None and current != command:
+        raise FileExistsError('Another copy is already registered for startup.')
+    if enabled:
+        with winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE) as key:
+            winreg.SetValueEx(key, VALUE, 0, winreg.REG_SZ, command)
+    elif current is not None:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE) as key:
+            winreg.DeleteValue(key, VALUE)
+
+
+class Tray:
+    def __init__(self, form, state, language, save):
+        from System.Windows import Forms
+        self.forms = Forms
+        self.form = form
+        self.state = state
+        self.save = save
+        self.exiting = False
+        self.chinese = language.lower().startswith('zh')
+        self.menu = Forms.ContextMenuStrip()
+        self.icon = Forms.NotifyIcon()
+        try:
+            self.icon.Icon = form.Icon
+            self.icon.Text = form.Text
+            self.icon.ContextMenuStrip = self.menu
+            self.icon.MouseClick += self.click
+            self.open_item = self.item('打开监控面板', 'Open dashboard', self.show)
+            self.hide_item = self.item('隐藏窗口', 'Hide window', self.hide)
+            self.menu.Items.Add(Forms.ToolStripSeparator())
+            self.close_item = self.item('关闭时最小化到托盘', 'Close to tray', self.toggle_close)
+            self.close_item.Checked = state['close_to_tray']
+            self.start_item = self.item('登录时自动启动', 'Start at sign-in', self.toggle_startup)
+            self.menu.Items.Add(Forms.ToolStripSeparator())
+            self.exit_item = self.item('退出', 'Exit', self.quit)
+            self.menu.Opening += self.refresh
+            self.icon.Visible = True
+            form.FormClosing += self.closing
+            form.FormClosed += self.dispose
+        except Exception:
+            self.dispose()
+            raise
+
+    def item(self, zh, en, action):
+        item = self.forms.ToolStripMenuItem(zh if self.chinese else en)
+        item.Click += action
+        self.menu.Items.Add(item)
+        return item
+
+    def click(self, sender, event):
+        if event.Button == self.forms.MouseButtons.Left:
+            self.show()
+
+    def show(self, *_):
+        if self.exiting:
+            return
+        self.form.Show()
+        modes = self.forms.FormWindowState
+        if self.form.WindowState == modes.Minimized:
+            self.form.WindowState = modes.Maximized if self.state['maximized'] else modes.Normal
+        self.form.Activate()
+
+    def hide(self, *_):
+        self.form.Hide()
+
+    def refresh(self, *_):
+        self.hide_item.Enabled = self.form.Visible
+        try:
+            self.start_item.Checked = startup_entry() == startup_command()
+        except (ValueError, OSError):
+            self.start_item.Checked = False
+
+    def error(self, exc):
+        message = '无法更新设置' if self.chinese else 'Could not update settings'
+        self.forms.MessageBox.Show(f'{message}\n{exc}', self.form.Text)
+
+    def toggle_startup(self, *_):
+        try:
+            set_startup(not self.start_item.Checked)
+        except (ValueError, OSError) as error:
+            self.error(error)
+        self.refresh()
+
+    def toggle_close(self, *_):
+        self.state['close_to_tray'] = not self.close_item.Checked
+        try:
+            self.save()
+        except OSError as error:
+            self.state['close_to_tray'] = self.close_item.Checked
+            self.error(error)
+        self.close_item.Checked = self.state['close_to_tray']
+
+    def closing(self, sender, event):
+        if (not self.exiting and self.close_item.Checked and self.icon.Visible
+                and event.CloseReason == self.forms.CloseReason.UserClosing):
+            event.Cancel = True
+            self.hide()
+
+    def quit(self, *_):
+        self.exiting = True
+        self.form.Close()
+
+    def dispose(self, *_):
+        self.icon.Visible = False
+        self.icon.Dispose()
+        self.menu.Dispose()

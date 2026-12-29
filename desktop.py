@@ -25,7 +25,7 @@ def profile_dir():
 
 
 @contextmanager
-def single_instance(folder):
+def single_instance(folder, *, activate=True):
     """Hold an OS lock until shutdown. A second launch only requests focus."""
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
     request = folder / 'activate'
@@ -41,7 +41,8 @@ def single_instance(folder):
         except OSError as error:
             if error.errno not in (errno.EACCES, errno.EAGAIN):
                 raise
-            request.touch()
+            if activate:
+                request.touch()
             yield None
             return
         request.unlink(missing_ok=True)
@@ -67,6 +68,7 @@ def read_state(path, screens):
         width = max(MIN_SIZE[0], min(width, screen.width - 40))
         height = max(MIN_SIZE[1], min(height, screen.height - 90))
     return dict(width=width, height=height, maximized=saved.get('maximized') is True,
+                close_to_tray=saved.get('close_to_tray') is True,
                 port=number('port', DEFAULT_PORT, 1024, 65535))
 
 
@@ -89,7 +91,7 @@ def dashboard_service(home, port):
             worker.join()
 
 
-def run_window(webview, folder, request, home):
+def run_window(webview, folder, request, home, *, background=False):
     state_path = folder / 'window.json'
     state = read_state(state_path, webview.screens)
     if sys.platform == 'win32' and webview.guilib.renderer != 'edgechromium':
@@ -98,13 +100,32 @@ def run_window(webview, folder, request, home):
     webview.settings['ALLOW_FILE_URLS'] = False
     closed = Event()
     minimized = False
+    def save():
+        temp = state_path.with_suffix('.tmp')
+        temp.write_text(json.dumps(state), encoding='utf-8')
+        temp.replace(state_path)
+
     with dashboard_service(home, state['port']) as server:
         state['port'] = server.port
         window = webview.create_window(
             TITLE, server.origin + '/', width=state['width'], height=state['height'],
             maximized=state['maximized'], min_size=MIN_SIZE, text_select=True,
             zoomable=True, background_color='#10151C',
+            hidden=background and sys.platform == 'win32',
         )
+
+        def attach_tray():
+            try:
+                from windows_tray import Tray
+                window.tray = Tray(window.native, state, monitor.system_language(), save)
+            except Exception as exc:
+                # before_show runs before WinForms decides whether to hide the form.
+                window.hidden = False
+                if sys.stderr:
+                    print(f'Tray unavailable: {exc}', file=sys.stderr)
+
+        if sys.platform == 'win32':
+            window.events.before_show += attach_tray
 
         def resize(width, height):
             if not minimized and not state['maximized'] and width >= MIN_SIZE[0] and height >= MIN_SIZE[1]:
@@ -145,21 +166,20 @@ def run_window(webview, folder, request, home):
                           icon=str(monitor.DIR / 'monitor.ico') if sys.platform == 'win32' else None)
         finally:
             closed.set()
-        temp = state_path.with_suffix('.tmp')
-        temp.write_text(json.dumps(state), encoding='utf-8')
-        temp.replace(state_path)
+        save()
 
 
 def main():
     folder = profile_dir()
-    with single_instance(folder) as request:
+    background = '--background' in sys.argv[1:] and sys.platform == 'win32'
+    with single_instance(folder, activate=not background) as request:
         if request is None:
             return
         try:
             import webview
         except ImportError as exc:
             raise RuntimeError('Install desktop dependencies with python -m pip install -r requirements-desktop.txt') from exc
-        run_window(webview, folder, request, monitor.HOME)
+        run_window(webview, folder, request, monitor.HOME, background=background)
 
 
 if __name__ == '__main__':

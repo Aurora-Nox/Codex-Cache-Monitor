@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from unittest.mock import patch
 
 import webview
 
@@ -33,6 +34,35 @@ def exercise(folder, reopen):
             wait_for(lambda: window.evaluate_js(
                 "document.getElementById('globalInput').textContent.trim() === '456'"))
             print('UI rendered synthetic usage', window.width, window.height, flush=True)
+            if sys.platform == 'win32':
+                from System import Action
+                tray = window.tray
+                def invoke(action):
+                    window.native.Invoke(Action(action))
+                assert tray.icon.Visible
+                if reopen:
+                    assert not window.native.Visible
+                    assert tray.close_item.Checked
+                    with desktop.single_instance(folder) as duplicate:
+                        assert duplicate is None
+                    wait_for(lambda: window.native.Visible)
+                    print('Background startup and reactivation passed', flush=True)
+                else:
+                    assert not tray.close_item.Checked
+                    invoke(tray.hide_item.PerformClick)
+                    assert not window.native.Visible
+                    invoke(tray.open_item.PerformClick)
+                    assert window.native.Visible
+                    invoke(tray.close_item.PerformClick)
+                    invoke(window.native.Close)
+                    assert not window.native.Visible and not window.native.IsDisposed
+                    invoke(tray.open_item.PerformClick)
+                    assert window.native.Visible
+                    with patch('windows_tray.startup_entry', return_value=None), patch('windows_tray.set_startup') as register:
+                        invoke(tray.refresh)
+                        invoke(tray.start_item.PerformClick)
+                        register.assert_called_once_with(True)
+                    print('Tray menu and close to tray passed', flush=True)
             if reopen:
                 assert window.evaluate_js("localStorage.getItem('codex-cache-monitor.theme')") == 'dark'
                 assert abs(window.width - 960) <= 1 and abs(window.height - 640) <= 1
@@ -55,7 +85,10 @@ def exercise(folder, reopen):
         except Exception as exc:
             errors.append(exc)
         finally:
-            window.destroy()
+            if hasattr(window, 'tray'):
+                window.native.BeginInvoke(Action(lambda: window.tray.exit_item.PerformClick()))
+            else:
+                window.destroy()
 
     create = webview.create_window
 
@@ -66,7 +99,7 @@ def exercise(folder, reopen):
 
     webview.create_window = instrument
     with desktop.single_instance(folder) as request:
-        desktop.run_window(webview, folder, request, folder)
+        desktop.run_window(webview, folder, request, folder, background=reopen)
     if errors:
         raise errors[0]
     assert loaded, 'Window closed before loading the dashboard'

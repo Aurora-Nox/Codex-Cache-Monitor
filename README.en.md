@@ -45,7 +45,13 @@ The server listens on `http://127.0.0.1:18741/` by default. Drop `--open` to sta
 
 ### V2.0 desktop preview
 
-On Windows, open the locally built `dist/CodexCacheMonitorDesktop.exe`. The app requires Microsoft Edge WebView2 Runtime. Launching it again brings back the existing window. Closing the window stops its service and saves the size and maximized state. The browser and desktop can run side by side with separate preferences.
+On Windows, open the locally built `dist/CodexCacheMonitorDesktop.exe`. The app requires Microsoft Edge WebView2 Runtime. Launching it again brings back the existing window. The app remembers its size and maximized state. The browser and desktop can run side by side with separate preferences.
+
+Click the Windows tray icon to open the dashboard or right-click for the menu. Check the taskbar overflow if the icon is hidden.
+
+- **Hide window** keeps the service running. Closing the window normally exits the app. Enable **Close to tray** to hide it on close. **Exit** stops the service.
+- **Start at sign-in** is off by default. Enable it to start in the tray with `--background` at the next sign-in for the current Windows user. Uncheck it before moving or removing the app.
+- The Windows tray menu uses Chinese or English based on the system display language.
 
 To run from source, use a Python 3.13 virtual environment.
 
