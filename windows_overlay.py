@@ -1,6 +1,4 @@
 """Native Windows usage widget, created on the existing WinForms thread."""
-from threading import Thread
-from queue import SimpleQueue
 
 from System.Drawing import Color, ContentAlignment, Font, FontStyle, GraphicsUnit, Point, Size
 from System.Windows import Forms
@@ -13,8 +11,6 @@ class Overlay:
         self.tray = tray
         self.state = tray.state
         self.zh = tray.chinese
-        self.pending = False
-        self.results = SimpleQueue()
         self.drag = None
         self.tip = Forms.ToolTip()
         form = self.form = Forms.Form()
@@ -50,9 +46,6 @@ class Overlay:
         self.fill.Size = Size(0, self.track.Height)
         self.track.Controls.Add(self.fill)
         self.model = self.label('…', 15, 96, 288, 22, 12, '#B3C7F6')
-        self.timer = Forms.Timer()
-        self.timer.Interval = 2000
-        self.timer.Tick += self.poll
         form.FormClosing += self.closing
 
     def px(self, n):
@@ -122,29 +115,8 @@ class Overlay:
         if visible:
             self.place(self.state['left'], self.state['top'])
             self.form.Show()
-            self.poll()
-            self.timer.Start()
         else:
-            self.timer.Stop()
             self.form.Hide()
-
-    def poll(self, *_):
-        if not self.results.empty():
-            self.render(self.results.get())
-            self.pending = False
-            self.timer.Interval = 2000
-            return
-        if not self.pending:
-            self.pending = True
-            Thread(target=self.read, daemon=True).start()
-        self.timer.Interval = 100
-
-    def read(self):
-        try:
-            data = self.tray.usage()
-        except Exception:
-            data = None
-        self.results.put(data)
 
     def render(self, data):
         partial = data is None or data['errors']
@@ -172,6 +144,5 @@ class Overlay:
             self.tray.toggle_float()
 
     def dispose(self):
-        self.timer.Dispose()
         self.tip.Dispose()
         self.form.Dispose()

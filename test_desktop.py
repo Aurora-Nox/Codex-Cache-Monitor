@@ -45,6 +45,7 @@ class DesktopTests(unittest.TestCase):
     def test_port_conflict_isolation_and_cleanup_on_gui_error(self):
         host = '127.0.0.1'
         with socket.socket() as other:
+            other.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             other.bind((host, 0))
             other.listen()
             port = other.getsockname()[1]

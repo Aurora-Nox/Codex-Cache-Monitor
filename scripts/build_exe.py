@@ -21,12 +21,14 @@ DATA = ['dashboard.html', 'dashboard.css', 'dashboard.data.js', 'dashboard.chart
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--asset', help='copy the built binary to release/<ASSET>')
+    parser.add_argument('--distpath', type=Path, default=ROOT / 'dist', help='binary output folder')
     parser.add_argument('--desktop', action='store_true', help='build the optional desktop preview')
     args = parser.parse_args()
 
     separator = ';' if os.name == 'nt' else ':'
     name = NAME + ('Desktop' if args.desktop else '')
     command = [sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean', '--onefile', '--name', name]
+    command += ['--distpath', str(args.distpath.resolve())]
     if args.desktop:
         import importlib.util
         if not importlib.util.find_spec('webview'):
@@ -45,7 +47,7 @@ def main():
     command.append(str(ROOT / ('desktop.py' if args.desktop else 'monitor.py')))
     subprocess.run(command, cwd=ROOT, check=True)
 
-    binary = ROOT / 'dist' / (name + ('.exe' if os.name == 'nt' else ''))
+    binary = args.distpath.resolve() / (name + ('.exe' if os.name == 'nt' else ''))
     if not binary.exists():
         sys.exit(f'build produced no binary at {binary}')
     if args.asset:

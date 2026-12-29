@@ -68,6 +68,12 @@ def read_state(path, screens):
         width = max(MIN_SIZE[0], min(width, screen.width - 40))
         height = max(MIN_SIZE[1], min(height, screen.height - 90))
     return dict(width=width, height=height, maximized=saved.get('maximized') is True,
+                token_alert=saved.get('token_alert') is True,
+                hit_alert=saved.get('hit_alert') is True,
+                token_limit=number('token_limit', 1000000, 1, 999999999999),
+                hit_limit=number('hit_limit', 70, 1, 100),
+                token_day=str(saved.get('token_day', ''))[:10],
+                hit_day=str(saved.get('hit_day', ''))[:10],
                 floating=saved.get('floating') is True,
                 pinned=saved.get('pinned') is not False,
                 left=number('left', None, -100000, 100000),

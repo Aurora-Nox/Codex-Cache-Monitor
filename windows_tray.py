@@ -3,6 +3,11 @@ from pathlib import Path
 import subprocess
 import sys
 import winreg
+from datetime import datetime
+from queue import SimpleQueue
+from threading import Thread
+
+from alerts import due_alerts
 
 RUN_KEY = r'Software\Microsoft\Windows\CurrentVersion\Run'
 VALUE = 'CodexCacheMonitorDesktop'
@@ -56,17 +61,24 @@ class Tray:
         self.chinese = language.lower().startswith('zh')
         self.menu = Forms.ContextMenuStrip()
         self.icon = Forms.NotifyIcon()
+        self.timer = Forms.Timer()
+        self.timer.Tick += self.poll
+        self.pending = False
+        self.results = SimpleQueue()
+        self.settings = None
         try:
             self.icon.Icon = form.Icon
             self.icon.Text = form.Text
             self.icon.ContextMenuStrip = self.menu
             self.icon.MouseClick += self.click
+            self.icon.BalloonTipClicked += self.show
             self.open_item = self.item('打开监控面板', 'Open dashboard', self.show)
             self.hide_item = self.item('隐藏窗口', 'Hide window', self.hide)
             self.float_item = self.item('桌面悬浮窗', 'Floating monitor', self.toggle_float)
             self.pin_item = self.item('悬浮窗置顶', 'Always on top', self.toggle_pin)
             self.pin_item.Checked = state['pinned']
             self.menu.Items.Add(Forms.ToolStripSeparator())
+            self.alert_item = self.item('用量提醒…', 'Usage alerts…', self.configure)
             self.close_item = self.item('关闭时最小化到托盘', 'Close to tray', self.toggle_close)
             self.close_item.Checked = state['close_to_tray']
             self.start_item = self.item('登录时自动启动', 'Start at sign-in', self.toggle_startup)
@@ -78,6 +90,8 @@ class Tray:
             form.FormClosed += self.dispose
             if state['floating']:
                 self.toggle_float()
+            else:
+                self.schedule()
         except Exception:
             self.dispose()
             raise
@@ -111,7 +125,59 @@ class Tray:
         visible = not self.overlay.form.Visible
         self.overlay.set_visible(visible)
         self.float_item.Checked = self.state['floating'] = visible
+        self.schedule()
         self.persist()
+
+    def schedule(self):
+        self.timer.Stop()
+        if self.state['floating'] or self.state['token_alert'] or self.state['hit_alert']:
+            self.poll()
+            self.timer.Start()
+
+    def sample(self):
+        now = datetime.now()
+        try:
+            data = self.usage(now)
+        except Exception:
+            data = None
+        self.results.put((now.date(), data))
+
+    def poll(self, *_):
+        if self.pending and not self.results.empty():
+            self.pending = False
+            day, data = self.results.get()
+            if day == datetime.now().date():
+                if self.state['floating']:
+                    self.overlay.render(data)
+                lines = due_alerts(self.state, data, day.isoformat(), self.chinese)
+                if lines:
+                    self.notify('\n'.join(lines.values()))
+                    self.state.update(dict.fromkeys(lines, day.isoformat()))
+                    self.persist()
+                self.timer.Interval = 2000 if self.state['floating'] else 15000
+                return
+        if not self.pending:
+            self.pending = True
+            Thread(target=self.sample, daemon=True).start()
+        self.timer.Interval = 100
+
+    def notify(self, body):
+        self.icon.ShowBalloonTip(8000, self.form.Text, body, self.forms.ToolTipIcon.Info)
+
+    def configure(self, *_):
+        if self.settings:
+            self.settings.form.Activate()
+            return
+        from windows_alerts import AlertSettings
+        dialog = self.settings = AlertSettings(self)
+        try:
+            if dialog.form.ShowDialog() == self.forms.DialogResult.OK:
+                self.state.update(dialog.values())
+                self.persist()
+                self.schedule()
+        finally:
+            dialog.form.Dispose()
+            self.settings = None
 
     def toggle_pin(self, *_):
         self.pin_item.Checked = self.state['pinned'] = not self.pin_item.Checked
@@ -163,6 +229,9 @@ class Tray:
         self.form.Close()
 
     def dispose(self, *_):
+        self.timer.Dispose()
+        if self.settings:
+            self.settings.form.Close()
         if self.overlay:
             self.overlay.dispose()
         self.icon.Visible = False

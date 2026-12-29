@@ -30,18 +30,21 @@ def exercise(folder, reopen):
 
     def check(window):
         loaded.append(True)
+        if sys.platform == 'win32':
+            from System import Action
         try:
-            wait_for(lambda: window.evaluate_js(
-                "document.getElementById('globalInput').textContent.trim() === " + ("'556'" if reopen and sys.platform == 'win32' else "'456'")))
+            expected = '556' if reopen and sys.platform == 'win32' else '456'
+            wait_for(lambda: window.evaluate_js("document.getElementById('globalInput').textContent.trim()") == expected)
             print('UI rendered synthetic usage', window.width, window.height, flush=True)
             if sys.platform == 'win32':
-                from System import Action
                 tray = window.tray
                 def invoke(action):
                     window.native.Invoke(Action(action))
                 assert tray.icon.Visible
                 if reopen:
                     assert not window.native.Visible
+                    assert tray.state['token_limit'] == 463 and tray.state['hit_limit'] == 40
+                    assert tray.state['token_day'] == tray.state['hit_day'] == datetime.now().date().isoformat()
                     assert tray.close_item.Checked
                     assert tray.overlay.form.Visible and not tray.overlay.form.TopMost
                     assert tray.overlay.form.Left == 60 and tray.overlay.form.Top == 80
@@ -55,6 +58,25 @@ def exercise(folder, reopen):
                     assert not tray.close_item.Checked
                     invoke(tray.hide_item.PerformClick)
                     assert not window.native.Visible
+                    from System import Decimal
+                    assert not tray.timer.Enabled
+                    with patch.object(tray, 'notify') as sent:
+                        window.native.BeginInvoke(Action(lambda: tray.alert_item.PerformClick()))
+                        wait_for(lambda: tray.settings is not None and tray.settings.form.Visible)
+                        def enable():
+                            settings = tray.settings
+                            settings.tokens.Checked = settings.hit.Checked = True
+                            settings.limit.Value = Decimal(463)
+                            settings.minimum.Value = Decimal(40)
+                            settings.test.PerformClick()
+                            settings.form.AcceptButton.PerformClick()
+                        invoke(enable)
+                        wait_for(lambda: sent.call_count >= 2)
+                        body = sent.call_args.args[0]
+                        assert '463' in body and '26.97%' in body
+                        assert not window.native.Visible and not tray.overlay
+                        assert tray.state['token_day'] == datetime.now().date().isoformat()
+                        print('Combined alert with both windows hidden passed', flush=True)
                     invoke(tray.float_item.PerformClick)
                     overlay = tray.overlay
                     assert overlay.form.Visible and overlay.form.TopMost

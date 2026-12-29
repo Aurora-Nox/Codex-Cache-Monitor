@@ -490,10 +490,21 @@ class Handler(BaseHTTPRequestHandler):
     def setup(self):
         super().setup();self.connection.settimeout(4)
 
+class MonitorServer(ThreadingHTTPServer):
+    # On Windows SO_REUSEADDR can share a live listener with another instance.
+    allow_reuse_address = sys.platform != 'win32'
+
+    def server_bind(self):
+        if sys.platform == 'win32':
+            import socket
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def create_server(host, port, home):
     """Bind first so an OS-assigned port is reflected in same-origin checks."""
     store = Store(home)
-    server = ThreadingHTTPServer((host, port), Handler)
+    server = MonitorServer((host, port), Handler)
     server.host = host
     server.port = server.server_port
     server.origin = f'http://{host}:{server.port}'
