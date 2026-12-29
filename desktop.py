@@ -68,6 +68,10 @@ def read_state(path, screens):
         width = max(MIN_SIZE[0], min(width, screen.width - 40))
         height = max(MIN_SIZE[1], min(height, screen.height - 90))
     return dict(width=width, height=height, maximized=saved.get('maximized') is True,
+                floating=saved.get('floating') is True,
+                pinned=saved.get('pinned') is not False,
+                left=number('left', None, -100000, 100000),
+                top=number('top', None, -100000, 100000),
                 close_to_tray=saved.get('close_to_tray') is True,
                 port=number('port', DEFAULT_PORT, 1024, 65535))
 
@@ -117,7 +121,9 @@ def run_window(webview, folder, request, home, *, background=False):
         def attach_tray():
             try:
                 from windows_tray import Tray
-                window.tray = Tray(window.native, state, monitor.system_language(), save)
+                from floating import LiveUsage
+                usage = LiveUsage(server.store, monitor.Handler.lock)
+                window.tray = Tray(window.native, state, monitor.system_language(), save, usage)
             except Exception as exc:
                 # before_show runs before WinForms decides whether to hide the form.
                 window.hidden = False

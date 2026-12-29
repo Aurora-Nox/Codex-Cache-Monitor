@@ -32,7 +32,7 @@ def exercise(folder, reopen):
         loaded.append(True)
         try:
             wait_for(lambda: window.evaluate_js(
-                "document.getElementById('globalInput').textContent.trim() === '456'"))
+                "document.getElementById('globalInput').textContent.trim() === " + ("'556'" if reopen and sys.platform == 'win32' else "'456'")))
             print('UI rendered synthetic usage', window.width, window.height, flush=True)
             if sys.platform == 'win32':
                 from System import Action
@@ -43,6 +43,10 @@ def exercise(folder, reopen):
                 if reopen:
                     assert not window.native.Visible
                     assert tray.close_item.Checked
+                    assert tray.overlay.form.Visible and not tray.overlay.form.TopMost
+                    assert tray.overlay.form.Left == 60 and tray.overlay.form.Top == 80
+                    invoke(tray.overlay.close.PerformClick)
+                    assert not tray.overlay.form.Visible and not tray.float_item.Checked
                     with desktop.single_instance(folder) as duplicate:
                         assert duplicate is None
                     wait_for(lambda: window.native.Visible)
@@ -51,6 +55,27 @@ def exercise(folder, reopen):
                     assert not tray.close_item.Checked
                     invoke(tray.hide_item.PerformClick)
                     assert not window.native.Visible
+                    invoke(tray.float_item.PerformClick)
+                    overlay = tray.overlay
+                    assert overlay.form.Visible and overlay.form.TopMost
+                    wait_for(lambda: overlay.total.Text == '463')
+                    assert overlay.rate.Text == '27.0%' and 'example' in overlay.model.Text
+                    path = next((folder / 'sessions').rglob('*.jsonl'))
+                    event = dict(type='token_usage_record', timestamp=datetime.now(timezone.utc).isoformat(),
+                                 payload=dict(response_id='next', model='second',
+                                              usage=dict(input_tokens=100, cached_input_tokens=99, output_tokens=4)))
+                    with path.open('a', encoding='utf-8') as stream:
+                        stream.write(json.dumps(event) + '\n')
+                    wait_for(lambda: overlay.total.Text == '567')
+                    assert overlay.rate.Text == '39.9%' and 'second' in overlay.model.Text
+                    assert not window.native.Visible
+                    invoke(tray.pin_item.PerformClick)
+                    def reposition():
+                        overlay.place(60, 80)
+                        overlay.drag = (1, 1)
+                        overlay.end_drag()
+                    invoke(reposition)
+                    print('Floating monitor updated while hidden, weighted hit rate and model passed', flush=True)
                     invoke(tray.open_item.PerformClick)
                     assert window.native.Visible
                     invoke(tray.close_item.PerformClick)

@@ -72,6 +72,23 @@ class Groups(unittest.TestCase):
         path.write_text(''.join(json.dumps(e) + '\n' for e in events), encoding='utf8')
         self.store.last = 0
 
+    def test_floating_usage_dedup_cutoff_and_rollover(self):
+        from datetime import datetime, timezone, timedelta
+        from threading import Lock
+        from floating import LiveUsage
+        live = LiveUsage(self.store, Lock())
+        start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        self.log(self.main, requests=[(1, 'a', 80, 'first')])
+        self.log(self.a, self.main, requests=[(1, 'a', 80, 'first'), (3, 'b', 20, 'next')])
+        self.assertEqual(live(start + timedelta(seconds=2))['tokens'], 81)
+        now = start + timedelta(seconds=4)
+        self.assertEqual(live(now), dict(tokens=102, hit=0.5, model='next', errors=0))
+        self.log(self.b, requests=[(4, 'c', 50)])
+        self.assertEqual(live(now)['model'], '')
+        self.assertEqual(live(now)['tokens'], 153)
+        self.assertEqual(live(now + timedelta(days=1)),
+                         dict(tokens=0, hit=None, model=None, errors=0))
+
     def test_scopes_and_source(self):
         self.log(self.main, requests=[(1,'r1',100), (4,'r4',60)])
         self.log(self.a, self.main, 'North', [(1,'r1',100), (3,'r3',20)], cut=2)

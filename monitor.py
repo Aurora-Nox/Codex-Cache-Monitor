@@ -169,8 +169,10 @@ class Store:
                 result[uid] = (rows, sum(r[1] for r in rows), sum(r[2] for r in rows), sum(r[3] for r in rows))
         return result
 
-    def overview(self, bounds):
+    def overview(self, bounds, *, cache=None):
         """Aggregate deduplicated roots. Refresh only when a moving cutoff passes a row."""
+        if cache is None:
+            cache = self.range_cache
         start, end = bounds[:2]
         trend = len(bounds) > 2
         edges, until, prior_start, prior_end = bounds[2:] if trend else ((start, end), end, start, start)
@@ -179,7 +181,7 @@ class Store:
         series = [[0, 0, 0, 0] for _ in edges[1:]]
         previous = [0, 0, 0, 0]
         for root, (_, members) in self.summaries.items():
-            cached = self.range_cache.get(root)
+            cached = cache.get(root)
             if (cached is None or cached[0] != key or not cached[1] <= until <= cached[2]
                     or not cached[3] <= prior_end <= cached[4]):
                 next_row, next_prior = end, start
@@ -219,7 +221,7 @@ class Store:
                 item = usage_item(total, id=root)
                 cached = (key, until, next_row, prior_end, next_prior, item, bins, prior,
                           tree_agents, tree_models)
-                self.range_cache[root] = cached
+                cache[root] = cached
             item, bins, prior, tree_agents, tree_models = cached[5:]
             if item['count']:
                 items.append(item)
@@ -238,9 +240,8 @@ class Store:
             result.update(edges=list(edges), series=series, previous=previous)
         return result
 
-    def report(self, key, scope='main', bounds=None):
+    def refresh_trees(self):
         self.update()
-        sessions, rows_by_id, groups = [], {}, {}
         order, trees = [], {}
         for uid, log in self.logs.items():
             if log.rows:
@@ -262,6 +263,12 @@ class Store:
         for root in self.range_cache.keys() - summaries.keys():
             del self.range_cache[root]
         self.summaries = summaries
+        return order
+
+    def report(self, key, scope='main', bounds=None):
+        order = self.refresh_trees()
+        summaries = self.summaries
+        sessions, rows_by_id, groups = [], {}, {}
 
         for depth, root, uid in sorted(order):
             summary = summaries[root][1].get(uid)

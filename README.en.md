@@ -51,7 +51,9 @@ Click the Windows tray icon to open the dashboard or right-click for the menu. C
 
 - **Hide window** keeps the service running. Closing the window normally exits the app. Enable **Close to tray** to hide it on close. **Exit** stops the service.
 - **Start at sign-in** is off by default. Enable it to start in the tray with `--background` at the next sign-in for the current Windows user. Uncheck it before moving or removing the app.
-- The Windows tray menu uses Chinese or English based on the system display language.
+- Enable **Floating monitor** in the tray menu. Drag to move it, right-click to change **Always on top**, double-click or click ↗ to open the dashboard, and click × to hide the widget. Visibility, position and pinning persist across launches.
+- While visible, the widget refreshes about every two seconds independently of dashboard filters and pause. It shows today's deduplicated input plus output across sessions in local time, cached input divided by total input, and the latest recorded model today (including subagents). An amber dot signals a read issue.
+- The Windows tray menu and floating monitor use Chinese or English based on the system display language.
 
 To run from source, use a Python 3.13 virtual environment.
 

@@ -44,12 +44,14 @@ def set_startup(enabled):
 
 
 class Tray:
-    def __init__(self, form, state, language, save):
+    def __init__(self, form, state, language, save, usage):
         from System.Windows import Forms
         self.forms = Forms
         self.form = form
         self.state = state
         self.save = save
+        self.usage = usage
+        self.overlay = None
         self.exiting = False
         self.chinese = language.lower().startswith('zh')
         self.menu = Forms.ContextMenuStrip()
@@ -61,6 +63,9 @@ class Tray:
             self.icon.MouseClick += self.click
             self.open_item = self.item('打开监控面板', 'Open dashboard', self.show)
             self.hide_item = self.item('隐藏窗口', 'Hide window', self.hide)
+            self.float_item = self.item('桌面悬浮窗', 'Floating monitor', self.toggle_float)
+            self.pin_item = self.item('悬浮窗置顶', 'Always on top', self.toggle_pin)
+            self.pin_item.Checked = state['pinned']
             self.menu.Items.Add(Forms.ToolStripSeparator())
             self.close_item = self.item('关闭时最小化到托盘', 'Close to tray', self.toggle_close)
             self.close_item.Checked = state['close_to_tray']
@@ -71,6 +76,8 @@ class Tray:
             self.icon.Visible = True
             form.FormClosing += self.closing
             form.FormClosed += self.dispose
+            if state['floating']:
+                self.toggle_float()
         except Exception:
             self.dispose()
             raise
@@ -96,6 +103,27 @@ class Tray:
 
     def hide(self, *_):
         self.form.Hide()
+
+    def toggle_float(self, *_):
+        if self.overlay is None:
+            from windows_overlay import Overlay
+            self.overlay = Overlay(self)
+        visible = not self.overlay.form.Visible
+        self.overlay.set_visible(visible)
+        self.float_item.Checked = self.state['floating'] = visible
+        self.persist()
+
+    def toggle_pin(self, *_):
+        self.pin_item.Checked = self.state['pinned'] = not self.pin_item.Checked
+        if self.overlay:
+            self.overlay.form.TopMost = self.pin_item.Checked
+        self.persist()
+
+    def persist(self):
+        try:
+            self.save()
+        except OSError as exc:
+            self.error(exc)
 
     def refresh(self, *_):
         self.hide_item.Enabled = self.form.Visible
@@ -135,6 +163,8 @@ class Tray:
         self.form.Close()
 
     def dispose(self, *_):
+        if self.overlay:
+            self.overlay.dispose()
         self.icon.Visible = False
         self.icon.Dispose()
         self.menu.Dispose()
