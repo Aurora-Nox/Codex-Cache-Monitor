@@ -165,5 +165,6 @@
   "days30": "Last 30 days",
   "requests": "Requests",
   "lifetime": "All time",
-  "inputMix": "How input share"
+  "inputMix": "How input share",
+  "usageTrends": "How usage dey change"
 }

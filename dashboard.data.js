@@ -92,6 +92,32 @@ function overviewBounds(period,now=new Date()){
   const offset={today:0,yesterday:1,week:6,month:29}[period];
   return {from:new Date(y,m,d-offset).getTime(),to:new Date(y,m,d+(period==='yesterday'?0:1)).getTime()};
 }
+// Keep elapsed hours distinct on clock-change days. Multi-day buckets use local midnights.
+function historyRange(period,now=new Date()){
+  const {from,to}=overviewBounds(period,now);
+  const days=period==='month'?30:period==='week'?7:1;
+  const hourly=days===1;
+  const edges=[from];
+  while(edges.at(-1)<to){
+    const d=new Date(edges.at(-1));
+    const next=hourly?d.getTime()+3600000:new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime();
+    edges.push(Math.min(next,to));
+  }
+  const back=t=>{
+    const d=new Date(t);
+    return d.setDate(d.getDate()-days);
+  };
+  const priorFrom=back(from),until=Math.min(to,now.getTime()+1);
+  const priorTo=until===to?from:Math.min(from,back(until-1)+1);
+  return {from,to,edges,until,priorFrom,priorTo,hourly};
+}
+function historyValue(row,metric){
+  const [n,input,cached,output]=row;
+  if(!n)return null;
+  if(metric==='hit')return input?100*cached/input:null;
+  if(metric==='miss')return input-cached;
+  return metric==='output'?output:input;
+}
 function overviewTotals(items){
   let n=0,i=0,c=0,o=0;
   for(const s of items){n+=s.count;i+=s.inp;c+=s.cache;o+=s.out}

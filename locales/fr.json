@@ -165,5 +165,6 @@
   "days30": "30 derniers jours",
   "requests": "Requêtes",
   "lifetime": "Tout l’historique",
-  "inputMix": "Répartition des entrées"
+  "inputMix": "Répartition des entrées",
+  "usageTrends": "Évolution de l’utilisation"
 }

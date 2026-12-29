@@ -165,5 +165,6 @@
   "days30": "Seneste 30 dage",
   "requests": "Anmodninger",
   "lifetime": "Hele perioden",
-  "inputMix": "Fordeling af input"
+  "inputMix": "Fordeling af input",
+  "usageTrends": "Forbrugstendenser"
 }

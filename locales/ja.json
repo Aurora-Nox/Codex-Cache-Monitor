@@ -165,5 +165,6 @@
   "days30": "過去30日間",
   "requests": "リクエスト数",
   "lifetime": "全期間",
-  "inputMix": "入力の内訳"
+  "inputMix": "入力の内訳",
+  "usageTrends": "使用量の推移"
 }

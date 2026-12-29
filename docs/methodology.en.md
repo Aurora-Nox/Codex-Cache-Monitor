@@ -17,6 +17,12 @@ The sidebar shows totals per session; details show 10 rows per page, newest firs
 - Divide total cached input by total input to get the weighted rate. An empty range shows a dash. Uncached input is the difference between total and cached input. Each session bar is scaled to the largest input in the range, with separate colors for cached and uncached input.
 - Sidebar search filters navigation only. Select an overview row for combined session details on the same dates. Select Overview to return. A direct session link still opens its details.
 
+## Global history and comparison
+
+Hourly or daily buckets include the starting instant and exclude the end. Single days count elapsed hours from local midnight, so daylight saving changes can yield 23 or 25 buckets. The readout disambiguates repeated times with UTC offsets. Missing hours or days break the line. Zero cache hits with requests appear at 0%. Rates are weighted by input within each bucket and across the entire range.
+
+Today compares with yesterday through the same local time. Yesterday compares with the entire preceding day. A 7- or 30-day selection moves back by that many calendar days with the same local cutoff on the final day. Cards show percentage points for hit rate and token differences for volumes. Deltas require requests in both ranges. Partial logs contribute only the available records.
+
 ## Comparisons and chart selection
 
 - The last 10, 50 or 100 requests, a chart selection and the range since the latest compaction use the immediately preceding equal number of requests, even outside the original chart. The two samples do not overlap. Full sessions, incomplete count windows and missing input on either side omit the comparison.

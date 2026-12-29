@@ -165,5 +165,6 @@
   "days30": "近 30 天",
   "requests": "请求数",
   "lifetime": "累计",
-  "inputMix": "输入构成"
+  "inputMix": "输入构成",
+  "usageTrends": "用量趋势"
 }

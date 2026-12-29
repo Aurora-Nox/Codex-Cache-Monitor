@@ -165,5 +165,6 @@
   "days30": "Posledních 30 dní",
   "requests": "Požadavky",
   "lifetime": "Celé období",
-  "inputMix": "Rozložení vstupu"
+  "inputMix": "Rozložení vstupu",
+  "usageTrends": "Vývoj využití"
 }

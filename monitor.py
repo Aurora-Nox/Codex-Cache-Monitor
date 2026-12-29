@@ -1,5 +1,6 @@
 """Codex usage dashboard. Read-only metrics from local JSONL logs. No dependencies."""
 from pathlib import Path
+from bisect import bisect_right
 import json, os, sys, time, webbrowser, tomllib, re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Lock
@@ -156,28 +157,63 @@ class Store:
         return result
 
     def overview(self, bounds):
-        """One entry per active root, after the same deduplication as scope=all."""
-        start, end = bounds
+        """Aggregate deduplicated roots. Refresh only when a moving cutoff passes a row."""
+        start, end = bounds[:2]
+        trend = len(bounds) > 2
+        edges, until, prior_start, prior_end = bounds[2:] if trend else ((start, end), end, start, start)
+        key = (trend, edges, prior_start)
         items = []
+        series = [[0, 0, 0, 0] for _ in edges[1:]]
+        previous = [0, 0, 0, 0]
         for root, (_, members) in self.summaries.items():
             cached = self.range_cache.get(root)
-            if cached is None or cached[0] != bounds:
+            if (cached is None or cached[0] != key or not cached[1] <= until <= cached[2]
+                    or not cached[3] <= prior_end <= cached[4]):
+                next_row, next_prior = end, start
+                bins = {}
+                prior = [0, 0, 0, 0]
                 count = inp = cache = out = latest = 0
                 for rows, *_ in members.values():
-                    for stamp, i, c, o, model in rows:
-                        if start <= stamp < end:
+                    for stamp, i, c, o, _ in rows:
+                        if start <= stamp < until:
                             count += 1
                             inp += i
                             cache += c
                             out += o
                             latest = max(latest, stamp)
+                            if not trend:
+                                continue
+                            index = bisect_right(edges, stamp) - 1
+                            if index not in bins:
+                                bins[index] = [0, 0, 0, 0]
+                            bucket = bins[index]
+                        elif prior_start <= stamp < prior_end:
+                            bucket = prior
+                        else:
+                            if until <= stamp < next_row:
+                                next_row = stamp
+                            if prior_end <= stamp < next_prior:
+                                next_prior = stamp
+                            continue
+                        bucket[0] += 1
+                        bucket[1] += i
+                        bucket[2] += c
+                        bucket[3] += o
                 item = dict(id=root, count=count, inp=inp, cache=cache, out=out, time=latest)
-                self.range_cache[root] = (bounds, item)
-            else:
-                item = cached[1]
+                cached = (key, until, next_row, prior_end, next_prior, item, bins, prior)
+                self.range_cache[root] = cached
+            item, bins, prior = cached[5:]
             if item['count']:
                 items.append(item)
-        return {'from': start, 'to': end, 'items': items}
+            for index, values in bins.items():
+                for j, value in enumerate(values):
+                    series[index][j] += value
+            for j, value in enumerate(prior):
+                previous[j] += value
+        result = {'from': start, 'to': end, 'items': items}
+        if trend:
+            result.update(edges=list(edges), series=series, previous=previous)
+        return result
 
     def report(self, key, scope='main', bounds=None):
         self.update()
@@ -376,7 +412,21 @@ def overview_bounds(query):
     start, end = int(params['from'][0]), int(params['to'][0])
     if not start < end <= 253402300800000:
         raise ValueError('invalid date range')
-    return start, end
+    extra = ('edges', 'until', 'priorFrom', 'priorTo')
+    if not any(k in params for k in extra):
+        return start, end
+    if any(len(params.get(k, [])) != 1 for k in extra):
+        raise ValueError('incomplete trend bounds')
+    parts = params['edges'][0].split(',')
+    stamps = [params[k][0] for k in extra[1:]]
+    if not 2 <= len(parts) <= 32 or any(not re.fullmatch(r'[0-9]{1,15}', v) for v in parts + stamps):
+        raise ValueError('invalid trend timestamps')
+    edges = tuple(map(int, parts))
+    until, prior_start, prior_end = map(int, stamps)
+    if (edges[0] != start or edges[-1] != end or any(a >= b for a, b in zip(edges, edges[1:]))
+            or not prior_start < prior_end <= start <= until <= end):
+        raise ValueError('invalid trend range')
+    return start, end, edges, until, prior_start, prior_end
 
 
 class Handler(BaseHTTPRequestHandler):

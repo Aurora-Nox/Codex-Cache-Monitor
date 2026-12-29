@@ -267,3 +267,165 @@ plot.onkeydown=e=>{
 };
 $('locate').onclick=()=>locateRequest(state.view.at(-1));
 new ResizeObserver(draw).observe(plot);
+
+// Global history. Positions follow the browser's local calendar, including clock changes.
+const historyPlot=$('historyPlot'),historyGraph=$('historyGraph');
+const historyLabels={input:'input',miss:'miss',output:'output',hit:'rate'};
+const localClock=t=>new Date(t).toTimeString().slice(0,5);
+const localDay=t=>new Date(t).toLocaleDateString('sv-SE');
+function historyStamp(i){
+  const {edges,hourly}=state.historyBounds;
+  if(!hourly)return localDay(edges[i]);
+  const time=localClock(edges[i]);
+  const repeated=edges.slice(0,-1).filter(t=>localClock(t)===time).length>1;
+  return time+(repeated?' '+new Date(edges[i]).toTimeString().split(' ')[1]:'');
+}
+function refreshHistoryTime(){
+  const {priorFrom,priorTo,until,to}=state.historyBounds;
+  const suffix=until===to?'':' · '+localClock(priorTo-1);
+  text('previousDates',dateSpan(priorFrom,priorTo-1)+suffix);
+}
+function renderHistory(totals){
+  const {series,previous}=state.data.overview;
+  const available=!!(totals.n&&series?.length);
+  const compare=available&&previous?.[0]>0;
+  $('historyPanel').hidden=!available;
+  $('historyPrevious').hidden=!compare;
+  for(const b of document.querySelectorAll('#overview .change'))b.toggleAttribute('hidden',!compare);
+  if(!available)return;
+  if(compare){
+    const current=[totals.n,totals.i,totals.c,totals.o];
+    for(const [key,id] of Object.entries({input:'Input',miss:'Miss',output:'Output',hit:'Hit'})){
+      const before=historyValue(previous,key);
+      const raw=historyValue(current,key)-before;
+      const d=key==='hit'?Number(raw.toFixed(1)):raw;
+      const amount=key==='hit'?Math.abs(d).toFixed(1)+' '+translate('points'):num(Math.abs(d));
+      const baseline=key==='hit'?before.toFixed(1)+'%':num(before);
+      const effect=key==='hit'?d:key==='miss'?-d:0;
+      const item=$('change'+id);
+      const badge=el('b',(d>0?'↑ ':d<0?'↓ ':'= ')+amount,effect>0?'green':effect<0?'low':'');
+      item.replaceChildren(badge);
+      item.title=translate('previous')+' · '+translate(historyLabels[key])+' '+baseline;
+      item.setAttribute('aria-label',item.title+' · '+badge.textContent);
+      item.tabIndex=0;
+    }
+    refreshHistoryTime();
+  }
+  updateHistoryMode();
+}
+function updateHistoryMode(){
+  const metric=state.historyMetric,previous=state.data.overview.previous;
+  $('historyPanel').dataset.metric=metric;
+  for(const b of $('historyMode').children)b.setAttribute('aria-pressed',String(b.dataset.metric===metric));
+  historyPlot.setAttribute('aria-label',translate('usageTrends')+' · '+translate(historyLabels[metric]));
+  if(previous?.[0]){
+    const value=historyValue(previous,metric);
+    text('previousValue',translate('requests')+' '+num(previous[0])+' · '+translate(historyLabels[metric])+' '+(metric==='hit'?value.toFixed(1)+'%':num(value)));
+  }
+  drawHistory();
+}
+function historyFocus(i){
+  const {series}=state.data.overview;
+  const idx=Math.max(0,Math.min(i,series.length-1));
+  state.historyIndex=idx;
+  const row=series[idx],readout=$('historyReadout');
+  const stamp=historyStamp(idx);
+  readout.replaceChildren(el('bdi',stamp));
+  historyPlot.setAttribute('aria-valuenow',String(idx+1));
+  historyPlot.setAttribute('aria-valuemax',String(series.length));
+  const labels=[stamp];
+  if(!row[0]){
+    readout.append(el('span',translate('empty')));
+    labels.push(translate('empty'));
+  }else{
+    for(const [key,v] of Object.entries({requests:num(row[0]),input:num(row[1]),miss:num(row[1]-row[2]),output:num(row[3]),hit:pct(row[2],row[1])})){
+      const label=translate(historyLabels[key]||key);
+      const field=el('span',label+' ',key===state.historyMetric?'selected':'');
+      field.append(el('bdi',v));
+      readout.append(field);
+      labels.push(label+' '+v);
+    }
+  }
+  historyPlot.setAttribute('aria-valuetext',labels.join(' · '));
+  const cursor=$('historyCursor');
+  if(cursor)cursor.setAttribute('x',String(54+idx*Number(cursor.getAttribute('width'))));
+  for(const mark of historyGraph.querySelectorAll('[data-index]')){
+    const selected=Number(mark.dataset.index)===idx;
+    mark.classList.toggle('picked',selected);
+    if(mark.tagName==='circle')mark.setAttribute('r',selected?'5':'3');
+  }
+}
+function drawHistory(){
+  if($('overview').hidden||$('historyPanel').hidden)return;
+  const {series}=state.data.overview,metric=state.historyMetric;
+  const points=series.map(r=>historyValue(r,metric));
+  const rate=metric==='hit',n=points.length;
+  const width=historyGraph.clientWidth,height=historyGraph.clientHeight;
+  historyGraph.replaceChildren();
+  if(width>80&&height){
+    const w=width-68,step=w/n,bottom=height-29,top=10;
+    const maximum=Math.max(1,...points.filter(v=>v!==null));
+    const unit=Math.max(1,Math.pow(10,Math.floor(Math.log10(maximum/4))));
+    const max=rate?100:Math.max(4,4*unit*Math.ceil(maximum/(4*unit)));
+    const x=i=>54+(i+.5)*step,y=v=>bottom-(bottom-top)*v/max;
+    function paint(tag,attrs,label=''){
+      const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+      for(const [key,value] of Object.entries(attrs))node.setAttribute(key,String(value));
+      if(label)node.textContent=label;
+      historyGraph.append(node);
+    }
+    for(let j=0;j<=4;j++){
+      const v=max*j/4;
+      paint('line',{x1:54,x2:54+w,y1:y(v),y2:y(v),class:'gridline'});
+      paint('text',{x:47,y:y(v)+4,'text-anchor':'end'},rate?v+'%':compactNumber.format(v));
+    }
+    const slots=Math.min(n,Math.max(2,Math.floor(w/70)));
+    for(let j=0;j<slots;j++){
+      const i=Math.round(j*(n-1)/(slots-1));
+      const label=historyStamp(i);
+      paint('text',{x:Math.max(61,Math.min(width-20,x(i))),y:height-5,'text-anchor':'middle'},
+        state.historyBounds.hourly?label.slice(0,5):label.slice(5));
+    }
+    paint('rect',{id:'historyCursor',width:step,y:top,height:bottom-top,rx:4});
+    if(rate){
+      let path='',connected=false;
+      points.forEach((v,i)=>{
+        if(v!==null)path+=(connected?'L':'M')+x(i)+' '+y(v)+' ';
+        connected=v!==null;
+      });
+      paint('path',{d:path,fill:'none',stroke:'var(--series)','stroke-width':2.4,'stroke-linejoin':'round'});
+    }
+    points.forEach((v,i)=>{
+      if(v===null)return;
+      if(rate)paint('circle',{class:'hist-dot','data-index':i,cx:x(i),cy:y(v),r:3});
+      else{
+        const bar=Math.min(54,step*.67),h=Math.max(1,bottom-y(v));
+        paint('rect',{class:'hist-bar','data-index':i,x:x(i)-bar/2,y:bottom-h,width:bar,height:h,rx:Math.min(4,bar/4)});
+      }
+    });
+  }
+  let index=state.historyIndex;
+  if(index<0){
+    index=n-1;
+    while(index>0&&!series[index][0])index--;
+  }
+  historyFocus(index);
+}
+$('historyMode').onclick=e=>{
+  const metric=e.target.closest('button[data-metric]')?.dataset.metric;
+  if(metric){state.historyMetric=metric;updateHistoryMode()}
+};
+function pointHistory(e){
+  const rect=historyGraph.getBoundingClientRect();
+  if(rect.width<=68)return;
+  const i=Math.floor((e.clientX-rect.left-54)*state.data.overview.series.length/(rect.width-68));
+  if(i!==state.historyIndex)historyFocus(i);
+}
+historyPlot.onpointerdown=pointHistory;
+historyPlot.onpointermove=pointHistory;
+historyPlot.onkeydown=e=>{
+  const i=state.historyIndex;
+  const target={Home:0,End:state.data.overview.series.length-1,ArrowLeft:i-1,ArrowRight:i+1,ArrowDown:i-1,ArrowUp:i+1}[e.key];
+  if(target!=null){e.preventDefault();historyFocus(target)}
+};
+new ResizeObserver(drawHistory).observe(historyPlot);

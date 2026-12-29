@@ -330,7 +330,11 @@ test('overview opens by default, supports empty ranges and drills into the same 
         if(url.pathname==='/api/overview'){
           const from=Number(url.searchParams.get('from')),to=Number(url.searchParams.get('to'));
           const items=from===today?[{id:ROOT,count:11,inp:input,cache:input/2,out:200,time:now}]:[];
-          return {ok:true,json:async()=>({...data,scope:'overview',rows:[],overview:{from,to,items}})};
+          const edges=url.searchParams.get('edges').split(',').map(Number);
+          const series=edges.slice(1).map(()=>[0,0,0,0]);
+          if(items.length)series[0]=[11,input,input/2,200];
+          const previous=[1,1000,750,100];
+          return {ok:true,json:async()=>({...data,scope:'overview',rows:[],overview:{from,to,items,edges,series,previous}})};
         }
         return {ok:true,json:async()=>data};
       };
@@ -343,11 +347,22 @@ test('overview opens by default, supports empty ranges and drills into the same 
     assert.equal($('detail').hidden,true);
     assert.equal($('globalHit').textContent,'50.0%');
     assert.equal($('globalCount').textContent,'1');
+    assert.equal($('historyPanel').hidden,false);
+    assert.equal($('changeHit').textContent,'↓ 25.0 pp');
+    assert.equal($('changeOutput').textContent,'↑ 100');
+    window.document.querySelector('[data-metric=hit]').click();
+    assert.match($('previousValue').textContent,/75.0%/);
+    $('historyPlot').dispatchEvent(new window.KeyboardEvent('keydown',{key:'End'}));
+    assert.match($('historyReadout').textContent,/No matching/);
+    $('historyPlot').dispatchEvent(new window.KeyboardEvent('keydown',{key:'Home'}));
+    assert.match($('historyReadout').textContent,/50.0%/);
     assert.equal($('globalInput').textContent,input.toLocaleString('en-US'));
     range('yesterday').click();
     await waitFor(()=>!$('overviewEmpty').hidden);
     assert.equal($('globalHit').textContent,'—');
     assert.equal($('mix').hidden,true);
+    assert.equal($('historyPanel').hidden,true);
+    assert.equal($('changeHit').hidden,true);
     range('today').click();
     await waitFor(()=>$('overviewRows').firstElementChild);
     fail=true;

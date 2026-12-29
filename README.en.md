@@ -49,6 +49,8 @@ The server listens on `http://127.0.0.1:18741/` by default. Drop `--open` to sta
 
 The date range uses the browser’s local calendar, shown below the heading. The time zone setting controls displayed timestamps. See [methodology](docs/methodology.en.md).
 
+**Usage trends** show hourly totals for today and yesterday and daily totals for 7 or 30 days. Choose input, uncached input, output or hit rate. Hover, tap or use the arrow keys, Home and End on the focused chart to inspect a period. Card deltas use the previous range shown below the chart.
+
 ### Session analysis
 
 - **Metric cards** group the selected requests in sequence into up to 32 buckets. Each sparkline shows the weighted hit rate or mean tokens per request on its own scale. Narrow cards and ranges with fewer than two requests omit sparklines. Hover or focus abbreviated totals for exact values. Sidebar bars show lifetime session hit rates.

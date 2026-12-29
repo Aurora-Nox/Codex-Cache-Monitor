@@ -165,5 +165,6 @@
   "days30": "Últimos 30 días",
   "requests": "Solicitudes",
   "lifetime": "Histórico",
-  "inputMix": "Desglose de entrada"
+  "inputMix": "Desglose de entrada",
+  "usageTrends": "Tendencias de uso"
 }

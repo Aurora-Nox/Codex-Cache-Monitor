@@ -49,3 +49,5 @@ Windows 启动脚本依次尝试 uv 托管的 Python ≥ 3.11、`py -3`、`uv py
 | `config` | 对象 | `threshold`：全局压缩阈值，未设置时缺省或为 `0` |
 | `systemLanguage` | 字符串 | 系统显示语言，用于自动选择界面语言 |
 | `errors` | 整数 | 无法读取的日志文件数 |
+
+趋势查询可同时提供四个可选参数。`edges` 是用逗号分隔的 2 至 32 个严格递增的 Unix 毫秒值，首尾必须等于 `from` 和 `to`。`until` 是当前统计截止点。`priorFrom` 和 `priorTo` 指定上期。两个区间均含起点、不含终点，且上期不得与本期重叠。返回的 `overview.edges` 为分段边界，`series` 每段一行，`previous` 为上期总计。每行依次为请求数、输入、缓存输入和输出。

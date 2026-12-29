@@ -490,3 +490,35 @@ button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
   #overviewPeriod{width:100%}
   #overviewPeriod button{padding:7px}
 }
+
+/* The history chart uses local calendar boundaries and a left-to-right time axis. */
+#historyPanel{--series:var(--blue)}
+#historyPanel[data-metric=miss]{--series:var(--low)}
+#historyPanel[data-metric=output]{--series:var(--switch)}
+#historyPanel[data-metric=hit]{--series:var(--green)}
+#historyMode{flex-wrap:wrap}
+#historyMode button{max-width:100%;white-space:normal;overflow-wrap:anywhere;justify-content:center}
+#historyPlot{margin:15px 0 8px;touch-action:pan-y;cursor:crosshair;border-radius:6px}
+#historyGraph{display:block;width:100%;height:210px;overflow:visible}
+#historyGraph text{fill:var(--mut);font-size:11px;font-variant-numeric:tabular-nums}
+#historyGraph .gridline{stroke:var(--line);stroke-dasharray:3 4}
+#historyGraph .hist-bar{fill:var(--series);opacity:.72}
+#historyGraph .hist-dot{fill:var(--panel);stroke:var(--series);stroke-width:2}
+#historyGraph .picked{fill:var(--series);opacity:1}
+#historyGraph .hist-dot.picked{stroke:var(--panel)}
+#historyCursor{fill:var(--series);opacity:.1}
+#historyReadout,#historyPrevious{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 18px;color:var(--mut);font-size:12px;overflow-wrap:anywhere}
+#historyReadout bdi{color:var(--ink);font-weight:600;font-size:13px}
+#historyReadout span.selected bdi{color:var(--series)}
+#historyPrevious{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);gap:4px 12px}
+#historyPrevious span:last-child{margin-inline-start:auto}
+#overview .change{font-size:12px;overflow-wrap:anywhere}
+#overview .change b{direction:ltr;unicode-bidi:isolate}
+@container (max-width:620px){
+  #historyMode{width:100%}
+  #historyMode button{flex:1 1 auto}
+  #historyGraph{height:175px}
+  #historyReadout{gap:5px 12px}
+  #historyReadout>bdi{width:100%}
+  #historyPrevious span:last-child{margin-inline-start:0}
+}

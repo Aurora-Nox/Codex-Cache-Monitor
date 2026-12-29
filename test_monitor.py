@@ -142,6 +142,31 @@ class Groups(unittest.TestCase):
         self.assertEqual(report(5,6)['overview']['items'], [])
         self.assertNotIn(self.b, self.store.range_cache)
 
+    def test_history_dedup_and_moving_cutoffs(self):
+        self.log(self.main, requests=[(1,'r1',100), (2,'r2',60), (5,'r5',30), (8,'r8',90)])
+        self.log(self.a, self.main, 'North', [(5,'r5',30), (7,'r7',10)])
+        self.log(self.b, requests=[(7,'r7',20), (9,'r9',200)])
+        base = 1767225600000
+        def at(second):
+            return base + second * 1000
+        def report(until, prior):
+            query = f'from={at(5)}&to={at(9)}&edges={at(5)},{at(6)},{at(7)},{at(9)}'
+            bounds = monitor.overview_bounds(query + f'&until={at(until)}&priorFrom={at(1)}&priorTo={at(prior)}')
+            return self.store.report('', bounds=bounds)['overview']
+        early = report(8, 2)
+        self.assertEqual(early['previous'], [1,100,50,1])
+        self.assertEqual(early['series'], [[1,30,15,1],[0,0,0,0],[2,30,15,2]])
+        late = report(9, 3)
+        self.assertEqual(late['previous'], [2,160,80,2])
+        self.assertEqual(late['series'][-1], [3,120,60,3])
+        self.assertEqual(sum(x['inp'] for x in late['items']), 150)
+        self.assertEqual(report(8, 2), early)
+        with self.assertRaises(ValueError):
+            monitor.overview_bounds('from=1&to=4&edges=1,4')
+        for invalid in ('edges=1,2,2,4', 'edges=1,9', 'edges=1,a,4', 'edges=1,4&until=2'):
+            with self.assertRaises(ValueError):
+                monitor.overview_bounds('from=1&to=4&until=3&priorFrom=0&priorTo=1&' + invalid)
+
     def test_overview_query(self):
         self.assertEqual(monitor.overview_bounds('from=10&to=21'), (10,21))
         for bad in ('', 'from=1', 'to=3', 'from=2&to=2', 'from=5&to=2', 'from=x&to=4',

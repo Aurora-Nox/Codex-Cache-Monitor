@@ -165,5 +165,6 @@
   "days30": "Zadnjih 30 dni",
   "requests": "Zahteve",
   "lifetime": "Ves čas",
-  "inputMix": "Porazdelitev vnosa"
+  "inputMix": "Porazdelitev vnosa",
+  "usageTrends": "Trendi uporabe"
 }

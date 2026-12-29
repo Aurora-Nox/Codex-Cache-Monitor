@@ -49,3 +49,5 @@ Full JSON Schema: [api-schema.json](api-schema.json).
 | `config` | object | `threshold`: global compaction threshold, absent or `0` when unset |
 | `systemLanguage` | string | System display language used for automatic locale selection |
 | `errors` | integer | Number of unreadable log files |
+
+For trends, supply all four optional parameters together. `edges` is a comma-separated list of 2–32 strictly increasing epoch millisecond values, starting at `from` and ending at `to`. `until` is the exclusive current cutoff. `priorFrom` and `priorTo` specify a preceding, nonoverlapping half-open range. The overview includes `edges`, one `series` row per interval and a single `previous` total. Each row contains request count, input, cached input and output in that order.

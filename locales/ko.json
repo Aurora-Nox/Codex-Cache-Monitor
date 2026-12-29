@@ -165,5 +165,6 @@
   "days30": "최근 30일",
   "requests": "요청 수",
   "lifetime": "전체 기간",
-  "inputMix": "입력 구성"
+  "inputMix": "입력 구성",
+  "usageTrends": "사용량 추이"
 }

@@ -165,5 +165,6 @@
   "days30": "Siste 30 dager",
   "requests": "Forespørsler",
   "lifetime": "Hele perioden",
-  "inputMix": "Fordeling av inndata"
+  "inputMix": "Fordeling av inndata",
+  "usageTrends": "Brukstrender"
 }

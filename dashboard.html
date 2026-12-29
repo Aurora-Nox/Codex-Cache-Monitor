@@ -96,11 +96,26 @@
 <button type="button" data-range="week" data-i18n="week7"></button>
 <button type="button" data-range="month" data-i18n="days30"></button>
 </div></div>
-<div class="cards" aria-live="polite"><div class="card metric-hit"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-target"/></svg><span data-i18n="hit"></span></div><strong id="globalHit"></strong><small id="globalHitNote"></small></div>
-<div class="card metric-uncached"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-miss"/></svg><span data-i18n="uncached"></span></div><strong id="globalMiss"></strong><small id="globalMissNote"></small></div>
-<div class="card metric-total"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-stack"/></svg><span data-i18n="total"></span></div><strong id="globalInput"></strong><small id="globalInputNote"></small></div>
-<div class="card metric-cached"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-wave"/></svg><span data-i18n="output"></span></div><strong id="globalOutput"></strong><small id="globalOutputNote"></small></div>
+<div class="cards" aria-live="polite"><div class="card metric-hit"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-target"/></svg><span data-i18n="hit"></span></div><strong id="globalHit"></strong><small id="globalHitNote"></small><div class="change" id="changeHit" hidden></div></div>
+<div class="card metric-uncached"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-miss"/></svg><span data-i18n="uncached"></span></div><strong id="globalMiss"></strong><small id="globalMissNote"></small><div class="change" id="changeMiss" hidden></div></div>
+<div class="card metric-total"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-stack"/></svg><span data-i18n="total"></span></div><strong id="globalInput"></strong><small id="globalInputNote"></small><div class="change" id="changeInput" hidden></div></div>
+<div class="card metric-cached"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-wave"/></svg><span data-i18n="output"></span></div><strong id="globalOutput"></strong><small id="globalOutputNote"></small><div class="change" id="changeOutput" hidden></div></div>
 </div>
+<section id="historyPanel" class="box" hidden>
+<div class="row">
+<h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-chart"/></svg><span data-i18n="usageTrends"></span></h2>
+<div class="seg" role="group" id="historyMode" data-aria-label="usageTrends">
+<button type="button" data-metric="input" data-i18n="input"></button>
+<button type="button" data-metric="miss" data-i18n="miss"></button>
+<button type="button" data-metric="output" data-i18n="output"></button>
+<button type="button" data-metric="hit" data-i18n="rate"></button>
+</div></div>
+<div id="historyPlot" dir="ltr" tabindex="0" role="slider" aria-valuemin="1" aria-keyshortcuts="ArrowLeft ArrowRight Home End" data-aria-label="usageTrends">
+<svg id="historyGraph" aria-hidden="true"></svg>
+</div>
+<div id="historyReadout"></div>
+<div id="historyPrevious" hidden><span data-i18n="previous"></span><bdi id="previousDates"></bdi><span id="previousValue"></span></div>
+</section>
 <section class="box" id="mix">
 <div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-stack"/></svg><span data-i18n="inputMix"></span></h2><small id="globalVolume"></small></div>
 <div class="split" aria-hidden="true"><i id="globalFill"></i></div>

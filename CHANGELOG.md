@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Inspect hourly or daily usage and weighted hit rates with keyboard, pointer or touch. Compare the four overview cards with a preceding range through the same local time.
 - Open a global overview across local sessions for today, yesterday, the last 7 days or the last 30 days. Inspect the input breakdown, sort active sessions and open matching requests for the same dates.
 - Add the read-only `/api/overview` endpoint. It reuses grouped summaries and returns one aggregate per active session tree without transferring individual requests.
 

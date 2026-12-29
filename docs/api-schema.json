@@ -251,6 +251,40 @@
               }
             }
           }
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 32,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "series": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 31,
+          "items": {
+            "type": "array",
+            "description": "Request count, input, cached input and output in that order.",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "previous": {
+          "type": "array",
+          "description": "Request count, input, cached input and output in that order.",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
         }
       }
     }

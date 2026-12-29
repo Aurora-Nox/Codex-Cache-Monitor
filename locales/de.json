@@ -165,5 +165,6 @@
   "days30": "Letzte 30 Tage",
   "requests": "Anfragen",
   "lifetime": "Gesamtzeit",
-  "inputMix": "Eingabeanteile"
+  "inputMix": "Eingabeanteile",
+  "usageTrends": "Nutzungsverlauf"
 }

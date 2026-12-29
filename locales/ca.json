@@ -165,5 +165,6 @@
   "days30": "Últims 30 dies",
   "requests": "Sol·licituds",
   "lifetime": "Tot el període",
-  "inputMix": "Desglossament de l’entrada"
+  "inputMix": "Desglossament de l’entrada",
+  "usageTrends": "Tendències d’ús"
 }

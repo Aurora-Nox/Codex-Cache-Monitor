@@ -27,6 +27,9 @@
  * @property {any} lastUpdate
  * @property {Map<string, any>} byId
  * @property {Map<string, any[]>} families
+ * @property {string} historyMetric
+ * @property {any} historyBounds
+ * @property {number} historyIndex
  * @property {string} overviewPeriod
  * @property {number} overviewPage
  * @property {string} lastSession
@@ -46,7 +49,7 @@ const state={
   locale:null,languageMode:'auto',systemLanguage:'',
   savedZone:undefined,clock:null,lastUpdate:null,
   byId:new Map(),families:new Map(),scope:/^#[0-9a-f-]{36}$/.test(location.hash)?'all':'overview',
-  overviewPeriod:'today',overviewPage:0,lastSession:'',lastScope:'all',
+  historyMetric:'input',historyBounds:null,historyIndex:-1,overviewPeriod:'today',overviewPage:0,lastSession:'',lastScope:'all',
   editor:undefined,preferredWidth:0,drag:null,
   expanded:new Map(),searchExpanded:new Map(),
 };
@@ -380,7 +383,7 @@ function renderTrend(rows,now){
   const root=$('trend');
   root.replaceChildren();
   root.hidden=!delta;
-  for(const card of document.querySelectorAll('.change'))card.toggleAttribute('hidden',!delta);
+  for(const card of document.querySelectorAll('#detail .change'))card.toggleAttribute('hidden',!delta);
   if(!delta)return;
   const label=el('span',translate('previous')+' · '+translate('records',num(old.n)));
   label.title=fmt(prior[0][0])+' – '+fmt(prior.at(-1)[0]);
@@ -494,6 +497,7 @@ function renderOverview(){
   $('globalFill').style.borderWidth=a.c&&a.u?'2px':'0';
   text('globalCached',num(a.c)+' · '+pct(a.c,a.i));
   text('globalUncached',num(a.u)+' · '+pct(a.u,a.i));
+  renderHistory(a);
   overviewSessions();
 }
 $('overviewSort').onchange=()=>{state.overviewPage=0;overviewSessions()};
@@ -937,8 +941,12 @@ async function load(target=state.key,mode=state.scope,period=state.overviewPerio
   $('refresh').setAttribute('aria-busy','true');
   if(!$('welcome').hidden)$('welcome').setAttribute('aria-busy','true');
   try{
-    const bounds=overviewBounds(period);
-    const path=mode==='overview'?'/api/overview?from='+bounds.from+'&to='+bounds.to:
+    const bounds=historyRange(period);
+    const {from,to,edges,until,priorFrom,priorTo}=bounds;
+    const path=mode==='overview'?'/api/overview?'+new URLSearchParams({
+      from:String(from),to:String(to),edges:edges.join(','),until:String(until),
+      priorFrom:String(priorFrom),priorTo:String(priorTo)
+    }):
       '/api'+(target?'/'+target:'')+'?scope='+mode;
     const res=await fetch(path,{headers:{'X-Local-Monitor':'1'},cache:'no-store'});
     if(!res.ok)throw Error();
@@ -960,7 +968,11 @@ async function load(target=state.key,mode=state.scope,period=state.overviewPerio
     state.key=d.selected||'';
     state.scope=global?'overview':mode==='overview'?'all':mode;
     if(global){
-      if(state.overviewPeriod!==period)state.overviewPage=0;
+      if(state.overviewPeriod!==period||state.historyBounds?.from!==from){
+        state.overviewPage=0;
+        state.historyIndex=-1;
+      }
+      state.historyBounds=bounds;
       state.overviewPeriod=period;
     }else{
       state.lastSession=state.key;
@@ -983,6 +995,7 @@ async function load(target=state.key,mode=state.scope,period=state.overviewPerio
         document.documentElement.scrollTop=0;
       }
     }
+    else if(global&&d.overview.series)refreshHistoryTime();
     else if(!global&&clockRange&&state.view.length)renderTrend(state.data.rows,new Date());
     state.lastUpdate=Date.now();showState();
   }catch(error){

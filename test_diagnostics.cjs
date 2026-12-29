@@ -6,8 +6,8 @@ const { join } = require('node:path');
 
 const source = readFileSync(join(__dirname,'dashboard.data.js'),'utf8');
 const logic = source.slice(source.indexOf('const stats='));
-const { stats, overviewBounds, overviewTotals, previousRows, changes, impactStats, firstReturn, brushAnchor, brushRows, analyze, summarizeGroups, checkRules, selectRows, timeRange, csvCell, matchDetailRow } = new Function('translate',
-  logic + '\nreturn {stats,overviewBounds,overviewTotals,previousRows,changes,impactStats,firstReturn,brushAnchor,brushRows,analyze,summarizeGroups,checkRules,selectRows,timeRange,csvCell,matchDetailRow};'
+const { stats, historyRange, historyValue, overviewBounds, overviewTotals, previousRows, changes, impactStats, firstReturn, brushAnchor, brushRows, analyze, summarizeGroups, checkRules, selectRows, timeRange, csvCell, matchDetailRow } = new Function('translate',
+  logic + '\nreturn {stats,historyRange,historyValue,overviewBounds,overviewTotals,previousRows,changes,impactStats,firstReturn,brushAnchor,brushRows,analyze,summarizeGroups,checkRules,selectRows,timeRange,csvCell,matchDetailRow};'
 )(k=>k);
 const rows = [
   [10,10000,9000,1,'x','A'],
@@ -172,4 +172,21 @@ test('overview uses local calendar boundaries and token-weighted totals',()=>{
   assert.deepEqual(totals,{n:5,i:1000,c:810,o:89,u:190});
   assert.equal(totals.c/totals.i,.81);
   assert.deepEqual(overviewTotals([]),{n:0,i:0,c:0,o:0,u:0});
+});
+
+test('history compares partial windows at the same local time and keeps zero hits distinct from gaps',()=>{
+  const now=new Date(2024,2,13,14,35,42);
+  const week=historyRange('week',now);
+  assert.equal(week.edges.length,8);
+  assert.equal(week.edges[0],new Date(2024,2,7).getTime());
+  assert.equal(week.priorFrom,new Date(2024,1,29).getTime());
+  assert.equal(week.priorTo-1,new Date(2024,2,6,14,35,42).getTime());
+  const yesterday=historyRange('yesterday',now);
+  assert.equal(yesterday.priorTo,yesterday.from);
+  assert.equal(yesterday.until,yesterday.to);
+  assert.equal(historyRange('month',now).edges.length,31);
+  assert.equal(historyValue([0,0,0,0],'hit'),null);
+  assert.equal(historyValue([1,70,0,0],'hit'),0);
+  assert.equal(historyValue([2,1000,810,4],'hit'),81);
+  assert.equal(historyValue([2,1000,810,4],'miss'),190);
 });

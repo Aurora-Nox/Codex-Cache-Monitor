@@ -165,5 +165,6 @@
   "days30": "Viimased 30 päeva",
   "requests": "Päringud",
   "lifetime": "Kogu aeg",
-  "inputMix": "Sisendi jaotus"
+  "inputMix": "Sisendi jaotus",
+  "usageTrends": "Kasutustrendid"
 }
