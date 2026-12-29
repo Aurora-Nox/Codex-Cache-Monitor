@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Overview and session analysis share a single metrics strip, consistent spacing and collapsible comparisons. Desktop users can collapse the sidebar and keep that preference.
+- Rankings show five entries by default. Expand the count to page through the full list.
+- Open the range picker from the session heading. Expand a request timestamp to inspect its delta, cached input, output, flags and optional group estimates.
+
+### Fixed
+
+- Reversed custom dates include both complete days. One-sided filters show the selected boundary.
+- The compact sidebar resize handle stays inside the gutter. Interrupted segment animations clear their highlight state.
+
 ## [2.0.0] - 2026-12-29
 
 - Add a standalone Windows desktop app with saved window size, single-instance activation, tray controls and optional sign-in startup.

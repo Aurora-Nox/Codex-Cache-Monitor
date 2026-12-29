@@ -43,7 +43,7 @@ Requires existing Codex session usage logs on the machine; the source route also
 
 The server listens on `http://127.0.0.1:18741/` by default. Drop `--open` to start without opening a browser; `--host` / `--port` (or `CODEX_MONITOR_HOST` / `CODEX_MONITOR_PORT`) change the bind address and port, and the Host/Origin checks follow the configured values automatically. It exits after about 30 minutes without requests; in a terminal, Ctrl+C also stops it.
 
-### V2.0 Windows desktop
+### Windows desktop
 
 On Windows, open the locally built `dist/CodexCacheMonitorDesktop.exe`. The app requires Microsoft Edge WebView2 Runtime. Launching it again brings back the existing window. The app remembers its size and maximized state. The browser and desktop can run side by side with separate preferences.
 
@@ -72,27 +72,31 @@ Run `python scripts/smoke_desktop.py` with a graphical session for a synthetic l
 
 **Overview** opens by default. Pick today, yesterday, the last 7 days or the last 30 days to see request count, weighted hit rate, input breakdown and output across sessions. The sidebar shows lifetime figures. Each row in Sessions represents an active main session including its subagents. Click a row to inspect requests for the same dates. Select Overview to return. Existing session links still open Session analysis directly.
 
+Rankings show the top five entries by default. Use the count next to the sort menu to expand the list and browse up to 25 entries per page.
+
 The date range uses the browser’s local calendar, shown below the heading. The time zone setting controls displayed timestamps. See [methodology](docs/methodology.en.md).
 
 **Agent ranking and model comparison** separate usage by agent or by model. Select an agent to inspect only its own requests on the same dates. Model comparison groups requests across sessions by the model used for each request. Input share uses total input across the selected dates, regardless of sort order or page.
 
 **Model names** follow the selected dates, request range or chart selection. Each request shows its model below its timestamp. The monitor uses the usage record first, then the turn context, then Unknown model. A gateway may log an alias. The logs cannot verify the underlying model.
 
-**Usage trends** show hourly totals for today and yesterday and daily totals for 7 or 30 days. Choose input, uncached input, output or hit rate. Hover, tap or use the arrow keys, Home and End on the focused chart to inspect a period. Card deltas use the previous range shown below the chart.
+**Usage trends** show hourly totals for today and yesterday and daily totals for 7 or 30 days. Choose input, uncached input, output or hit rate. Hover, tap or use the arrow keys, Home and End on the focused chart to inspect a period. Expand the input breakdown below the chart for the request count and comparisons with the previous range.
 
 ### Session analysis
 
-- **Metric cards** group the selected requests in sequence into up to 32 buckets. Each sparkline shows the weighted hit rate or mean tokens per request on its own scale. Narrow cards and ranges with fewer than two requests omit sparklines. Hover or focus abbreviated totals for exact values. Sidebar bars show lifetime session hit rates.
+- **Session totals** show hit rate, total input, cached input and uncached input. Expand usage trends below the main chart for comparisons and sparklines. The sparklines group the selected requests in sequence into up to 32 buckets. Each sparkline shows the weighted hit rate or mean tokens per request on its own scale. Narrow cards and ranges with fewer than two requests omit sparklines. Hover or focus abbreviated totals for exact values. Sidebar bars show lifetime session hit rates.
 - **Previous range** shows changes in percentage points for hit rate and token differences for inputs. Hover for prior values and timestamps.
-- **Select a range** by dragging horizontally on either chart. The cards, diagnosis and details update together. With the chart focused, use Shift + Left/Right, then Enter to apply or Esc to cancel. The ↶ button restores the original range.
+- **Select a range** by dragging horizontally on either chart. The totals, diagnosis and details update together. With the chart focused, use Shift + Left/Right, then Enter to apply or Esc to cancel. The ↶ button restores the original range.
 - **Switches and recovery**. Purple diamonds mark model changes within an agent. Click the legend to filter those requests. Expand the last compaction to see the benchmark and individual post-compaction hit rates.
+
+Select a request timestamp with a click, Enter or Space to see cached input, output, the change in input and all flags. Group labels and estimates appear here when available.
 
 Click a chart point to jump to the matching detail page and highlight the request. With the chart focused, use the arrow keys or Home / End, then Enter or Space. If filters hide the request, **Clear filter** reveals it without changing the range or sort order.
 
 **Drop diagnosis** links to the low-hit or falling request with the most uncached input. Choose **Comfortable** or **Compact** in Settings. The browser remembers this choice.
 
 1. Search by session name, agent nickname or ID; sort by recent activity, uncached input, total input or hit rate.
-2. Use **Scope** to switch between all agents combined, main agent only and subagents only. Use **Range** to switch between the entire session, the last 10 / 50 / 100 requests, since the last compaction, today, the last 7 days, or custom dates. The selected range is highlighted by background; per-range hit rates live in button tooltips and the summary cards. The page refreshes every 10 seconds while visible; **Pause** in the header stops auto-refresh and is remembered.
+2. Use **Scope** to switch between all agents combined, main agent only and subagents only. Select the current range next to the session title to switch between the entire session, the last 10 / 50 / 100 requests, since the last compaction, today, the last 7 days, or custom dates. Hover over a range for its hit rate. Press Escape to close the options. The page refreshes every 10 seconds while visible; **Pause** in the header stops auto-refresh and is remembered.
 3. Click a number under **Drop diagnosis** to filter request details; click it again or **Clear filter** to reset. Details can also be sorted by uncached input, searched by keyword (model, flag or agent) and filtered by hit-rate band (`< 50%` / `50–90%` / `≥ 90%`). **Export CSV** applies the active filter, search, band and sort, and exports every matching row (not just the current page) as UTF-8 with BOM, ready for Excel.
 4. The chart switches between **Hit rate** and **Input tokens**. The input view draws input tokens per request with the global compaction threshold (orange dashed line) and the model context window (grey dotted line); the tooltip shows the percentage of the compaction threshold.
 5. **Compaction before/after** is collapsed into one summary line (compaction time and hit rates); expand it for average input, average uncached input and hit rate over up to 10 requests on each side. Tasks on the two sides may differ.
@@ -113,9 +117,9 @@ The sidebar groups sessions under the main session; totals include the main agen
 
 Open **Settings** to choose the time zone, display density and language. Select a theme preview to follow the system (default) or use Light, Dark or Graphite. Graphite preserves the previous pseudo-light preference.
 
-Drag the divider between the sidebar and charts to resize the sidebar; double-click to reset. With Tab on the divider, Left/Right adjust it and Enter resets it. Theme and sidebar width are remembered locally. On narrow screens the session list moves above the chart and starts collapsed; click the Sessions heading to expand.
+Select the Sessions heading to collapse the sidebar and the folder icon to expand it. The desktop layout remembers your choice. Drag the divider between the sidebar and charts to resize the sidebar; double-click to reset. With Tab on the divider, Left/Right adjust it and Enter resets it. Theme and sidebar width are remembered locally. On narrow screens the session list moves above the chart and starts collapsed; click the Sessions heading to expand.
 
-Each sidebar row shows last activity time, input (uncached input when sorted by uncached) and hit rate; expanded groups list only subagents, while main/combined views are chosen through **Scope**. Hover the chart to inspect a single request.
+Each sidebar row shows last activity and lifetime hit rate. Sorting by input or uncached input adds that total. Expanded groups list only subagents, while main/combined views are chosen through **Scope**. Hover the chart to inspect a single request.
 
 ### Language and time zone
 

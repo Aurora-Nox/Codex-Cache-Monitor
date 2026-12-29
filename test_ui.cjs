@@ -419,7 +419,20 @@ test('overview opens by default, supports empty ranges and drills into the same 
     assert.match($('historyReadout').textContent,/50.0%/);
     assert.equal($('globalInput').textContent,input.toLocaleString('en-US'));
     const group=k=>window.document.querySelector('[data-group='+k+']');
+    // Simulate a visible segment so jsdom exercises highlight cleanup.
+    for(const b of $('overviewGroup').children){
+      b.getBoundingClientRect=()=>({left:10,top:4,width:90,height:30});
+    }
+    const finishHighlight=(button,event)=>{
+      assert.equal(button.classList.contains('sliding'),true);
+      const end=new window.Event(event,{bubbles:true});
+      Object.defineProperty(end,'animationName',{value:'slide-choice'});
+      button.dispatchEvent(end);
+      assert.equal(button.classList.contains('sliding'),false);
+      assert.equal(button.style.getPropertyValue('--slide-from'),'');
+    };
     group('agents').click();
+    finishHighlight(group('agents'),'animationcancel');
     assert.equal($('globalCount').textContent,'2');
     assert.match($('overviewRows').lastElementChild.textContent,/Researcher.*Demo Session/);
     assert.equal($('overviewRows').lastElementChild.querySelectorAll('bdi')[5].textContent,'3.1%');
@@ -427,6 +440,7 @@ test('overview opens by default, supports empty ranges and drills into the same 
     $('overviewSort').dispatchEvent(new window.Event('change'));
     assert.match($('overviewRows').firstElementChild.textContent,/Researcher/);
     group('models').click();
+    finishHighlight(group('models'),'animationend');
     assert.equal($('overviewRows').querySelector('button'),null);
     assert.match($('overviewRows').firstElementChild.textContent,/Unknown model.*94.0%/);
     range('yesterday').click();

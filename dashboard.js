@@ -277,6 +277,9 @@ function motion(node,frames,duration){
   if(!node?.animate||reducedMotion.matches||document.hidden)return;
   return node.animate(frames,{duration,easing:'cubic-bezier(.2,.7,.3,1)'});
 }
+function animateMix(ring){
+  if(!ring.hidden)motion(ring,[{'--sweep':'0%'},{'--sweep':'100%'}],350);
+}
 function reveal(node){
   motion(node,[{opacity:.48,transform:'translateY(3px)'},{opacity:1,transform:'none'}],180);
 }
@@ -285,7 +288,7 @@ function selectSegment(group,next){
   const previous=group.querySelector('[aria-pressed=true]');
   if(previous===next&&next)return;
   const from=previous?.getBoundingClientRect();
-  previous?.classList.remove('sliding');
+  if(previous)finishSlide(previous);
   for(const button of group.children){
     if(!button.classList.contains('back'))button.setAttribute('aria-pressed',String(button===next));
   }
@@ -298,8 +301,19 @@ function selectSegment(group,next){
     :'scaleX(.92)';
   next.style.setProperty('--slide-from',start);
   next.classList.add('sliding');
-  next.onanimationend=()=>next.style.removeProperty('--slide-from');
 }
+function finishSlide(button){
+  button.classList.remove('sliding');
+  button.style.removeProperty('--slide-from');
+}
+for(const event of /** @type {const} */ (['animationend','animationcancel'])){
+  document.addEventListener(event,e=>{
+    if(e.animationName==='slide-choice')finishSlide(e.target);
+  });
+}
+reducedMotion.addEventListener?.('change',e=>{
+  if(e.matches)document.querySelectorAll('button.sliding').forEach(finishSlide);
+});
 function selectSession(id,mode,bounds=null){
   state.brush=null;state.selectedRow="";state.page=0;state.filtered="showAll";$('rowSort').value='time';state.rowQuery='';state.rateBand='all';$('rowSearch').value='';$('rateBand').value='all';
   state.expanded.set(state.byId.get(id)?.root||id,true);
@@ -1185,11 +1199,12 @@ async function load(target=state.key,mode=state.scope,period=state.overviewPerio
       if(enterDetail){
         closeRangeTools();
         reveal($('detail'));
+        animateMix($('sessionMix'));
       }
       if(switching&&global)reveal($('overview'));
       if(enterOverview){
         animateHistory();
-        if(!$('mix').hidden)motion($('mix'),[{'--sweep':'0%'},{'--sweep':'100%'}],400);
+        animateMix($('mix'));
       }
       if(switching){
         resetSidebar();
