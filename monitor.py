@@ -6,7 +6,7 @@ from threading import Lock
 from urllib.parse import urlsplit, parse_qs
 from datetime import datetime
 
-__version__ = '1.4.0-dev'
+__version__ = '1.4.0'
 FROZEN = bool(getattr(sys, 'frozen', False))
 
 
@@ -91,7 +91,7 @@ class Rollout:
     def rows(self):return self.records or self.legacy
 
 class Store:
-    def __init__(self,home):self.home=home;self.logs={};self.last=0;self.names={};self.errors=0; self.cfg={}
+    def __init__(self,home):self.home=home;self.logs={};self.last=0;self.names={};self.errors=0; self.cfg={}; self.summaries={}
     def update(self):
         if self.last and time.monotonic()-self.last<1.5:return
         self.errors=0;active=set();names={}
@@ -131,32 +131,55 @@ class Store:
             key = parent
         return parents
 
+    def summarize(self, members):
+        """Deduplicate within one tree, preferring ancestors over inherited copies."""
+        used = set()
+        result = {}
+        for depth, uid, path, stamp in members:
+            log = self.logs[uid]
+            rows = log.rows
+            if not log.legacy_only:
+                if used:
+                    rows = [row for rid, row in zip(log.response_ids, rows) if not rid or rid not in used]
+                if len(members) > 1:
+                    used.update(log.seen)
+            if rows:
+                result[uid] = (rows, sum(r[1] for r in rows), sum(r[2] for r in rows), sum(r[3] for r in rows))
+        return result
+
     def report(self, key, scope='main'):
         self.update()
         sessions, rows_by_id, groups = [], {}, {}
-        order = {}
+        order, trees = [], {}
         for uid, log in self.logs.items():
             if log.rows:
                 parents = self.ancestry(uid)
-                order[uid] = (len(parents), parents[-1] if parents else uid, uid)
+                root = parents[-1] if parents else uid
+                order.append((len(parents), root, uid))
+                trees.setdefault(root, []).append((len(parents), uid, log.path, log.stamp))
 
-        # Prefer the original response over copies inherited by descendants.
-        seen = {}
-        for depth, root, uid in sorted(order.values()):
-            log = self.logs[uid]
-            used = seen.setdefault(root, set())
-            rows = log.rows
-            if not log.legacy_only:
-                rows = [row for rid, row in zip(log.response_ids, rows) if not rid or rid not in used]
-                used.update(log.seen)
-            if not rows:
+        # One changed member can affect every descendant's response IDs.
+        # Keep only current trees. Names and configuration are read separately.
+        summaries = {}
+        for root, tree in trees.items():
+            signature = tuple(sorted(tree))
+            cached = self.summaries.get(root)
+            if cached is None or cached[0] != signature:
+                cached = (signature, self.summarize(signature))
+            summaries[root] = cached
+        self.summaries = summaries
+
+        for depth, root, uid in sorted(order):
+            summary = summaries[root][1].get(uid)
+            if summary is None:
                 continue
+            log = self.logs[uid]
+            rows, inp, cache, out = summary
             rows_by_id[uid] = rows
             named = log.nickname or self.names.get(uid)
             name = named or ('会话 ' + uid[:8] + '…' + uid[-6:])
             item = dict(id=uid, name=name, fallback=not named, root=root, parent=log.parent, depth=depth,
-                        time=rows[-1][0], count=len(rows), inp=sum(r[1] for r in rows),
-                        cache=sum(r[2] for r in rows), out=sum(r[3] for r in rows),
+                        time=rows[-1][0], count=len(rows), inp=inp, cache=cache, out=out,
                         model=rows[-1][4], window=log.window, bad=log.bad, legacy=log.legacy_only)
             groups.setdefault(root, []).append(item)
             sessions.append(item)

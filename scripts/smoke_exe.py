@@ -4,6 +4,8 @@ Usage:
     python scripts/smoke_exe.py release/codex-cache-monitor-windows-x64.exe
 """
 import json
+import os
+import tempfile
 import socket
 import subprocess
 import sys
@@ -41,6 +43,12 @@ def main():
     if not binary.exists():
         sys.exit(f'missing binary: {binary}')
 
+    with tempfile.TemporaryDirectory() as home:
+        os.environ['CODEX_HOME'] = home
+        check_binary(binary)
+
+
+def check_binary(binary):
     version = run_flag(binary, '--version')
     if not version.startswith('Codex Cache Monitor '):
         raise AssertionError(f'unexpected --version output: {version!r}')
@@ -77,6 +85,8 @@ def main():
         for key in ('sessions', 'selected', 'scope', 'rows', 'cuts', 'cutOwners', 'config'):
             if key not in data:
                 raise AssertionError(f'/api response missing {key}')
+        if data['sessions'] or data['rows']:
+            raise AssertionError('expected an isolated empty home')
         print(f'http: /health ok, / {len(page)} bytes, /api {len(data["sessions"])} sessions')
     finally:
         proc.terminate()

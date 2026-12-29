@@ -38,12 +38,17 @@ function drawSparks(view){
     svg.querySelector('path').setAttribute('d','M'+points.join(' L'));
   });
 }
+// Rebuild the static layer on data, theme, mode and viewport changes only.
+const chartBase=document.createElement('canvas');
+let chartGeometry;
 function draw(){
+  chartGeometry=null;
   const w=plot.clientWidth,h=plot.clientHeight;
   if(!w||!h)return;
   const d=devicePixelRatio||1;
-  plot.width=w*d;plot.height=h*d;
-  const c=plot.getContext('2d');c.scale(d,d);
+  chartBase.width=plot.width=w*d;
+  chartBase.height=plot.height=h*d;
+  const c=chartBase.getContext('2d');c.scale(d,d);
   const style=getComputedStyle(document.body),color=k=>style.getPropertyValue('--'+k).trim();
   const N=state.view.length,tokens=state.chartView==='tokens';
   const thr=state.data?.config?.threshold||0,win=chartWindow();
@@ -68,8 +73,12 @@ function draw(){
     const stamp=fmt(state.view[i][0],false);
     c.fillText(sameDay?stamp.slice(6):stamp,x(i),h-7);
   }
-  for(const t of state.data.cuts){
-    const i=state.view.findIndex(a=>a[0]>t);if(i<=0)continue;
+  let next=0;
+  for(const t of [...state.data.cuts].sort((a,b)=>a-b)){
+    while(next<N&&state.view[next][0]<=t)next++;
+    if(next===N)break;
+    if(next===0)continue;
+    const i=next;
     c.beginPath();c.strokeStyle=color('green');c.setLineDash([4,4]);
     const x0=(x(i-1)+x(i))/2;c.moveTo(x0,8);c.lineTo(x0,yv(0));c.stroke();c.setLineDash([]);
   }
@@ -87,9 +96,9 @@ function draw(){
   c.lineTo(x(N-1),yv(0));c.lineTo(x(0),yv(0));c.closePath();c.fill();
   for(let j=0;j<N;j++){
     const m=diagnostics.metrics.get(state.view[j]),bad=m.weak||m.fall;
-    if(!bad&&N>12&&j!==state.hover&&j!==N-1)continue;
-    const paint=color(bad?'low':'blue'),size=j===state.hover?5:N>200?1.6:3.8;
-    if(j===state.hover||j===N-1&&N<200){
+    if(!bad&&N>12&&j!==N-1)continue;
+    const paint=color(bad?'low':'blue'),size=N>200?1.6:3.8;
+    if(j===N-1&&N<200){
       c.beginPath();c.fillStyle=paint+'33';c.arc(x(j),Y(j),size+4.5,0,7);c.fill();
     }
     c.beginPath();c.fillStyle=paint;
@@ -105,6 +114,17 @@ function draw(){
     c.fillStyle=color('switch');c.beginPath();c.moveTo(px,py-5);c.lineTo(px+5,py);
     c.lineTo(px,py+5);c.lineTo(px-5,py);c.closePath();c.fill();
   }
+  chartGeometry={w,d,x,Y,yv,color};
+  drawCursor();
+}
+function drawCursor(){
+  if(!chartGeometry)return;
+  const {w,d,x,Y,yv,color}=chartGeometry,N=state.view.length;
+  const c=plot.getContext('2d');
+  c.clearRect(0,0,plot.width,plot.height);
+  c.drawImage(chartBase,0,0);
+  c.save();
+  c.scale(d,d);
   const drag=state.brushing;
   if(drag&&drag.start!==drag.end){
     const left=x(Math.min(drag.start,drag.end)),right=x(Math.max(drag.start,drag.end));
@@ -113,16 +133,21 @@ function draw(){
     for(const edge of [left,right]){
       c.beginPath();c.moveTo(edge,8);c.lineTo(edge,yv(0));c.stroke();
     }
-    return;
-  }
-  if(state.hover>=0&&state.hover<N){
+  }else if(state.hover>=0&&state.hover<N){
     const r=state.view[state.hover];
     c.lineWidth=1;c.strokeStyle=color('mut');c.setLineDash([3,4]);c.beginPath();
     c.moveTo(x(state.hover),8);c.lineTo(x(state.hover),yv(0));
     c.moveTo(42,Y(state.hover));c.lineTo(w-12,Y(state.hover));c.stroke();c.setLineDash([]);
+    const m=diagnostics.metrics.get(r),paint=color(m.weak||m.fall?'low':'blue');
+    for(const size of [9.5,5]){
+      c.beginPath();c.fillStyle=size===5?paint:paint+'33';
+      c.arc(x(state.hover),Y(state.hover),size,0,7);c.fill();
+    }
+    if(N<=200){c.lineWidth=1.4;c.strokeStyle=color('panel');c.stroke()}
     tip.hidden=false;tip.textContent=tipText(r);
     tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(state.hover)+(x(state.hover)>w/2?-tip.offsetWidth-12:12)))+'px';
   }
+  c.restore();
 }
 function pointAt(x){
   const n=state.view.length,w=plot.clientWidth;
@@ -133,7 +158,7 @@ function highlightPoint(i){
   state.hover=i;
   tip.hidden=i<0;
   syncChartCursor();
-  draw();
+  drawCursor();
 }
 function syncChartCursor(){
   const n=state.view.length,i=state.hover<0?n-1:state.hover;
@@ -158,7 +183,7 @@ function showBrush(){
   const a=stats(state.view.slice(Math.min(start,end),Math.max(start,end)+1));
   text('liveRange',translate('records',num(a.n))+' · '+pct(a.c,a.i)+' · '+translate('miss')+' '+num(a.u));
   tip.hidden=true;
-  draw();
+  drawCursor();
 }
 function cancelBrush(){
   const drag=state.brushing;
@@ -186,7 +211,7 @@ plot.onpointerup=e=>{
   if(Math.abs(e.offsetX-drag.x)>=5&&end>=0&&end!==drag.start){
     state.skipClick=true;
     applyBrush(drag.start,end);
-  }else draw();
+  }else drawCursor();
 };
 plot.onpointercancel=plot.onlostpointercapture=e=>{
   if(state.brushing&&state.brushing.id===e.pointerId){cancelBrush();draw()}
@@ -226,8 +251,8 @@ plot.onkeydown=e=>{
     const {start,end:to,id}=state.brushing;
     cancelBrush();
     if(e.key==='Enter'&&start!==to){applyBrush(start,to);e.preventDefault();return}
-    if(e.key==='Escape'){state.skipClick=id!=null;draw();e.preventDefault();return}
-    draw();
+    if(e.key==='Escape'){state.skipClick=id!=null;drawCursor();e.preventDefault();return}
+    drawCursor();
   }
   switch(e.key){
     case 'Home':highlightPoint(0);break;

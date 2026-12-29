@@ -36,7 +36,7 @@ function payload() {
 function canvasContext() {
   const gradient = { addColorStop() {} };
   return {
-    scale() {}, beginPath() {}, moveTo() {}, lineTo() {}, stroke() {}, fill() {}, arc() {},
+    scale() {}, drawImage() {}, beginPath() {}, moveTo() {}, lineTo() {}, stroke() {}, fill() {}, arc() {},
     fillText() {}, setLineDash() {}, closePath() {}, rect() {}, clearRect() {}, fillRect() {},
     save() {}, restore() {}, createLinearGradient: () => gradient,
     measureText: () => ({ width: 10 }),

@@ -91,6 +91,32 @@ class Groups(unittest.TestCase):
         self.assertFalse(by_id[self.a]['fallback'])
         self.assertFalse(by_id[self.b]['fallback'])
 
+    def test_tree_refresh_after_append_rename_and_removal(self):
+        self.log(self.main, requests=[(1, 'first', 100)])
+        self.log(self.a, self.main, requests=[(2, 'shared', 30), (3, 'third', 20)])
+        self.log(self.b, requests=[(4, 'other', 50)])
+        self.assertEqual(len(self.store.report(self.main, 'children')['rows']), 2)
+        other = self.store.summaries[self.b]
+        path = self.folder / f'rollout-{self.main}.jsonl'
+        event = dict(type='token_usage_record', timestamp='2026-01-01T00:00:02Z',
+                     payload=dict(response_id='shared', usage=dict(input_tokens=40, cached_input_tokens=10)))
+        with path.open('a', encoding='utf8') as stream:
+            stream.write(json.dumps(event) + '\n')
+        self.store.last = 0
+        report = self.store.report(self.main, 'all')
+        self.assertEqual([r[1] for r in report['rows']], [100, 40, 20])
+        self.assertIs(self.store.summaries[self.b], other)
+        index = self.store.home / 'session_index.jsonl'
+        index.write_text(json.dumps(dict(id=self.main, thread_name='Renamed')), encoding='utf8')
+        self.store.last = 0
+        report = self.store.report(self.main, 'children')
+        self.assertEqual([r[1] for r in report['rows']], [20])
+        self.assertEqual(next(s['name'] for s in report['sessions'] if s['id'] == self.main), 'Renamed')
+        path.unlink()
+        self.store.last = 0
+        self.assertEqual([r[1] for r in self.store.report(self.a)['rows']], [30, 20])
+        self.assertNotIn(self.main, self.store.summaries)
+
     def test_missing_parent_and_cycle(self):
         self.log(self.a, self.b, 'North', [(1,'a',10)])
         self.assertEqual(self.store.report(self.a,'children')['scope'], 'main')
