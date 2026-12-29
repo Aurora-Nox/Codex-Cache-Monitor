@@ -206,7 +206,8 @@
   <button type="button" id="reveal" data-i18n="clearFilter"></button>
   <button type="button" id="dismiss" aria-label="Esc"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-close"/></svg></button>
 </div></section>
-<details id="diagnosis" class="box">
+<div class="box analyses">
+<details id="diagnosis">
   <summary><strong data-i18n="signals"></strong><span id="diagnosisSummary"></span></summary>
   <div class="diagnosis-body">
   <div class="note" id="impact"></div>
@@ -221,6 +222,17 @@
   </div>
   </div>
 </details>
+<details id="compactDetails">
+  <summary><strong data-i18n="comparison"></strong><small id="cutSummary"></small></summary>
+  <div class="compact-body">
+    <div id="cutMeta" class="note"></div>
+    <div id="compare" class="scroll"></div>
+    <span id="recovery" hidden></span>
+    <div id="recoveryDetail" hidden></div>
+    <div class="note" id="cutNote"></div>
+  </div>
+</details>
+</div>
 <dialog id="rules" aria-labelledby="rulesTitle">
   <form id="ruleForm">
     <div class="row"><h2 id="rulesTitle" data-i18n="editGroups"></h2><button type="button" id="cancelRules" aria-label="Esc"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-close"/></svg></button></div>
@@ -235,15 +247,21 @@
     <div class="pager"><button type="submit" data-i18n="save"></button></div>
   </form>
 </dialog>
-<section id="compact" class="box"><details id="compactDetails"><summary><strong class="sum-title" data-i18n="comparison">最近一次压缩前后</strong><small id="cutSummary"></small><span id="recovery" hidden></span></summary><div class="compact-body"><div id="compare" class="scroll"></div><div id="recoveryDetail" hidden></div><div class="note" id="cutNote"></div></div></details></section>
 <section id="details" class="box"><div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-list"/></svg><span data-i18n="details">请求明细</span> <small id="size"></small></h2><div class="flex tools">
 <input id="rowSearch" type="search" data-placeholder="rowFilter" data-aria-label="rowFilter" autocomplete="off">
 <select id="rateBand" data-aria-label="rate"><option value="all" data-i18n="rateAll">全部命中率</option><option value="low">&lt; 50%</option><option value="mid">50–90%</option><option value="high">≥ 90%</option></select>
 <select id="rowSort" data-aria-label="details"><option value="time" data-i18n="time"></option><option value="miss" data-i18n="mostUncached"></option></select>
 <button type="button" id="editGroups" aria-haspopup="dialog" data-title="editGroups" data-aria-label="editGroups"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-settings"/></svg><span data-i18n="editGroups"></span></button>
 <button type="button" id="filterChip" hidden></button>
-<button type="button" id="exportCsv"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-export"/></svg><span data-i18n="export"></span></button>
-</div></div><div class="scroll"><table><thead><tr><th id="timeLabel"></th><th id="owner" data-i18n="agent" hidden></th><th data-i18n="input">输入</th><th data-i18n="deltaCol" data-title="deltaHint">较上一条</th><th data-i18n="cache">缓存</th><th data-i18n="miss">未缓存</th><th data-i18n="output">输出</th><th data-i18n="rate">命中率</th><th id="flagsHead" data-i18n="flag">标记</th><th id="detailsGroup" data-i18n="group"></th><th id="detailsExtra" data-i18n="estimate"></th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button type="button" id="prev" data-i18n="prev">上一页</button><small id="page"></small><button type="button" id="next" data-i18n="next">下一页</button></div></section>
+<button type="button" id="exportCsv" data-title="export" data-aria-label="export"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-export"/></svg><span data-i18n="export"></span></button>
+</div></div><div class="scroll"><table><thead><tr>
+  <th id="timeLabel"></th>
+  <th id="owner" data-i18n="agent" hidden></th>
+  <th class="request-input" data-i18n="input"></th>
+  <th data-i18n="miss"></th>
+  <th data-i18n="rate"></th>
+  <th id="flagsHead" data-i18n="flag"></th>
+</tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button type="button" id="prev" data-i18n="prev">上一页</button><small id="page"></small><button type="button" id="next" data-i18n="next">下一页</button></div></section>
 <details><summary data-i18n="help">如何看这些数字？</summary><p data-i18n="helpRate">命中率 = 区间缓存输入之和 ÷ 总输入之和。侧栏显示各会话累计值。低于 50% 会标为低命中，但不一定代表故障。图表横轴为请求顺序。</p><p data-i18n="helpWindow">最后一次请求输入是模型上报的请求量，不是实时上下文占用。压缩设定读自全局配置，不表示运行中的客户端已加载。压缩前后对比独立于上方区间筛选。</p><p data-i18n="helpUsage">只显示本机 sessions 中有用量记录的会话，优先使用 token_usage_record，旧日志按去重的 token_count 估算。没有中转站扣费数据，不估算余额。</p><p data-i18n="helpLocal">仅监听本机 127.0.0.1。前台每 10 秒检查日志，约 30 分钟无访问后服务自动退出。之后可双击「打开监控面板.cmd」重新打开。</p></details></div></main>
 <footer><div class="foot"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-lock"/></svg><span data-i18n="local">本机只读</span></div></footer>
 <script>

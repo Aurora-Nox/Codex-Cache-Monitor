@@ -120,6 +120,18 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
     assert.match($('peak').textContent, /1,300/);
     click($('peak'));
     assert.match(current().title, /#11$/);
+    // Sorting moves the selected request. Its details must follow the request,
+    // and must never be counted as an additional request.
+    click(current().querySelector('button'));
+    assert.match(current().nextElementSibling.textContent,/700/);
+    $('rowSort').value='miss';
+    $('rowSort').dispatchEvent(new window.Event('change'));
+    assert.equal(current(),$('rows').firstElementChild);
+    assert.equal(current().querySelector('button').getAttribute('aria-expanded'),'true');
+    assert.match(current().nextElementSibling.textContent,/700/);
+    assert.equal($('page').textContent,'1 / 2');
+    click(current().querySelector('button'));
+    $('rowSort').value='time';
     pick(42);
     assert.equal($('page').textContent, '2 / 2');
     assert.equal(document.activeElement, current());
@@ -224,7 +236,9 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
     pick(42);
 
     // CSV export honours the search/band filters and includes a UTF-8 BOM.
+    click($('rows').firstElementChild.querySelector('button'));
     $('exportCsv').click();
+    click($('rows').firstElementChild.querySelector('button'));
     assert.equal(blobs.length, 1);
     assert.equal(downloads.length, 1);
     assert.match(downloads[0].download, /^codex-cache-[0-9a-f]{8}-\d{8}T\d{6}\.csv$/);
