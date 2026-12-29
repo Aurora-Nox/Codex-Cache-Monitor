@@ -18,7 +18,7 @@ jobs:
             asset: codex-cache-monitor-windows-x64.exe
           - os: ubuntu-latest
             asset: codex-cache-monitor-linux-x64
-          - os: macos-latest
+          - os: macos-15
             asset: codex-cache-monitor-macos-arm64
     runs-on: ${{ matrix.os }}
     steps:
