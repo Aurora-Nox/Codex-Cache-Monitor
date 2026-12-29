@@ -21,23 +21,31 @@ DATA = ['dashboard.html', 'dashboard.css', 'dashboard.data.js', 'dashboard.chart
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--asset', help='copy the built binary to release/<ASSET>')
+    parser.add_argument('--desktop', action='store_true', help='build the optional desktop preview')
     args = parser.parse_args()
 
     separator = ';' if os.name == 'nt' else ':'
-    command = [sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean', '--onefile', '--name', NAME]
+    name = NAME + ('Desktop' if args.desktop else '')
+    command = [sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean', '--onefile', '--name', name]
+    if args.desktop:
+        import importlib.util
+        if not importlib.util.find_spec('webview'):
+            sys.exit('Install requirements-desktop.txt before building the desktop app.')
+        if os.name == 'nt':
+            command += ['--windowed']
     icon = ROOT / 'monitor.ico'
     if os.name == 'nt' and icon.exists():
         command += ['--icon', str(icon)]
-    for item in DATA:
+    for item in DATA + (['monitor.ico'] if args.desktop else []):
         source = ROOT / item
         if not source.exists():
             sys.exit(f'missing build input: {item}')
         destination = '.' if source.is_file() else item
         command += ['--add-data', f'{source}{separator}{destination}']
-    command.append(str(ROOT / 'monitor.py'))
+    command.append(str(ROOT / ('desktop.py' if args.desktop else 'monitor.py')))
     subprocess.run(command, cwd=ROOT, check=True)
 
-    binary = ROOT / 'dist' / (NAME + ('.exe' if os.name == 'nt' else ''))
+    binary = ROOT / 'dist' / (name + ('.exe' if os.name == 'nt' else ''))
     if not binary.exists():
         sys.exit(f'build produced no binary at {binary}')
     if args.asset:

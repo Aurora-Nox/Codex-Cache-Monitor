@@ -43,6 +43,21 @@ Requires existing Codex session usage logs on the machine; the source route also
 
 The server listens on `http://127.0.0.1:18741/` by default. Drop `--open` to start without opening a browser; `--host` / `--port` (or `CODEX_MONITOR_HOST` / `CODEX_MONITOR_PORT`) change the bind address and port, and the Host/Origin checks follow the configured values automatically. It exits after about 30 minutes without requests; in a terminal, Ctrl+C also stops it.
 
+### V2.0 desktop preview
+
+On Windows, open the locally built `dist/CodexCacheMonitorDesktop.exe`. The app requires Microsoft Edge WebView2 Runtime. Launching it again brings back the existing window. Closing the window stops its service and saves the size and maximized state. The browser and desktop can run side by side with separate preferences.
+
+To run from source, use a Python 3.13 virtual environment.
+
+```sh
+python -m pip install -r requirements-desktop.txt
+python desktop.py
+```
+
+The desktop app uses pywebview and the system WebView. It reads the same `CODEX_HOME` and listens only on loopback, trying port `18742` first. If busy, it selects and remembers an available port. Web preferences are specific to each port and may need to be set again after switching. Windows stores window settings and WebView data under `%LOCALAPPDATA%\CodexCacheMonitor`.
+
+Run `python scripts/smoke_desktop.py` with a graphical session for a synthetic log test in a disposable profile. Install PyInstaller and run `python scripts/build_exe.py --desktop` to build. Only Windows has been verified for this preview.
+
 ## Usage
 
 **Overview** opens by default. Pick today, yesterday, the last 7 days or the last 30 days to see request count, weighted hit rate, input breakdown and output across sessions. The sidebar shows lifetime figures. Each row in Sessions represents an active main session including its subagents. Click a row to inspect requests for the same dates. Select Overview to return. Existing session links still open Session analysis directly.

@@ -47,6 +47,21 @@
 
 服务默认只监听 `http://127.0.0.1:18741/`。省略 `--open` 可仅启动服务，不自动打开浏览器；`--host` / `--port`（或环境变量 `CODEX_MONITOR_HOST` / `CODEX_MONITOR_PORT`）可修改监听地址与端口，Host/Origin 校验会自动跟随配置。服务在约 30 分钟无人访问后退出；在终端中启动时也可按 Ctrl+C 停止。
 
+### V2.0 桌面预览版
+
+Windows 用户可双击本地构建的 `dist/CodexCacheMonitorDesktop.exe`。需要系统安装 Microsoft Edge WebView2 运行时。桌面版和浏览器版可以同时使用，各自保存界面偏好。重复启动桌面版会唤回已有窗口。关闭窗口后服务随即退出，下次启动会恢复窗口大小和最大化状态。
+
+从源码运行时，建议在 Python 3.13 虚拟环境中执行以下命令。
+
+```sh
+python -m pip install -r requirements-desktop.txt
+python desktop.py
+```
+
+桌面版通过 pywebview 使用系统 WebView。它读取同一个 `CODEX_HOME`，仅监听本机回环地址，默认使用端口 `18742`。端口被占用时会自动换用可用端口并记住它。主题、语言等偏好按端口保存，切换端口后可能需要重新设置。Windows 窗口配置与 WebView 数据保存在 `%LOCALAPPDATA%\CodexCacheMonitor`。
+
+开发时可运行 `python scripts/smoke_desktop.py`，用模拟日志和独立配置验证窗口。安装 PyInstaller 后运行 `python scripts/build_exe.py --desktop` 即可生成桌面版。此阶段仅在 Windows 上验证。
+
 ## 使用方法
 
 **全局概览** 是默认首页。选择今天、昨天、近 7 天或近 30 天，查看所有会话合计的请求数、加权命中率、输入构成和输出量。侧栏显示累计值，右侧的「会话」列表按所选日期汇总主会话和子智能体。点击会话行即可按相同日期查看请求，点「全局概览」返回。已有会话链接仍直接打开「会话分析」。

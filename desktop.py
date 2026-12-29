@@ -1,0 +1,175 @@
+"""Optional native window for the local dashboard. Run with python desktop.py."""
+from contextlib import contextmanager
+import errno
+import json
+import os
+from pathlib import Path
+import sys
+from threading import Event, Thread
+
+import monitor
+
+TITLE = 'Codex Cache Monitor'
+DEFAULT_PORT = 18742
+MIN_SIZE = (640, 480)
+
+
+def profile_dir():
+    if sys.platform == 'win32':
+        root = os.getenv('LOCALAPPDATA') or Path.home() / 'AppData/Local'
+    elif sys.platform == 'darwin':
+        root = Path.home() / 'Library/Application Support'
+    else:
+        root = os.getenv('XDG_DATA_HOME') or Path.home() / '.local/share'
+    return Path(root) / 'CodexCacheMonitor'
+
+
+@contextmanager
+def single_instance(folder):
+    """Hold an OS lock until shutdown. A second launch only requests focus."""
+    folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+    request = folder / 'activate'
+    with (folder / 'desktop.lock').open('a+b') as lock:
+        lock.seek(0)
+        try:
+            if sys.platform == 'win32':
+                import msvcrt
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as error:
+            if error.errno not in (errno.EACCES, errno.EAGAIN):
+                raise
+            request.touch()
+            yield None
+            return
+        request.unlink(missing_ok=True)
+        yield request
+
+
+def read_state(path, screens):
+    try:
+        saved = json.loads(path.read_text('utf-8'))
+    except (OSError, ValueError):
+        saved = {}
+    if not isinstance(saved, dict):
+        saved = {}
+
+    def number(key, default, low, high):
+        value = saved.get(key)
+        return value if type(value) is int and low <= value <= high else default
+
+    width = number('width', 1280, MIN_SIZE[0], 16384)
+    height = number('height', 840, MIN_SIZE[1], 16384)
+    if screens:
+        screen = next((s for s in screens if s.x == s.y == 0), screens[0])
+        width = max(MIN_SIZE[0], min(width, screen.width - 40))
+        height = max(MIN_SIZE[1], min(height, screen.height - 90))
+    return dict(width=width, height=height, maximized=saved.get('maximized') is True,
+                port=number('port', DEFAULT_PORT, 1024, 65535))
+
+
+@contextmanager
+def dashboard_service(home, port):
+    """Own a loopback server for exactly the lifetime of the native window."""
+    try:
+        server = monitor.create_server(monitor.HOST, port, home)
+    except OSError as error:
+        if error.errno not in (errno.EADDRINUSE, errno.EACCES):
+            raise
+        server = monitor.create_server(monitor.HOST, 0, home)
+    with server:
+        worker = Thread(target=server.serve_forever, args=(0.15,), daemon=True)
+        worker.start()
+        try:
+            yield server
+        finally:
+            server.shutdown()
+            worker.join()
+
+
+def run_window(webview, folder, request, home):
+    state_path = folder / 'window.json'
+    state = read_state(state_path, webview.screens)
+    if sys.platform == 'win32' and webview.guilib.renderer != 'edgechromium':
+        raise RuntimeError('Microsoft Edge WebView2 Runtime is required for the desktop app.')
+    webview.settings['ALLOW_DOWNLOADS'] = True  # Dashboard CSV save dialog
+    webview.settings['ALLOW_FILE_URLS'] = False
+    closed = Event()
+    minimized = False
+    with dashboard_service(home, state['port']) as server:
+        state['port'] = server.port
+        window = webview.create_window(
+            TITLE, server.origin + '/', width=state['width'], height=state['height'],
+            maximized=state['maximized'], min_size=MIN_SIZE, text_select=True,
+            zoomable=True, background_color='#10151C',
+        )
+
+        def resize(width, height):
+            if not minimized and not state['maximized'] and width >= MIN_SIZE[0] and height >= MIN_SIZE[1]:
+                state.update(width=width, height=height)
+
+        def minimize():
+            nonlocal minimized
+            minimized = True
+
+        def maximize():
+            nonlocal minimized
+            minimized = False
+            state['maximized'] = True
+
+        def restore():
+            nonlocal minimized
+            minimized = False
+            state['maximized'] = False
+
+        def watch_launches():
+            while not closed.wait(0.4):
+                if request.exists():
+                    request.unlink(missing_ok=True)
+                    if minimized:
+                        if state['maximized']:
+                            window.maximize()
+                        else:
+                            window.restore()
+                    window.show()
+
+        window.events.resized += resize
+        window.events.minimized += minimize
+        window.events.maximized += maximize
+        window.events.restored += restore
+        window.events.closed += closed.set
+        try:
+            webview.start(watch_launches, private_mode=False, storage_path=str(folder / 'webview'),
+                          icon=str(monitor.DIR / 'monitor.ico') if sys.platform == 'win32' else None)
+        finally:
+            closed.set()
+        temp = state_path.with_suffix('.tmp')
+        temp.write_text(json.dumps(state), encoding='utf-8')
+        temp.replace(state_path)
+
+
+def main():
+    folder = profile_dir()
+    with single_instance(folder) as request:
+        if request is None:
+            return
+        try:
+            import webview
+        except ImportError as exc:
+            raise RuntimeError('Install desktop dependencies with python -m pip install -r requirements-desktop.txt') from exc
+        run_window(webview, folder, request, monitor.HOME)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as exc:
+        message = f'{exc}\n\nBrowser mode: python monitor.py --open'
+        if sys.platform == 'win32' and not sys.stderr:
+            import ctypes
+            ctypes.windll.user32.MessageBoxW(None, message, TITLE, 0x10)
+        else:
+            print(message, file=sys.stderr)
+        sys.exit(1)

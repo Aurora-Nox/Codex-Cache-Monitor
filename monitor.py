@@ -483,6 +483,19 @@ class Handler(BaseHTTPRequestHandler):
     def setup(self):
         super().setup();self.connection.settimeout(4)
 
+def create_server(host, port, home):
+    """Bind first so an OS-assigned port is reflected in same-origin checks."""
+    store = Store(home)
+    server = ThreadingHTTPServer((host, port), Handler)
+    server.host = host
+    server.port = server.server_port
+    server.origin = f'http://{host}:{server.port}'
+    server.store = store
+    server.timeout = 2
+    server.last = time.monotonic()
+    return server
+
+
 def parse_args(argv):
     def env_port():
         raw=os.environ.get('CODEX_MONITOR_PORT','18741')
@@ -544,8 +557,8 @@ if __name__=='__main__':
         summary = ', '.join(f'{rule}: {counts[rule]}' for rule in sorted(counts)) or 'none'
         print(f'Audit: {len(rows)} review candidate(s) ({summary}); wrote docs/locale-audit.tsv')
         sys.exit(0)
-    origin=f'http://{host}:{port}';url=origin+'/'
-    try:server=ThreadingHTTPServer((host,port),Handler)
+    url=f'http://{host}:{port}/'
+    try:server=create_server(host,port,HOME)
     except OSError:
         from http.client import HTTPConnection
         ok=False
@@ -557,8 +570,6 @@ if __name__=='__main__':
         if '--open' in flags:webbrowser.open(url)
         sys.exit()
     with server:
-        server.host=host;server.port=port;server.origin=origin
-        server.store=Store(HOME);server.timeout=2;server.last=time.monotonic()
         if '--open' in flags:webbrowser.open(url)
         try:
             while time.monotonic()-server.last < 1800:server.handle_request()
