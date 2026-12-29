@@ -140,7 +140,10 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
 
     // Model switch at a high hit rate stays visible and filterable.
     assert.equal($('switches').hidden,false);
-    assert.match($('impact').textContent,/2 of 12/);
+    assert.equal($('diagnosis').open,false);
+    assert.match($('diagnosisSummary').textContent,/2 of 12/);
+    click($('diagnosis').querySelector('summary'));
+    assert.equal($('diagnosis').open,true);
     assert.equal($('trend').hidden,true);
     // Same-model baseline is 90.5%. Post-cut hits are 87%, then 93%.
     assert.match($('recovery').textContent,/90.5%.*#2/);
@@ -356,6 +359,15 @@ test('overview opens by default, supports empty ranges and drills into the same 
     assert.equal($('detail').hidden,true);
     assert.equal($('globalHit').textContent,'50.0%');
     assert.equal($('globalCount').textContent,'1');
+    assert.equal($('rankToggle').hidden,true);
+    $('sideToggle').click();
+    assert.equal($('sideToggle').getAttribute('aria-expanded'),'false');
+    assert.equal(window.localStorage.getItem('codex-cache-monitor.sidebarCollapsed'),'1');
+    $('sideToggle').click();
+    assert.equal($('sideToggle').getAttribute('aria-expanded'),'true');
+    assert.equal($('insights').open,false);
+    $('insights').querySelector('summary').click();
+    assert.equal($('insights').open,true);
     assert.equal($('historyPanel').hidden,false);
     assert.equal($('changeHit').textContent,'↓ 25.0 pp');
     assert.equal($('changeOutput').textContent,'↑ 100');

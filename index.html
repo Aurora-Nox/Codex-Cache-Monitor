@@ -137,14 +137,20 @@ aside h2{font-size:16px}
 #list{display:block;overflow:auto;overflow-x:hidden;max-height:max(180px,calc(100dvh - 236px));padding-inline-end:4px;scrollbar-gutter:stable}
 .family{padding:3px 0}
 .family:last-child{border:0}
-.session{display:block;width:100%;text-align:start;background:none;border:0;border-radius:8px;padding:11px 12px;margin:1px 0}
-.session .srow{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.session strong{display:block;flex:1;min-width:0;font-weight:600;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.session{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;width:100%;text-align:start;background:none;border:0;border-radius:8px;padding:11px 12px;margin:1px 0}
+.session .srow{display:grid;gap:3px;min-width:0}
+.session strong{display:block;min-width:0;font-weight:600;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .session .when{flex:none;font-size:12px;font-weight:400;color:var(--mut);direction:ltr;unicode-bidi:isolate}
-.session small{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:7px;font-size:12px;color:var(--mut)}
+.session small{display:grid;justify-items:end;gap:6px;font-size:13px;color:var(--mut)}
+.session-volume{display:none}
+.session .when{text-align:match-parent;justify-self:start}
+.session:is(:hover,:focus-visible,.active) .meter{opacity:1}
+#list.by-volume .session-volume{display:block;font-size:11px;overflow-wrap:anywhere}
+#list.by-volume .session small{max-width:100px;gap:3px}
+#list.by-volume .meter{display:none}
 .session b{font-weight:500;color:var(--green)}
 .session.active{background:var(--sub);color:var(--active);box-shadow:inset 3px 0 0 var(--accent)}
-.session .meter{width:22%;height:4px;border-radius:8px;background:var(--line);overflow:hidden;margin-inline-start:auto}
+.session .meter{grid-row:2;width:44px;opacity:0;transition:opacity var(--t-fast);height:3px;border-radius:8px;background:var(--line);overflow:hidden;margin-inline-start:auto}
 .meter:after{content:'';display:block;height:100%;width:var(--fill);background:var(--green);border-radius:inherit}
 .session.weak .meter:after{background:var(--low)}
 .session.weak b{color:var(--low)}
@@ -427,17 +433,20 @@ dialog .row>button:hover{color:var(--ink);background:var(--hover)}
 #helpDialog .row{margin-bottom:12px}
 
 
-.side-toggle{display:flex;align-items:center;gap:6px;padding:0;border:0;background:none;font:inherit;font-size:16px;font-weight:600;color:inherit;cursor:default}
-.side-toggle::after{content:'▾';display:none;font-size:12px;color:var(--mut);transition:transform var(--t-fast) var(--ease)}
+.side-toggle{display:flex;align-items:center;gap:6px;padding:0;border:0;background:none;font:inherit;font-size:16px;font-weight:600;color:inherit;cursor:pointer}
+.side-toggle::after{content:'▾';display:inline-block;font-size:12px;color:var(--mut);transition:transform var(--t-fast) var(--ease)}
 #sidebar.collapsed .side-toggle::after{transform:rotate(-90deg)}
-@media(max-width:920px){
-  .side-toggle{cursor:pointer}
-  .side-toggle::after{display:inline-block}
-  #sidebar.collapsed #sideLifetime,#sidebar.collapsed #search,#sidebar.collapsed #sort,#sidebar.collapsed .searchicon,#sidebar.collapsed #list{display:none}
-  #sidebar.collapsed .row{margin-bottom:0;grid-template-columns:1fr}
-  #sidebar.collapsed{padding-bottom:10px}
+#sidebar.collapsed :is(#sideLifetime,#search,#sort,.searchicon,#list,#splitter){display:none}
+#sidebar.collapsed .row{margin:0;grid-template-columns:1fr}
+#sidebar.collapsed{padding-bottom:10px}
+@media(min-width:921px){
+  main:has(>#sidebar.collapsed){grid-template-columns:62px minmax(0,1fr)}
+  #sidebar.collapsed{padding:10px 6px}
+  #sidebar.collapsed #views{grid-template-columns:1fr;margin:0 0 8px;padding-bottom:8px}
+  #sidebar.collapsed :is(#views button,#sideToggle){justify-content:center;padding:11px 0;width:100%}
+  #sidebar.collapsed :is(#views span,#sideToggle span,#count),#sidebar.collapsed .side-toggle::after{display:none}
+  #sidebar.collapsed .icon{width:19px;height:19px}
 }
-
 /* Keep scope and date options reachable when translated labels wrap. */
 #period,#scope{flex-wrap:wrap}
 @media(max-width:680px){
@@ -474,7 +483,6 @@ dialog .row>button:hover{color:var(--ink);background:var(--hover)}
 .chart-caption{margin-block:9px;min-height:20px}
 #liveRange{color:var(--active);font-weight:600}
 #plot{user-select:none;touch-action:pan-y}
-#impact .insight{flex-basis:100%;color:var(--ink);font-size:15px;margin-bottom:5px}
 #recovery{font-size:13px}
 #recoveryDetail{margin:12px 0;gap:6px}
 #recoveryDetail span{padding:4px 8px;border-radius:6px;background:var(--soft)}
@@ -522,7 +530,6 @@ footer .icon{width:14px;height:14px}
   }
   #views button.sliding[aria-pressed=true]::before{inset:-1px;border:1px solid var(--edge)}
   .meter.changed::after{animation:meter-change 250ms var(--ease)}
-  .split i{transition:width 250ms var(--ease)}
   .mix-ring{transition:--cached-share 250ms var(--ease)}
 }
 @keyframes slide-choice{from{transform:var(--slide-from,none)}to{transform:none}}
@@ -537,30 +544,33 @@ footer .icon{width:14px;height:14px}
 #overviewDate{overflow-wrap:anywhere}
 #overviewPeriod{flex-wrap:wrap;gap:3px}
 #overviewPeriod button{padding:7px 13px;justify-content:center;flex:1 1 auto;max-width:100%;white-space:normal;overflow-wrap:anywhere}
-#overview .card small{overflow-wrap:anywhere}
-.split{height:13px;border-radius:6px;background:var(--low);margin:18px 0 12px;overflow:hidden}
-.split i{width:var(--cached-share);display:block;background:var(--green);height:100%;border-inline-end:2px solid var(--panel)}
-.mix-key{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--mut);font-size:13px}
-.mix-key i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--green)}
+/* One summary strip, with the input mix next to its only percentage. */
+.headline{display:grid;grid-template-columns:1.32fr repeat(3,minmax(0,1fr));align-items:center;border-radius:16px;background:linear-gradient(105deg,color-mix(in srgb,var(--green) 8%,var(--panel)),var(--panel) 36%);padding:24px 0;box-shadow:var(--shadow)}
+.headline>div{min-width:0;padding-inline:clamp(14px,2.4cqw,34px);overflow-wrap:anywhere;font-size:13px;color:var(--mut)}
+.headline>div+div{border-inline-start:1px solid var(--line)}
+.headline strong{display:block;font-size:clamp(17px,2.35cqw,29px);font-weight:600;line-height:1.25;letter-spacing:-.6px;margin-top:7px;color:var(--ink);direction:ltr;text-align:match-parent}
+.primary-stat{display:flex;gap:clamp(10px,1.4cqw,20px);align-items:center}
+.primary-stat>div{min-width:0}
+#globalHit{font-size:clamp(28px,3.8cqw,46px);color:var(--green);margin-top:2px;letter-spacing:-1.4px}
+.mix-ring{flex:none;width:clamp(44px,6.2cqw,76px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--green) min(var(--cached-share),var(--sweep,100%)),var(--low) 0 var(--sweep,100%),var(--line) 0);mask:radial-gradient(closest-side,transparent 73%,#000 76%)}
+@container (max-width:780px){
+  .headline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px;padding-block:18px}
+  .headline>div:nth-child(3){border:0}
+  .headline strong{font-size:clamp(17px,4cqw,24px)}
+}
+@container (max-width:410px){.mix-ring{display:none}.headline>div{padding-inline:12px}}
+:root[data-density=compact] .headline{padding-block:14px}
+#globalHit.weak{color:var(--low)}
+.headline strong[data-short]{cursor:help}
+.headline strong[data-short] .exact{display:none}
+.headline strong[data-short]:is(:hover,:focus) .exact{display:inline;font-size:clamp(13px,1.6cqw,20px)}
+.headline strong[data-short]:is(:hover,:focus) .abbrev{display:none}
+.mix-key{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px}
+.mix-key i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.mix-key b{font-weight:500;color:var(--ink);direction:ltr;unicode-bidi:isolate}
 .miss-key i{background:var(--low)}
-.mix-key b{color:var(--ink);font-weight:500;direction:ltr}
-.mix-ring{display:none}
 .request-model{display:block;margin-top:2px;color:var(--mut);font-size:11px;font-weight:400;line-height:1.4;max-width:155px;white-space:normal;overflow-wrap:anywhere}
 #rows tr[aria-current] .request-model{color:inherit}
-@container (min-width:940px){
-  .overview-charts{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(285px,1fr);gap:12px}
-  #mix{display:flex;flex-direction:column;gap:12px}
-  #mix .row{margin:0;overflow-wrap:anywhere}
-  #mix .split{display:none}
-  .mix-ring{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:center;margin-block:auto;width:clamp(155px,16cqw,186px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--green) var(--cached-share),var(--low) 0);color:var(--mut);font-size:12px;text-align:center}
-  .mix-ring:before{content:'';position:absolute;z-index:-1;inset:14px;border-radius:50%;background:var(--panel)}
-  .mix-ring{background:conic-gradient(var(--green) min(var(--cached-share),var(--sweep,100%)),var(--low) 0 var(--sweep,100%),var(--line) 0)}
-  .mix-ring span{max-width:70%;overflow-wrap:anywhere;line-height:1.2}
-  .mix-ring strong{font-size:26px;line-height:1.4;color:var(--ink);font-weight:600;direction:ltr}
-  #mix .row:last-child{display:grid;gap:9px;grid-template-columns:1fr}
-  .mix-key{font-size:12px}
-  .mix-key b{margin-inline-start:auto;font-variant-numeric:tabular-nums}
-}
 #overviewGroup{flex-wrap:wrap}
 #overviewGroup button{white-space:normal;overflow-wrap:anywhere;justify-content:center;flex:1 1 auto;max-width:100%}
 #breakdown .flex{min-width:0;max-width:100%;overflow-wrap:anywhere}
@@ -613,7 +623,7 @@ button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
 #historyMode{flex-wrap:wrap}
 #historyMode button{max-width:100%;white-space:normal;overflow-wrap:anywhere;justify-content:center}
 #historyPlot{margin:15px 0 8px;touch-action:pan-y;cursor:crosshair;border-radius:6px}
-#historyGraph{display:block;width:100%;height:210px;overflow:visible}
+#historyGraph{display:block;width:100%;height:clamp(175px,24vh,265px);overflow:visible}
 #historyGraph text{fill:var(--mut);font-size:11px;font-variant-numeric:tabular-nums}
 #historyGraph .gridline{stroke:var(--line);stroke-dasharray:3 4}
 #historyGraph .hist-bar{fill:var(--series);opacity:.72;transform-box:fill-box;transform-origin:bottom;transform:scaleY(var(--rise,1))}
@@ -636,6 +646,31 @@ button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
   #historyReadout>bdi{width:100%}
   #historyPrevious span:last-child{margin-inline-start:0}
 }
+
+
+/* Keep supporting figures accessible without competing with the active metric. */
+#overview>.box{border:none;padding:22px 24px;margin-top:20px}
+#overview .seg:not(:hover){border-color:transparent}
+#insights{margin-top:14px;border-top:1px solid var(--line);padding-top:13px}
+#insights summary,#diagnosis summary{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;font-size:13px;overflow-wrap:anywhere}
+#insights summary::before,#diagnosis summary::before,#rankToggle::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 2px 0;transition:transform 160ms var(--ease)}
+#insights[open] summary::before,#diagnosis[open] summary::before,#rankToggle[aria-expanded=true]::after{transform:rotate(225deg);margin-top:3px}
+#insights summary:hover,#diagnosis summary:hover{color:var(--blue)}
+#previousLabel::before{content:"·";margin-inline-end:12px}
+.insight-body,.diagnosis-body{margin-top:16px}
+.mix-line,#comparisons{display:flex;flex-wrap:wrap;gap:7px 24px;align-items:center;margin-top:10px;font-size:13px;overflow-wrap:anywhere}
+#diagnosis summary strong{font-size:14px;color:var(--ink)}
+#diagnosisSummary{flex:1 1 240px}
+#rankToggle{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;padding:6px 10px;color:var(--active);background:var(--soft);border:none}
+#rankToggle:hover{background:var(--sub)}
+@media(hover:hover) and (min-width:921px){#historyPlot:not(:hover,:focus) + #historyReadout:not(:hover) span:not(.selected):not(:only-of-type){display:none}}
+#historyReadout{min-height:21px}
+#historyPanel #historyPlot{margin:18px 0 9px}
+#overviewHead{background:none;border-bottom:1px solid var(--line)}
+#overviewRows .session-grid{border-color:color-mix(in srgb,var(--line) 65%,transparent)}
+:root[data-density=compact] #overview>.box{padding:14px 16px;margin-top:12px}
+@container (max-width:650px){#overview>.box{padding:15px 13px;margin-top:14px}}
+@media(prefers-reduced-motion:no-preference){.insight-body,.diagnosis-body{animation:fade var(--t-base) var(--ease)}}
 
 </style>
 <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -723,10 +758,10 @@ button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
 <p id="welcomeHint" hidden></p>
 <button id="retry" type="button" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-refresh"/></svg><span data-i18n="refresh"></span></button></section>
 <main hidden><aside id="sidebar"><nav id="views">
-<button type="button" id="showOverview" aria-controls="overview"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-grid"/></svg><span data-i18n="overview"></span></button>
-<button type="button" id="showSession" aria-controls="detail"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-chart"/></svg><span data-i18n="sessionAnalysis"></span></button>
+<button type="button" id="showOverview" aria-controls="overview" data-title="overview" data-aria-label="overview"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-grid"/></svg><span data-i18n="overview"></span></button>
+<button type="button" id="showSession" aria-controls="detail" data-title="sessionAnalysis" data-aria-label="sessionAnalysis"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-chart"/></svg><span data-i18n="sessionAnalysis"></span></button>
 </nav>
-<div class="row"><h2><button type="button" id="sideToggle" class="side-toggle" aria-expanded="true" aria-controls="list"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-folder"/></svg><span data-i18n="sessions">会话</span> <small id="count"></small></button></h2><svg class="icon searchicon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-search"/></svg><input id="search" type="search" placeholder="搜索会话" data-placeholder="search" aria-label="搜索会话" data-aria-label="search"><select id="sort" aria-label="排列会话" data-aria-label="sort"><option value="time" data-i18n="recent">最近活跃</option><option value="unc" data-i18n="mostUncached">未缓存输入最多</option><option value="inp" data-i18n="mostInput">总输入最多</option><option value="rate" data-i18n="highest">命中率最高</option></select></div><div id="sideLifetime" class="note" data-i18n="lifetime"></div><div id="list"></div>
+<div class="row"><h2><button type="button" id="sideToggle" class="side-toggle" aria-expanded="true" aria-controls="list search sort" data-aria-label="sessions" data-title="sessions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-folder"/></svg><span data-i18n="sessions">会话</span> <small id="count"></small></button></h2><svg class="icon searchicon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-search"/></svg><input id="search" type="search" placeholder="搜索会话" data-placeholder="search" aria-label="搜索会话" data-aria-label="search"><select id="sort" aria-label="排列会话" data-aria-label="sort"><option value="time" data-i18n="recent">最近活跃</option><option value="unc" data-i18n="mostUncached">未缓存输入最多</option><option value="inp" data-i18n="mostInput">总输入最多</option><option value="rate" data-i18n="highest">命中率最高</option></select></div><div id="sideLifetime" class="note" data-i18n="lifetime"></div><div id="list"></div>
 <div id="splitter" role="separator" tabindex="0" aria-orientation="vertical"
      aria-controls="sidebar" data-aria-label="resizeSidebar" aria-valuemin="270"
      aria-valuemax="480" aria-valuenow="306"></div></aside>
@@ -739,12 +774,15 @@ button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
 <button type="button" data-range="week" data-i18n="week7"></button>
 <button type="button" data-range="month" data-i18n="days30"></button>
 </div></div>
-<div class="cards" aria-live="polite"><div class="card metric-hit"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-target"/></svg><span data-i18n="hit"></span></div><strong id="globalHit"></strong><small id="globalHitNote"></small><div class="change" id="changeHit" hidden></div></div>
-<div class="card metric-uncached"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-miss"/></svg><span data-i18n="uncached"></span></div><strong id="globalMiss"></strong><small id="globalMissNote"></small><div class="change" id="changeMiss" hidden></div></div>
-<div class="card metric-total"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-stack"/></svg><span data-i18n="total"></span></div><strong id="globalInput"></strong><small id="globalInputNote"></small><div class="change" id="changeInput" hidden></div></div>
-<div class="card metric-cached"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-wave"/></svg><span data-i18n="output"></span></div><strong id="globalOutput"></strong><small id="globalOutputNote"></small><div class="change" id="changeOutput" hidden></div></div>
+<div class="headline" aria-live="polite">
+  <div class="primary-stat">
+    <div id="mix" class="mix-ring" aria-hidden="true"></div>
+    <div><span data-i18n="hit"></span><strong id="globalHit"></strong></div>
+  </div>
+  <div><span data-i18n="total"></span><strong id="globalInput"></strong></div>
+  <div><span data-i18n="output"></span><strong id="globalOutput"></strong></div>
+  <div><span data-i18n="uncached"></span><strong id="globalMiss"></strong></div>
 </div>
-<div class="overview-charts">
 <section id="historyPanel" class="box" hidden>
 <div class="row">
 <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-chart"/></svg><span data-i18n="usageTrends"></span></h2>
@@ -758,23 +796,32 @@ button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
 <svg id="historyGraph" aria-hidden="true"></svg>
 </div>
 <div id="historyReadout"></div>
-<div id="historyPrevious" hidden><span data-i18n="previous"></span><bdi id="previousDates"></bdi><span id="previousValue"></span></div>
+<details id="insights">
+  <summary><span data-i18n="inputMix"></span><span id="previousLabel" data-i18n="previous"></span></summary>
+  <div class="insight-body">
+    <div class="mix-line"><span class="mix-key"><i></i><span data-i18n="cached"></span><b id="globalCached"></b></span>
+      <span class="mix-key miss-key"><i></i><span data-i18n="uncached"></span><b id="globalUncached"></b></span>
+      <span id="globalHitNote"></span></div>
+    <div class="mix-line"><span><span data-i18n="input"></span> · <span id="globalInputNote"></span></span>
+      <span><span data-i18n="output"></span> · <span id="globalOutputNote"></span></span></div>
+    <div id="historyPrevious" hidden><span data-i18n="previous"></span><bdi id="previousDates"></bdi><span id="previousValue"></span></div>
+    <div id="comparisons" hidden>
+      <span><span data-i18n="hit"></span> <span class="change" id="changeHit"></span></span>
+      <span><span data-i18n="total"></span> <span class="change" id="changeInput"></span></span>
+      <span><span data-i18n="output"></span> <span class="change" id="changeOutput"></span></span>
+      <span><span data-i18n="uncached"></span> <span class="change" id="changeMiss"></span></span>
+    </div>
+  </div>
+</details>
 </section>
-<section class="box" id="mix">
-<div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-stack"/></svg><span data-i18n="inputMix"></span></h2><small id="globalVolume"></small></div>
-<div class="mix-ring" aria-hidden="true"><span data-i18n="hit"></span><strong id="mixHit"></strong></div>
-<div class="split" aria-hidden="true"><i id="globalFill"></i></div>
-<div class="row"><span class="mix-key"><i></i><span data-i18n="cached"></span><b id="globalCached"></b></span>
-<span class="mix-key miss-key"><i></i><span data-i18n="uncached"></span><b id="globalUncached"></b></span></div>
-</section>
-</div>
 <section class="box" id="breakdown">
 <div class="row"><div class="seg" id="overviewGroup" role="group" data-aria-label="scopeLabel">
 <button type="button" data-group="items" data-i18n="sessions"></button>
 <button type="button" data-group="agents" data-i18n="agentRanking"></button>
 <button type="button" data-group="models" data-i18n="modelComparison"></button>
 </div>
-<div class="flex"><small id="globalCount"></small><small id="globalPeriodLabel"></small>
+<div class="flex"><small id="globalPeriodLabel"></small><small id="globalCount"></small>
+<button type="button" id="rankToggle" hidden aria-controls="overviewRows overviewPager" aria-expanded="false"></button>
 <select id="overviewSort" aria-labelledby="overviewGroupLabel"><option value="inp" data-i18n="mostInput"></option><option value="unc" data-i18n="mostUncached"></option><option value="rate" data-i18n="highest"></option><option value="time" data-i18n="recent"></option></select></div></div>
 <div id="overviewEmpty" role="status" data-i18n="empty" hidden></div>
 <div id="overviewHead" class="session-grid"><span id="overviewGroupLabel"></span><span data-i18n="requests"></span><span data-i18n="input"></span><span data-i18n="miss"></span><span data-i18n="output"></span><span data-i18n="rate"></span><span data-i18n="inputShare"></span></div>
@@ -813,8 +860,9 @@ button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
   <button type="button" id="reveal" data-i18n="clearFilter"></button>
   <button type="button" id="dismiss" aria-label="Esc"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-close"/></svg></button>
 </div></section>
-<section id="diagnosis" class="box">
-  <div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-wave"/></svg><span data-i18n="signals"></span></h2></div>
+<details id="diagnosis" class="box">
+  <summary><strong data-i18n="signals"></strong><span id="diagnosisSummary"></span></summary>
+  <div class="diagnosis-body">
   <div class="note" id="impact"></div>
   <div id="signals"></div>
   <div id="groupBlock" hidden>
@@ -825,7 +873,8 @@ button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
     </table></div>
     <small id="groupHint"></small>
   </div>
-</section>
+  </div>
+</details>
 <dialog id="rules" aria-labelledby="rulesTitle">
   <form id="ruleForm">
     <div class="row"><h2 id="rulesTitle" data-i18n="editGroups"></h2><button type="button" id="cancelRules" aria-label="Esc"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-close"/></svg></button></div>
@@ -1405,6 +1454,7 @@ function renderHistory(totals){
   const compare=available&&previous?.[0]>0;
   $('historyPanel').hidden=!available;
   $('historyPrevious').hidden=!compare;
+  $('previousLabel').hidden=$('comparisons').hidden=!compare;
   for(const b of document.querySelectorAll('#overview .change'))b.toggleAttribute('hidden',!compare);
   if(!available)return;
   if(compare){
@@ -1588,6 +1638,7 @@ new ResizeObserver(drawHistory).observe(historyPlot);
  * @property {number} historyIndex
  * @property {string} overviewPeriod
  * @property {string} overviewGroup
+ * @property {boolean} expandedRanking
  * @property {number} overviewPage
  * @property {string} lastSession
  * @property {string} lastScope
@@ -1606,7 +1657,7 @@ const state={
   locale:null,languageMode:'auto',systemLanguage:'',
   savedZone:undefined,clock:null,lastUpdate:null,
   byId:new Map(),families:new Map(),scope:/^#[0-9a-f-]{36}$/.test(location.hash)?'all':'overview',
-  historyMetric:'input',historyBounds:null,historyIndex:-1,overviewPeriod:'today',overviewGroup:'items',overviewPage:0,lastSession:'',lastScope:'all',
+  historyMetric:'input',historyBounds:null,historyIndex:-1,overviewPeriod:'today',overviewGroup:'items',overviewPage:0,expandedRanking:false,lastSession:'',lastScope:'all',
   editor:undefined,preferredWidth:0,drag:null,
   expanded:new Map(),searchExpanded:new Map(),
 };
@@ -1867,6 +1918,7 @@ function sessions(){
   const compare=(a,b)=>order(b)-order(a);
   const matches=x=>normalize(x.name+' '+x.id+' '+sessionName(x)).includes(needle);
   const list=$('list'),top=list.scrollTop;
+  list.classList.toggle('by-volume',sort==='inp'||sort==='unc');
   const oldRates=new Map();
   for(const meter of list.querySelectorAll('.meter[data-root]')){
     oldRates.set(meter.dataset.root,meter.style.getPropertyValue('--fill'));
@@ -1879,7 +1931,6 @@ function sessions(){
     b.dataset.session=s.id;
     if(active&&s.id!==previous)reveal(b);
     b.type='button';
-    b.title=label+' · '+s.id;
     if(active)b.setAttribute('aria-current','true');
     const head=el('div',null,'srow');
     const when=el('time',fmt(s.time,false),'when');
@@ -1887,6 +1938,7 @@ function sessions(){
     head.append(el('strong',label),when);
     const unit=translate(sort==='unc'?'miss':'input');
     const value=short(sort==='unc'?s.inp-s.cache:s.inp)+' '+unit;
+    b.title=label+' · '+value+' · '+s.id;
     const sub=el('small');
     const rate=s.inp?s.cache/s.inp:0;
     const meter=el('span',null,'meter');
@@ -1902,7 +1954,7 @@ function sessions(){
       }
     }
     b.classList.toggle('weak',rate<.5);
-    sub.append(el('span',value),meter,el('b',pct(s.cache,s.inp)));
+    sub.append(el('span',value,'session-volume'),meter,el('b',pct(s.cache,s.inp)));
     b.setAttribute('aria-label',label+' · '+value+' · '+translate('rate')+' '+pct(s.cache,s.inp));
     b.append(head,sub);
     b.onclick=()=>selectSession(s.id,mode);
@@ -2071,12 +2123,20 @@ function renderBreakdown(){
   const sort=$('overviewSort').value;
   const order=s=>sort==='rate'?s.cache/s.inp:sort==='unc'?s.inp-s.cache:s[sort];
   const sorted=[...items].sort((a,b)=>order(b)-order(a)||b.time-a.time);
-  const size=10,pages=Math.ceil(items.length/size);
+  const expanded=state.expandedRanking&&items.length>5;
+  const toggle=$('rankToggle');
+  toggle.hidden=items.length<=5;
+  toggle.setAttribute('aria-expanded',String(expanded));
+  toggle.textContent=expanded?num(items.length):'1–5 / '+num(items.length);
+  $('globalCount').hidden=!toggle.hidden;
+  toggle.setAttribute('aria-label',selected.textContent+' · '+(expanded?'1–5':num(items.length)));
+  const size=expanded?25:5,pages=Math.ceil(items.length/size);
+  if(!expanded)state.overviewPage=0;
   const page=state.overviewPage=Math.max(0,Math.min(pages-1,state.overviewPage));
   text('globalCount',num(items.length));
   $('overviewEmpty').hidden=!!items.length;
   $('overviewHead').hidden=!items.length;
-  $('overviewPager').hidden=pages<=1;
+  $('overviewPager').hidden=!expanded||pages<=1;
   $('overviewPrev').disabled=!page;
   $('overviewNext').disabled=page+1>=pages;
   text('overviewPage',(page+1)+' / '+pages);
@@ -2139,19 +2199,16 @@ function renderOverview(){
   selectSegment($('overviewPeriod'),$('overviewPeriod').querySelector('[data-range="'+state.overviewPeriod+'"]'));
   text('globalPeriodLabel',translate(({week:'week7',month:'days30'})[state.overviewPeriod]||state.overviewPeriod));
   text('globalHit',pct(a.c,a.i));
+  $('globalHit').classList.toggle('weak',!!a.i&&a.c/a.i<.5);
   metricValue('globalMiss',a.u);
   metricValue('globalInput',a.i);
   metricValue('globalOutput',a.o);
   text('globalHitNote',translate('requests')+' · '+num(a.n));
-  text('globalMissNote',a.i?translate('ofTotal',pct(a.u,a.i)):'—');
   for(const [id,value] of Object.entries({globalInputNote:a.i,globalOutputNote:a.o})){
     text(id,translate('average')+' '+(a.n?num(Math.round(value/a.n)):'—'));
   }
   $('mix').hidden=!a.n;
-  text('globalVolume',num(a.i)+' '+translate('tokenUnit'));
-  text('mixHit',pct(a.c,a.i));
   $('mix').style.setProperty('--cached-share',(a.i?100*a.c/a.i:0)+'%');
-  $('globalFill').style.borderWidth=a.c&&a.u?'2px':'0';
   text('globalCached',num(a.c)+' · '+pct(a.c,a.i));
   text('globalUncached',num(a.u)+' · '+pct(a.u,a.i));
   renderHistory(a);
@@ -2161,6 +2218,13 @@ $('overviewGroup').onclick=e=>{
   const group=e.target.closest('button')?.dataset.group;
   if(!group||group===state.overviewGroup)return;
   state.overviewGroup=group;
+  state.expandedRanking=false;
+  state.overviewPage=0;
+  renderBreakdown();
+  reveal($('overviewRows'));
+};
+$('rankToggle').onclick=()=>{
+  state.expandedRanking=!state.expandedRanking;
   state.overviewPage=0;
   renderBreakdown();
   reveal($('overviewRows'));
@@ -2314,11 +2378,10 @@ function renderDiagnostics(){
   const weak=stats(lowRows),totalMiss=stats(state.view).u;
   const impact=$('impact');
   impact.replaceChildren();
-  if(!state.view.length)impact.textContent=translate('empty');
+  if(!state.view.length)text('diagnosisSummary',translate('empty'));
   else{
     const {peak,count,miss}=impactStats(state.view,metrics);
-    const sentence=el('div',count?translate('impactText',num(count),num(state.view.length),pct(miss,totalMiss)):translate('noDrops'),'insight');
-    impact.append(sentence);
+    text('diagnosisSummary',count?translate('impactText',num(count),num(state.view.length),pct(miss,totalMiss)):translate('noDrops'));
     const summary=el('span',translate('legLow')+' · '+translate('records',num(weak.n))+' · '+translate('miss')+' ');
     summary.append(el('b',num(weak.u)+' / '+num(totalMiss)+(totalMiss?' ('+pct(weak.u,totalMiss)+')':'')));
     impact.append(summary);
@@ -2749,15 +2812,24 @@ $('chartView').onclick=e=>{
 };
 $('helpButton').onclick=()=>$('helpDialog').showModal();
 $('closeHelp').onclick=()=>$('helpDialog').close();
-$('sideToggle').onclick=()=>{
-  if(!matchMedia('(max-width:920px)').matches)return;
-  const collapsed=$('sidebar').classList.toggle('collapsed');
-  $('sideToggle').setAttribute('aria-expanded',String(!collapsed));
-};
 const narrowSidebar=matchMedia('(max-width:920px)');
+const collapseKey='codex-cache-monitor.sidebarCollapsed';
+let desktopCollapsed=false;
+try{desktopCollapsed=localStorage.getItem(collapseKey)==='1'}catch{}
+function setSidebarCollapsed(collapsed){
+  $('sidebar').classList.toggle('collapsed',collapsed);
+  $('sideToggle').setAttribute('aria-expanded',String(!collapsed));
+}
+$('sideToggle').onclick=()=>{
+  const collapsed=!$('sidebar').classList.contains('collapsed');
+  setSidebarCollapsed(collapsed);
+  if(!narrowSidebar.matches){
+    desktopCollapsed=collapsed;
+    try{localStorage.setItem(collapseKey,collapsed?'1':'0')}catch{}
+  }
+};
 function resetSidebar(){
-  $('sidebar').classList.toggle('collapsed',narrowSidebar.matches);
-  $('sideToggle').setAttribute('aria-expanded',String(!narrowSidebar.matches));
+  setSidebarCollapsed(narrowSidebar.matches||desktopCollapsed);
 }
 resetSidebar();
 narrowSidebar.onchange=resetSidebar;

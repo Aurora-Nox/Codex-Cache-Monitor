@@ -291,6 +291,7 @@ function renderHistory(totals){
   const compare=available&&previous?.[0]>0;
   $('historyPanel').hidden=!available;
   $('historyPrevious').hidden=!compare;
+  $('previousLabel').hidden=$('comparisons').hidden=!compare;
   for(const b of document.querySelectorAll('#overview .change'))b.toggleAttribute('hidden',!compare);
   if(!available)return;
   if(compare){

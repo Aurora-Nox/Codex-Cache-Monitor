@@ -86,10 +86,10 @@
 <p id="welcomeHint" hidden></p>
 <button id="retry" type="button" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-refresh"/></svg><span data-i18n="refresh"></span></button></section>
 <main hidden><aside id="sidebar"><nav id="views">
-<button type="button" id="showOverview" aria-controls="overview"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-grid"/></svg><span data-i18n="overview"></span></button>
-<button type="button" id="showSession" aria-controls="detail"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-chart"/></svg><span data-i18n="sessionAnalysis"></span></button>
+<button type="button" id="showOverview" aria-controls="overview" data-title="overview" data-aria-label="overview"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-grid"/></svg><span data-i18n="overview"></span></button>
+<button type="button" id="showSession" aria-controls="detail" data-title="sessionAnalysis" data-aria-label="sessionAnalysis"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-chart"/></svg><span data-i18n="sessionAnalysis"></span></button>
 </nav>
-<div class="row"><h2><button type="button" id="sideToggle" class="side-toggle" aria-expanded="true" aria-controls="list"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-folder"/></svg><span data-i18n="sessions">会话</span> <small id="count"></small></button></h2><svg class="icon searchicon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-search"/></svg><input id="search" type="search" placeholder="搜索会话" data-placeholder="search" aria-label="搜索会话" data-aria-label="search"><select id="sort" aria-label="排列会话" data-aria-label="sort"><option value="time" data-i18n="recent">最近活跃</option><option value="unc" data-i18n="mostUncached">未缓存输入最多</option><option value="inp" data-i18n="mostInput">总输入最多</option><option value="rate" data-i18n="highest">命中率最高</option></select></div><div id="sideLifetime" class="note" data-i18n="lifetime"></div><div id="list"></div>
+<div class="row"><h2><button type="button" id="sideToggle" class="side-toggle" aria-expanded="true" aria-controls="list search sort" data-aria-label="sessions" data-title="sessions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-folder"/></svg><span data-i18n="sessions">会话</span> <small id="count"></small></button></h2><svg class="icon searchicon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-search"/></svg><input id="search" type="search" placeholder="搜索会话" data-placeholder="search" aria-label="搜索会话" data-aria-label="search"><select id="sort" aria-label="排列会话" data-aria-label="sort"><option value="time" data-i18n="recent">最近活跃</option><option value="unc" data-i18n="mostUncached">未缓存输入最多</option><option value="inp" data-i18n="mostInput">总输入最多</option><option value="rate" data-i18n="highest">命中率最高</option></select></div><div id="sideLifetime" class="note" data-i18n="lifetime"></div><div id="list"></div>
 <div id="splitter" role="separator" tabindex="0" aria-orientation="vertical"
      aria-controls="sidebar" data-aria-label="resizeSidebar" aria-valuemin="270"
      aria-valuemax="480" aria-valuenow="306"></div></aside>
@@ -102,12 +102,15 @@
 <button type="button" data-range="week" data-i18n="week7"></button>
 <button type="button" data-range="month" data-i18n="days30"></button>
 </div></div>
-<div class="cards" aria-live="polite"><div class="card metric-hit"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-target"/></svg><span data-i18n="hit"></span></div><strong id="globalHit"></strong><small id="globalHitNote"></small><div class="change" id="changeHit" hidden></div></div>
-<div class="card metric-uncached"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-miss"/></svg><span data-i18n="uncached"></span></div><strong id="globalMiss"></strong><small id="globalMissNote"></small><div class="change" id="changeMiss" hidden></div></div>
-<div class="card metric-total"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-stack"/></svg><span data-i18n="total"></span></div><strong id="globalInput"></strong><small id="globalInputNote"></small><div class="change" id="changeInput" hidden></div></div>
-<div class="card metric-cached"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-wave"/></svg><span data-i18n="output"></span></div><strong id="globalOutput"></strong><small id="globalOutputNote"></small><div class="change" id="changeOutput" hidden></div></div>
+<div class="headline" aria-live="polite">
+  <div class="primary-stat">
+    <div id="mix" class="mix-ring" aria-hidden="true"></div>
+    <div><span data-i18n="hit"></span><strong id="globalHit"></strong></div>
+  </div>
+  <div><span data-i18n="total"></span><strong id="globalInput"></strong></div>
+  <div><span data-i18n="output"></span><strong id="globalOutput"></strong></div>
+  <div><span data-i18n="uncached"></span><strong id="globalMiss"></strong></div>
 </div>
-<div class="overview-charts">
 <section id="historyPanel" class="box" hidden>
 <div class="row">
 <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-chart"/></svg><span data-i18n="usageTrends"></span></h2>
@@ -121,23 +124,32 @@
 <svg id="historyGraph" aria-hidden="true"></svg>
 </div>
 <div id="historyReadout"></div>
-<div id="historyPrevious" hidden><span data-i18n="previous"></span><bdi id="previousDates"></bdi><span id="previousValue"></span></div>
+<details id="insights">
+  <summary><span data-i18n="inputMix"></span><span id="previousLabel" data-i18n="previous"></span></summary>
+  <div class="insight-body">
+    <div class="mix-line"><span class="mix-key"><i></i><span data-i18n="cached"></span><b id="globalCached"></b></span>
+      <span class="mix-key miss-key"><i></i><span data-i18n="uncached"></span><b id="globalUncached"></b></span>
+      <span id="globalHitNote"></span></div>
+    <div class="mix-line"><span><span data-i18n="input"></span> · <span id="globalInputNote"></span></span>
+      <span><span data-i18n="output"></span> · <span id="globalOutputNote"></span></span></div>
+    <div id="historyPrevious" hidden><span data-i18n="previous"></span><bdi id="previousDates"></bdi><span id="previousValue"></span></div>
+    <div id="comparisons" hidden>
+      <span><span data-i18n="hit"></span> <span class="change" id="changeHit"></span></span>
+      <span><span data-i18n="total"></span> <span class="change" id="changeInput"></span></span>
+      <span><span data-i18n="output"></span> <span class="change" id="changeOutput"></span></span>
+      <span><span data-i18n="uncached"></span> <span class="change" id="changeMiss"></span></span>
+    </div>
+  </div>
+</details>
 </section>
-<section class="box" id="mix">
-<div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-stack"/></svg><span data-i18n="inputMix"></span></h2><small id="globalVolume"></small></div>
-<div class="mix-ring" aria-hidden="true"><span data-i18n="hit"></span><strong id="mixHit"></strong></div>
-<div class="split" aria-hidden="true"><i id="globalFill"></i></div>
-<div class="row"><span class="mix-key"><i></i><span data-i18n="cached"></span><b id="globalCached"></b></span>
-<span class="mix-key miss-key"><i></i><span data-i18n="uncached"></span><b id="globalUncached"></b></span></div>
-</section>
-</div>
 <section class="box" id="breakdown">
 <div class="row"><div class="seg" id="overviewGroup" role="group" data-aria-label="scopeLabel">
 <button type="button" data-group="items" data-i18n="sessions"></button>
 <button type="button" data-group="agents" data-i18n="agentRanking"></button>
 <button type="button" data-group="models" data-i18n="modelComparison"></button>
 </div>
-<div class="flex"><small id="globalCount"></small><small id="globalPeriodLabel"></small>
+<div class="flex"><small id="globalPeriodLabel"></small><small id="globalCount"></small>
+<button type="button" id="rankToggle" hidden aria-controls="overviewRows overviewPager" aria-expanded="false"></button>
 <select id="overviewSort" aria-labelledby="overviewGroupLabel"><option value="inp" data-i18n="mostInput"></option><option value="unc" data-i18n="mostUncached"></option><option value="rate" data-i18n="highest"></option><option value="time" data-i18n="recent"></option></select></div></div>
 <div id="overviewEmpty" role="status" data-i18n="empty" hidden></div>
 <div id="overviewHead" class="session-grid"><span id="overviewGroupLabel"></span><span data-i18n="requests"></span><span data-i18n="input"></span><span data-i18n="miss"></span><span data-i18n="output"></span><span data-i18n="rate"></span><span data-i18n="inputShare"></span></div>
@@ -176,8 +188,9 @@
   <button type="button" id="reveal" data-i18n="clearFilter"></button>
   <button type="button" id="dismiss" aria-label="Esc"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-close"/></svg></button>
 </div></section>
-<section id="diagnosis" class="box">
-  <div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-wave"/></svg><span data-i18n="signals"></span></h2></div>
+<details id="diagnosis" class="box">
+  <summary><strong data-i18n="signals"></strong><span id="diagnosisSummary"></span></summary>
+  <div class="diagnosis-body">
   <div class="note" id="impact"></div>
   <div id="signals"></div>
   <div id="groupBlock" hidden>
@@ -188,7 +201,8 @@
     </table></div>
     <small id="groupHint"></small>
   </div>
-</section>
+  </div>
+</details>
 <dialog id="rules" aria-labelledby="rulesTitle">
   <form id="ruleForm">
     <div class="row"><h2 id="rulesTitle" data-i18n="editGroups"></h2><button type="button" id="cancelRules" aria-label="Esc"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-close"/></svg></button></div>
