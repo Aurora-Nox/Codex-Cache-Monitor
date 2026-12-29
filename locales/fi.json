@@ -152,5 +152,10 @@
   "rateAll": "Kaikki osumaprosentit",
   "locate": "Viimeisin pyyntö",
   "comfortable": "Väljä",
-  "dense": "Tiivis"
+  "dense": "Tiivis",
+  "previous": "Edellinen jakso",
+  "brushHint": "Valitse jakso vetämällä",
+  "impactText": "Matala tai jyrkästi laskenut osumaprosentti havaittiin {0} pyynnössä kaikkiaan {1} pyynnöstä. Niiden osuus välimuistin ulkopuolisesta syötteestä oli {2}.",
+  "noDrops": "Ei matalaa osumaprosenttia eikä jyrkkää laskua.",
+  "returnTo": "Ensimmäinen paluu tasolle {0}"
 }

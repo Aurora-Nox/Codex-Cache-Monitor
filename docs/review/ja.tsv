@@ -152,3 +152,8 @@ rateAll	All hit rates	すべての命中率
 locate	Latest request	最新のリクエスト	
 comfortable	Comfortable	ゆったり	
 dense	Compact	コンパクト	
+previous	Previous range	前の区間	
+brushHint	Drag to select a range	ドラッグで範囲を選択	
+impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	{1} 件中、低ヒット率または急落の {0} 件が未キャッシュ入力の {2} を占めます。	
+noDrops	No low hit rates or sharp drops in this range.	この区間に低ヒット率や急落はありません。	
+returnTo	First return to {0}	初めて {0} に回復	

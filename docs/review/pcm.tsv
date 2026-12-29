@@ -152,3 +152,8 @@ rateAll	All hit rates	All hit rates
 locate	Latest request	Last request	
 comfortable	Comfortable	Give space	
 dense	Compact	Pack am	
+previous	Previous range	Last period	
+brushHint	Drag to select a range	Drag to choose range	
+impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	For {1} requests, {0} get low hit rate or sharp drop. Dem make up {2} of input wey no dey cache.	
+noDrops	No low hit rates or sharp drops in this range.	No low hit rate or sharp drop for here.	
+returnTo	First return to {0}	First time e reach {0} again	

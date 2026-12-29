@@ -152,5 +152,10 @@
   "rateAll": "Wszystkie wskaźniki",
   "locate": "Ostatnie żądanie",
   "comfortable": "Przestronny",
-  "dense": "Zwarty"
+  "dense": "Zwarty",
+  "previous": "Poprzedni okres",
+  "brushHint": "Przeciągnij, aby wybrać zakres",
+  "impactText": "Żądania z niską trafnością lub nagłym spadkiem ({0} z {1}) odpowiadają za {2} danych wejściowych spoza pamięci podręcznej.",
+  "noDrops": "Brak niskiej trafności i nagłych spadków.",
+  "returnTo": "Pierwszy powrót do {0}"
 }

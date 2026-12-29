@@ -152,5 +152,10 @@
   "rateAll": "Totes les taxes d'encert",
   "locate": "Última sol·licitud",
   "comfortable": "Ampli",
-  "dense": "Compacte"
+  "dense": "Compacte",
+  "previous": "Període anterior",
+  "brushHint": "Arrossega per seleccionar",
+  "impactText": "De {1} peticions, les {0} amb taxa baixa o caiguda sobtada sumen el {2} de l’entrada sense memòria cau.",
+  "noDrops": "Cap taxa baixa ni caiguda sobtada.",
+  "returnTo": "Primer retorn al {0}"
 }

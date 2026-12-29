@@ -152,5 +152,10 @@
   "rateAll": "Všechny míry zásahu",
   "locate": "Poslední požadavek",
   "comfortable": "Vzdušné",
-  "dense": "Kompaktní"
+  "dense": "Kompaktní",
+  "previous": "Předchozí období",
+  "brushHint": "Tažením vyberte rozsah",
+  "impactText": "Požadavky s nízkou úspěšností nebo prudkým poklesem ({0} z {1}) tvoří {2} vstupu mimo mezipaměť.",
+  "noDrops": "Žádná nízká úspěšnost ani prudký pokles.",
+  "returnTo": "První návrat na {0}"
 }

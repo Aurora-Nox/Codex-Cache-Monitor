@@ -152,5 +152,10 @@
   "rateAll": "Alle Trefferquoten",
   "locate": "Letzte Anfrage",
   "comfortable": "Großzügig",
-  "dense": "Kompakt"
+  "dense": "Kompakt",
+  "previous": "Vorheriger Zeitraum",
+  "brushHint": "Bereich durch Ziehen auswählen",
+  "impactText": "{0} von {1} Anfragen mit niedriger oder stark gesunkener Trefferquote verursachten {2} der ungecachten Eingabe.",
+  "noDrops": "Keine niedrigen Trefferquoten oder starken Einbrüche.",
+  "returnTo": "Erstmals wieder bei {0}"
 }

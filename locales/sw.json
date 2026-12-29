@@ -152,5 +152,10 @@
   "rateAll": "Viwango vyote vya hit",
   "locate": "Ombi la mwisho",
   "comfortable": "Nafasi pana",
-  "dense": "Nafasi finyu"
+  "dense": "Nafasi finyu",
+  "previous": "Kipindi kilichopita",
+  "brushHint": "Buruta ili kuchagua kipindi",
+  "impactText": "Kati ya maombi {1}, maombi {0} yenye kiwango cha chini au anguko la ghafla yalichangia {2} ya ingizo lisilo kwenye akiba.",
+  "noDrops": "Hakuna kiwango cha chini au anguko la ghafla.",
+  "returnTo": "Mara ya kwanza kurudi {0}"
 }

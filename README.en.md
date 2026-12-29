@@ -39,6 +39,10 @@ The server listens on `http://127.0.0.1:18741/` by default. Drop `--open` to sta
 
 ## Usage
 
+- **Previous range** shows changes in percentage points for hit rate and token differences for inputs. Hover for prior values and timestamps.
+- **Select a range** by dragging horizontally on either chart. The cards, diagnosis and details update together. With the chart focused, use Shift + Left/Right, then Enter to apply or Esc to cancel. The ↶ button restores the original range.
+- **Switches and recovery**. Purple diamonds mark model changes within an agent. Click the legend to filter those requests. Expand the last compaction to see the benchmark and individual post-compaction hit rates.
+
 Click a chart point to jump to the matching detail page and highlight the request. With the chart focused, use the arrow keys or Home / End, then Enter or Space. If filters hide the request, **Clear filter** reveals it without changing the range or sort order.
 
 **Drop diagnosis** links to the low-hit or falling request with the most uncached input. Choose **Comfortable** or **Compact** in Settings. The browser remembers this choice.

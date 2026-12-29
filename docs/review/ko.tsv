@@ -152,3 +152,8 @@ rateAll	All hit rates	모든 적중률
 locate	Latest request	최근 요청	
 comfortable	Comfortable	여유롭게	
 dense	Compact	촘촘하게	
+previous	Previous range	이전 구간	
+brushHint	Drag to select a range	드래그하여 구간 선택	
+impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	요청 {1}건 중 적중률이 낮거나 급락한 {0}건이 미캐시 입력의 {2}를 차지합니다.	
+noDrops	No low hit rates or sharp drops in this range.	이 구간에는 낮은 적중률이나 급락이 없습니다.	
+returnTo	First return to {0}	처음 {0}까지 회복	

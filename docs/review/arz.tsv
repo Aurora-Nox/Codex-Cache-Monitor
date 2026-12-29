@@ -152,3 +152,8 @@ rateAll	All hit rates	كل نسب الإصابة
 locate	Latest request	آخر طلب	
 comfortable	Comfortable	مريح	
 dense	Compact	مضغوط	
+previous	Previous range	الفترة اللي فاتت	
+brushHint	Drag to select a range	اسحب عشان تحدد فترة	
+impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	من {1} طلب، فيه {0} بنسبة قليلة أو هبوط حاد، وده يمثّل {2} من المدخلات اللي مش في الكاش.	
+noDrops	No low hit rates or sharp drops in this range.	مفيش نسب قليلة أو هبوط حاد في الفترة دي.	
+returnTo	First return to {0}	أول رجوع لـ {0}	

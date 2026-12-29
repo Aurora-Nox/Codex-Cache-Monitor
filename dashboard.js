@@ -10,6 +10,9 @@
  * @property {any} pendingRow
  * @property {number} hover
  * @property {number} seq
+ * @property {any} brush
+ * @property {any} brushing
+ * @property {boolean} skipClick
  * @property {any} customRange
  * @property {boolean} paused
  * @property {string} chartView
@@ -35,7 +38,7 @@
 const state={
   key:location.hash.slice(1).match(/^[0-9a-f-]{36}$/)?.[0]||'',
   data:null,period:50,filtered:'showAll',page:0,view:[],selectedRow:"",pendingRow:null,hover:-1,seq:0,
-  customRange:null,paused:false,chartView:'rate',shownCut:null,rowQuery:'',rateBand:'all',
+  brush:null,brushing:null,skipClick:false,customRange:null,paused:false,chartView:'rate',shownCut:null,rowQuery:'',rateBand:'all',
   locale:null,languageMode:'auto',systemLanguage:'',
   savedZone:undefined,clock:null,lastUpdate:null,
   byId:new Map(),families:new Map(),scope:'all',
@@ -225,7 +228,7 @@ function ownerName(id){
   return s.root===id?translate('mainAgent'):sessionName(s);
 }
 function selectSession(id,mode){
-  state.selectedRow="";state.page=0;state.filtered="showAll";$('rowSort').value='time';state.rowQuery='';state.rateBand='all';$('rowSearch').value='';$('rateBand').value='all';
+  state.brush=null;state.selectedRow="";state.page=0;state.filtered="showAll";$('rowSort').value='time';state.rowQuery='';state.rateBand='all';$('rowSearch').value='';$('rateBand').value='all';
   state.expanded.set(state.byId.get(id)?.root||id,true);
   load(id,mode);
 }
@@ -319,6 +322,55 @@ function renderScope(s){
     panel.append(b);
   }
 }
+function renderTrend(rows,now){
+  const prior=previousRows(rows,state.view,state.brush?'brush':state.period,state.customRange,now);
+  const old=stats(prior),current=stats(state.view),delta=changes(current,old);
+  const root=$('trend');
+  root.replaceChildren();
+  root.hidden=!delta;
+  if(!delta)return;
+  const label=el('span',translate('previous')+' · '+translate('records',num(old.n)));
+  label.title=fmt(prior[0][0])+' – '+fmt(prior.at(-1)[0]);
+  root.append(label);
+  /** @type {[string,number,string][]} */
+  const fields=[
+    ['hit',delta.pp,pct(old.c,old.i)],['uncached',delta.miss,num(old.u)],
+    ['total',delta.input,num(old.i)],['cached',delta.cache,num(old.c)]
+  ];
+  for(const [key,value,baseline] of fields){
+    const d=key==='hit'?Number(value.toFixed(1)):value;
+    const amount=key==='hit'?Math.abs(d).toFixed(1)+' '+translate('points'):num(Math.abs(d));
+    const item=el('span',translate(key)+' ');
+    const color=key==='hit'?d:key==='uncached'?-d:0;
+    const diff=el('b',(d>0?'↑ ':d<0?'↓ ':'= ')+amount,color>0?'green':color<0?'low':'');
+    diff.dir='auto';
+    item.append(diff);
+    item.title=translate('previous')+' · '+baseline;
+    root.append(item);
+  }
+}
+function renderRecovery(before,after,owner){
+  let previousCut=-Infinity;
+  for(let i=state.data.cuts.length-2;i>=0;i--){
+    if(state.data.cutOwners?.[i]===owner){previousCut=state.data.cuts[i];break}
+  }
+  const result=firstReturn(before,after,previousCut);
+  const badge=$('recovery'),detail=$('recoveryDetail');
+  badge.hidden=detail.hidden=!result;
+  if(!result)return;
+  const {base,at,observed}=result;
+  badge.className=at?'green':'';
+  badge.textContent=translate('returnTo',pct(base.c,base.i))+' ('+translate('records',base.n)+') · '+(at?'#'+at:'— ('+translate('after',observed)+')');
+  detail.replaceChildren(el('span',translate('before',base.n)+' · '+pct(base.c,base.i)+' → '+translate('after',observed)));
+  for(const [index,r] of after.slice(0,observed).entries()){
+    const step=el('span','#'+(index+1)+'  '+pct(r[2],r[1]),index+1===at?'reached':'');
+    step.title=fmt(r[0])+' · '+r[4];
+    detail.append(step);
+  }
+}
+$('resetBrush').onclick=()=>{
+  state.brush=null;state.page=0;render();plot.focus({preventScroll:true});
+};
 function render(){
   if(!state.data)return;
   let s=state.data.sessions.find(x=>x.id===state.key);
@@ -327,24 +379,40 @@ function render(){
   renderScope(s);
   const r=state.data.rows,last=r.at(-1),cut=state.data.cuts.at(-1),total=stats(r);
   const models=[...new Set(r.map(row=>row[4]).filter(Boolean))];
-  const source=state.byId.get(last[5])||s;
-  state.view=selectRows(r,state.data.cuts,state.period,state.customRange);
-  let a=stats(state.view);
+  const now=new Date();
+  cancelBrush();
+  state.view=state.brush?brushRows(r,state.brush):[];
+  if(!state.view.length){
+    state.brush=null;
+    state.view=selectRows(r,state.data.cuts,state.period,state.customRange,now);
+  }
+  const a=stats(state.view);
   text('title',sessionName(s));
   $('meta').replaceChildren(el('span',models.join(' · ')||s.model||translate('model'),'badge'),el('span',translate('meta',num(total.n),state.data.cuts.length,fmt(last[0]))));
   const periodKey=state.period==='today'?'today':state.period==='week'?'week7':state.period==='custom'?'custom':state.period===-1?'since':state.period===0?'all':state.period===10?'ten':state.period===50?'fifty':state.period===100?'hundred':'all';
   text('hit',pct(a.c,a.i));
-  text('ratio',translate(periodKey)+(state.period===a.n?'':' · '+translate('records',num(a.n))));
+  $('selection').hidden=!state.brush;
+  if(state.brush){
+    text('selectedRange',fmt(state.view[0][0])+' – '+fmt(state.view.at(-1)[0])+' · '+translate('records',num(a.n)));
+    text('resetBrush','↶ '+translate(periodKey));
+  }
+  text('ratio',state.brush?translate('records',num(a.n)):translate(periodKey)+(state.period===a.n?'':' · '+translate('records',num(a.n))));
+  renderTrend(r,now);
   text('input',num(a.i));
   text('cache',num(a.c));
   text('unc',num(a.u));
   text('cachePct',translate('ofTotal',pct(a.c,a.i)));
   text('sumHint',translate('avgInput')+' '+(a.n?num(Math.round(a.i/a.n)):'—'));
   text('average',translate('average')+' '+(a.n?num(Math.round(a.u/a.n)):'—'));
-  const latestSpan=el('span',(last[5]?ownerName(last[5])+' · ':'')+`${translate('latest')} ${num(last[1])} ${translate('tokenUnit')}`);
-  latestSpan.title=translate('window')+' '+(source.window?num(source.window):'—');
-  const info=[latestSpan];
-  if(state.data.config.threshold&&last[1])info.push(el('span',translate('shareThreshold',(100*last[1]/state.data.config.threshold).toFixed(0)+'%')));
+  const latest=state.view.at(-1);
+  const info=[];
+  if(latest){
+    const source=state.byId.get(latest[5])||s;
+    const latestSpan=el('span',(latest[5]?ownerName(latest[5])+' · ':'')+`${translate('latest')} ${num(latest[1])} ${translate('tokenUnit')}`);
+    latestSpan.title=translate('window')+' '+(source.window?num(source.window):'—');
+    info.push(latestSpan);
+    if(state.data.config.threshold&&latest[1])info.push(el('span',translate('shareThreshold',(100*latest[1]/state.data.config.threshold).toFixed(0)+'%')));
+  }
   info.push(el('span',translate('threshold')+' '+(state.data.config.threshold?num(state.data.config.threshold):translate('unset'))));
   info.push(el('span',translate('output')+' '+num(a.o)+' '+translate('tokenUnit')));
   $('latest').replaceChildren(...info);
@@ -353,6 +421,7 @@ function render(){
     const owner=state.data.cutOwners?.at(-1);
     const sample=last[5]?r.filter(x=>x[5]===owner):r;
     const before=sample.filter(x=>x[0]<=cut),after=sample.filter(x=>x[0]>cut);
+    renderRecovery(before,after,owner);
     const n=Math.min(10,before.length,after.length);
     if(cut!==state.shownCut){$('compactDetails').open=false;state.shownCut=cut}
     $('compare').replaceChildren();
@@ -362,7 +431,7 @@ function render(){
       const rateCls=rateAfter<rateBefore?'low':rateAfter>rateBefore?'green':'';
       const missBefore=sb.u/n,missAfter=sa.u/n;
       const missCls=missAfter>missBefore?'low':missAfter<missBefore?'green':'';
-      $('cutSummary').replaceChildren(document.createTextNode(fmt(cut)+(last[5]?' · '+ownerName(owner):'')+' · '+translate('rate')+' '+pct(sb.c,sb.i)+' → '),el('b',pct(sa.c,sa.i),rateCls));
+      $('cutSummary').replaceChildren(document.createTextNode(fmt(cut)+(last[5]?' · '+ownerName(owner):'')+' · '+translate('before',n)+' '+pct(sb.c,sb.i)+' → '),el('b',translate('after',n)+' '+pct(sa.c,sa.i),rateCls));
       const makeCol=(cls,head,b,isAfter)=>{
         const col=el('div',null,'cmp-col '+cls);
         col.append(el('div',head,'cmp-head'));
@@ -399,7 +468,7 @@ function renderDiagnostics(){
     const s=stats(selectRows(state.data.rows,state.data.cuts,p,state.customRange));
     b.replaceChildren(el('span',translate(b.dataset.i18n)));
     b.disabled=p===-1&&!state.data.cuts.length;
-    b.setAttribute('aria-pressed',String(String(p)===String(state.period)));
+    b.setAttribute('aria-pressed',String(!state.brush&&String(p)===String(state.period)));
     b.title=translate('records',num(s.n))+' · '+pct(s.c,s.i);
   }
   text('chartSignal',translate('legLow')+' / '+translate('legFall'));
@@ -417,24 +486,24 @@ function renderDiagnostics(){
     };
     $('signals').append(b);
   }
+  const switches=state.view.filter(r=>metrics.get(r).modelSwitch).length;
+  $('switches').hidden=!switches&&state.filtered!=='modelSwitch';
+  text('switches','◆ '+translate('causeModel')+'  '+num(switches));
   const lowRows=state.view.filter(r=>metrics.get(r).weak);
   const weak=stats(lowRows),totalMiss=stats(state.view).u;
   const impact=$('impact');
   impact.replaceChildren();
   if(!state.view.length)impact.textContent=translate('empty');
   else{
+    const {peak,count,miss}=impactStats(state.view,metrics);
+    const sentence=el('div',count?translate('impactText',num(count),num(state.view.length),pct(miss,totalMiss)):translate('noDrops'),'insight');
+    impact.append(sentence);
     const summary=el('span',translate('legLow')+' · '+translate('records',num(weak.n))+' · '+translate('miss')+' ');
     summary.append(el('b',num(weak.u)+' / '+num(totalMiss)+(totalMiss?' ('+pct(weak.u,totalMiss)+')':'')));
     impact.append(summary);
-    // Surface the largest uncached contribution among the marked requests.
-    let peak;
-    for(const r of state.view){
-      const m=metrics.get(r);
-      if((m.weak||m.fall)&&(!peak||r[1]-r[2]>=peak[1]-peak[2]))peak=r;
-    }
     if(peak){
       const m=metrics.get(peak);
-      const jump=el('button',translate('legLow')+' / '+translate('legFall')+' · '+translate('mostUncached')+'  '+num(peak[1]-peak[2])+'  ↗');
+      const jump=el('button',translate('legLow')+' / '+translate('legFall')+' · '+translate('mostUncached')+'  '+num(peak[1]-peak[2])+' ('+pct(peak[1]-peak[2],totalMiss)+')  ↗');
       jump.type='button';jump.id='peak';jump.title=tipText(peak);
       jump.onclick=()=>locateRequest(peak);
       const context=[fmt(peak[0]),peak[5]?ownerName(peak[5]):'',pct(peak[2],peak[1]),m.reasons.length?causeLine(peak,m):''];
@@ -520,6 +589,10 @@ $('ruleForm').onsubmit=e=>{
 window.addEventListener('storage',e=>{
   if(state.key&&(!e.key||e.key.startsWith(ruleKey('')))&&!$('rules').open)render();
 });
+$('switches').onclick=()=>{
+  filterRows(state.filtered==='modelSwitch'?'showAll':'modelSwitch');
+  $('details').scrollIntoView({block:'start'});
+};
 function filterRows(id){
   state.filtered=id;state.page=0;table();
 }
@@ -579,6 +652,7 @@ function table(rows=detailRows()){
   $('owner').hidden=!showOwner;
   $('flagsHead').hidden=!showFlags;
   for(const b of $('signals').children)b.setAttribute('aria-pressed',String(b.dataset.signal===state.filtered));
+  $('switches').setAttribute('aria-pressed',String(state.filtered==='modelSwitch'));
   const chip=$('filterChip');
   chip.hidden=state.filtered==='showAll';
   if(!chip.hidden){
@@ -595,7 +669,7 @@ function table(rows=detailRows()){
     if(state.selectedRow&&state.selectedRow===requestKey(r)){
       tr.setAttribute('aria-current','true');tr.tabIndex=-1;
     }
-    tr.title=(r[4]?r[4]+' · ':'')+'#'+m.n;
+    tr.title=(m.modelSwitch?m.prevModel+' → ':'')+(r[4]?r[4]+' · ':'')+'#'+m.n;
     tr.append(time);
     if(showOwner&&r[5]){const td=el('td',ownerName(r[5]),'owner');td.title=td.textContent;tr.append(td)}
     const delta=m.delta===null?'—':(m.delta>0?'+':'')+num(m.delta);
@@ -708,15 +782,22 @@ async function load(target=state.key,mode=state.scope){
     const d=await res.json();
     if(id!==state.seq)return;
     const languageChanged=syncLanguage(d.systemLanguage);
+    const clockRange=['today','week','custom'].includes(String(state.period))&&!state.brush;
     const changed=syncZone()||languageChanged||!state.data||state.key!==d.selected||state.data.scope!==d.scope||
       JSON.stringify(state.data.sessions)!==JSON.stringify(d.sessions)||state.data.cuts.length!==d.cuts.length||
-      state.data.config.threshold!==d.config.threshold;
-    state.data=d;state.key=d.selected||'';state.scope=mode;
+      state.data.config.threshold!==d.config.threshold||
+      (clockRange&&new Date(state.lastUpdate).toDateString()!==new Date().toDateString());
+    if(state.key!==d.selected||state.data?.scope!==d.scope)state.brush=null;
+    // Keep row identities consistent with the rendered view on unchanged polls.
+    if(changed)state.data=d;
+    else state.data.errors=d.errors;
+    state.key=d.selected||'';state.scope=mode;
     if(changed){
       if(state.key)history.replaceState(null,'','#'+state.key);
       if(state.period===-1&&!d.cuts.length)state.period=50;
       groupSessions();sessions();render();
     }
+    else if(clockRange&&state.view.length)renderTrend(state.data.rows,new Date());
     state.lastUpdate=Date.now();showState();
   }catch(error){
     if(id!==state.seq)return;
@@ -756,6 +837,7 @@ $('period').onclick=e=>{
     }
     return;
   }
+  state.brush=null;
   state.period=/^-?\d+$/.test(raw)?Number(raw):raw;
   state.page=0;
   $('customRange').hidden=true;
@@ -767,11 +849,11 @@ $('applyRange').onclick=()=>{
   let from=f?new Date(f+'T00:00:00').getTime():0;
   let to=t?new Date(t+'T23:59:59.999').getTime():Infinity;
   if(from>to){const swap=from;from=to;to=swap}
-  state.customRange={from,to};state.period='custom';state.page=0;$('customRange').hidden=true;render();
+  state.brush=null;state.customRange={from,to};state.period='custom';state.page=0;$('customRange').hidden=true;render();
 };
 $('filterChip').onclick=()=>filterRows('showAll');$('rowSearch').oninput=()=>{state.rowQuery=$('rowSearch').value;state.page=0;table()};$('rateBand').onchange=()=>{state.rateBand=$('rateBand').value;state.page=0;table()};$('rowSort').onchange=()=>{state.page=0;table()};$('prev').onclick=()=>{state.page--;table()};$('next').onclick=()=>{state.page++;table()};
 $('exportCsv').onclick=exportCsv;
-$('chartView').onclick=e=>{const b=e.target.closest('button[data-view]');if(!b)return;state.chartView=b.dataset.view;state.hover=-1;tip.hidden=true;updateChartUI();syncChartCursor();draw()};
+$('chartView').onclick=e=>{const b=e.target.closest('button[data-view]');if(!b)return;cancelBrush();state.chartView=b.dataset.view;state.hover=-1;tip.hidden=true;updateChartUI();syncChartCursor();draw()};
 $('helpButton').onclick=()=>$('helpDialog').showModal();
 $('closeHelp').onclick=()=>$('helpDialog').close();
 $('sideToggle').onclick=()=>{

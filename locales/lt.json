@@ -152,5 +152,10 @@
   "rateAll": "Visi pataikymo rodikliai",
   "locate": "Paskutinė užklausa",
   "comfortable": "Erdvus",
-  "dense": "Glaustas"
+  "dense": "Glaustas",
+  "previous": "Ankstesnis intervalas",
+  "brushHint": "Vilkite norėdami pasirinkti intervalą",
+  "impactText": "Mažo pataikymo rodiklio ar staigaus kritimo užklausos ({0} iš {1}) sudaro {2} neįrašytos į podėlį įvesties.",
+  "noDrops": "Nėra žemo rodiklio ar staigaus kritimo.",
+  "returnTo": "Pirmas grįžimas iki {0}"
 }

@@ -123,6 +123,39 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
     assert.equal(document.documentElement.dataset.density, 'compact');
     assert.equal(window.localStorage.getItem('codex-cache-monitor.density'), 'compact');
 
+    // Model switch at a high hit rate stays visible and filterable.
+    assert.equal($('switches').hidden,false);
+    assert.match($('impact').textContent,/2 of 12/);
+    assert.equal($('trend').hidden,true);
+    // Same-model baseline is 90.5%. Post-cut hits are 87%, then 93%.
+    assert.match($('recovery').textContent,/90.5%.*#2/);
+    click($('switches'));
+    assert.equal($('rows').children.length,1);
+    assert.match($('rows').firstChild.title,/gpt-6.2 → gpt-6.3/);
+    click($('switches'));
+    // Brush an inclusive subrange. A generated click after release must not navigate.
+    const drag = (type,x) => {
+      const event = new window.MouseEvent(type,{bubbles:true});
+      Object.defineProperties(event,{offsetX:{value:x},pointerId:{value:5}});
+      $('plot').dispatchEvent(event);
+    };
+    drag('pointerdown',628);drag('pointermove',468);
+    assert.match($('liveRange').textContent,/4/);
+    drag('pointerup',468);pick(468);
+    assert.equal($('selection').hidden,false);
+    assert.equal($('rows').children.length,4);
+    assert.equal($('trend').hidden,false);
+    assert.match($('trend').textContent,/Previous range/);
+    assert.equal($('liveRange').textContent,'');
+    click($('resetBrush'));
+    assert.equal($('selection').hidden,true);
+    assert.equal($('rows').children.length,10);
+    const shiftLeft=()=> $('plot').dispatchEvent(new window.KeyboardEvent('keydown',{key:'ArrowLeft',shiftKey:true}));
+    key('End');shiftLeft();key('Escape');
+    assert.equal($('selection').hidden,true);
+    key('End');shiftLeft();shiftLeft();key('Enter');
+    assert.equal($('rows').children.length,3);
+
     // Range switch: entire session keeps all 12 rows (10 per page).
     click(document.querySelector('#period button[data-n="0"]'));
     assert.match($('size').textContent, /12/);

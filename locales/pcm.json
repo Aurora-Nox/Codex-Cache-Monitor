@@ -152,5 +152,10 @@
   "rateAll": "All hit rates",
   "locate": "Last request",
   "comfortable": "Give space",
-  "dense": "Pack am"
+  "dense": "Pack am",
+  "previous": "Last period",
+  "brushHint": "Drag to choose range",
+  "impactText": "For {1} requests, {0} get low hit rate or sharp drop. Dem make up {2} of input wey no dey cache.",
+  "noDrops": "No low hit rate or sharp drop for here.",
+  "returnTo": "First time e reach {0} again"
 }

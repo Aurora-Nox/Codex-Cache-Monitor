@@ -152,5 +152,10 @@
   "rateAll": "Alla träffrekvenser",
   "locate": "Senaste begäran",
   "comfortable": "Luftig",
-  "dense": "Kompakt"
+  "dense": "Kompakt",
+  "previous": "Föregående period",
+  "brushHint": "Dra för att välja intervall",
+  "impactText": "{0} av {1} anrop hade låg eller kraftigt fallande träffgrad och stod för {2} av indata utanför cachen.",
+  "noDrops": "Ingen låg träffgrad eller kraftig nedgång.",
+  "returnTo": "Första återgång till {0}"
 }

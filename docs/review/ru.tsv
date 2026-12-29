@@ -152,3 +152,8 @@ rateAll	All hit rates	Все доли попаданий
 locate	Latest request	Последний запрос	
 comfortable	Comfortable	Свободно	
 dense	Compact	Компактно	
+previous	Previous range	Предыдущий период	
+brushHint	Drag to select a range	Выделите диапазон мышью	
+impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	На запросы с низкой долей попаданий или резким спадом ({0} из {1}) приходится {2} ввода вне кэша.	
+noDrops	No low hit rates or sharp drops in this range.	Нет низких показателей попаданий и резких спадов.	
+returnTo	First return to {0}	Первый возврат к {0}	

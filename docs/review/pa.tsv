@@ -152,3 +152,8 @@ rateAll	All hit rates	ਸਾਰੇ ਹਿੱਟ ਰੇਟ
 locate	Latest request	ਆਖਰੀ ਬੇਨਤੀ	
 comfortable	Comfortable	ਖੁੱਲ੍ਹਾ	
 dense	Compact	ਸੰਘਣਾ	
+previous	Previous range	ਪਿਛਲਾ ਸਮਾਂ	
+brushHint	Drag to select a range	ਸਮਾਂ ਚੁਣਨ ਲਈ ਖਿੱਚੋ	
+impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	{1} ਵਿੱਚੋਂ {0} ਬੇਨਤੀਆਂ ਦੀ ਹਿੱਟ ਦਰ ਘੱਟ ਸੀ ਜਾਂ ਤੇਜ਼ੀ ਨਾਲ ਡਿੱਗੀ। ਬਿਨਾਂ ਕੈਸ਼ ਵਾਲੇ ਇਨਪੁੱਟ ਵਿੱਚ ਇਨ੍ਹਾਂ ਦਾ ਹਿੱਸਾ {2} ਸੀ।	
+noDrops	No low hit rates or sharp drops in this range.	ਘੱਟ ਹਿੱਟ ਦਰ ਜਾਂ ਤੇਜ਼ ਗਿਰਾਵਟ ਨਹੀਂ ਹੈ।	
+returnTo	First return to {0}	ਪਹਿਲੀ ਵਾਰ {0} ਉੱਤੇ ਵਾਪਸੀ	

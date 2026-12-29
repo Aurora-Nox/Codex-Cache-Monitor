@@ -152,3 +152,8 @@ rateAll	All hit rates	Dukan adadin samu
 locate	Latest request	Buƙata ta ƙarshe	
 comfortable	Comfortable	Faɗi	
 dense	Compact	Matse	
+previous	Previous range	Lokacin baya	
+brushHint	Drag to select a range	Ja don zaɓar zango	
+impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	Cikin buƙatu {1}, {0} masu ƙarancin nasara ko faɗuwa kwatsam sun samar da {2} na shigarwar da ba a ajiye ba.	
+noDrops	No low hit rates or sharp drops in this range.	Babu ƙarancin nasara ko faɗuwa kwatsam.	
+returnTo	First return to {0}	Komawa {0} na farko	

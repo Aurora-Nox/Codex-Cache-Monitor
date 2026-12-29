@@ -43,7 +43,7 @@ function analyze(rows,selected,cuts,cutOwners,lookup){
     const delta=prev?r[1]-prev[1]:null;
     const rate=r[2]/r[1],change=prev?rate-prev[2]/prev[1]:null;
     const comparable=prev&&!compact&&prev[4]===r[4];
-    const modelSwitch=!!prev&&prev[4]!==r[4];
+    const modelSwitch=!!(prev?.[4]&&r[4]&&prev[4]!==r[4]);
     const jump=!!prev&&delta>=minInputDrop;
     const reasons=[];
     if(!prev)reasons.push('first');
@@ -101,9 +101,88 @@ function selectRows(rows,cuts,period,custom,now){
   }
   return period===-1?rows.filter(x=>x[0]>cuts.at(-1)):period?rows.slice(-period):rows;
 }
+// Request ranges compare consecutive, disjoint groups. Date ranges use the
+// same local wall-clock cutoff in the previous calendar block, including DST.
+function previousRows(rows,view,period,custom,now=new Date()){
+  if(!view.length||period===0)return [];
+  if(typeof period==='number'||period==='brush'){
+    const start=rows.indexOf(view[0]),n=view.length;
+    if((period>0&&n!==period)||start<n)return [];
+    return rows.slice(start-n,start);
+  }
+  const [from,to]=timeRange(period,custom,now);
+  const end=Math.min(to,now.getTime());
+  if(!from||end<from)return [];
+  const day=t=>{
+    const d=new Date(t);
+    return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
+  };
+  const days=day(end)-day(from)+1;
+  const earlier=t=>{
+    const d=new Date(t);
+    return d.setDate(d.getDate()-days);
+  };
+  const left=earlier(from),right=earlier(end);
+  return rows.filter(r=>r[0]>=left&&r[0]<=right&&r[0]<from);
+}
+function changes(current,prior){
+  if(!current.i||!prior.i)return null;
+  const pp=(current.c/current.i-prior.c/prior.i)*100;
+  return {pp,miss:current.u-prior.u,input:current.i-prior.i,cache:current.c-prior.c};
+}
+function impactStats(view,metrics){
+  let peak=null,count=0,miss=0;
+  for(const r of view){
+    const m=metrics.get(r);
+    if(!m.weak&&!m.fall)continue;
+    count++;
+    miss+=r[1]-r[2];
+    if(!peak||r[1]-r[2]>=peak[1]-peak[2])peak=r;
+  }
+  return {peak,count,miss};
+}
+// The first post-cut hit at the weighted pre-cut rate is an observation,
+// not a guarantee of sustained recovery. Stop at model and cut boundaries.
+function firstReturn(before,after,previousCut){
+  const model=before.at(-1)?.[4];
+  if(!model||!after.length)return null;
+  const pre=[];
+  for(let i=before.length-1;i>=0&&pre.length<10;i--){
+    const r=before[i];
+    if(r[0]<=previousCut||r[4]!==model)break;
+    pre.push(r);
+  }
+  const base=stats(pre);
+  if(!base.c)return null;
+  let observed=0,at=0;
+  for(const r of after){
+    if(r[4]!==model||observed===10)break;
+    observed++;
+    if(!at&&r[2]/r[1]>=base.c/base.i)at=observed;
+  }
+  return observed?{base,at,observed}:null;
+}
+// Anchor both ends to the original data, even as new requests arrive.
+function brushRows(rows,brush){
+  const indexFor=anchor=>{
+    let seen=0;
+    return rows.findIndex(r=>r[0]===anchor.time&&r[5]===anchor.agent&&++seen===anchor.ordinal);
+  };
+  const start=indexFor(brush.from),end=indexFor(brush.to);
+  return start<0||end<start?[]:rows.slice(start,end+1);
+}
+function brushAnchor(rows,r){
+  let ordinal=0;
+  for(const item of rows){
+    if(item[0]===r[0]&&item[5]===r[5])ordinal++;
+    if(item===r)break;
+  }
+  return {time:r[0],agent:r[5],ordinal};
+}
 let diagnostics;
 const dollars=n=>n===null?'—':n>0&&n<.0001?'< $0.0001':'$'+n.toFixed(4);
 function signalLabel(id){
+  if(id==='modelSwitch')return translate('causeModel');
   if(id==='weak')return translate('rate')+' < 50%';
   if(id==='zero')return translate('rate')+' = 0%';
   if(id==='shrink')return translate('sigDrop',num(minInputDrop));
@@ -118,10 +197,11 @@ function causeLine(r,m){
 function rowFlags(m){
   const out=[];
   if(m.compact)out.push([translate('compaction'),'']);
+  if(m.modelSwitch)out.push([translate('causeModel'),'cause']);
   if(m.zero||m.weak)out.push([m.zero?'0%':'< 50%','low']);
   if(m.fall)out.push(['↓ '+(-m.change*100).toFixed(1)+' '+translate('points'),'low']);
   if(m.shrink)out.push([translate('input')+' ↓','low']);
-  if((m.weak||m.fall)&&m.reasons.length)for(const id of m.reasons)out.push([causeLabel(id),'cause']);
+  if((m.weak||m.fall)&&m.reasons.length)for(const id of m.reasons)if(id!=='model')out.push([causeLabel(id),'cause']);
   return out;
 }
 function matchDetailRow(r,m,q,band,agent){

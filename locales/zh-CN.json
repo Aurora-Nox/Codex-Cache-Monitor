@@ -152,5 +152,10 @@
   "rateAll": "全部命中率",
   "locate": "定位最新请求",
   "comfortable": "舒适",
-  "dense": "紧凑"
+  "dense": "紧凑",
+  "previous": "上一时段",
+  "brushHint": "拖动框选区间",
+  "impactText": "{1} 次请求中有 {0} 次低命中或骤降，占未缓存输入的 {2}。",
+  "noDrops": "本区间没有低命中或骤降请求。",
+  "returnTo": "首次达到压缩前基准 {0}"
 }

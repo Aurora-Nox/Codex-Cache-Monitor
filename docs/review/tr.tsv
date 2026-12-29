@@ -152,3 +152,8 @@ rateAll	All hit rates	Tüm isabet oranları
 locate	Latest request	Son istek	
 comfortable	Comfortable	Ferah	
 dense	Compact	Sıkı	
+previous	Previous range	Önceki aralık	
+brushHint	Drag to select a range	Aralık seçmek için sürükleyin	
+impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	{1} isteğin düşük isabetli veya keskin düşüşlü {0} tanesi önbelleksiz girdinin {2} kadarını oluşturdu.	
+noDrops	No low hit rates or sharp drops in this range.	Düşük isabet veya keskin düşüş yok.	
+returnTo	First return to {0}	{0} düzeyine ilk dönüş	

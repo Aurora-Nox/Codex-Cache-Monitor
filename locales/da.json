@@ -152,5 +152,10 @@
   "rateAll": "Alle træfprocenter",
   "locate": "Seneste anmodning",
   "comfortable": "Luftig",
-  "dense": "Kompakt"
+  "dense": "Kompakt",
+  "previous": "Forrige periode",
+  "brushHint": "Træk for at vælge interval",
+  "impactText": "{0} af {1} kald med lav eller kraftigt faldende træfprocent stod for {2} af input uden cache.",
+  "noDrops": "Ingen lav træfprocent eller kraftige fald.",
+  "returnTo": "Første retur til {0}"
 }

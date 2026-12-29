@@ -152,3 +152,8 @@ rateAll	All hit rates	Todas as taxas
 locate	Latest request	Última solicitação	
 comfortable	Comfortable	Confortável	
 dense	Compact	Compacta	
+previous	Previous range	Período anterior	
+brushHint	Drag to select a range	Arraste para selecionar	
+impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	Das {1} solicitações, as {0} com taxa baixa ou queda brusca representam {2} da entrada sem cache.	
+noDrops	No low hit rates or sharp drops in this range.	Nenhuma taxa baixa ou queda brusca.	
+returnTo	First return to {0}	Primeiro retorno a {0}	

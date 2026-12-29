@@ -152,5 +152,10 @@
   "rateAll": "Vse stopnje zadetkov",
   "locate": "Zadnja zahteva",
   "comfortable": "Prostorno",
-  "dense": "Strnjeno"
+  "dense": "Strnjeno",
+  "previous": "Prejšnje obdobje",
+  "brushHint": "Povlecite za izbiro razpona",
+  "impactText": "Zahteve z nizkim deležem zadetkov ali močnim padcem ({0} od {1}) predstavljajo {2} vnosa izven predpomnilnika.",
+  "noDrops": "Ni nizkega deleža zadetkov ali močnega padca.",
+  "returnTo": "Prva vrnitev na {0}"
 }

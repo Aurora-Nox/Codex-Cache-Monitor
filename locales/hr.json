@@ -152,5 +152,10 @@
   "rateAll": "Sve stope pogodaka",
   "locate": "Zadnji zahtjev",
   "comfortable": "Prostrano",
-  "dense": "Zbijeno"
+  "dense": "Zbijeno",
+  "previous": "Prethodno razdoblje",
+  "brushHint": "Povucite za odabir raspona",
+  "impactText": "Od {1} zahtjeva, njih {0} s niskom stopom pogodaka ili naglim padom čini {2} ulaza izvan predmemorije.",
+  "noDrops": "Nema niske stope pogodaka ni naglog pada.",
+  "returnTo": "Prvi povratak na {0}"
 }

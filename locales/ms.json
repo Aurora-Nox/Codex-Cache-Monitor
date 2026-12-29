@@ -152,5 +152,10 @@
   "rateAll": "Semua kadar hit",
   "locate": "Permintaan terkini",
   "comfortable": "Lapang",
-  "dense": "Padat"
+  "dense": "Padat",
+  "previous": "Julat sebelumnya",
+  "brushHint": "Seret untuk memilih julat",
+  "impactText": "Daripada {1} permintaan, {0} dengan kadar rendah atau penurunan mendadak menyumbang {2} input tanpa cache.",
+  "noDrops": "Tiada kadar rendah atau penurunan mendadak.",
+  "returnTo": "Kali pertama kembali ke {0}"
 }

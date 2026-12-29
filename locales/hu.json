@@ -152,5 +152,10 @@
   "rateAll": "Minden találati arány",
   "locate": "Utolsó kérés",
   "comfortable": "Szellős",
-  "dense": "Kompakt"
+  "dense": "Kompakt",
+  "previous": "Előző időszak",
+  "brushHint": "Húzással jelöljön ki egy tartományt",
+  "impactText": "Az összesen {1} kérésből {0} alacsony vagy hirtelen csökkenő találati arányú kérés adta a nem gyorsítótárazott bemenet {2} részét.",
+  "noDrops": "Nincs alacsony találati arány vagy hirtelen esés.",
+  "returnTo": "Első visszatérés erre a szintre: {0}"
 }

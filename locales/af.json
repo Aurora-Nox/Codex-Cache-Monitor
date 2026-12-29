@@ -152,5 +152,10 @@
   "rateAll": "Alle treftempos",
   "locate": "Jongste versoek",
   "comfortable": "Ruim",
-  "dense": "Kompak"
+  "dense": "Kompak",
+  "previous": "Vorige tydperk",
+  "brushHint": "Sleep om te kies",
+  "impactText": "{0} van {1} versoeke met ’n lae trefkoers of skerp daling het {2} van die invoer buite die kas uitgemaak.",
+  "noDrops": "Geen lae trefkoers of skerp daling nie.",
+  "returnTo": "Eerste terugkeer na {0}"
 }

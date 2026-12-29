@@ -53,13 +53,20 @@
 <label class="field"><span data-i18n="dateTo">结束日期</span><input type="date" id="rangeTo"></label>
 <button type="button" id="applyRange" data-i18n="apply">应用</button>
 </div>
+<div id="selection" hidden>
+  <span id="selectedRange" role="status"></span>
+  <button type="button" id="resetBrush"></button>
+</div>
 <div class="cards">
   <div class="card"><span data-i18n="hit">缓存命中率</span><strong id="hit"></strong><small id="ratio"></small></div>
   <div class="card"><span data-i18n="uncached">未缓存输入 Token</span><strong id="unc"></strong><small id="average"></small></div>
   <div class="card"><span data-i18n="total">总输入 Token</span><strong id="input"></strong><small id="sumHint"></small></div>
   <div class="card"><span data-i18n="cached">已缓存输入 Token</span><strong id="cache"></strong><small id="cachePct"></small></div>
 </div>
-<section class="box"><div class="row"><h2 id="chartHeading">请求命中率</h2><div class="flex tools chart-tools"><div class="seg seg-sm" id="chartView"><button type="button" data-view="rate" data-i18n="viewRate" aria-pressed="true">命中率</button><button type="button" data-view="tokens" data-i18n="viewTokens" aria-pressed="false">输入量</button></div><small id="legendRate"><span class="low">●</span> <span id="chartSignal"></span>　 <span class="green">┊</span> <span data-i18n="compaction">上下文压缩</span></small><small id="legendTokens" hidden><span class="low">┈</span> <span id="legendThreshold"></span>　 <span class="muted-dash">┈</span> <span id="legendWindow"></span></small></div></div><div class="chart"><canvas id="plot" tabindex="0" role="slider" aria-orientation="horizontal" aria-controls="details" aria-keyshortcuts="ArrowLeft ArrowRight Home End Enter Space" aria-label="按请求顺序绘制的缓存命中率折线图"></canvas><div id="tip" hidden></div></div><div class="flex info note"><div class="flex" id="latest"></div>
+<div id="trend" hidden></div>
+<section class="box"><div class="row"><h2 id="chartHeading">请求命中率</h2><div class="flex tools chart-tools"><div class="seg seg-sm" id="chartView"><button type="button" data-view="rate" data-i18n="viewRate" aria-pressed="true">命中率</button><button type="button" data-view="tokens" data-i18n="viewTokens" aria-pressed="false">输入量</button></div><button type="button" id="switches" hidden aria-pressed="false"></button><small id="legendRate"><span class="low">●</span> <span id="chartSignal"></span>　 <span class="green">┊</span> <span data-i18n="compaction">上下文压缩</span></small><small id="legendTokens" hidden><span class="low">┈</span> <span id="legendThreshold"></span>　 <span class="muted-dash">┈</span> <span id="legendWindow"></span></small></div></div><div class="chart"><canvas aria-describedby="brushHint" id="plot" tabindex="0" role="slider" aria-orientation="horizontal" aria-controls="details" aria-keyshortcuts="ArrowLeft ArrowRight Home End Enter Space" aria-label="按请求顺序绘制的缓存命中率折线图"></canvas><div id="tip" hidden></div></div><div class="flex note chart-caption"><span id="brushHint" data-i18n="brushHint"></span>
+<span id="liveRange" role="status"></span></div>
+<div class="flex info note"><div class="flex" id="latest"></div>
   <button type="button" id="locate" aria-controls="details" data-i18n="locate"></button>
 </div>
 <div id="excluded" class="note" hidden>
@@ -94,7 +101,7 @@
     <div class="pager"><button type="submit" data-i18n="save"></button></div>
   </form>
 </dialog>
-<section id="compact" class="box"><details id="compactDetails"><summary><strong class="sum-title" data-i18n="comparison">最近一次压缩前后</strong><small id="cutSummary"></small></summary><div class="compact-body"><div id="compare" class="scroll"></div><div class="note" id="cutNote"></div></div></details></section>
+<section id="compact" class="box"><details id="compactDetails"><summary><strong class="sum-title" data-i18n="comparison">最近一次压缩前后</strong><small id="cutSummary"></small><span id="recovery" hidden></span></summary><div class="compact-body"><div id="compare" class="scroll"></div><div id="recoveryDetail" hidden></div><div class="note" id="cutNote"></div></div></details></section>
 <section id="details" class="box"><div class="row"><h2><span data-i18n="details">请求明细</span> <small id="size"></small></h2><div class="flex tools">
 <input id="rowSearch" type="search" data-placeholder="rowFilter" data-aria-label="rowFilter" autocomplete="off">
 <select id="rateBand" data-aria-label="rate"><option value="all" data-i18n="rateAll">全部命中率</option><option value="low">&lt; 50%</option><option value="mid">50–90%</option><option value="high">≥ 90%</option></select>

@@ -152,5 +152,10 @@
   "rateAll": "Všetky miery zásahu",
   "locate": "Posledná požiadavka",
   "comfortable": "Vzdušné",
-  "dense": "Kompaktné"
+  "dense": "Kompaktné",
+  "previous": "Predošlé obdobie",
+  "brushHint": "Potiahnutím vyberte rozsah",
+  "impactText": "Požiadavky s nízkou úspešnosťou alebo prudkým poklesom ({0} z {1}) tvoria {2} vstupu mimo vyrovnávacej pamäte.",
+  "noDrops": "Žiadna nízka úspešnosť ani prudký pokles.",
+  "returnTo": "Prvý návrat na {0}"
 }

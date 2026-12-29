@@ -152,5 +152,10 @@
   "rateAll": "Tüm isabet oranları",
   "locate": "Son istek",
   "comfortable": "Ferah",
-  "dense": "Sıkı"
+  "dense": "Sıkı",
+  "previous": "Önceki aralık",
+  "brushHint": "Aralık seçmek için sürükleyin",
+  "impactText": "{1} isteğin düşük isabetli veya keskin düşüşlü {0} tanesi önbelleksiz girdinin {2} kadarını oluşturdu.",
+  "noDrops": "Düşük isabet veya keskin düşüş yok.",
+  "returnTo": "{0} düzeyine ilk dönüş"
 }

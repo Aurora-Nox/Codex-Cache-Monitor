@@ -17,6 +17,7 @@ function tipText(r){
   if(state.chartView==='tokens'&&state.data.config.threshold)out+='\n'+translate('shareThreshold',(100*r[1]/state.data.config.threshold).toFixed(0)+'%');
   const dt=diagnosticTitle(m);if(dt)out+='\n'+dt;
   if((m.weak||m.fall)&&m.reasons.length)out+='\n'+causeLine(r,m);
+  else if(m.modelSwitch)out+='\n'+translate('causeModel')+' · '+m.prevModel+' → '+r[4];
   return out+'\n↵ '+translate('details');
 }
 function draw(){
@@ -28,7 +29,7 @@ function draw(){
   const style=getComputedStyle(document.body),color=k=>style.getPropertyValue('--'+k).trim();
   const N=state.view.length,tokens=state.chartView==='tokens';
   const thr=state.data?.config?.threshold||0,win=chartWindow();
-  const maxInput=N?Math.max(...state.view.map(r=>r[1])):0;
+  const maxInput=tokens?state.view.reduce((v,r)=>Math.max(v,r[1]),0):0;
   const top=tokens?((Math.max(maxInput,thr,win)*1.06)||1):1;
   const x=j=>N==1?w/2:42+(w-54)*j/(N-1);
   const yv=v=>tokens?12+(h-43)*(1-v/top):12+(h-43)*(1-v);
@@ -68,6 +69,25 @@ function draw(){
     c.beginPath();c.fillStyle=color(bad?'low':'blue');
     c.arc(x(j),Y(j),j===state.hover?5:N>200?1.6:3.6,0,7);c.fill();
   }
+  // A diamond is a model transition for this agent, not a low-hit signal.
+  for(let j=0;j<N;j++){
+    if(!diagnostics.metrics.get(state.view[j]).modelSwitch)continue;
+    const px=x(j),py=7;
+    c.strokeStyle=color('switch');c.lineWidth=1;c.setLineDash([2,4]);
+    c.beginPath();c.moveTo(px,py);c.lineTo(px,yv(0));c.stroke();c.setLineDash([]);
+    c.fillStyle=color('switch');c.beginPath();c.moveTo(px,py-5);c.lineTo(px+5,py);
+    c.lineTo(px,py+5);c.lineTo(px-5,py);c.closePath();c.fill();
+  }
+  const drag=state.brushing;
+  if(drag&&drag.start!==drag.end){
+    const left=x(Math.min(drag.start,drag.end)),right=x(Math.max(drag.start,drag.end));
+    c.fillStyle=color('blue')+'28';c.fillRect(left,8,right-left,yv(0)-8);
+    c.strokeStyle=color('blue');c.lineWidth=1.5;
+    for(const edge of [left,right]){
+      c.beginPath();c.moveTo(edge,8);c.lineTo(edge,yv(0));c.stroke();
+    }
+    return;
+  }
   if(state.hover>=0&&state.hover<N){
     const r=state.view[state.hover];
     c.lineWidth=1;c.strokeStyle=color('mut');c.beginPath();c.moveTo(x(state.hover),8);c.lineTo(x(state.hover),yv(0));c.stroke();
@@ -89,6 +109,7 @@ function highlightPoint(i){
 function syncChartCursor(){
   const n=state.view.length,i=state.hover<0?n-1:state.hover;
   $('locate').disabled=!n;
+  $('brushHint').hidden=n<2;
   plot.tabIndex=n?0:-1;
   plot.setAttribute('aria-disabled',String(!n));
   plot.setAttribute('aria-valuemin','1');
@@ -96,14 +117,67 @@ function syncChartCursor(){
   plot.setAttribute('aria-valuenow',String(n?i+1:1));
   plot.setAttribute('aria-valuetext',n?tipText(state.view[i]):translate('empty'));
 }
+function applyBrush(a,b){
+  const from=state.view[Math.min(a,b)],to=state.view[Math.max(a,b)];
+  if(!from||!to||from===to)return;
+  state.brush={from:brushAnchor(state.data.rows,from),to:brushAnchor(state.data.rows,to)};
+  state.page=0;
+  render();
+}
+function showBrush(){
+  const {start,end}=state.brushing;
+  const a=stats(state.view.slice(Math.min(start,end),Math.max(start,end)+1));
+  text('liveRange',translate('records',num(a.n))+' · '+pct(a.c,a.i)+' · '+translate('miss')+' '+num(a.u));
+  tip.hidden=true;
+  draw();
+}
+function cancelBrush(){
+  const drag=state.brushing;
+  state.brushing=null;
+  if(drag?.id!=null&&plot.hasPointerCapture?.(drag.id))plot.releasePointerCapture(drag.id);
+  text('liveRange','');
+}
+plot.onpointerdown=e=>{
+  if(e.button!==0||e.isPrimary===false)return;
+  state.skipClick=false;
+  cancelBrush();
+  const i=pointAt(e.offsetX);
+  if(i<0||state.view.length<2)return;
+  state.brushing={id:e.pointerId,start:i,end:i,x:e.offsetX};
+  plot.setPointerCapture?.(e.pointerId);
+};
+function dragIndex(x){
+  return pointAt(Math.max(42,Math.min(plot.clientWidth-12,x)));
+}
+plot.onpointerup=e=>{
+  const drag=state.brushing;
+  if(!drag||e.pointerId!==drag.id)return;
+  const end=dragIndex(e.offsetX);
+  cancelBrush();
+  if(Math.abs(e.offsetX-drag.x)>=5&&end>=0&&end!==drag.start){
+    state.skipClick=true;
+    applyBrush(drag.start,end);
+  }else draw();
+};
+plot.onpointercancel=plot.onlostpointercapture=e=>{
+  if(state.brushing&&state.brushing.id===e.pointerId){cancelBrush();draw()}
+};
 plot.onpointermove=e=>{
+  const drag=state.brushing;
+  if(drag&&drag.id===e.pointerId){
+    const end=dragIndex(e.offsetX);
+    if(end>=0&&end!==drag.end){drag.end=end;showBrush()}
+    return;
+  }
+  if(drag)return;
   const i=pointAt(e.offsetX);
   if(i!==state.hover)highlightPoint(i);
 };
 plot.onpointerleave=()=>{if(document.activeElement!==plot)highlightPoint(-1)};
 plot.onfocus=()=>{if(state.hover<0&&state.view.length)highlightPoint(state.view.length-1)};
-plot.onblur=()=>highlightPoint(-1);
+plot.onblur=()=>{cancelBrush();highlightPoint(-1)};
 plot.onclick=e=>{
+  if(state.skipClick){state.skipClick=false;return}
   const i=pointAt(e.offsetX);
   if(i<0)return;
   highlightPoint(i);
@@ -113,6 +187,19 @@ plot.onkeydown=e=>{
   const end=state.view.length-1;
   if(end<0)return;
   const i=state.hover<0?end:state.hover;
+  if(e.shiftKey&&['ArrowLeft','ArrowRight'].includes(e.key)){
+    if(!state.brushing)state.brushing={id:null,start:i,end:i};
+    const drag=state.brushing;
+    drag.end=Math.max(0,Math.min(end,drag.end+(e.key==='ArrowLeft'?-1:1)));
+    showBrush();e.preventDefault();return;
+  }
+  if(state.brushing){
+    const {start,end:to,id}=state.brushing;
+    cancelBrush();
+    if(e.key==='Enter'&&start!==to){applyBrush(start,to);e.preventDefault();return}
+    if(e.key==='Escape'){state.skipClick=id!=null;draw();e.preventDefault();return}
+    draw();
+  }
   switch(e.key){
     case 'Home':highlightPoint(0);break;
     case 'End':highlightPoint(end);break;

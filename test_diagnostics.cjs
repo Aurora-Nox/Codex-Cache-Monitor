@@ -5,9 +5,9 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 
 const source = readFileSync(join(__dirname,'dashboard.data.js'),'utf8');
-const logic = source.slice(source.indexOf('const targetHit='));
-const { analyze, summarizeGroups, checkRules, selectRows, timeRange, csvCell, matchDetailRow } = new Function('translate',
-  logic + '\nreturn {analyze,summarizeGroups,checkRules,selectRows,timeRange,csvCell,matchDetailRow};'
+const logic = source.slice(source.indexOf('const stats='));
+const { stats, previousRows, changes, impactStats, firstReturn, brushAnchor, brushRows, analyze, summarizeGroups, checkRules, selectRows, timeRange, csvCell, matchDetailRow } = new Function('translate',
+  logic + '\nreturn {stats,previousRows,changes,impactStats,firstReturn,brushAnchor,brushRows,analyze,summarizeGroups,checkRules,selectRows,timeRange,csvCell,matchDetailRow};'
 )(k=>k);
 const rows = [
   [10,10000,9000,1,'x','A'],
@@ -109,4 +109,54 @@ test('detail row search and hit-rate bands',()=>{
   assert.deepEqual(keep('gpt-6.2', 'all'),[1]);
   assert.deepEqual(keep('gpt-6.3 50%', 'low'),[3]);
   assert.deepEqual(keep('a', 'high'),[1]);
+});
+
+test('equal sample comparisons use token weights, omit missing baselines',()=>{
+  const r=[[1,100,50],[2,900,900],[3,400,200],[4,600,300]];
+  const current=r.slice(2),prev=previousRows(r,current,2);
+  assert.deepEqual(prev,r.slice(0,2));
+  const d=changes(stats(current),stats(prev));
+  assert.equal(Math.round(d.pp),-45);
+  assert.equal(d.miss,450);
+  assert.equal(d.input,0);
+  assert.equal(changes(stats([]),stats(prev)),null);
+  assert.deepEqual(previousRows(r,r.slice(1),3),[]);
+  assert.deepEqual(previousRows(r,r,0),[]);
+  assert.deepEqual(previousRows(r,current,-1),prev);
+  assert.deepEqual(previousRows(r,current,'brush'),prev);
+});
+test('date comparisons use matching local times and inclusive calendar bounds',()=>{
+  const time=(day,hour)=>new Date(2026,2,day,hour).getTime();
+  const now=new Date(time(10,14));
+  const r=[[time(2,16)],[time(3,14)],[time(3,15)],[time(6,23)],[time(7,12)],[time(8,0)],[time(9,14)],[time(9,15)],[time(10,10)]];
+  assert.deepEqual(previousRows(r,r.slice(-1),'today',null,now),[r[6]]);
+  assert.deepEqual(previousRows(r,r.slice(3),'week',null,now),r.slice(0,2));
+  assert.deepEqual(previousRows(r,r.slice(5,8),'custom',{from:time(8,0),to:time(10,0)-1},now),r.slice(3,5));
+  assert.deepEqual(previousRows(r,r,'custom',{from:0,to:time(9,0)},now),[]);
+});
+test('count overlapping low hits and drops once and respect per-agent model changes',()=>{
+  const r=[[1,100,95,0,'a','A'],[2,100,90,0,'b','B'],[3,100,20,0,'a','A'],[4,100,89,0,'b','A'],[5,100,90,0,'','B']];
+  const {metrics}=analyze(r,'A',[],[],()=>[]);
+  assert.deepEqual(impactStats(r,metrics),{count:1,miss:80,peak:r[2]});
+  assert.deepEqual(r.filter(x=>metrics.get(x).modelSwitch),[r[3]]);
+  assert.deepEqual(impactStats([],metrics),{count:0,miss:0,peak:null});
+});
+test('return to pre-cut weighted rate stops at the model, cut and ten-sample limits',()=>{
+  const row=(t,c,m='a')=>[t,100,c,0,m];
+  const before=[row(1,0),row(2,80),row(3,100)],after=[row(5,8),row(6,89),row(7,90),row(8,99,'b')];
+  const result=firstReturn(before,after,1);
+  assert.equal(result.at,3);
+  assert.equal(result.observed,3);
+  assert.equal(result.base.n,2);
+  assert.equal(firstReturn(before,[row(5,95,'b')],1),null);
+  assert.equal(firstReturn([],after,0),null);
+  assert.equal(firstReturn([row(2,0)],after,0),null);
+  assert.equal(firstReturn(before,[...Array(10).fill(row(5,20)),row(6,98)],1).at,0);
+  assert.equal(firstReturn(before,[row(5,20),row(6,99,'b'),row(7,91)],1).at,0);
+});
+test('brushed endpoints survive reloads and distinguish simultaneous agent requests',()=>{
+  const r=[[1,1,1,0,'x','a'],[1,2,1,0,'x','b'],[1,3,1,0,'x','a'],[2,4,3,0,'x','b']];
+  const brush={from:brushAnchor(r,r[1]),to:brushAnchor(r,r[2])};
+  assert.deepEqual(brushRows([...structuredClone(r),[3,1,1]],brush),r.slice(1,3));
+  assert.deepEqual(brushRows(r.slice(0,2),brush),[]);
 });

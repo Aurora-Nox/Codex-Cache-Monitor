@@ -10,9 +10,22 @@ Use `?` next to the session title to open the short methodology dialog at any ti
 
 The sidebar shows totals per session; details show 10 rows per page, newest first by **Time ↓**, and can be sorted by **Most uncached input**.
 
+## Comparisons and chart selection
+
+- The last 10, 50 or 100 requests, a chart selection and the range since the latest compaction use the immediately preceding equal number of requests, even outside the original chart. The two samples do not overlap. Full sessions, incomplete count windows and missing input on either side omit the comparison.
+- Today compares with yesterday through the same local time. Last 7 days starts at local midnight six days ago and compares with the period shifted back seven calendar days. Custom dates shift back by the number of covered calendar days, using the current time as a cutoff for ongoing periods. An open start has no comparison. Date ranges may contain different request counts.
+- Hit rate changes are differences of token-weighted rates in percentage points. Input changes are token differences. Hover the previous-range label for its first and last request times.
+- Both chart endpoints are included and stay anchored as new requests arrive. Changing the session, scope or range resets the selection. Filters, pages and CSV follow it. Groups and compaction comparisons still use full history.
+
+## Recovery after compaction
+
+The existing before/after comparison takes equal counts from the same agent on either side, up to ten each. Recovery uses a separate token-weighted baseline from up to ten consecutive same-model requests before the cut, stopping at the previous compaction of that agent. Observe up to ten subsequent requests, stopping at a changed or missing model. #N marks the first request at or above the baseline. This does not establish sustained recovery. A dash indicates no such observation. Missing comparable samples or a zero baseline hide the indicator.
+
 ## Drop diagnosis and causes
 
-**Drop diagnosis** follows the selected range. Requests below 50% and zero-hit requests may overlap; the summary shows how much uncached input the below-50% requests contributed. The shortcut selects the request with the most uncached input among low hits and drops, breaking ties in favor of the latest request. The filter threshold is unified at 50%.
+The summary counts the union of low hits and sharp drops once per request. The combined share and largest individual share both use all uncached input in the selected range as the denominator. A model switch requires two known, different model names in consecutive requests by the same agent. It does not prove cache invalidation.
+
+**Drop diagnosis** follows the selected range. Requests below 50% and zero-hit requests may overlap; a separate line shows how much uncached input the below-50% requests contributed. The shortcut selects the request with the most uncached input among low hits and drops, breaking ties in favor of the latest request. The filter threshold is unified at 50%.
 
 - Drops of at least 30 percentage points or input decreases of at least 4,000 tokens are flagged. Both thresholds are investigation hints; the numbers alone cannot prove provider routing or cache invalidation.
 - Requests below 50% or flagged as drops show likely causes in the **Flags** column and chart tooltip: first request after compaction, model switch, first request of this agent, input jump (≥ 4,000 tokens). Causes are hints only.

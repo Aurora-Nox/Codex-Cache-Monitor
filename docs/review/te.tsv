@@ -152,3 +152,8 @@ rateAll	All hit rates	అన్ని హిట్ రేట్లు
 locate	Latest request	చివరి అభ్యర్థన	
 comfortable	Comfortable	విశాలంగా	
 dense	Compact	కుదింపుగా	
+previous	Previous range	మునుపటి వ్యవధి	
+brushHint	Drag to select a range	వ్యవధిని ఎంచుకోవడానికి లాగండి	
+impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	{1} అభ్యర్థనల్లో {0}కి హిట్ రేటు తక్కువగా ఉంది లేదా ఒక్కసారిగా పడిపోయింది. కాష్ కాని ఇన్‌పుట్‌లో వీటి వాటా {2}.	
+noDrops	No low hit rates or sharp drops in this range.	తక్కువ హిట్ రేటు లేదా ఆకస్మిక పతనం లేదు.	
+returnTo	First return to {0}	మొదటిసారి {0}కి తిరిగింది	

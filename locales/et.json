@@ -152,5 +152,10 @@
   "rateAll": "Kõik tabamuste määrad",
   "locate": "Viimane päring",
   "comfortable": "Avar",
-  "dense": "Kompaktne"
+  "dense": "Kompaktne",
+  "previous": "Eelmine vahemik",
+  "brushHint": "Vahemiku valimiseks lohista",
+  "impactText": "{1} päringust oli {0} madala tabavuse või järsu langusega ja andis {2} puhverdamata sisendist.",
+  "noDrops": "Madalat tabavust ega järsku langust ei olnud.",
+  "returnTo": "Esimene naasmine tasemele {0}"
 }

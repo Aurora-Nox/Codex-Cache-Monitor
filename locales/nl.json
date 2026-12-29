@@ -152,5 +152,10 @@
   "rateAll": "Alle trefferpercentages",
   "locate": "Laatste verzoek",
   "comfortable": "Ruim",
-  "dense": "Compact"
+  "dense": "Compact",
+  "previous": "Vorige periode",
+  "brushHint": "Sleep om een bereik te kiezen",
+  "impactText": "{0} van {1} verzoeken hadden een lage of sterk gedaalde hitratio en vormden {2} van de ongecachete invoer.",
+  "noDrops": "Geen lage hitratio of scherpe daling.",
+  "returnTo": "Eerste terugkeer naar {0}"
 }

@@ -152,5 +152,10 @@
   "rateAll": "Kabeh tingkat hit",
   "locate": "Panjaluk pungkasan",
   "comfortable": "Lega",
-  "dense": "Ringkes"
+  "dense": "Ringkes",
+  "previous": "Wektu sadurunge",
+  "brushHint": "Seret kanggo milih rentang",
+  "impactText": "Saka {1} panjaluk, {0} sing tingkat hité endhek utawa mudhun drastis nyumbang {2} input tanpa cache.",
+  "noDrops": "Ora ana hit endhek utawa mudhun drastis.",
+  "returnTo": "Bali sepisanan menyang {0}"
 }

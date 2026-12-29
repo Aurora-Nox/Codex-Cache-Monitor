@@ -152,5 +152,10 @@
   "rateAll": "Barcha urish darajalari",
   "locate": "Oxirgi so‘rov",
   "comfortable": "Keng",
-  "dense": "Ixcham"
+  "dense": "Ixcham",
+  "previous": "Oldingi davr",
+  "brushHint": "Oraliqni tanlash uchun torting",
+  "impactText": "{1} ta so‘rovdan {0} tasida ko‘rsatkich past yoki keskin tushgan. Bular keshlanmagan kirishning {2} qismini tashkil qiladi.",
+  "noDrops": "Past ko‘rsatkich yoki keskin tushish yo‘q.",
+  "returnTo": "Ilk bor {0} ga qaytish"
 }

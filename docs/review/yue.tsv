@@ -152,3 +152,8 @@ rateAll	All hit rates	全部命中率
 locate	Latest request	睇最新請求	
 comfortable	Comfortable	寬鬆	
 dense	Compact	緊湊	
+previous	Previous range	上一段	
+brushHint	Drag to select a range	拖曳揀範圍	
+impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	{1} 次請求入面有 {0} 次低命中或急跌，佔未快取輸入嘅 {2}。	
+noDrops	No low hit rates or sharp drops in this range.	呢段冇低命中或急跌。	
+returnTo	First return to {0}	首次達到壓縮前基準 {0}	

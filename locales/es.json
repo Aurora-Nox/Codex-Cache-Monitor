@@ -152,5 +152,10 @@
   "rateAll": "Todas las tasas",
   "locate": "Última solicitud",
   "comfortable": "Cómoda",
-  "dense": "Compacta"
+  "dense": "Compacta",
+  "previous": "Periodo anterior",
+  "brushHint": "Arrastra para seleccionar",
+  "impactText": "De {1} solicitudes, las {0} con tasa baja o caída brusca suman el {2} de la entrada sin caché.",
+  "noDrops": "No hubo tasas bajas ni caídas bruscas.",
+  "returnTo": "Primer retorno al {0}"
 }

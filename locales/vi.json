@@ -152,5 +152,10 @@
   "rateAll": "Tất cả tỷ lệ trúng",
   "locate": "Yêu cầu mới nhất",
   "comfortable": "Thoáng",
-  "dense": "Thu gọn"
+  "dense": "Thu gọn",
+  "previous": "Khoảng trước",
+  "brushHint": "Kéo để chọn khoảng",
+  "impactText": "Trong {1} yêu cầu, {0} yêu cầu có tỷ lệ trúng thấp hoặc giảm mạnh chiếm {2} đầu vào không được lưu đệm.",
+  "noDrops": "Không có tỷ lệ trúng thấp hay giảm mạnh.",
+  "returnTo": "Lần đầu trở lại {0}"
 }

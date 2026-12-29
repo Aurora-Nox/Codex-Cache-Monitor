@@ -152,5 +152,10 @@
   "rateAll": "全部命中率",
   "locate": "前往最新請求",
   "comfortable": "舒適",
-  "dense": "緊湊"
+  "dense": "緊湊",
+  "previous": "上一區間",
+  "brushHint": "拖曳選取區間",
+  "impactText": "{1} 次請求中有 {0} 次低命中或驟降，佔未快取輸入的 {2}。",
+  "noDrops": "此區間沒有低命中或驟降請求。",
+  "returnTo": "首次達到壓縮前基準 {0}"
 }

@@ -2,7 +2,7 @@
 
 Status values: **source** (English reference), **native-reviewed** (checked by a native speaker), **ai-reviewed** (AI pass against `docs/glossary.md`, not a native check), **machine-draft** (initial translation only).
 
-The v1.4 development build has 153 messages per locale. The three additions (`locate`, `comfortable`, `dense`) are drafts for native review. The snapshot below covers the original 150 messages.
+The v1.4 development build has 158 messages per locale. The eight additions (`locate`, `comfortable`, `dense`, `previous`, `brushHint`, `impactText`, `noDrops`, `returnTo`) are drafts for native review. The snapshot below covers the original 150 messages.
 
 Snapshot: 2026-12-28 · 60 languages × 150 messages · counts: source 1, native-reviewed 1, ai-reviewed 14, machine-draft 44
 

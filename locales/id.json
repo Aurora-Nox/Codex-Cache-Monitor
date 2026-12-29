@@ -152,5 +152,10 @@
   "rateAll": "Semua rasio hit",
   "locate": "Permintaan terbaru",
   "comfortable": "Lapang",
-  "dense": "Ringkas"
+  "dense": "Ringkas",
+  "previous": "Rentang sebelumnya",
+  "brushHint": "Seret untuk memilih rentang",
+  "impactText": "Dari {1} permintaan, {0} dengan tingkat hit rendah atau turun tajam menyumbang {2} masukan tanpa cache.",
+  "noDrops": "Tidak ada tingkat hit rendah atau penurunan tajam.",
+  "returnTo": "Pertama kembali ke {0}"
 }

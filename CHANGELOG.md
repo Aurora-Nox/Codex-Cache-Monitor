@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Compare weighted hit rates and input counts against the preceding request or calendar range.
+- Drag on either chart or use Shift + arrow keys to select an inclusive range for diagnosis, details and export.
+- Show the uncached share of distinct low-hit or falling requests, filter same-agent model transitions, and inspect the first return to a pre-compaction benchmark.
 - Jump from either chart to the matching detail row with a click or keyboard navigation. Hidden requests prompt before clearing filters.
 - Jump to the largest uncached request among low hits and drops in the selected range.
 - Choose a comfortable or compact dashboard layout. Settings persist locally.

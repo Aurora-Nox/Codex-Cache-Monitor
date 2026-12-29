@@ -152,3 +152,8 @@ rateAll	All hit rates	બધા હિટ રેટ
 locate	Latest request	છેલ્લી વિનંતી	
 comfortable	Comfortable	ખુલ્લું	
 dense	Compact	ચુસ્ત	
+previous	Previous range	અગાઉનો ગાળો	
+brushHint	Drag to select a range	ગાળો પસંદ કરવા ખેંચો	
+impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	{1} વિનંતીઓમાંથી {0}માં હિટ દર ઓછો હતો અથવા ઝડપથી ઘટ્યો. કૅશ વગરના ઇનપુટમાં તેમનો હિસ્સો {2} છે.	
+noDrops	No low hit rates or sharp drops in this range.	ઓછો હિટ દર કે તીવ્ર ઘટાડો નથી.	
+returnTo	First return to {0}	પહેલી વાર {0} પર વાપસી	

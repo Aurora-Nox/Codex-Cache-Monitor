@@ -152,5 +152,10 @@
   "rateAll": "Alle treffrater",
   "locate": "Siste forespørsel",
   "comfortable": "Romslig",
-  "dense": "Kompakt"
+  "dense": "Kompakt",
+  "previous": "Forrige periode",
+  "brushHint": "Dra for å velge intervall",
+  "impactText": "{0} av {1} forespørsler med lav eller brått fallende treffrate sto for {2} av inndata utenfor hurtigbufferen.",
+  "noDrops": "Ingen lav treffrate eller brå fall.",
+  "returnTo": "Første retur til {0}"
 }

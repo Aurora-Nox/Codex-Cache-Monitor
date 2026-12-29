@@ -152,3 +152,8 @@ rateAll	All hit rates	ሁሉም የምት መጠኖች
 locate	Latest request	የመጨረሻው ጥያቄ	
 comfortable	Comfortable	ሰፊ	
 dense	Compact	ጥቅጥቅ ያለ	
+previous	Previous range	ያለፈው ክልል	
+brushHint	Drag to select a range	ክልል ለመምረጥ ይጎትቱ	
+impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	ከ{1} ጥያቄዎች {0} ዝቅተኛ መጠን ወይም ከፍተኛ ቅናሽ ነበራቸው። ከመሸጎጫ ውጭ ካለው ግቤት {2} ይይዛሉ።	
+noDrops	No low hit rates or sharp drops in this range.	ዝቅተኛ መጠን ወይም ከፍተኛ ቅናሽ የለም።	
+returnTo	First return to {0}	ወደ {0} የመጀመሪያ መመለስ	

@@ -152,5 +152,10 @@
   "rateAll": "Lahat ng hit rate",
   "locate": "Pinakabagong kahilingan",
   "comfortable": "Maluwag",
-  "dense": "Siksik"
+  "dense": "Siksik",
+  "previous": "Nakaraang saklaw",
+  "brushHint": "I-drag upang pumili ng saklaw",
+  "impactText": "Sa {1} kahilingan, {0} ang may mababa o biglang bumagsak na hit rate at bumubuo ng {2} ng input na wala sa cache.",
+  "noDrops": "Walang mababang hit rate o biglang pagbaba.",
+  "returnTo": "Unang pagbalik sa {0}"
 }

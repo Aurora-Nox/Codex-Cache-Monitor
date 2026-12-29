@@ -152,3 +152,8 @@ rateAll	All hit rates	Semua rasio hit
 locate	Latest request	Permintaan terbaru	
 comfortable	Comfortable	Lapang	
 dense	Compact	Ringkas	
+previous	Previous range	Rentang sebelumnya	
+brushHint	Drag to select a range	Seret untuk memilih rentang	
+impactText	{0} of {1} requests had a low hit rate or a sharp drop, accounting for {2} of uncached input.	Dari {1} permintaan, {0} dengan tingkat hit rendah atau turun tajam menyumbang {2} masukan tanpa cache.	
+noDrops	No low hit rates or sharp drops in this range.	Tidak ada tingkat hit rendah atau penurunan tajam.	
+returnTo	First return to {0}	Pertama kembali ke {0}	
