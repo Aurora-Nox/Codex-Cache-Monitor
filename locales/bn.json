@@ -166,5 +166,8 @@
   "requests": "অনুরোধ",
   "lifetime": "সর্বকাল",
   "inputMix": "ইনপুটের বিভাজন",
-  "usageTrends": "ব্যবহারের প্রবণতা"
+  "usageTrends": "ব্যবহারের প্রবণতা",
+  "agentRanking": "এজেন্ট র‍্যাঙ্কিং",
+  "modelComparison": "মডেল তুলনা",
+  "inputShare": "ইনপুটের অংশ"
 }

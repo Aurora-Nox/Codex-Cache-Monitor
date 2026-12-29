@@ -202,7 +202,9 @@
       "required": [
         "from",
         "to",
-        "items"
+        "items",
+        "agents",
+        "models"
       ],
       "properties": {
         "from": {
@@ -285,6 +287,86 @@
             "type": "integer",
             "minimum": 0
           }
+        },
+        "agents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "count",
+              "inp",
+              "cache",
+              "out",
+              "time"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "inp": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "cache": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "out": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "time": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "description": "Direct requests per agent ID, excluding descendants."
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "model",
+              "count",
+              "inp",
+              "cache",
+              "out",
+              "time"
+            ],
+            "properties": {
+              "model": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "inp": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "cache": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "out": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "time": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "description": "Requests by recorded model across all trees. An empty string denotes an unknown model."
         }
       }
     }

@@ -166,3 +166,6 @@ requests	Requests	İstekler
 lifetime	All time	Tüm zamanlar	
 inputMix	Input breakdown	Girdi dağılımı	
 usageTrends	Usage trends	Kullanım eğilimleri	
+agentRanking	Agent ranking	Ajan sıralaması	
+modelComparison	Model comparison	Model karşılaştırması	
+inputShare	Input share	Girdi payı	

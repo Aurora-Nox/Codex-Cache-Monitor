@@ -166,5 +166,8 @@
   "requests": "Verzoeken",
   "lifetime": "Alle tijd",
   "inputMix": "Verdeling van invoer",
-  "usageTrends": "Gebruikstrends"
+  "usageTrends": "Gebruikstrends",
+  "agentRanking": "Ranglijst van agents",
+  "modelComparison": "Modelvergelijking",
+  "inputShare": "Invoeraandeel"
 }

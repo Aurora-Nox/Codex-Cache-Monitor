@@ -166,5 +166,8 @@
   "requests": "請求數",
   "lifetime": "累計",
   "inputMix": "輸入分佈",
-  "usageTrends": "用量趨勢"
+  "usageTrends": "用量趨勢",
+  "agentRanking": "代理排名",
+  "modelComparison": "模型比較",
+  "inputShare": "輸入佔比"
 }

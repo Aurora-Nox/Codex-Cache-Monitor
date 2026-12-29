@@ -166,5 +166,8 @@
   "requests": "İstekler",
   "lifetime": "Tüm zamanlar",
   "inputMix": "Girdi dağılımı",
-  "usageTrends": "Kullanım eğilimleri"
+  "usageTrends": "Kullanım eğilimleri",
+  "agentRanking": "Ajan sıralaması",
+  "modelComparison": "Model karşılaştırması",
+  "inputShare": "Girdi payı"
 }

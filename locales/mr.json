@@ -166,5 +166,8 @@
   "requests": "विनंत्या",
   "lifetime": "सर्व काळ",
   "inputMix": "इनपुटचे विभाजन",
-  "usageTrends": "वापराचा कल"
+  "usageTrends": "वापराचा कल",
+  "agentRanking": "एजंट क्रमवारी",
+  "modelComparison": "मॉडेल तुलना",
+  "inputShare": "इनपुटचा वाटा"
 }

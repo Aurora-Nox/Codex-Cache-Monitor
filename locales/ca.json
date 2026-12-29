@@ -166,5 +166,8 @@
   "requests": "Sol·licituds",
   "lifetime": "Tot el període",
   "inputMix": "Desglossament de l’entrada",
-  "usageTrends": "Tendències d’ús"
+  "usageTrends": "Tendències d’ús",
+  "agentRanking": "Rànquing d’agents",
+  "modelComparison": "Comparació de models",
+  "inputShare": "Quota d’entrada"
 }

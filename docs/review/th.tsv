@@ -166,3 +166,6 @@ requests	Requests	คำขอ
 lifetime	All time	ทั้งหมด	
 inputMix	Input breakdown	สัดส่วนอินพุต	
 usageTrends	Usage trends	แนวโน้มการใช้งาน	
+agentRanking	Agent ranking	อันดับเอเจนต์	
+modelComparison	Model comparison	เปรียบเทียบโมเดล	
+inputShare	Input share	สัดส่วนอินพุต	

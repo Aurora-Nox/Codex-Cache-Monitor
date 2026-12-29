@@ -9,9 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Rank individual agents, open their requests for the same dates and compare models across sessions. Each row shows its share of total input for the selected range.
 - Inspect hourly or daily usage and weighted hit rates with keyboard, pointer or touch. Compare the four overview cards with a preceding range through the same local time.
 - Open a global overview across local sessions for today, yesterday, the last 7 days or the last 30 days. Inspect the input breakdown, sort active sessions and open matching requests for the same dates.
-- Add the read-only `/api/overview` endpoint. It reuses grouped summaries and returns one aggregate per active session tree without transferring individual requests.
+- Add the read-only `/api/overview` endpoint. It reuses grouped summaries and returns aggregates per session tree, agent and model without transferring individual requests.
 
 ## [1.4.0] - 2026-12-29
 

@@ -166,5 +166,8 @@
   "requests": "Yêu cầu",
   "lifetime": "Mọi thời điểm",
   "inputMix": "Phân bổ đầu vào",
-  "usageTrends": "Xu hướng sử dụng"
+  "usageTrends": "Xu hướng sử dụng",
+  "agentRanking": "Xếp hạng tác tử",
+  "modelComparison": "So sánh mô hình",
+  "inputShare": "Tỷ trọng đầu vào"
 }

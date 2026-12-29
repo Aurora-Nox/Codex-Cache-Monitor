@@ -166,5 +166,8 @@
   "requests": "Zahtjevi",
   "lifetime": "Sve vrijeme",
   "inputMix": "Raspodjela ulaza",
-  "usageTrends": "Trendovi upotrebe"
+  "usageTrends": "Trendovi upotrebe",
+  "agentRanking": "Poredak agenata",
+  "modelComparison": "Usporedba modela",
+  "inputShare": "Udio ulaza"
 }

@@ -166,5 +166,8 @@
   "requests": "கோரிக்கைகள்",
   "lifetime": "எல்லா நேரமும்",
   "inputMix": "உள்ளீட்டுப் பிரிவு",
-  "usageTrends": "பயன்பாட்டுப் போக்குகள்"
+  "usageTrends": "பயன்பாட்டுப் போக்குகள்",
+  "agentRanking": "முகவர் தரவரிசை",
+  "modelComparison": "மாதிரி ஒப்பீடு",
+  "inputShare": "உள்ளீட்டுப் பங்கு"
 }

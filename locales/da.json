@@ -166,5 +166,8 @@
   "requests": "Anmodninger",
   "lifetime": "Hele perioden",
   "inputMix": "Fordeling af input",
-  "usageTrends": "Forbrugstendenser"
+  "usageTrends": "Forbrugstendenser",
+  "agentRanking": "Agentrangliste",
+  "modelComparison": "Modelsammenligning",
+  "inputShare": "Andel af input"
 }

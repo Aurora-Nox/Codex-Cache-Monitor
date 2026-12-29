@@ -166,5 +166,8 @@
   "requests": "Kérések",
   "lifetime": "Teljes időszak",
   "inputMix": "Bemenet megoszlása",
-  "usageTrends": "Használati trendek"
+  "usageTrends": "Használati trendek",
+  "agentRanking": "Ügynökök rangsora",
+  "modelComparison": "Modellek összevetése",
+  "inputShare": "Bemeneti arány"
 }

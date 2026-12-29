@@ -166,5 +166,8 @@
   "requests": "Захтеви",
   "lifetime": "Све време",
   "inputMix": "Структура улаза",
-  "usageTrends": "Трендови коришћења"
+  "usageTrends": "Трендови коришћења",
+  "agentRanking": "Ранг агената",
+  "modelComparison": "Поређење модела",
+  "inputShare": "Удео улаза"
 }

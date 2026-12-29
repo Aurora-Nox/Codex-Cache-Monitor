@@ -166,5 +166,8 @@
   "requests": "Requests",
   "lifetime": "All time",
   "inputMix": "How input share",
-  "usageTrends": "How usage dey change"
+  "usageTrends": "How usage dey change",
+  "agentRanking": "Agent rank",
+  "modelComparison": "Compare model dem",
+  "inputShare": "Share of input"
 }

@@ -166,3 +166,6 @@ requests	Requests	Запросы
 lifetime	All time	За всё время	
 inputMix	Input breakdown	Структура ввода	
 usageTrends	Usage trends	Динамика использования	
+agentRanking	Agent ranking	Рейтинг агентов	
+modelComparison	Model comparison	Сравнение моделей	
+inputShare	Input share	Доля ввода	

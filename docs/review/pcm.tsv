@@ -166,3 +166,6 @@ requests	Requests	Requests
 lifetime	All time	All time	
 inputMix	Input breakdown	How input share	
 usageTrends	Usage trends	How usage dey change	
+agentRanking	Agent ranking	Agent rank	
+modelComparison	Model comparison	Compare model dem	
+inputShare	Input share	Share of input	

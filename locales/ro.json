@@ -166,5 +166,8 @@
   "requests": "Cereri",
   "lifetime": "Tot timpul",
   "inputMix": "Distribuția intrărilor",
-  "usageTrends": "Tendințe de utilizare"
+  "usageTrends": "Tendințe de utilizare",
+  "agentRanking": "Clasamentul agenților",
+  "modelComparison": "Comparație modele",
+  "inputShare": "Pondere intrare"
 }

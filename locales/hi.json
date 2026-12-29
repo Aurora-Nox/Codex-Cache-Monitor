@@ -166,5 +166,8 @@
   "requests": "अनुरोध",
   "lifetime": "अब तक",
   "inputMix": "इनपुट का विवरण",
-  "usageTrends": "उपयोग के रुझान"
+  "usageTrends": "उपयोग के रुझान",
+  "agentRanking": "एजेंट रैंकिंग",
+  "modelComparison": "मॉडल की तुलना",
+  "inputShare": "इनपुट का हिस्सा"
 }

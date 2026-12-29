@@ -166,5 +166,8 @@
   "requests": "בקשות",
   "lifetime": "כל הזמן",
   "inputMix": "פירוט הקלט",
-  "usageTrends": "מגמות שימוש"
+  "usageTrends": "מגמות שימוש",
+  "agentRanking": "דירוג סוכנים",
+  "modelComparison": "השוואת מודלים",
+  "inputShare": "חלק מהקלט"
 }

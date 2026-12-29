@@ -166,5 +166,8 @@
   "requests": "ਬੇਨਤੀਆਂ",
   "lifetime": "ਸਾਰਾ ਸਮਾਂ",
   "inputMix": "ਇਨਪੁੱਟ ਦਾ ਵੇਰਵਾ",
-  "usageTrends": "ਵਰਤੋਂ ਦੇ ਰੁਝਾਨ"
+  "usageTrends": "ਵਰਤੋਂ ਦੇ ਰੁਝਾਨ",
+  "agentRanking": "ਏਜੰਟ ਦਰਜਾਬੰਦੀ",
+  "modelComparison": "ਮਾਡਲਾਂ ਦੀ ਤੁਲਨਾ",
+  "inputShare": "ਇਨਪੁੱਟ ਦਾ ਹਿੱਸਾ"
 }

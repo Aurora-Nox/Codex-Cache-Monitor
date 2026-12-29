@@ -166,5 +166,8 @@
   "requests": "Förfrågningar",
   "lifetime": "Alla tider",
   "inputMix": "Fördelning av indata",
-  "usageTrends": "Användningstrender"
+  "usageTrends": "Användningstrender",
+  "agentRanking": "Agentrankning",
+  "modelComparison": "Modelljämförelse",
+  "inputShare": "Andel av indata"
 }

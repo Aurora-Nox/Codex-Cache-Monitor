@@ -166,5 +166,8 @@
   "requests": "Panjaluk",
   "lifetime": "Kabeh wektu",
   "inputMix": "Rincian input",
-  "usageTrends": "Tren panggunaan"
+  "usageTrends": "Tren panggunaan",
+  "agentRanking": "Peringkat agen",
+  "modelComparison": "Bandhingan model",
+  "inputShare": "Porsi input"
 }

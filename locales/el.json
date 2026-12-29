@@ -166,5 +166,8 @@
   "requests": "Αιτήματα",
   "lifetime": "Διαχρονικά",
   "inputMix": "Κατανομή εισόδου",
-  "usageTrends": "Τάσεις χρήσης"
+  "usageTrends": "Τάσεις χρήσης",
+  "agentRanking": "Κατάταξη πρακτόρων",
+  "modelComparison": "Σύγκριση μοντέλων",
+  "inputShare": "Μερίδιο εισόδου"
 }

@@ -166,3 +166,6 @@ requests	Requests	Requêtes
 lifetime	All time	Tout l’historique	
 inputMix	Input breakdown	Répartition des entrées	
 usageTrends	Usage trends	Évolution de l’utilisation	
+agentRanking	Agent ranking	Classement des agents	
+modelComparison	Model comparison	Comparaison des modèles	
+inputShare	Input share	Part des entrées	

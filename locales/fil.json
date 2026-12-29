@@ -166,5 +166,8 @@
   "requests": "Mga kahilingan",
   "lifetime": "Lahat ng panahon",
   "inputMix": "Hati ng input",
-  "usageTrends": "Mga trend ng paggamit"
+  "usageTrends": "Mga trend ng paggamit",
+  "agentRanking": "Ranggo ng mga ahente",
+  "modelComparison": "Paghahambing ng modelo",
+  "inputShare": "Bahagi ng input"
 }

@@ -166,5 +166,8 @@
   "requests": "Pieprasījumi",
   "lifetime": "Visu laiku",
   "inputMix": "Ievades sadalījums",
-  "usageTrends": "Lietojuma tendences"
+  "usageTrends": "Lietojuma tendences",
+  "agentRanking": "Aģentu rangs",
+  "modelComparison": "Modeļu salīdzinājums",
+  "inputShare": "Ievades daļa"
 }

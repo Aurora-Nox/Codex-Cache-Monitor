@@ -166,5 +166,8 @@
   "requests": "Užklausos",
   "lifetime": "Visas laikas",
   "inputMix": "Įvesties sudėtis",
-  "usageTrends": "Naudojimo tendencijos"
+  "usageTrends": "Naudojimo tendencijos",
+  "agentRanking": "Agentų reitingas",
+  "modelComparison": "Modelių palyginimas",
+  "inputShare": "Įvesties dalis"
 }

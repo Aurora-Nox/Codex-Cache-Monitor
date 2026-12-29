@@ -166,5 +166,8 @@
   "requests": "សំណើ",
   "lifetime": "គ្រប់ពេល",
   "inputMix": "ការបែងចែកធាតុចូល",
-  "usageTrends": "និន្នាការប្រើប្រាស់"
+  "usageTrends": "និន្នាការប្រើប្រាស់",
+  "agentRanking": "ចំណាត់ថ្នាក់ភ្នាក់ងារ",
+  "modelComparison": "ប្រៀបធៀបម៉ូដែល",
+  "inputShare": "ចំណែកទិន្នន័យចូល"
 }

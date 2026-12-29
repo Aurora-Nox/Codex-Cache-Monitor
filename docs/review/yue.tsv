@@ -166,3 +166,6 @@ requests	Requests	請求數
 lifetime	All time	累計	
 inputMix	Input breakdown	輸入分佈	
 usageTrends	Usage trends	用量趨勢	
+agentRanking	Agent ranking	代理排名	
+modelComparison	Model comparison	模型比較	
+inputShare	Input share	輸入佔比	

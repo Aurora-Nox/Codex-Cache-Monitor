@@ -166,5 +166,8 @@
   "requests": "Zahteve",
   "lifetime": "Ves čas",
   "inputMix": "Porazdelitev vnosa",
-  "usageTrends": "Trendi uporabe"
+  "usageTrends": "Trendi uporabe",
+  "agentRanking": "Lestvica agentov",
+  "modelComparison": "Primerjava modelov",
+  "inputShare": "Delež vnosa"
 }

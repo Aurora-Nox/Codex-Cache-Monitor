@@ -334,7 +334,12 @@ test('overview opens by default, supports empty ranges and drills into the same 
           const series=edges.slice(1).map(()=>[0,0,0,0]);
           if(items.length)series[0]=[11,input,input/2,200];
           const previous=[1,1000,750,100];
-          return {ok:true,json:async()=>({...data,scope:'overview',rows:[],overview:{from,to,items,edges,series,previous}})};
+          const agents=items.length?[
+            {id:ROOT,count:10,inp:input-500,cache:input/2-470,out:195,time:now},
+            {id:SUB,count:1,inp:500,cache:470,out:5,time:now}
+          ]:[];
+          const models=agents.map(({id,...stats})=>({...stats,model:id===ROOT?'alpha':''}));
+          return {ok:true,json:async()=>({...data,scope:'overview',rows:[],overview:{from,to,items,agents,models,edges,series,previous}})};
         }
         return {ok:true,json:async()=>data};
       };
@@ -357,8 +362,21 @@ test('overview opens by default, supports empty ranges and drills into the same 
     $('historyPlot').dispatchEvent(new window.KeyboardEvent('keydown',{key:'Home'}));
     assert.match($('historyReadout').textContent,/50.0%/);
     assert.equal($('globalInput').textContent,input.toLocaleString('en-US'));
+    const group=k=>window.document.querySelector('[data-group='+k+']');
+    group('agents').click();
+    assert.equal($('globalCount').textContent,'2');
+    assert.match($('overviewRows').lastElementChild.textContent,/Researcher.*Demo Session/);
+    assert.equal($('overviewRows').lastElementChild.querySelectorAll('bdi')[5].textContent,'3.1%');
+    $('overviewSort').value='rate';
+    $('overviewSort').dispatchEvent(new window.Event('change'));
+    assert.match($('overviewRows').firstElementChild.textContent,/Researcher/);
+    group('models').click();
+    assert.equal($('overviewRows').querySelector('button'),null);
+    assert.match($('overviewRows').firstElementChild.textContent,/Unknown model.*94.0%/);
     range('yesterday').click();
     await waitFor(()=>!$('overviewEmpty').hidden);
+    assert.equal($('overviewRows').childElementCount,0);
+    group('items').click();
     assert.equal($('globalHit').textContent,'—');
     assert.equal($('mix').hidden,true);
     assert.equal($('historyPanel').hidden,true);

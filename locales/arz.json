@@ -166,5 +166,8 @@
   "requests": "الطلبات",
   "lifetime": "كل الوقت",
   "inputMix": "تفاصيل المدخلات",
-  "usageTrends": "اتجاهات الاستخدام"
+  "usageTrends": "اتجاهات الاستخدام",
+  "agentRanking": "ترتيب الوكلاء",
+  "modelComparison": "مقارنة الموديلات",
+  "inputShare": "نسبة الإدخال"
 }

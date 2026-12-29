@@ -166,3 +166,6 @@ requests	Requests	リクエスト数
 lifetime	All time	全期間	
 inputMix	Input breakdown	入力の内訳	
 usageTrends	Usage trends	使用量の推移	
+agentRanking	Agent ranking	エージェント順位	
+modelComparison	Model comparison	モデル比較	
+inputShare	Input share	入力シェア	

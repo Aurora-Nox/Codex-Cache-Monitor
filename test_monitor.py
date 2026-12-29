@@ -62,10 +62,10 @@ class Groups(unittest.TestCase):
         }}} if parent else 'cli'
         events = [dict(type='session_meta', payload=dict(id=uid, source=source,
                                                         instructions='private text'))]
-        for second, rid, amount in requests:
+        for second, rid, amount, *model in requests:
             usage = dict(input_tokens=amount, cached_input_tokens=amount // 2, output_tokens=1)
             events.append(dict(type='token_usage_record', timestamp=f'2026-01-01T00:00:{second:02}Z',
-                               payload=dict(response_id=rid, usage=usage)))
+                               payload=dict(response_id=rid, usage=usage, model=model[0] if model else '')))
         if cut:
             events.append(dict(type='compacted', timestamp=f'2026-01-01T00:00:{cut:02}Z'))
         path = self.folder / f'rollout-{uid}.jsonl'
@@ -142,6 +142,28 @@ class Groups(unittest.TestCase):
         self.assertEqual(report(5,6)['overview']['items'], [])
         self.assertNotIn(self.b, self.store.range_cache)
 
+    def test_overview_agent_and_model_attribution(self):
+        self.log(self.main, requests=[(1,'shared',100,'X'), (2,'switch',60,'Y'), (5,'later',40,'Z')])
+        self.log(self.a, self.main, 'Worker', [(1,'shared',100,'copy'), (3,'a',20,'Y')])
+        self.log(self.b, self.main, 'Worker', [(4,'b',10)])
+        other = self.b[:-1] + '9'
+        self.log(other, requests=[(2,'shared',30,'X')])
+        base = 1767225600000
+        def report():
+            return self.store.report('', bounds=(base+1000, base+5000))['overview']
+        view = report()
+        self.assertEqual(report(), view)
+        for field in ('items', 'agents', 'models'):
+            self.assertEqual([sum(s[k] for s in view[field]) for k in ('count','inp','cache','out')],
+                             [5,220,110,5])
+        self.assertEqual({a['id']: a['inp'] for a in view['agents']},
+                         {self.main:160, self.a:20, self.b:10, other:30})
+        self.assertEqual({m['model']: (m['inp'],m['time']-base) for m in view['models']},
+                         {'X':(130,2000), 'Y':(80,3000), '':(10,4000)})
+        self.log(other, requests=[(2,'shared',30,'X'), (3,'added',15,'Y')])
+        self.assertEqual({m['model']:m['inp'] for m in report()['models']}, {'X':130,'Y':95,'':10})
+        self.assertEqual({m['model']:m['inp'] for m in view['models']}, {'X':130,'Y':80,'':10})
+
     def test_history_dedup_and_moving_cutoffs(self):
         self.log(self.main, requests=[(1,'r1',100), (2,'r2',60), (5,'r5',30), (8,'r8',90)])
         self.log(self.a, self.main, 'North', [(5,'r5',30), (7,'r7',10)])
@@ -157,6 +179,9 @@ class Groups(unittest.TestCase):
         self.assertEqual(early['previous'], [1,100,50,1])
         self.assertEqual(early['series'], [[1,30,15,1],[0,0,0,0],[2,30,15,2]])
         late = report(9, 3)
+        for key in ('agents', 'models'):
+            self.assertEqual(sum(x['inp'] for x in early[key]), 60)
+            self.assertEqual(sum(x['inp'] for x in late[key]), 150)
         self.assertEqual(late['previous'], [2,160,80,2])
         self.assertEqual(late['series'][-1], [3,120,60,3])
         self.assertEqual(sum(x['inp'] for x in late['items']), 150)

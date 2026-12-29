@@ -123,10 +123,15 @@
 <span class="mix-key miss-key"><i></i><span data-i18n="uncached"></span><b id="globalUncached"></b></span></div>
 </section>
 <section class="box" id="breakdown">
-<div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-folder"/></svg><span data-i18n="sessions"></span><small id="globalCount"></small><small id="globalPeriodLabel"></small></h2>
-<select id="overviewSort" data-aria-label="sort"><option value="inp" data-i18n="mostInput"></option><option value="unc" data-i18n="mostUncached"></option><option value="rate" data-i18n="highest"></option><option value="time" data-i18n="recent"></option></select></div>
+<div class="row"><div class="seg" id="overviewGroup" role="group" data-aria-label="scopeLabel">
+<button type="button" data-group="items" data-i18n="sessions"></button>
+<button type="button" data-group="agents" data-i18n="agentRanking"></button>
+<button type="button" data-group="models" data-i18n="modelComparison"></button>
+</div>
+<div class="flex"><small id="globalCount"></small><small id="globalPeriodLabel"></small>
+<select id="overviewSort" data-aria-label="sort"><option value="inp" data-i18n="mostInput"></option><option value="unc" data-i18n="mostUncached"></option><option value="rate" data-i18n="highest"></option><option value="time" data-i18n="recent"></option></select></div></div>
 <div id="overviewEmpty" role="status" data-i18n="empty" hidden></div>
-<div id="overviewHead" class="session-grid"><span data-i18n="sessions"></span><span data-i18n="requests"></span><span data-i18n="input"></span><span data-i18n="miss"></span><span data-i18n="output"></span><span data-i18n="rate"></span></div>
+<div id="overviewHead" class="session-grid"><span id="overviewGroupLabel"></span><span data-i18n="requests"></span><span data-i18n="input"></span><span data-i18n="miss"></span><span data-i18n="output"></span><span data-i18n="rate"></span><span data-i18n="inputShare"></span></div>
 <div id="overviewRows"></div>
 <div class="overview-pager" id="overviewPager" hidden><button type="button" id="overviewPrev" data-i18n="prev"></button><small id="overviewPage"></small><button type="button" id="overviewNext" data-i18n="next"></button></div>
 </section>

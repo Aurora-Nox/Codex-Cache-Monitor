@@ -166,3 +166,6 @@ requests	Requests	Yêu cầu
 lifetime	All time	Mọi thời điểm	
 inputMix	Input breakdown	Phân bổ đầu vào	
 usageTrends	Usage trends	Xu hướng sử dụng	
+agentRanking	Agent ranking	Xếp hạng tác tử	
+modelComparison	Model comparison	So sánh mô hình	
+inputShare	Input share	Tỷ trọng đầu vào	

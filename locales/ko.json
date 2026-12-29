@@ -166,5 +166,8 @@
   "requests": "요청 수",
   "lifetime": "전체 기간",
   "inputMix": "입력 구성",
-  "usageTrends": "사용량 추이"
+  "usageTrends": "사용량 추이",
+  "agentRanking": "에이전트 순위",
+  "modelComparison": "모델 비교",
+  "inputShare": "입력 비중"
 }

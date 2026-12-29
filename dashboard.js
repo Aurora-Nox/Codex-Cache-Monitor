@@ -31,6 +31,7 @@
  * @property {any} historyBounds
  * @property {number} historyIndex
  * @property {string} overviewPeriod
+ * @property {string} overviewGroup
  * @property {number} overviewPage
  * @property {string} lastSession
  * @property {string} lastScope
@@ -49,7 +50,7 @@ const state={
   locale:null,languageMode:'auto',systemLanguage:'',
   savedZone:undefined,clock:null,lastUpdate:null,
   byId:new Map(),families:new Map(),scope:/^#[0-9a-f-]{36}$/.test(location.hash)?'all':'overview',
-  historyMetric:'input',historyBounds:null,historyIndex:-1,overviewPeriod:'today',overviewPage:0,lastSession:'',lastScope:'all',
+  historyMetric:'input',historyBounds:null,historyIndex:-1,overviewPeriod:'today',overviewGroup:'items',overviewPage:0,lastSession:'',lastScope:'all',
   editor:undefined,preferredWidth:0,drag:null,
   expanded:new Map(),searchExpanded:new Map(),
 };
@@ -427,14 +428,21 @@ function renderRecovery(before,after,owner){
 $('resetBrush').onclick=()=>{
   state.brush=null;state.page=0;render();plot.focus({preventScroll:true});
 };
-function overviewSessions(){
-  const items=state.data.overview.items;
+function renderBreakdown(){
+  const group=state.overviewGroup;
+  const agents=group==='agents',models=group==='models';
+  const items=state.data.overview[group];
+  const total=overviewTotals(state.data.overview.items).i;
+  for(const button of $('overviewGroup').children){
+    const active=button.dataset.group===group;
+    button.setAttribute('aria-pressed',String(active));
+    if(active)text('overviewGroupLabel',button.textContent);
+  }
   const sort=$('overviewSort').value;
   const order=s=>sort==='rate'?s.cache/s.inp:sort==='unc'?s.inp-s.cache:s[sort];
   const sorted=[...items].sort((a,b)=>order(b)-order(a)||b.time-a.time);
   const size=10,pages=Math.ceil(items.length/size);
   const page=state.overviewPage=Math.max(0,Math.min(pages-1,state.overviewPage));
-  const max=items.reduce((v,s)=>Math.max(v,s.inp),1);
   text('globalCount',num(items.length));
   $('overviewEmpty').hidden=!!items.length;
   $('overviewHead').hidden=!items.length;
@@ -444,30 +452,45 @@ function overviewSessions(){
   text('overviewPage',(page+1)+' / '+pages);
   const list=$('overviewRows');
   list.replaceChildren();
-  const fields=['requests','input','miss','output','rate'];
+  const fields=['requests','input','miss','output','rate','inputShare'];
+  let rank=page*size;
   for(const s of sorted.slice(page*size,(page+1)*size)){
-    const name=sessionName(state.byId.get(s.id));
-    const b=el('button',null,'session-grid');
-    b.type='button';
-    b.title=name+' · '+fmt(s.time);
-    const title=el('span'),track=el('span',null,'usage-track');
+    const session=state.byId.get(s.id);
+    const name=models?(s.model||translate('model')):sessionName(session);
+    const b=el(models?'div':'button',null,'session-grid');
+    const title=el('span',null,'usage-name'),label=el('span');
+    let description=name;
+    label.append(el('strong',name));
+    if(agents){
+      title.append(el('span',String(++rank),'usage-rank'));
+      const root=session?.root===s.id?ownerName(s.id):sessionName(state.byId.get(session?.root));
+      const context=s.id.slice(-6)+' · '+root;
+      description+=' · '+context;
+      label.append(el('span',context,'usage-parent'));
+    }
+    title.append(label);
+    b.title=description+' · '+fmt(s.time);
+    b.append(title);
+    const track=el('span',null,'usage-track');
     track.setAttribute('aria-hidden','true');
     for(const value of [s.cache,s.inp-s.cache]){
       const fill=el('i');
-      fill.style.width=100*value/max+'%';
+      fill.style.width=(total?100*value/total:0)+'%';
       track.append(fill);
     }
-    title.append(el('strong',name),track);
-    b.append(title);
-    const values=[num(s.count),num(s.inp),num(s.inp-s.cache),num(s.out),pct(s.cache,s.inp)];
-    b.setAttribute('aria-label',name+' · '+fields.map((field,i)=>translate(field)+' '+values[i]).join(' · '));
+    const values=[num(s.count),num(s.inp),num(s.inp-s.cache),num(s.out),pct(s.cache,s.inp),pct(s.inp,total)];
+    if(!models){
+      b.type='button';
+      b.setAttribute('aria-label',b.title+' · '+fields.map((field,i)=>translate(field)+' '+values[i]).join(' · '));
+      b.onclick=()=>selectSession(s.id,agents?'main':'all',state.data.overview);
+    }
     values.forEach((v,i)=>{
       const cell=el('span');
       if(i===4)cell.className='rate-cell'+(s.cache/s.inp<.5?' weak':'');
       cell.append(el('small',translate(fields[i])),el('bdi',v));
+      if(i===5)cell.append(track);
       b.append(cell);
     });
-    b.onclick=()=>selectSession(s.id,'all',state.data.overview);
     list.append(b);
   }
 }
@@ -498,11 +521,18 @@ function renderOverview(){
   text('globalCached',num(a.c)+' · '+pct(a.c,a.i));
   text('globalUncached',num(a.u)+' · '+pct(a.u,a.i));
   renderHistory(a);
-  overviewSessions();
+  renderBreakdown();
 }
-$('overviewSort').onchange=()=>{state.overviewPage=0;overviewSessions()};
-$('overviewPrev').onclick=()=>{state.overviewPage--;overviewSessions()};
-$('overviewNext').onclick=()=>{state.overviewPage++;overviewSessions()};
+$('overviewGroup').onclick=e=>{
+  const group=e.target.closest('button')?.dataset.group;
+  if(!group||group===state.overviewGroup)return;
+  state.overviewGroup=group;
+  state.overviewPage=0;
+  renderBreakdown();
+};
+$('overviewSort').onchange=()=>{state.overviewPage=0;renderBreakdown()};
+$('overviewPrev').onclick=()=>{state.overviewPage--;renderBreakdown()};
+$('overviewNext').onclick=()=>{state.overviewPage++;renderBreakdown()};
 $('showOverview').onclick=()=>load('','overview');
 $('showSession').onclick=()=>{
   if(state.scope==='overview')selectSession(state.byId.has(state.lastSession)?state.lastSession:state.key,state.lastScope);

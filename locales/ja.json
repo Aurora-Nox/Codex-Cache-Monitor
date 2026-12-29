@@ -166,5 +166,8 @@
   "requests": "リクエスト数",
   "lifetime": "全期間",
   "inputMix": "入力の内訳",
-  "usageTrends": "使用量の推移"
+  "usageTrends": "使用量の推移",
+  "agentRanking": "エージェント順位",
+  "modelComparison": "モデル比較",
+  "inputShare": "入力シェア"
 }

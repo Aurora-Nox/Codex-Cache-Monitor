@@ -166,5 +166,8 @@
   "requests": "Żądania",
   "lifetime": "Cały okres",
   "inputMix": "Podział wejścia",
-  "usageTrends": "Trendy użycia"
+  "usageTrends": "Trendy użycia",
+  "agentRanking": "Ranking agentów",
+  "modelComparison": "Porównanie modeli",
+  "inputShare": "Udział wejścia"
 }

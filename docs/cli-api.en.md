@@ -43,11 +43,13 @@ Full JSON Schema: [api-schema.json](api-schema.json).
 | `sessions` | array of objects | `id`, `name`, `fallback`, `root`, `parent`, `depth`, `time` (ms), `count`, `inp`, `cache`, `out`, `model`, `window`, `bad`, `legacy` |
 | `selected` | string or `null` | Selected session ID |
 | `scope` | string | `main` (main agent only), `all` (combined), `children` (subagents only), `overview` |
-| `overview` | object | For `scope=overview` only. Returns `from`, `to` and `items`. Each active root includes `id, count, inp, cache, out, time` (latest request in range). `sessions` retains lifetime totals, while `rows`, `cuts` and `cutOwners` are empty. |
+| `overview` | object | For `scope=overview` only. Returns `from`, `to`, `items`, `agents` and `models`. Each active root in `items` includes `id, count, inp, cache, out, time` (latest request in range). `sessions` retains lifetime totals, while `rows`, `cuts` and `cutOwners` are empty. |
 | `rows` | array | `[timestamp_ms, input_tokens, cached_input_tokens, output_tokens, model, owner_id?]` ascending by time; `owner_id` present only for `all`/`children` |
 | `cuts` / `cutOwners` | arrays | Compaction timestamps (ms) and the owning agent ID for each compaction; same length |
 | `config` | object | `threshold`: global compaction threshold, absent or `0` when unset |
 | `systemLanguage` | string | System display language used for automatic locale selection |
 | `errors` | integer | Number of unreadable log files |
+
+`agents` has the same fields as `items` and counts only direct requests per agent ID. In `models`, `model` replaces `id` and groups requests across trees by recorded model name. An empty string denotes an unknown model. Each array covers all deduplicated requests in the current range. Divide a row’s `inp` by the sum of `inp` across `items` to obtain its input share.
 
 For trends, supply all four optional parameters together. `edges` is a comma-separated list of 2–32 strictly increasing epoch millisecond values, starting at `from` and ending at `to`. `until` is the exclusive current cutoff. `priorFrom` and `priorTo` specify a preceding, nonoverlapping half-open range. The overview includes `edges`, one `series` row per interval and a single `previous` total. Each row contains request count, input, cached input and output in that order.

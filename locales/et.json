@@ -166,5 +166,8 @@
   "requests": "Päringud",
   "lifetime": "Kogu aeg",
   "inputMix": "Sisendi jaotus",
-  "usageTrends": "Kasutustrendid"
+  "usageTrends": "Kasutustrendid",
+  "agentRanking": "Agentide pingerida",
+  "modelComparison": "Mudelite võrdlus",
+  "inputShare": "Sisendi osakaal"
 }

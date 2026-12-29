@@ -166,3 +166,6 @@ requests	Requests	요청 수
 lifetime	All time	전체 기간	
 inputMix	Input breakdown	입력 구성	
 usageTrends	Usage trends	사용량 추이	
+agentRanking	Agent ranking	에이전트 순위	
+modelComparison	Model comparison	모델 비교	
+inputShare	Input share	입력 비중	

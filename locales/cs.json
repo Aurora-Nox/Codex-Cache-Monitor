@@ -166,5 +166,8 @@
   "requests": "Požadavky",
   "lifetime": "Celé období",
   "inputMix": "Rozložení vstupu",
-  "usageTrends": "Vývoj využití"
+  "usageTrends": "Vývoj využití",
+  "agentRanking": "Pořadí agentů",
+  "modelComparison": "Srovnání modelů",
+  "inputShare": "Podíl vstupu"
 }

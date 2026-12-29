@@ -166,5 +166,8 @@
   "requests": "So‘rovlar",
   "lifetime": "Barcha vaqt",
   "inputMix": "Kirish tarkibi",
-  "usageTrends": "Foydalanish tendensiyalari"
+  "usageTrends": "Foydalanish tendensiyalari",
+  "agentRanking": "Agentlar reytingi",
+  "modelComparison": "Modellarni solishtirish",
+  "inputShare": "Kirish ulushi"
 }

@@ -166,5 +166,8 @@
   "requests": "คำขอ",
   "lifetime": "ทั้งหมด",
   "inputMix": "สัดส่วนอินพุต",
-  "usageTrends": "แนวโน้มการใช้งาน"
+  "usageTrends": "แนวโน้มการใช้งาน",
+  "agentRanking": "อันดับเอเจนต์",
+  "modelComparison": "เปรียบเทียบโมเดล",
+  "inputShare": "สัดส่วนอินพุต"
 }

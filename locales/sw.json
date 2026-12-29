@@ -166,5 +166,8 @@
   "requests": "Maombi",
   "lifetime": "Muda wote",
   "inputMix": "Mgawanyo wa ingizo",
-  "usageTrends": "Mwenendo wa matumizi"
+  "usageTrends": "Mwenendo wa matumizi",
+  "agentRanking": "Nafasi za mawakala",
+  "modelComparison": "Ulinganisho wa modeli",
+  "inputShare": "Sehemu ya ingizo"
 }

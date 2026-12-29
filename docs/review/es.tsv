@@ -166,3 +166,6 @@ requests	Requests	Solicitudes
 lifetime	All time	Histórico	
 inputMix	Input breakdown	Desglose de entrada	
 usageTrends	Usage trends	Tendencias de uso	
+agentRanking	Agent ranking	Clasificación de agentes	
+modelComparison	Model comparison	Comparar modelos	
+inputShare	Input share	% de entrada	

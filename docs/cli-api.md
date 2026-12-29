@@ -43,11 +43,13 @@ Windows 启动脚本依次尝试 uv 托管的 Python ≥ 3.11、`py -3`、`uv py
 | `sessions` | 对象数组 | `id`、`name`、`fallback`、`root`、`parent`、`depth`、`time`（毫秒）、`count`、`inp`、`cache`、`out`、`model`、`window`、`bad`、`legacy` |
 | `selected` | 字符串或 `null` | 当前选中的会话 ID |
 | `scope` | 字符串 | `main`（仅主智能体）、`all`（全部汇总）、`children`（仅子智能体）、`overview`（全局概览） |
-| `overview` | 对象 | 仅在 `scope=overview` 时返回。含 `from`、`to` 和 `items`。每个活跃主会话一项，含 `id, count, inp, cache, out, time`，time 为区间内最后请求的时间。`sessions` 保留累计值，`rows`、`cuts` 和 `cutOwners` 为空数组。 |
+| `overview` | 对象 | 仅在 `scope=overview` 时返回。含 `from`、`to`、`items`、`agents` 和 `models`。`items` 每个活跃主会话一项，含 `id, count, inp, cache, out, time`，time 为区间内最后请求的时间。`sessions` 保留累计值，`rows`、`cuts` 和 `cutOwners` 为空数组。 |
 | `rows` | 数组 | `[timestamp_ms, input_tokens, cached_input_tokens, output_tokens, model, owner_id?]`，按时间升序；`owner_id` 仅在 `all`/`children` 下出现 |
 | `cuts` / `cutOwners` | 数组 | 上下文压缩时间戳（毫秒）及每次压缩所属智能体 ID，两数组等长 |
 | `config` | 对象 | `threshold`：全局压缩阈值，未设置时缺省或为 `0` |
 | `systemLanguage` | 字符串 | 系统显示语言，用于自动选择界面语言 |
 | `errors` | 整数 | 无法读取的日志文件数 |
+
+`agents` 使用与 `items` 相同的字段，按智能体 ID 统计各自的请求，不含后代。`models` 用 `model` 替换 `id`，按请求模型跨会话汇总，空字符串表示模型未知。三个数组分别覆盖本期全部去重请求。输入占比为该行 `inp` 除以所有 `items` 的 `inp` 之和。
 
 趋势查询可同时提供四个可选参数。`edges` 是用逗号分隔的 2 至 32 个严格递增的 Unix 毫秒值，首尾必须等于 `from` 和 `to`。`until` 是当前统计截止点。`priorFrom` 和 `priorTo` 指定上期。两个区间均含起点、不含终点，且上期不得与本期重叠。返回的 `overview.edges` 为分段边界，`series` 每段一行，`previous` 为上期总计。每行依次为请求数、输入、缓存输入和输出。

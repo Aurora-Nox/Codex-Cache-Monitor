@@ -166,5 +166,8 @@
   "requests": "Anfragen",
   "lifetime": "Gesamtzeit",
   "inputMix": "Eingabeanteile",
-  "usageTrends": "Nutzungsverlauf"
+  "usageTrends": "Nutzungsverlauf",
+  "agentRanking": "Agentenrangliste",
+  "modelComparison": "Modellvergleich",
+  "inputShare": "Eingabeanteil"
 }

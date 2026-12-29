@@ -166,5 +166,8 @@
   "requests": "درخواست‌ها",
   "lifetime": "همهٔ زمان‌ها",
   "inputMix": "تفکیک ورودی",
-  "usageTrends": "روند مصرف"
+  "usageTrends": "روند مصرف",
+  "agentRanking": "رتبه‌بندی عامل‌ها",
+  "modelComparison": "مقایسه مدل‌ها",
+  "inputShare": "سهم ورودی"
 }

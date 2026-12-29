@@ -166,3 +166,6 @@ requests	Requests	Anfragen
 lifetime	All time	Gesamtzeit	
 inputMix	Input breakdown	Eingabeanteile	
 usageTrends	Usage trends	Nutzungsverlauf	
+agentRanking	Agent ranking	Agentenrangliste	
+modelComparison	Model comparison	Modellvergleich	
+inputShare	Input share	Eingabeanteil	

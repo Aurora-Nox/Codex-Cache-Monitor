@@ -166,5 +166,8 @@
   "requests": "Pyynnöt",
   "lifetime": "Koko ajalta",
   "inputMix": "Syötteen jakauma",
-  "usageTrends": "Käytön kehitys"
+  "usageTrends": "Käytön kehitys",
+  "agentRanking": "Agenttien sijoitukset",
+  "modelComparison": "Mallivertailu",
+  "inputShare": "Osuus syötteestä"
 }

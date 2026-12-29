@@ -166,5 +166,8 @@
   "requests": "વિનંતીઓ",
   "lifetime": "બધો સમય",
   "inputMix": "ઇનપુટની વિગતો",
-  "usageTrends": "વપરાશના વલણો"
+  "usageTrends": "વપરાશના વલણો",
+  "agentRanking": "એજન્ટ ક્રમ",
+  "modelComparison": "મોડેલની સરખામણી",
+  "inputShare": "ઇનપુટનો હિસ્સો"
 }

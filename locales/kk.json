@@ -166,5 +166,8 @@
   "requests": "Сұраулар",
   "lifetime": "Барлық уақыт",
   "inputMix": "Енгізу құрамы",
-  "usageTrends": "Пайдалану үрдістері"
+  "usageTrends": "Пайдалану үрдістері",
+  "agentRanking": "Агенттер рейтингі",
+  "modelComparison": "Модельдерді салыстыру",
+  "inputShare": "Кіріс үлесі"
 }

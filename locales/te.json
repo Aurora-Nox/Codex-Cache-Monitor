@@ -166,5 +166,8 @@
   "requests": "అభ్యర్థనలు",
   "lifetime": "మొత్తం కాలం",
   "inputMix": "ఇన్‌పుట్ వివరాలు",
-  "usageTrends": "వినియోగ ధోరణులు"
+  "usageTrends": "వినియోగ ధోరణులు",
+  "agentRanking": "ఏజెంట్ల ర్యాంకులు",
+  "modelComparison": "మోడళ్ల పోలిక",
+  "inputShare": "ఇన్‌పుట్ వాటా"
 }

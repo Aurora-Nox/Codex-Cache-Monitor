@@ -166,3 +166,6 @@ requests	Requests	الطلبات
 lifetime	All time	كل الوقت	
 inputMix	Input breakdown	تفاصيل المدخلات	
 usageTrends	Usage trends	اتجاهات الاستخدام	
+agentRanking	Agent ranking	ترتيب الوكلاء	
+modelComparison	Model comparison	مقارنة الموديلات	
+inputShare	Input share	نسبة الإدخال	

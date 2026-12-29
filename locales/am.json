@@ -166,5 +166,8 @@
   "requests": "ጥያቄዎች",
   "lifetime": "ሁልጊዜ",
   "inputMix": "የግቤት ክፍፍል",
-  "usageTrends": "የአጠቃቀም አዝማሚያ"
+  "usageTrends": "የአጠቃቀም አዝማሚያ",
+  "agentRanking": "የወኪሎች ደረጃ",
+  "modelComparison": "የሞዴሎች ንጽጽር",
+  "inputShare": "የግብዓት ድርሻ"
 }

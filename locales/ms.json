@@ -166,5 +166,8 @@
   "requests": "Permintaan",
   "lifetime": "Sepanjang masa",
   "inputMix": "Pecahan input",
-  "usageTrends": "Trend penggunaan"
+  "usageTrends": "Trend penggunaan",
+  "agentRanking": "Kedudukan ejen",
+  "modelComparison": "Perbandingan model",
+  "inputShare": "Bahagian input"
 }

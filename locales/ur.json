@@ -166,5 +166,8 @@
   "requests": "درخواستیں",
   "lifetime": "تمام وقت",
   "inputMix": "ان پٹ کی تفصیل",
-  "usageTrends": "استعمال کے رجحانات"
+  "usageTrends": "استعمال کے رجحانات",
+  "agentRanking": "ایجنٹوں کی درجہ بندی",
+  "modelComparison": "ماڈلز کا موازنہ",
+  "inputShare": "ان پٹ کا حصہ"
 }

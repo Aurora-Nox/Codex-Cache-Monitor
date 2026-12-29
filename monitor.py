@@ -91,6 +91,19 @@ class Rollout:
     @property
     def rows(self):return self.records or self.legacy
 
+def add_usage(target, count, inp, cache, out, stamp):
+    target[0] += count
+    target[1] += inp
+    target[2] += cache
+    target[3] += out
+    target[4] = max(target[4], stamp)
+
+
+def usage_item(values, **identity):
+    count, inp, cache, out, latest = values
+    return dict(identity, count=count, inp=inp, cache=cache, out=out, time=latest)
+
+
 class Store:
     def __init__(self, home):
         self.home = home
@@ -162,7 +175,7 @@ class Store:
         trend = len(bounds) > 2
         edges, until, prior_start, prior_end = bounds[2:] if trend else ((start, end), end, start, start)
         key = (trend, edges, prior_start)
-        items = []
+        items, agents, models = [], [], {}
         series = [[0, 0, 0, 0] for _ in edges[1:]]
         previous = [0, 0, 0, 0]
         for root, (_, members) in self.summaries.items():
@@ -172,15 +185,16 @@ class Store:
                 next_row, next_prior = end, start
                 bins = {}
                 prior = [0, 0, 0, 0]
-                count = inp = cache = out = latest = 0
-                for rows, *_ in members.values():
-                    for stamp, i, c, o, _ in rows:
+                tree_agents, tree_models = [], {}
+                total = [0] * 5
+                for uid, (rows, *_) in members.items():
+                    agent = [0] * 5
+                    for stamp, i, c, o, model in rows:
                         if start <= stamp < until:
-                            count += 1
-                            inp += i
-                            cache += c
-                            out += o
-                            latest = max(latest, stamp)
+                            add_usage(agent, 1, i, c, o, stamp)
+                            if model not in tree_models:
+                                tree_models[model] = [0] * 5
+                            add_usage(tree_models[model], 1, i, c, o, stamp)
                             if not trend:
                                 continue
                             index = bisect_right(edges, stamp) - 1
@@ -199,18 +213,27 @@ class Store:
                         bucket[1] += i
                         bucket[2] += c
                         bucket[3] += o
-                item = dict(id=root, count=count, inp=inp, cache=cache, out=out, time=latest)
-                cached = (key, until, next_row, prior_end, next_prior, item, bins, prior)
+                    if agent[0]:
+                        tree_agents.append(usage_item(agent, id=uid))
+                        add_usage(total, *agent)
+                item = usage_item(total, id=root)
+                cached = (key, until, next_row, prior_end, next_prior, item, bins, prior,
+                          tree_agents, tree_models)
                 self.range_cache[root] = cached
-            item, bins, prior = cached[5:]
+            item, bins, prior, tree_agents, tree_models = cached[5:]
             if item['count']:
                 items.append(item)
+                agents.extend(tree_agents)
+                # Merge into fresh totals so repeated polls never mutate a cached tree.
+                for model, values in tree_models.items():
+                    add_usage(models.setdefault(model, [0] * 5), *values)
             for index, values in bins.items():
                 for j, value in enumerate(values):
                     series[index][j] += value
             for j, value in enumerate(prior):
                 previous[j] += value
-        result = {'from': start, 'to': end, 'items': items}
+        result = {'from': start, 'to': end, 'items': items, 'agents': agents,
+                  'models': [usage_item(values, model=name) for name, values in models.items()]}
         if trend:
             result.update(edges=list(edges), series=series, previous=previous)
         return result

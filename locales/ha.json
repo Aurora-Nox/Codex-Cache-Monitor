@@ -166,5 +166,8 @@
   "requests": "Buƙatu",
   "lifetime": "Duk lokaci",
   "inputMix": "Rarrabuwar shigarwa",
-  "usageTrends": "Yanayin amfani"
+  "usageTrends": "Yanayin amfani",
+  "agentRanking": "Jerin wakilai",
+  "modelComparison": "Kwatanta samfura",
+  "inputShare": "Kason shigarwa"
 }

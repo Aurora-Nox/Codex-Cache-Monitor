@@ -166,3 +166,6 @@ requests	Requests	ਬੇਨਤੀਆਂ
 lifetime	All time	ਸਾਰਾ ਸਮਾਂ	
 inputMix	Input breakdown	ਇਨਪੁੱਟ ਦਾ ਵੇਰਵਾ	
 usageTrends	Usage trends	ਵਰਤੋਂ ਦੇ ਰੁਝਾਨ	
+agentRanking	Agent ranking	ਏਜੰਟ ਦਰਜਾਬੰਦੀ	
+modelComparison	Model comparison	ਮਾਡਲਾਂ ਦੀ ਤੁਲਨਾ	
+inputShare	Input share	ਇਨਪੁੱਟ ਦਾ ਹਿੱਸਾ	

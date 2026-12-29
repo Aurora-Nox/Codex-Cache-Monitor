@@ -166,5 +166,8 @@
   "requests": "Запросы",
   "lifetime": "За всё время",
   "inputMix": "Структура ввода",
-  "usageTrends": "Динамика использования"
+  "usageTrends": "Динамика использования",
+  "agentRanking": "Рейтинг агентов",
+  "modelComparison": "Сравнение моделей",
+  "inputShare": "Доля ввода"
 }

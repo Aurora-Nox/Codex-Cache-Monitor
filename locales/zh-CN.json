@@ -166,5 +166,8 @@
   "requests": "请求数",
   "lifetime": "累计",
   "inputMix": "输入构成",
-  "usageTrends": "用量趋势"
+  "usageTrends": "用量趋势",
+  "agentRanking": "智能体排行",
+  "modelComparison": "模型对比",
+  "inputShare": "输入占比"
 }
