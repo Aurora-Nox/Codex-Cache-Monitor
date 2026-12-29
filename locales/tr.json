@@ -149,5 +149,8 @@
   "sessionFallback": "Oturum {0}…{1}",
   "pseudoLight": "Sözde açık",
   "rowFilter": "Model, işaret veya ajana göre filtrele",
-  "rateAll": "Tüm isabet oranları"
+  "rateAll": "Tüm isabet oranları",
+  "locate": "Son istek",
+  "comfortable": "Ferah",
+  "dense": "Sıkı"
 }

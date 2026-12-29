@@ -149,3 +149,6 @@ sessionFallback	Session {0}…{1}	Sesi {0}…{1}
 pseudoLight	Pseudo-light	Semu terang	
 rowFilter	Filter by model, flag or agent	Saring menurut model, tanda, atau agen	
 rateAll	All hit rates	Semua rasio hit	
+locate	Latest request	Permintaan terbaru	
+comfortable	Comfortable	Lapang	
+dense	Compact	Ringkas	

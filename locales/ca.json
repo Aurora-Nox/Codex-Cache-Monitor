@@ -149,5 +149,8 @@
   "sessionFallback": "Sessió {0}…{1}",
   "pseudoLight": "Pseudo-clar",
   "rowFilter": "Filtra per model, marca o agent",
-  "rateAll": "Totes les taxes d'encert"
+  "rateAll": "Totes les taxes d'encert",
+  "locate": "Última sol·licitud",
+  "comfortable": "Ampli",
+  "dense": "Compacte"
 }

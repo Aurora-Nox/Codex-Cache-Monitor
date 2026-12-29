@@ -149,5 +149,8 @@
   "sessionFallback": "Sitzung {0}…{1}",
   "pseudoLight": "Pseudo-hell",
   "rowFilter": "Nach Modell, Markierung oder Agent filtern",
-  "rateAll": "Alle Trefferquoten"
+  "rateAll": "Alle Trefferquoten",
+  "locate": "Letzte Anfrage",
+  "comfortable": "Großzügig",
+  "dense": "Kompakt"
 }

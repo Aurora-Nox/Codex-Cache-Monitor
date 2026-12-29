@@ -149,5 +149,8 @@
   "sessionFallback": "Relácia {0}…{1}",
   "pseudoLight": "Pseudosvetlý",
   "rowFilter": "Filtrovať podľa modelu, značky alebo agenta",
-  "rateAll": "Všetky miery zásahu"
+  "rateAll": "Všetky miery zásahu",
+  "locate": "Posledná požiadavka",
+  "comfortable": "Vzdušné",
+  "dense": "Kompaktné"
 }

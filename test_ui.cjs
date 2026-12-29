@@ -69,6 +69,7 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
       window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
       window.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
       window.setInterval = () => 0;
+      window.HTMLElement.prototype.scrollIntoView = function () { this.dataset.scrolled='true'; };
       Object.defineProperty(window.HTMLCanvasElement.prototype, 'clientWidth', { get: () => 640 });
       Object.defineProperty(window.HTMLCanvasElement.prototype, 'clientHeight', { get: () => 222 });
       window.HTMLCanvasElement.prototype.getContext = () => canvasContext();
@@ -91,6 +92,36 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
     assert.equal($('page').textContent, '1 / 2');
     assert.equal($('owner').hidden, false);
     assert.match($('size').textContent, /12/);
+
+    // The largest uncached anomaly is request 11. The chart can also
+    // reach the first request on page two and respects the selected sorting.
+    const current = () => document.querySelector('#rows [aria-current="true"]');
+    const key = k => $('plot').dispatchEvent(new window.KeyboardEvent('keydown', { key:k, bubbles:true }));
+    const pick = x => {
+      const event = new window.MouseEvent('click', { bubbles:true });
+      Object.defineProperty(event, 'offsetX', { value:x });
+      $('plot').dispatchEvent(event);
+    };
+    assert.match($('peak').textContent, /1,300/);
+    click($('peak'));
+    assert.match(current().title, /#11$/);
+    pick(42);
+    assert.equal($('page').textContent, '2 / 2');
+    assert.equal(document.activeElement, current());
+    assert.equal(current().dataset.scrolled, 'true');
+    assert.match(current().title, /#1$/);
+    $('rowSort').value = 'miss';
+    pick(42);
+    assert.equal($('page').textContent, '1 / 2');
+    assert.match(current().title, /#1$/);
+    $('rowSort').value = 'time';
+    key('End'); key('ArrowLeft'); key('Enter');
+    assert.match(current().title, /#11$/);
+    click($('locate'));
+    assert.match(current().textContent, /Researcher/);
+    click(document.querySelector('#density [data-density="compact"]'));
+    assert.equal(document.documentElement.dataset.density, 'compact');
+    assert.equal(window.localStorage.getItem('codex-cache-monitor.density'), 'compact');
 
     // Range switch: entire session keeps all 12 rows (10 per page).
     click(document.querySelector('#period button[data-n="0"]'));
@@ -117,6 +148,15 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
     band.dispatchEvent(new window.Event('change', { bubbles: true }));
     assert.equal($('rows').children.length, 1);
 
+    // A chart selection outside the search results must not change the CSV.
+    pick(42);
+    assert.equal($('excluded').hidden, false);
+    assert.equal(search.value, 'gpt-6.3');
+    assert.equal(band.value, 'low');
+    click($('dismiss'));
+    assert.equal($('excluded').hidden, true);
+    pick(42);
+
     // CSV export honours the search/band filters and includes a UTF-8 BOM.
     $('exportCsv').click();
     assert.equal(blobs.length, 1);
@@ -131,12 +171,37 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
     assert.match(lines[0], /Time/);
     assert.match(lines[1], /gpt-6\.3/);
 
+    // Explicitly revealing the excluded request resets only detail filters.
+    click($('reveal'));
+    assert.equal($('excluded').hidden, true);
+    assert.equal(search.value, '');
+    assert.equal(band.value, 'all');
+    assert.equal($('page').textContent, '2 / 2');
+    assert.match(current().title, /#1$/);
+
     // Clearing filters restores all rows.
     search.value = '';
     search.dispatchEvent(new window.Event('input', { bubbles: true }));
     band.value = 'all';
     band.dispatchEvent(new window.Event('change', { bubbles: true }));
     assert.equal($('rows').children.length, 10);
+
+    // The alternate chart supports navigation too. An empty range disables it.
+    click(document.querySelector('#chartView [data-view="tokens"]'));
+    pick(42);
+    assert.match(current().title, /#1$/);
+    click(document.querySelector('#period button[data-n="custom"]'));
+    $('rangeFrom').value='2099-01-01';
+    click($('applyRange'));
+    assert.equal($('locate').disabled,true);
+    assert.equal($('plot').tabIndex,-1);
+    assert.equal($('peak'),null);
+    pick(42);
+    assert.equal(current(),null);
+    assert.equal($('excluded').hidden,true);
+    click(document.querySelector('#period button[data-n="10"]'));
+    assert.equal($('locate').disabled,false);
+    assert.equal($('plot').tabIndex,0);
 
     // Theme selector: pseudo-light palette applies and persists.
     const theme = $('theme');

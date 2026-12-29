@@ -149,5 +149,8 @@
   "sessionFallback": "הפעלה {0}…{1}",
   "pseudoLight": "בהיר מדומה",
   "rowFilter": "סינון לפי מודל, תגית או סוכן",
-  "rateAll": "כל שיעורי הפגיעה"
+  "rateAll": "כל שיעורי הפגיעה",
+  "locate": "בקשה אחרונה",
+  "comfortable": "מרווח",
+  "dense": "צפוף"
 }

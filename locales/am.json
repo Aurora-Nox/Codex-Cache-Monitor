@@ -149,5 +149,8 @@
   "sessionFallback": "ክፍለ ጊዜ {0}…{1}",
   "pseudoLight": "አስመሳይ ብርሃን",
   "rowFilter": "በሞዴል፣ ምልክት ወይም ወኪል አጣራ",
-  "rateAll": "ሁሉም የምት መጠኖች"
+  "rateAll": "ሁሉም የምት መጠኖች",
+  "locate": "የመጨረሻው ጥያቄ",
+  "comfortable": "ሰፊ",
+  "dense": "ጥቅጥቅ ያለ"
 }

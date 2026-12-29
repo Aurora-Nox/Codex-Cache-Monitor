@@ -149,5 +149,8 @@
   "sessionFallback": "Session {0}…{1}",
   "pseudoLight": "Pseudo-light",
   "rowFilter": "Filter by model, flag or agent",
-  "rateAll": "All hit rates"
+  "rateAll": "All hit rates",
+  "locate": "Latest request",
+  "comfortable": "Comfortable",
+  "dense": "Compact"
 }

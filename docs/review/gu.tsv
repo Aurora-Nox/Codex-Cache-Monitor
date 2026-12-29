@@ -149,3 +149,6 @@ sessionFallback	Session {0}…{1}	સેશન {0}…{1}
 pseudoLight	Pseudo-light	છદ્મ-હલકું	
 rowFilter	Filter by model, flag or agent	મોડલ, ફ્લૅગ કે એજન્ટથી ફિલ્ટર કરો	
 rateAll	All hit rates	બધા હિટ રેટ	
+locate	Latest request	છેલ્લી વિનંતી	
+comfortable	Comfortable	ખુલ્લું	
+dense	Compact	ચુસ્ત	

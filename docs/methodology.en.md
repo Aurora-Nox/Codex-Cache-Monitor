@@ -12,7 +12,7 @@ The sidebar shows totals per session; details show 10 rows per page, newest firs
 
 ## Drop diagnosis and causes
 
-**Drop diagnosis** follows the selected range and is the only filter entry for request details. Requests below 50% and zero-hit requests may overlap; the line below the cards shows how much uncached input the below-50% requests contributed. The filter threshold is unified at 50%.
+**Drop diagnosis** follows the selected range. Requests below 50% and zero-hit requests may overlap; the summary shows how much uncached input the below-50% requests contributed. The shortcut selects the request with the most uncached input among low hits and drops, breaking ties in favor of the latest request. The filter threshold is unified at 50%.
 
 - Drops of at least 30 percentage points or input decreases of at least 4,000 tokens are flagged. Both thresholds are investigation hints; the numbers alone cannot prove provider routing or cache invalidation.
 - Requests below 50% or flagged as drops show likely causes in the **Flags** column and chart tooltip: first request after compaction, model switch, first request of this agent, input jump (≥ 4,000 tokens). Causes are hints only.

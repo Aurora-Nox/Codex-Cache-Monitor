@@ -149,5 +149,8 @@
   "sessionFallback": "会话 {0}…{1}",
   "pseudoLight": "伪浅色",
   "rowFilter": "筛选模型 / 标记 / 智能体",
-  "rateAll": "全部命中率"
+  "rateAll": "全部命中率",
+  "locate": "定位最新请求",
+  "comfortable": "舒适",
+  "dense": "紧凑"
 }

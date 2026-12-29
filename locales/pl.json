@@ -149,5 +149,8 @@
   "sessionFallback": "Sesja {0}…{1}",
   "pseudoLight": "Pseudojasny",
   "rowFilter": "Filtruj wg modelu, znacznika lub agenta",
-  "rateAll": "Wszystkie wskaźniki"
+  "rateAll": "Wszystkie wskaźniki",
+  "locate": "Ostatnie żądanie",
+  "comfortable": "Przestronny",
+  "dense": "Zwarty"
 }

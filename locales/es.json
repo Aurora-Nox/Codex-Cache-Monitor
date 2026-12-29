@@ -149,5 +149,8 @@
   "sessionFallback": "Sesión {0}…{1}",
   "pseudoLight": "Pseudoclaro",
   "rowFilter": "Filtrar por modelo, marca o agente",
-  "rateAll": "Todas las tasas"
+  "rateAll": "Todas las tasas",
+  "locate": "Última solicitud",
+  "comfortable": "Cómoda",
+  "dense": "Compacta"
 }

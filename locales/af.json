@@ -149,5 +149,8 @@
   "sessionFallback": "Sessie {0}…{1}",
   "pseudoLight": "Pseudo-lig",
   "rowFilter": "Filtreer volgens model, merker of agent",
-  "rateAll": "Alle treftempos"
+  "rateAll": "Alle treftempos",
+  "locate": "Jongste versoek",
+  "comfortable": "Ruim",
+  "dense": "Kompak"
 }

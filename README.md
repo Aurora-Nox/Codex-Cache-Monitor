@@ -9,7 +9,7 @@
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)
 ![License MIT](https://img.shields.io/badge/license-MIT-blue)
-![UI languages 50](https://img.shields.io/badge/UI%20languages-60-6f42c1)
+![UI languages 60](https://img.shields.io/badge/UI%20languages-60-6f42c1)
 ![Latest release](https://img.shields.io/github/v/release/Aurora-Nox/Codex-Cache-Monitor)
 ![CI](https://github.com/Aurora-Nox/Codex-Cache-Monitor/actions/workflows/ci.yml/badge.svg)
 
@@ -43,6 +43,10 @@
 
 ## 使用方法
 
+点击图上的请求点会跳到明细中对应的一页并高亮该行。聚焦图表后，也可以用方向键逐条查看，用 Home / End 跳到首尾，按 Enter 或空格定位。如果当前筛选隐藏了目标请求，点击「清除筛选」才会重置明细筛选，排序与区间保持不变。
+
+「掉点诊断」会列出低命中请求贡献的未缓存输入，并提供一个快捷入口，跳到低命中或骤降请求中未缓存输入最多的一条。在设置里可切换「舒适」与「紧凑」，选择保存在当前浏览器。
+
 1. 按会话名称、智能体昵称或 ID 搜索，或按最近活跃、未缓存输入、总输入及命中率排序。
 2. 用「范围」切换全部汇总、仅主智能体或仅子智能体，用「区间」切换全会话、最近 10 / 50 / 100 次请求、最近一次压缩之后，或按本机时间选「今天」「近 7 天」「自选日期」；选中状态用底色标出，各区间命中率在按钮悬停提示和上方卡片中查看。页面在前台每 10 秒刷新，顶栏的「暂停刷新」可暂停自动更新并记住状态，再点一次继续。
 3. 点击「掉点诊断」里的数字即可筛选明细，再点一次或点「清除筛选」取消；明细还能按未缓存输入从高到低排序。明细工具栏可按关键词（模型、标记、智能体）搜索并按命中率区间（`< 50%` / `50–90%` / `≥ 90%`）筛选；「导出 CSV」会同时应用当前筛选、搜索、区间与排序，导出全部匹配行（不只当前页），UTF-8 带 BOM，可直接用 Excel 打开。
@@ -51,7 +55,7 @@
 
 ### 口径与规则
 
-「掉点诊断」随当前区间变化，同时是请求明细的唯一筛选入口：命中率 < 50% 为低命中，较同智能体上一条下降 ≥ 30 个百分点为骤降，输入减少 ≥ 4,000 Token 为骤减；低命中或骤降的请求会标出可能原因（压缩后首条、模型切换、本智能体首条、输入骤增）。完整阈值、比较规则与归因说明见 [docs/methodology.md](docs/methodology.md)。
+「掉点诊断」随当前区间变化：命中率 < 50% 为低命中，较同智能体上一条下降 ≥ 30 个百分点为骤降，输入减少 ≥ 4,000 Token 为骤减；低命中或骤降的请求会标出可能原因（压缩后首条、模型切换、本智能体首条、输入骤增）。完整阈值、比较规则与归因说明见 [docs/methodology.md](docs/methodology.md)。
 
 ### 标注分组与价格
 

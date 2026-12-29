@@ -149,5 +149,8 @@
   "sessionFallback": "Sessie {0}…{1}",
   "pseudoLight": "Pseudolicht",
   "rowFilter": "Filteren op model, markering of agent",
-  "rateAll": "Alle trefferpercentages"
+  "rateAll": "Alle trefferpercentages",
+  "locate": "Laatste verzoek",
+  "comfortable": "Ruim",
+  "dense": "Compact"
 }

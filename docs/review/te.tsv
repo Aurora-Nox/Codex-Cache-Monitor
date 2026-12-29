@@ -149,3 +149,6 @@ sessionFallback	Session {0}…{1}	సెషన్ {0}…{1}
 pseudoLight	Pseudo-light	సూడో-లైట్	
 rowFilter	Filter by model, flag or agent	మోడల్, ఫ్లాగ్ లేదా ఏజెంట్ ద్వారా ఫిల్టర్ చేయండి	
 rateAll	All hit rates	అన్ని హిట్ రేట్లు	
+locate	Latest request	చివరి అభ్యర్థన	
+comfortable	Comfortable	విశాలంగా	
+dense	Compact	కుదింపుగా	

@@ -3,6 +3,7 @@ function chartWindow(){const lastRow=state.view.at(-1);const s=state.byId.get(la
 function updateChartUI(){
   const tokens=state.chartView==='tokens';
   text('chartHeading',translate(tokens?'chartTokens':'chart'));
+  plot.setAttribute('aria-label',translate(tokens?'chartTokens':'chartAlt')+' · '+translate('details'));
   $('legendRate').hidden=tokens;
   $('legendTokens').hidden=!tokens;
   for(const b of $('chartView').children)b.setAttribute('aria-pressed',String(b.dataset.view===state.chartView));
@@ -16,7 +17,7 @@ function tipText(r){
   if(state.chartView==='tokens'&&state.data.config.threshold)out+='\n'+translate('shareThreshold',(100*r[1]/state.data.config.threshold).toFixed(0)+'%');
   const dt=diagnosticTitle(m);if(dt)out+='\n'+dt;
   if((m.weak||m.fall)&&m.reasons.length)out+='\n'+causeLine(r,m);
-  return out;
+  return out+'\n↵ '+translate('details');
 }
 function draw(){
   const w=plot.clientWidth,h=plot.clientHeight;
@@ -74,6 +75,54 @@ function draw(){
     tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(state.hover)+(x(state.hover)>w/2?-tip.offsetWidth-12:12)))+'px';
   }
 }
-plot.onpointermove=e=>{if(!state.view.length)return;state.hover=Math.max(0,Math.min(state.view.length-1,Math.round((e.offsetX-42)/(plot.clientWidth-54)*(state.view.length-1))));draw()};
-plot.onpointerleave=()=>{state.hover=-1;tip.hidden=true;draw()};
+function pointAt(x){
+  const n=state.view.length,w=plot.clientWidth;
+  if(!n||w<=54||x<36||x>w-6)return -1;
+  return Math.max(0,Math.min(n-1,Math.round((x-42)/(w-54)*(n-1))));
+}
+function highlightPoint(i){
+  state.hover=i;
+  tip.hidden=i<0;
+  syncChartCursor();
+  draw();
+}
+function syncChartCursor(){
+  const n=state.view.length,i=state.hover<0?n-1:state.hover;
+  $('locate').disabled=!n;
+  plot.tabIndex=n?0:-1;
+  plot.setAttribute('aria-disabled',String(!n));
+  plot.setAttribute('aria-valuemin','1');
+  plot.setAttribute('aria-valuemax',String(n||1));
+  plot.setAttribute('aria-valuenow',String(n?i+1:1));
+  plot.setAttribute('aria-valuetext',n?tipText(state.view[i]):translate('empty'));
+}
+plot.onpointermove=e=>{
+  const i=pointAt(e.offsetX);
+  if(i!==state.hover)highlightPoint(i);
+};
+plot.onpointerleave=()=>{if(document.activeElement!==plot)highlightPoint(-1)};
+plot.onfocus=()=>{if(state.hover<0&&state.view.length)highlightPoint(state.view.length-1)};
+plot.onblur=()=>highlightPoint(-1);
+plot.onclick=e=>{
+  const i=pointAt(e.offsetX);
+  if(i<0)return;
+  highlightPoint(i);
+  locateRequest(state.view[i]);
+};
+plot.onkeydown=e=>{
+  const end=state.view.length-1;
+  if(end<0)return;
+  const i=state.hover<0?end:state.hover;
+  switch(e.key){
+    case 'Home':highlightPoint(0);break;
+    case 'End':highlightPoint(end);break;
+    case 'ArrowLeft':case 'ArrowDown':highlightPoint(Math.max(0,i-1));break;
+    case 'ArrowRight':case 'ArrowUp':highlightPoint(Math.min(end,i+1));break;
+    case 'Enter':case ' ':locateRequest(state.view[i]);break;
+    case 'Escape':plot.blur();break;
+    default:return;
+  }
+  e.preventDefault();
+};
+$('locate').onclick=()=>locateRequest(state.view.at(-1));
 new ResizeObserver(draw).observe(plot);

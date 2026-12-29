@@ -149,5 +149,8 @@
   "sessionFallback": "Istunto {0}…{1}",
   "pseudoLight": "Näennäisvaalea",
   "rowFilter": "Suodata mallin, merkinnän tai agentin mukaan",
-  "rateAll": "Kaikki osumaprosentit"
+  "rateAll": "Kaikki osumaprosentit",
+  "locate": "Viimeisin pyyntö",
+  "comfortable": "Väljä",
+  "dense": "Tiivis"
 }

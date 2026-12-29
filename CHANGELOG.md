@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Jump from either chart to the matching detail row with a click or keyboard navigation. Hidden requests prompt before clearing filters.
+- Jump to the largest uncached request among low hits and drops in the selected range.
+- Choose a comfortable or compact dashboard layout. Settings persist locally.
+
+### Changed
+
+- Prioritize cache hit rate and uncached input in the summary. Wrap controls on narrow screens.
+
 ## [1.3.0] - 2026-12-28
 
 ### Added

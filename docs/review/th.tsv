@@ -149,3 +149,6 @@ sessionFallback	Session {0}…{1}	เซสชัน {0}…{1}
 pseudoLight	Pseudo-light	เสมือนสว่าง	
 rowFilter	Filter by model, flag or agent	กรองตามโมเดล แฟล็ก หรือเอเจนต์	
 rateAll	All hit rates	อัตราแคชทั้งหมด	
+locate	Latest request	คำขอล่าสุด	
+comfortable	Comfortable	แบบสบายตา	
+dense	Compact	แบบกะทัดรัด	

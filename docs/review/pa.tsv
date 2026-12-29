@@ -149,3 +149,6 @@ sessionFallback	Session {0}…{1}	ਸੈਸ਼ਨ {0}…{1}
 pseudoLight	Pseudo-light	ਸੂਡੋ-ਹਲਕਾ	
 rowFilter	Filter by model, flag or agent	ਮਾਡਲ, ਫਲੈਗ ਜਾਂ ਏਜੰਟ ਨਾਲ ਫਿਲਟਰ ਕਰੋ	
 rateAll	All hit rates	ਸਾਰੇ ਹਿੱਟ ਰੇਟ	
+locate	Latest request	ਆਖਰੀ ਬੇਨਤੀ	
+comfortable	Comfortable	ਖੁੱਲ੍ਹਾ	
+dense	Compact	ਸੰਘਣਾ	

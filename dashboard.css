@@ -36,7 +36,8 @@ small,.note,details{color:var(--mut);font-size:12px}
 
 header{background:var(--panel);border-bottom:1px solid var(--line)}
 .bar,main,footer{max-width:1580px;margin-inline:auto;padding-inline:2.6%}
-.bar{display:flex;align-items:center;gap:10px;min-height:58px}
+.bar{display:flex;align-items:center;gap:8px 10px;min-height:58px;flex-wrap:wrap;padding-block:8px}
+.bar button{white-space:nowrap;flex:none;max-width:100%}
 .bar strong{font-size:16px}
 .brand{display:flex;background:#5478ec;border-radius:9px;padding:5px}
 #status{margin-inline-start:auto;color:var(--mut);font-size:12px;white-space:nowrap}
@@ -105,18 +106,20 @@ body:has(#splitter.dragging){cursor:col-resize;user-select:none}
 .seg button.back{display:block;color:var(--blue);max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.card{padding:16px 20px;min-width:0;overflow-wrap:anywhere}
+.card{display:flex;flex-direction:column;justify-content:space-between;padding:16px clamp(12px,1.65cqw,24px);min-width:0;overflow-wrap:anywhere}
 .card+.card{border-inline-start:1px solid var(--line)}
-.card span{display:block;color:var(--mut);font-size:12px}
-.card strong{display:block;font-size:clamp(21px,2.4cqw,30px);font-weight:600;line-height:1.5;letter-spacing:-.5px;margin-top:2px}
-.card small{display:block;font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card:first-child strong{color:var(--ink)}
+.card span{display:block;color:var(--mut);font-size:13px;font-weight:500}
+.card strong{display:block;font-size:clamp(18px,2.22cqw,27px);font-weight:600;line-height:1.5;letter-spacing:-.5px;margin-block:auto}
+.card small{display:block;font-size:13px;margin-top:2px}
+.card:first-child{background:linear-gradient(110deg,var(--sub),var(--panel))}
+.card:first-child strong{color:var(--active);font-size:clamp(29px,3.6cqw,40px);line-height:1.16}
+.card:nth-child(2) strong{font-size:clamp(22px,2.7cqw,32px)}
 
 .box{margin-top:20px;padding:20px}
-.box h2{font-weight:600;font-size:15px}
+.box h2{font-weight:600;font-size:16px}
 .box>.row{margin-bottom:14px}
 .chart{position:relative}
-canvas{display:block;width:100%;height:222px;touch-action:pan-y}
+canvas{display:block;cursor:crosshair;width:100%;height:222px;touch-action:pan-y}
 #tip{position:absolute;top:22px;color:#fff;border:1px solid #3a4c66;background:#101a2bf5;border-radius:9px;pointer-events:none;line-height:1.8;font-size:12px;padding:9px 13px;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;direction:ltr}
 .info{justify-content:flex-start;gap:6px 18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
 
@@ -128,7 +131,17 @@ canvas{display:block;width:100%;height:222px;touch-action:pan-y}
 #signals button[aria-pressed=true] b{color:var(--blue)}
 #signals button[aria-pressed=true] b.low{color:var(--low)}
 #impact,#groupHint{display:flex;gap:5px 15px;flex-wrap:wrap;margin-top:10px}
+#impact{align-items:center;margin:0 0 14px;font-size:13px;overflow-wrap:anywhere}
 #impact b{color:var(--ink)}
+#impact #peak,#locate{border:0;color:var(--active);background:var(--sub);font-size:13px;padding:5px 10px}
+#peak:hover,#locate:hover{text-decoration:underline}
+#latest{justify-content:flex-start;gap:5px 15px;font-size:13px}
+#locate{margin-inline-start:auto}
+#excluded{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;color:var(--low);font-size:13px}
+#density{width:fit-content;margin-block:0 18px}
+#rows tr[aria-current] td{background:var(--sub);color:var(--active)}
+#rows tr[aria-current] td:first-child{border-inline-start:3px solid var(--blue)}
+#rows tr[aria-current]{outline:1px solid var(--blue);outline-offset:-1px}
 #groupBlock{margin-top:15px;border-top:1px solid var(--line);padding-top:15px}
 
 .scroll{overflow:auto;scrollbar-width:thin}
@@ -208,13 +221,13 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
   .card{padding:13px}
   .card:nth-child(3){border-inline-start:0}
   .card:nth-child(n+3){border-top:1px solid var(--line)}
-  .card strong{font-size:clamp(18px,5.6cqw,26px)}
+  .card strong,.card:nth-child(2) strong{font-size:clamp(17px,5.1cqw,26px)}
   .box{padding:14px}
   .seg button{padding:5px 8px;font-size:12px}
   h1{font-size:21px}
   #signals{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 }
-@container (max-width:330px){.card{padding:10px}.card strong{font-size:16px}}
+@container (max-width:330px){.card{padding:10px}.card strong,.card:nth-child(2) strong{font-size:16px}}
 @media(max-width:920px){
   main{display:block;margin-top:14px}
   aside{position:static;margin-bottom:16px;padding:12px}
@@ -300,3 +313,27 @@ dialog .row>button:hover{color:var(--ink);background:var(--hover)}
   #sidebar.collapsed .row{margin-bottom:0;grid-template-columns:1fr}
   #sidebar.collapsed{padding-bottom:10px}
 }
+
+/* Keep scope and date options reachable when translated labels wrap. */
+#period,#scope{flex-wrap:wrap}
+@media(max-width:680px){
+  .bar strong{flex:1 1 auto}
+  .bar #status{flex:1 0 100%;white-space:normal}
+  .bar #pause,.bar #refresh,.bar #settingsButton{flex:auto;white-space:normal;min-height:32px;height:auto;justify-content:center;padding:5px 8px}
+  .bar{gap:5px 8px}
+  .bar .brand{display:none}
+  #details .tools,.chart-tools,.control,.control .seg button{max-width:100%}
+  .control .seg button{white-space:normal;text-align:start;overflow-wrap:anywhere}
+  .glabel{white-space:normal;overflow-wrap:anywhere}
+  .control{width:100%;justify-content:space-between}
+  .control .seg{flex:1;max-width:100%}
+  .glabel{max-width:22%}
+}
+:root[data-density=compact] main{margin-top:14px;gap:14px}
+:root[data-density=compact] .box{margin-top:12px;padding:12px}
+:root[data-density=compact] .card{padding:10px 12px}
+:root[data-density=compact] .card:first-child strong{font-size:27px}
+:root[data-density=compact] canvas{height:168px}
+:root[data-density=compact] #rows td,:root[data-density=compact] #details th{padding:6px 8px}
+:root[data-density=compact] #signals button{padding:6px 9px}
+:root[data-density=compact] .box>.row{margin-bottom:8px}

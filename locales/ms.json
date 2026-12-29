@@ -149,5 +149,8 @@
   "sessionFallback": "Sesi {0}…{1}",
   "pseudoLight": "Semu cerah",
   "rowFilter": "Tapis mengikut model, tanda atau ejen",
-  "rateAll": "Semua kadar hit"
+  "rateAll": "Semua kadar hit",
+  "locate": "Permintaan terkini",
+  "comfortable": "Lapang",
+  "dense": "Padat"
 }

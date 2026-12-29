@@ -149,5 +149,8 @@
   "sessionFallback": "Phiên {0}…{1}",
   "pseudoLight": "Giả sáng",
   "rowFilter": "Lọc theo mô hình, nhãn hoặc tác nhân",
-  "rateAll": "Tất cả tỷ lệ trúng"
+  "rateAll": "Tất cả tỷ lệ trúng",
+  "locate": "Yêu cầu mới nhất",
+  "comfortable": "Thoáng",
+  "dense": "Thu gọn"
 }

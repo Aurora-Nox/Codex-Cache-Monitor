@@ -149,5 +149,8 @@
   "sessionFallback": "Seja {0}…{1}",
   "pseudoLight": "Psevdo-svetla",
   "rowFilter": "Filtriraj po modelu, oznaki ali agentu",
-  "rateAll": "Vse stopnje zadetkov"
+  "rateAll": "Vse stopnje zadetkov",
+  "locate": "Zadnja zahteva",
+  "comfortable": "Prostorno",
+  "dense": "Strnjeno"
 }

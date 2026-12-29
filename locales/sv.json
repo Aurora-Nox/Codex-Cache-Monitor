@@ -149,5 +149,8 @@
   "sessionFallback": "Session {0}…{1}",
   "pseudoLight": "Pseudoljus",
   "rowFilter": "Filtrera efter modell, flagga eller agent",
-  "rateAll": "Alla träffrekvenser"
+  "rateAll": "Alla träffrekvenser",
+  "locate": "Senaste begäran",
+  "comfortable": "Luftig",
+  "dense": "Kompakt"
 }

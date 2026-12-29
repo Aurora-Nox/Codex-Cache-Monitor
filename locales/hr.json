@@ -149,5 +149,8 @@
   "sessionFallback": "Sesija {0}…{1}",
   "pseudoLight": "Pseudo-svijetla",
   "rowFilter": "Filtriraj po modelu, oznaci ili agentu",
-  "rateAll": "Sve stope pogodaka"
+  "rateAll": "Sve stope pogodaka",
+  "locate": "Zadnji zahtjev",
+  "comfortable": "Prostrano",
+  "dense": "Zbijeno"
 }

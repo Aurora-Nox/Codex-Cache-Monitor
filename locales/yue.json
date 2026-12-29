@@ -149,5 +149,8 @@
   "sessionFallback": "會話 {0}…{1}",
   "pseudoLight": "偽淺色",
   "rowFilter": "篩選模型 / 標記 / 智能體",
-  "rateAll": "全部命中率"
+  "rateAll": "全部命中率",
+  "locate": "睇最新請求",
+  "comfortable": "寬鬆",
+  "dense": "緊湊"
 }

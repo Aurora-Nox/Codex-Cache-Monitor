@@ -149,5 +149,8 @@
   "sessionFallback": "Sesyon {0}…{1}",
   "pseudoLight": "Pseudo-liwanag",
   "rowFilter": "I-filter ayon sa modelo, flag o ahente",
-  "rateAll": "Lahat ng hit rate"
+  "rateAll": "Lahat ng hit rate",
+  "locate": "Pinakabagong kahilingan",
+  "comfortable": "Maluwag",
+  "dense": "Siksik"
 }

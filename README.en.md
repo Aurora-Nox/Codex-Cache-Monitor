@@ -9,7 +9,7 @@ English | [简体中文](README.md)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)
 ![License MIT](https://img.shields.io/badge/license-MIT-blue)
-![UI languages 50](https://img.shields.io/badge/UI%20languages-60-6f42c1)
+![UI languages 60](https://img.shields.io/badge/UI%20languages-60-6f42c1)
 ![Latest release](https://img.shields.io/github/v/release/Aurora-Nox/Codex-Cache-Monitor)
 ![CI](https://github.com/Aurora-Nox/Codex-Cache-Monitor/actions/workflows/ci.yml/badge.svg)
 
@@ -39,6 +39,10 @@ The server listens on `http://127.0.0.1:18741/` by default. Drop `--open` to sta
 
 ## Usage
 
+Click a chart point to jump to the matching detail page and highlight the request. With the chart focused, use the arrow keys or Home / End, then Enter or Space. If filters hide the request, **Clear filter** reveals it without changing the range or sort order.
+
+**Drop diagnosis** links to the low-hit or falling request with the most uncached input. Choose **Comfortable** or **Compact** in Settings. The browser remembers this choice.
+
 1. Search by session name, agent nickname or ID; sort by recent activity, uncached input, total input or hit rate.
 2. Use **Scope** to switch between all agents combined, main agent only and subagents only. Use **Range** to switch between the entire session, the last 10 / 50 / 100 requests, since the last compaction, today, the last 7 days, or custom dates. The selected range is highlighted by background; per-range hit rates live in button tooltips and the summary cards. The page refreshes every 10 seconds while visible; **Pause** in the header stops auto-refresh and is remembered.
 3. Click a number under **Drop diagnosis** to filter request details; click it again or **Clear filter** to reset. Details can also be sorted by uncached input, searched by keyword (model, flag or agent) and filtered by hit-rate band (`< 50%` / `50–90%` / `≥ 90%`). **Export CSV** applies the active filter, search, band and sort, and exports every matching row (not just the current page) as UTF-8 with BOM, ready for Excel.
@@ -47,7 +51,7 @@ The server listens on `http://127.0.0.1:18741/` by default. Drop `--open` to sta
 
 ### Rules and methodology
 
-**Drop diagnosis** follows the selected range and is the only filter entry for request details: below 50% is a low hit, a drop of ≥ 30 percentage points against the same agent's previous request is a fall, and an input drop of ≥ 4,000 tokens is an input drop. Low-hit or falling requests list likely causes (first after compaction, model switch, first request of the agent, input jump). Thresholds, comparison rules and cause details: [docs/methodology.en.md](docs/methodology.en.md).
+**Drop diagnosis** follows the selected range: below 50% is a low hit, a drop of ≥ 30 percentage points against the same agent's previous request is a fall, and an input drop of ≥ 4,000 tokens is an input drop. Low-hit or falling requests list likely causes (first after compaction, model switch, first request of the agent, input jump). Thresholds, comparison rules and cause details: [docs/methodology.en.md](docs/methodology.en.md).
 
 ### Groups and price
 

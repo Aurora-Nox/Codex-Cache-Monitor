@@ -149,5 +149,8 @@
   "sessionFallback": "Kipindi {0}…{1}",
   "pseudoLight": "Pseudo-mwanga",
   "rowFilter": "Chuja kwa modeli, alama au wakala",
-  "rateAll": "Viwango vyote vya hit"
+  "rateAll": "Viwango vyote vya hit",
+  "locate": "Ombi la mwisho",
+  "comfortable": "Nafasi pana",
+  "dense": "Nafasi finyu"
 }

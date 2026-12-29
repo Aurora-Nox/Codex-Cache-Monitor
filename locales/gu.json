@@ -149,5 +149,8 @@
   "sessionFallback": "સેશન {0}…{1}",
   "pseudoLight": "છદ્મ-હલકું",
   "rowFilter": "મોડલ, ફ્લૅગ કે એજન્ટથી ફિલ્ટર કરો",
-  "rateAll": "બધા હિટ રેટ"
+  "rateAll": "બધા હિટ રેટ",
+  "locate": "છેલ્લી વિનંતી",
+  "comfortable": "ખુલ્લું",
+  "dense": "ચુસ્ત"
 }

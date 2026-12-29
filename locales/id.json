@@ -149,5 +149,8 @@
   "sessionFallback": "Sesi {0}…{1}",
   "pseudoLight": "Semu terang",
   "rowFilter": "Saring menurut model, tanda, atau agen",
-  "rateAll": "Semua rasio hit"
+  "rateAll": "Semua rasio hit",
+  "locate": "Permintaan terbaru",
+  "comfortable": "Lapang",
+  "dense": "Ringkas"
 }

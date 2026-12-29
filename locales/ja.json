@@ -149,5 +149,8 @@
   "sessionFallback": "セッション {0}…{1}",
   "pseudoLight": "疑似ライト",
   "rowFilter": "モデル・フラグ・エージェントで絞り込み",
-  "rateAll": "すべての命中率"
+  "rateAll": "すべての命中率",
+  "locate": "最新のリクエスト",
+  "comfortable": "ゆったり",
+  "dense": "コンパクト"
 }

@@ -149,3 +149,6 @@ sessionFallback	Session {0}…{1}	Sitzung {0}…{1}
 pseudoLight	Pseudo-light	Pseudo-hell	
 rowFilter	Filter by model, flag or agent	Nach Modell, Markierung oder Agent filtern	
 rateAll	All hit rates	Alle Trefferquoten	
+locate	Latest request	Letzte Anfrage	
+comfortable	Comfortable	Großzügig	
+dense	Compact	Kompakt	

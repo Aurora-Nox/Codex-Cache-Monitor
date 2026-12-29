@@ -149,3 +149,6 @@ sessionFallback	Session {0}…{1}	الجلسة {0}…{1}
 pseudoLight	Pseudo-light	شبه فاتح	
 rowFilter	Filter by model, flag or agent	فلتر بالموديل أو العلامة أو الوكيل	
 rateAll	All hit rates	كل نسب الإصابة	
+locate	Latest request	آخر طلب	
+comfortable	Comfortable	مريح	
+dense	Compact	مضغوط	

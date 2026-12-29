@@ -149,5 +149,8 @@
   "sessionFallback": "Seans {0}…{1}",
   "pseudoLight": "Pseudohele",
   "rowFilter": "Filtreeri mudeli, märgise või agendi järgi",
-  "rateAll": "Kõik tabamuste määrad"
+  "rateAll": "Kõik tabamuste määrad",
+  "locate": "Viimane päring",
+  "comfortable": "Avar",
+  "dense": "Kompaktne"
 }

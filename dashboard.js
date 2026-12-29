@@ -6,6 +6,8 @@
  * @property {string} filtered
  * @property {number} page
  * @property {any[]} view
+ * @property {string} selectedRow
+ * @property {any} pendingRow
  * @property {number} hover
  * @property {number} seq
  * @property {any} customRange
@@ -32,7 +34,7 @@
 /** @type {AppState} */
 const state={
   key:location.hash.slice(1).match(/^[0-9a-f-]{36}$/)?.[0]||'',
-  data:null,period:50,filtered:'showAll',page:0,view:[],hover:-1,seq:0,
+  data:null,period:50,filtered:'showAll',page:0,view:[],selectedRow:"",pendingRow:null,hover:-1,seq:0,
   customRange:null,paused:false,chartView:'rate',shownCut:null,rowQuery:'',rateBand:'all',
   locale:null,languageMode:'auto',systemLanguage:'',
   savedZone:undefined,clock:null,lastUpdate:null,
@@ -223,7 +225,7 @@ function ownerName(id){
   return s.root===id?translate('mainAgent'):sessionName(s);
 }
 function selectSession(id,mode){
-  state.page=0;state.filtered="showAll";$('rowSort').value='time';state.rowQuery='';state.rateBand='all';$('rowSearch').value='';$('rateBand').value='all';
+  state.selectedRow="";state.page=0;state.filtered="showAll";$('rowSort').value='time';state.rowQuery='';state.rateBand='all';$('rowSearch').value='';$('rateBand').value='all';
   state.expanded.set(state.byId.get(id)?.root||id,true);
   load(id,mode);
 }
@@ -332,12 +334,12 @@ function render(){
   $('meta').replaceChildren(el('span',models.join(' · ')||s.model||translate('model'),'badge'),el('span',translate('meta',num(total.n),state.data.cuts.length,fmt(last[0]))));
   const periodKey=state.period==='today'?'today':state.period==='week'?'week7':state.period==='custom'?'custom':state.period===-1?'since':state.period===0?'all':state.period===10?'ten':state.period===50?'fifty':state.period===100?'hundred':'all';
   text('hit',pct(a.c,a.i));
-  text('ratio',translate(periodKey));
+  text('ratio',translate(periodKey)+(state.period===a.n?'':' · '+translate('records',num(a.n))));
   text('input',num(a.i));
   text('cache',num(a.c));
   text('unc',num(a.u));
   text('cachePct',translate('ofTotal',pct(a.c,a.i)));
-  text('sumHint',translate('cache')+' + '+translate('miss'));
+  text('sumHint',translate('avgInput')+' '+(a.n?num(Math.round(a.i/a.n)):'—'));
   text('average',translate('average')+' '+(a.n?num(Math.round(a.u/a.n)):'—'));
   const latestSpan=el('span',(last[5]?ownerName(last[5])+' · ':'')+`${translate('latest')} ${num(last[1])} ${translate('tokenUnit')}`);
   latestSpan.title=translate('window')+' '+(source.window?num(source.window):'—');
@@ -384,7 +386,8 @@ function render(){
     }
     text('cutNote',n?translate('note'):translate('insufficient'));
   }
-  state.hover=-1;$('tip').hidden=true;renderDiagnostics();draw();table();
+  dismissPending();
+  state.hover=-1;tip.hidden=true;renderDiagnostics();syncChartCursor();draw();table();
 }
 // Metrics are always compared with the same agent's preceding request,
 // even when that request falls just outside the selected range.
@@ -414,10 +417,30 @@ function renderDiagnostics(){
     };
     $('signals').append(b);
   }
-  const weak=stats(state.view.filter(r=>metrics.get(r).weak)),totalMiss=stats(state.view).u;
-  const impact=el('span',signalLabel('weak')+' · '+translate('miss')+' ');
-  impact.append(el('b',num(weak.u)+' / '+num(totalMiss)+'  ('+pct(weak.u,totalMiss)+')'));
-  $('impact').replaceChildren(impact);
+  const lowRows=state.view.filter(r=>metrics.get(r).weak);
+  const weak=stats(lowRows),totalMiss=stats(state.view).u;
+  const impact=$('impact');
+  impact.replaceChildren();
+  if(!state.view.length)impact.textContent=translate('empty');
+  else{
+    const summary=el('span',translate('legLow')+' · '+translate('records',num(weak.n))+' · '+translate('miss')+' ');
+    summary.append(el('b',num(weak.u)+' / '+num(totalMiss)+(totalMiss?' ('+pct(weak.u,totalMiss)+')':'')));
+    impact.append(summary);
+    // Surface the largest uncached contribution among the marked requests.
+    let peak;
+    for(const r of state.view){
+      const m=metrics.get(r);
+      if((m.weak||m.fall)&&(!peak||r[1]-r[2]>=peak[1]-peak[2]))peak=r;
+    }
+    if(peak){
+      const m=metrics.get(peak);
+      const jump=el('button',translate('legLow')+' / '+translate('legFall')+' · '+translate('mostUncached')+'  '+num(peak[1]-peak[2])+'  ↗');
+      jump.type='button';jump.id='peak';jump.title=tipText(peak);
+      jump.onclick=()=>locateRequest(peak);
+      const context=[fmt(peak[0]),peak[5]?ownerName(peak[5]):'',pct(peak[2],peak[1]),m.reasons.length?causeLine(peak,m):''];
+      impact.append(jump,el('span',context.filter(Boolean).join(' · ')));
+    }
+  }
   const grouped=summarizeGroups(state.data.rows,metrics);
   $('groupBlock').hidden=!grouped.some(g=>g.name);
   $('groupRows').replaceChildren();
@@ -503,16 +526,51 @@ function filterRows(id){
 function detailRows(){
   const {metrics}=diagnostics;
   const q=state.rowQuery.trim().toLowerCase();
-  return state.view.filter(r=>{
+  const rows=state.view.filter(r=>{
     const m=metrics.get(r);
     if(state.filtered!=='showAll'&&!m[state.filtered])return false;
     return matchDetailRow(r,m,q,state.rateBand,r[5]?ownerName(r[5]):'');
   }).reverse();
-}
-function table(){
-  const {metrics}=diagnostics;
-  const rows=detailRows();
   if($('rowSort').value==='miss')rows.sort((a,b)=>(b[1]-b[2])-(a[1]-a[2]));
+  return rows;
+}
+function requestKey(r){
+  return [r[5]||state.key,diagnostics.metrics.get(r).n,r[0]].join('/');
+}
+function dismissPending(){
+  state.pendingRow=null;
+  $('excluded').hidden=true;
+}
+function locateRequest(r){
+  if(!r)return;
+  dismissPending();
+  const rows=detailRows(),index=rows.indexOf(r);
+  if(index<0){
+    state.pendingRow=r;
+    $('excluded').hidden=false;
+    text('excludedText',fmt(r[0])+' · '+pct(r[2],r[1])+' · '+translate('empty'));
+    $('reveal').focus();
+    return;
+  }
+  state.selectedRow=requestKey(r);
+  state.page=Math.floor(index/10);
+  table(rows);
+  const target=$('rows').querySelector('[aria-current="true"]');
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'center',inline:'nearest'});
+}
+$('dismiss').onclick=dismissPending;
+$('reveal').onclick=()=>{
+  const r=state.pendingRow;
+  if(!r)return;
+  state.filtered='showAll';
+  $('rowSearch').value=state.rowQuery='';
+  $('rateBand').value=state.rateBand='all';
+  locateRequest(r);
+};
+function table(rows=detailRows()){
+  dismissPending();
+  const {metrics}=diagnostics;
   const max=Math.max(1,Math.ceil(rows.length/10));
   state.page=Math.min(state.page,max-1);
   const showOwner=state.view.some(r=>r[5]);
@@ -534,6 +592,9 @@ function table(){
   const showGroups=!$('detailsGroup').hidden,showExtra=!$('detailsExtra').hidden;
   for(const r of pageRows){
     const m=metrics.get(r),tr=el('tr'),time=el('td',fmt(r[0]));
+    if(state.selectedRow&&state.selectedRow===requestKey(r)){
+      tr.setAttribute('aria-current','true');tr.tabIndex=-1;
+    }
     tr.title=(r[4]?r[4]+' · ':'')+'#'+m.n;
     tr.append(time);
     if(showOwner&&r[5]){const td=el('td',ownerName(r[5]),'owner');td.title=td.textContent;tr.append(td)}
@@ -556,6 +617,20 @@ function table(){
   }
   text('page',`${state.page+1} / ${max}`);$('prev').disabled=state.page<=0;$('next').disabled=state.page>=max-1;
 }
+
+const densityKey='codex-cache-monitor.density';
+function setDensity(value){
+  const density=value==='compact'?'compact':'comfortable';
+  document.documentElement.dataset.density=density;
+  for(const b of $('density').children)b.setAttribute('aria-pressed',String(b.dataset.density===density));
+}
+$('density').onclick=e=>{
+  const value=e.target.closest('button[data-density]')?.dataset.density;
+  if(!value)return;
+  setDensity(value);
+  try{localStorage.setItem(densityKey,value)}catch{}
+};
+try{setDensity(localStorage.getItem(densityKey))}catch{setDensity(null)}
 
 const systemDark=matchMedia('(prefers-color-scheme: dark)');
 const theme=$('theme'), themeKey='codex-cache-monitor.theme';
@@ -653,7 +728,6 @@ function exportCsv(){
   if(!diagnostics)return;
   const {metrics}=diagnostics;
   const rows=detailRows();
-  if($('rowSort').value==='miss')rows.sort((a,b)=>(b[1]-b[2])-(a[1]-a[2]));
   const head=[translate('time').replace('↓','').trim(),translate('agent'),translate('input'),translate('deltaCol'),translate('cache'),translate('miss'),translate('output'),translate('rate'),translate('flag'),'model'];
   const lines=[head];
   for(const r of rows){
@@ -697,7 +771,7 @@ $('applyRange').onclick=()=>{
 };
 $('filterChip').onclick=()=>filterRows('showAll');$('rowSearch').oninput=()=>{state.rowQuery=$('rowSearch').value;state.page=0;table()};$('rateBand').onchange=()=>{state.rateBand=$('rateBand').value;state.page=0;table()};$('rowSort').onchange=()=>{state.page=0;table()};$('prev').onclick=()=>{state.page--;table()};$('next').onclick=()=>{state.page++;table()};
 $('exportCsv').onclick=exportCsv;
-$('chartView').onclick=e=>{const b=e.target.closest('button[data-view]');if(!b)return;state.chartView=b.dataset.view;state.hover=-1;tip.hidden=true;updateChartUI();draw()};
+$('chartView').onclick=e=>{const b=e.target.closest('button[data-view]');if(!b)return;state.chartView=b.dataset.view;state.hover=-1;tip.hidden=true;updateChartUI();syncChartCursor();draw()};
 $('helpButton').onclick=()=>$('helpDialog').showModal();
 $('closeHelp').onclick=()=>$('helpDialog').close();
 $('sideToggle').onclick=()=>{

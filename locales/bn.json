@@ -149,5 +149,8 @@
   "sessionFallback": "সেশন {0}…{1}",
   "pseudoLight": "সিউডো-লাইট",
   "rowFilter": "মডেল, ফ্ল্যাগ বা এজেন্ট দিয়ে ফিল্টার",
-  "rateAll": "সব হিট রেট"
+  "rateAll": "সব হিট রেট",
+  "locate": "সর্বশেষ অনুরোধ",
+  "comfortable": "প্রশস্ত",
+  "dense": "সংকুচিত"
 }

@@ -149,5 +149,8 @@
   "sessionFallback": "Munkamenet {0}…{1}",
   "pseudoLight": "Ál-világos",
   "rowFilter": "Szűrés modell, jelölés vagy ügynök szerint",
-  "rateAll": "Minden találati arány"
+  "rateAll": "Minden találati arány",
+  "locate": "Utolsó kérés",
+  "comfortable": "Szellős",
+  "dense": "Kompakt"
 }

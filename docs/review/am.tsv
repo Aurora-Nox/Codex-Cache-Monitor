@@ -149,3 +149,6 @@ sessionFallback	Session {0}…{1}	ክፍለ ጊዜ {0}…{1}
 pseudoLight	Pseudo-light	አስመሳይ ብርሃን	
 rowFilter	Filter by model, flag or agent	በሞዴል፣ ምልክት ወይም ወኪል አጣራ	
 rateAll	All hit rates	ሁሉም የምት መጠኖች	
+locate	Latest request	የመጨረሻው ጥያቄ	
+comfortable	Comfortable	ሰፊ	
+dense	Compact	ጥቅጥቅ ያለ	

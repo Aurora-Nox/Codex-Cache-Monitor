@@ -149,5 +149,8 @@
   "sessionFallback": "سیشن {0}…{1}",
   "pseudoLight": "فرضی ہلکا",
   "rowFilter": "ماڈل، نشان یا ایجنٹ سے فلٹر کریں",
-  "rateAll": "تمام ہٹ ریٹس"
+  "rateAll": "تمام ہٹ ریٹس",
+  "locate": "تازہ ترین درخواست",
+  "comfortable": "کشادہ",
+  "dense": "مختصر"
 }

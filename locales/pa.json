@@ -149,5 +149,8 @@
   "sessionFallback": "ਸੈਸ਼ਨ {0}…{1}",
   "pseudoLight": "ਸੂਡੋ-ਹਲਕਾ",
   "rowFilter": "ਮਾਡਲ, ਫਲੈਗ ਜਾਂ ਏਜੰਟ ਨਾਲ ਫਿਲਟਰ ਕਰੋ",
-  "rateAll": "ਸਾਰੇ ਹਿੱਟ ਰੇਟ"
+  "rateAll": "ਸਾਰੇ ਹਿੱਟ ਰੇਟ",
+  "locate": "ਆਖਰੀ ਬੇਨਤੀ",
+  "comfortable": "ਖੁੱਲ੍ਹਾ",
+  "dense": "ਸੰਘਣਾ"
 }

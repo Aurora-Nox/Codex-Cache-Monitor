@@ -149,5 +149,8 @@
   "sessionFallback": "الجلسة {0}…{1}",
   "pseudoLight": "شبه فاتح",
   "rowFilter": "تصفية حسب النموذج أو العلامة أو الوكيل",
-  "rateAll": "كل نسب الإصابة"
+  "rateAll": "كل نسب الإصابة",
+  "locate": "أحدث طلب",
+  "comfortable": "مريح",
+  "dense": "مضغوط"
 }

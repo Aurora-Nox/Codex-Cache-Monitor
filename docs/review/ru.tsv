@@ -149,3 +149,6 @@ sessionFallback	Session {0}…{1}	Сеанс {0}…{1}
 pseudoLight	Pseudo-light	Псевдосветлая	
 rowFilter	Filter by model, flag or agent	Фильтр по модели, метке или агенту	
 rateAll	All hit rates	Все доли попаданий	
+locate	Latest request	Последний запрос	
+comfortable	Comfortable	Свободно	
+dense	Compact	Компактно	

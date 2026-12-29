@@ -149,3 +149,6 @@ sessionFallback	Session {0}…{1}	सत्र {0}…{1}
 pseudoLight	Pseudo-light	छद्म-फिकट	
 rowFilter	Filter by model, flag or agent	मॉडेल, चिन्ह किंवा एजंटनुसार फिल्टर करा	
 rateAll	All hit rates	सर्व हिट दर	
+locate	Latest request	शेवटची विनंती	
+comfortable	Comfortable	मोकळे	
+dense	Compact	संक्षिप्त	

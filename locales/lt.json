@@ -149,5 +149,8 @@
   "sessionFallback": "Seansas {0}…{1}",
   "pseudoLight": "Pseudošviesus",
   "rowFilter": "Filtruoti pagal modelį, žymę ar agentą",
-  "rateAll": "Visi pataikymo rodikliai"
+  "rateAll": "Visi pataikymo rodikliai",
+  "locate": "Paskutinė užklausa",
+  "comfortable": "Erdvus",
+  "dense": "Glaustas"
 }

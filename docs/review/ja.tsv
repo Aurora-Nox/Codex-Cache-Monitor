@@ -149,3 +149,6 @@ sessionFallback	Session {0}…{1}	セッション {0}…{1}
 pseudoLight	Pseudo-light	疑似ライト	
 rowFilter	Filter by model, flag or agent	モデル・フラグ・エージェントで絞り込み	
 rateAll	All hit rates	すべての命中率	
+locate	Latest request	最新のリクエスト	
+comfortable	Comfortable	ゆったり	
+dense	Compact	コンパクト	

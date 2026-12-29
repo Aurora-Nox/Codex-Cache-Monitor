@@ -149,5 +149,8 @@
   "sessionFallback": "Økt {0}…{1}",
   "pseudoLight": "Pseudolys",
   "rowFilter": "Filtrer etter modell, flagg eller agent",
-  "rateAll": "Alle treffrater"
+  "rateAll": "Alle treffrater",
+  "locate": "Siste forespørsel",
+  "comfortable": "Romslig",
+  "dense": "Kompakt"
 }

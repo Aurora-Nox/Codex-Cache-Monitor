@@ -149,3 +149,6 @@ sessionFallback	Session {0}…{1}	Phiên {0}…{1}
 pseudoLight	Pseudo-light	Giả sáng	
 rowFilter	Filter by model, flag or agent	Lọc theo mô hình, nhãn hoặc tác nhân	
 rateAll	All hit rates	Tất cả tỷ lệ trúng	
+locate	Latest request	Yêu cầu mới nhất	
+comfortable	Comfortable	Thoáng	
+dense	Compact	Thu gọn	

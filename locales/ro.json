@@ -149,5 +149,8 @@
   "sessionFallback": "Sesiune {0}…{1}",
   "pseudoLight": "Pseudo-luminos",
   "rowFilter": "Filtrează după model, marcaj sau agent",
-  "rateAll": "Toate ratele"
+  "rateAll": "Toate ratele",
+  "locate": "Ultima cerere",
+  "comfortable": "Aerisit",
+  "dense": "Compact"
 }

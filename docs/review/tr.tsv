@@ -149,3 +149,6 @@ sessionFallback	Session {0}…{1}	Oturum {0}…{1}
 pseudoLight	Pseudo-light	Sözde açık	
 rowFilter	Filter by model, flag or agent	Model, işaret veya ajana göre filtrele	
 rateAll	All hit rates	Tüm isabet oranları	
+locate	Latest request	Son istek	
+comfortable	Comfortable	Ferah	
+dense	Compact	Sıkı	

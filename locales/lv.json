@@ -149,5 +149,8 @@
   "sessionFallback": "Sesija {0}…{1}",
   "pseudoLight": "Pseidogaišs",
   "rowFilter": "Filtrēt pēc modeļa, atzīmes vai aģenta",
-  "rateAll": "Visi trāpījumu līmeņi"
+  "rateAll": "Visi trāpījumu līmeņi",
+  "locate": "Pēdējais pieprasījums",
+  "comfortable": "Plašs",
+  "dense": "Kompakts"
 }

@@ -149,3 +149,6 @@ sessionFallback	Session {0}…{1}	세션 {0}…{1}
 pseudoLight	Pseudo-light	유사 라이트	
 rowFilter	Filter by model, flag or agent	모델·표시·에이전트로 필터	
 rateAll	All hit rates	모든 적중률	
+locate	Latest request	최근 요청	
+comfortable	Comfortable	여유롭게	
+dense	Compact	촘촘하게	

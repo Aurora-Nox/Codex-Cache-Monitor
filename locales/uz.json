@@ -149,5 +149,8 @@
   "sessionFallback": "Seans {0}…{1}",
   "pseudoLight": "Pseudo-yorug'",
   "rowFilter": "Model, belgi yoki agent bo'yicha filtrlash",
-  "rateAll": "Barcha urish darajalari"
+  "rateAll": "Barcha urish darajalari",
+  "locate": "Oxirgi so‘rov",
+  "comfortable": "Keng",
+  "dense": "Ixcham"
 }
