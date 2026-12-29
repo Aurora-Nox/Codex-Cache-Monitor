@@ -157,32 +157,50 @@
 <div class="overview-pager" id="overviewPager" hidden><button type="button" id="overviewPrev" data-i18n="prev"></button><small id="overviewPage"></small><button type="button" id="overviewNext" data-i18n="next"></button></div>
 </section>
 </div>
-<div id="detail" hidden><div class="intro"><div class="title-row"><h1 id="title"></h1><button type="button" id="helpButton" aria-haspopup="dialog" aria-controls="helpDialog" data-aria-label="help" data-title="help"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-help"/></svg></button></div><div class="flex note" id="meta"></div><div id="trend" hidden></div></div>
-<div class="controls">
-<div class="control" id="scopeWrap" hidden><span class="glabel" data-i18n="scopeLabel">范围</span><div class="seg" id="scope"></div></div>
+<div id="detail" hidden>
+<div class="intro">
+  <div class="session-heading"><div class="title-row"><h1 id="title"></h1><button type="button" id="helpButton" aria-haspopup="dialog" aria-controls="helpDialog" data-aria-label="help" data-title="help"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-help"/></svg></button></div><div class="flex note" id="meta"></div></div>
+  <button type="button" id="rangeTools" aria-expanded="false" aria-controls="rangeOptions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-clock"/></svg><span id="ratio"></span></button>
+  <div id="rangeOptions" hidden>
 <div class="control"><span class="glabel" data-i18n="periodLabel">区间</span><div class="seg" id="period"><button type="button" data-n="0" data-i18n="all" aria-pressed="false">全会话</button><button type="button" data-n="10" data-i18n="ten" aria-pressed="false">近 10 次</button><button type="button" data-n="50" data-i18n="fifty" aria-pressed="false">近 50 次</button><button type="button" data-n="100" data-i18n="hundred" aria-pressed="false">近 100 次</button><button type="button" data-n="-1" data-i18n="since" aria-pressed="false">最近压缩后</button><button type="button" data-n="today" data-i18n="today" aria-pressed="false">今天</button><button type="button" data-n="week" data-i18n="week7" aria-pressed="false">近 7 天</button><button type="button" data-n="custom" data-i18n="custom" aria-pressed="false">自选日期</button></div></div>
-</div>
 <div class="custom-range" id="customRange" hidden>
 <label class="field"><span data-i18n="dateFrom">开始日期</span><input type="date" id="rangeFrom"></label>
 <label class="field"><span data-i18n="dateTo">结束日期</span><input type="date" id="rangeTo"></label>
 <button type="button" id="applyRange" data-i18n="apply">应用</button>
 </div>
+  </div>
+</div>
+<div class="control" id="scopeWrap" hidden><span class="glabel" data-i18n="scopeLabel">范围</span><div class="seg" id="scope"></div></div>
 <div id="selection" hidden>
   <span id="selectedRange" role="status"></span>
   <button type="button" id="resetBrush"></button>
 </div>
-<div class="cards">
-  <div class="card metric-hit"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-target"/></svg><span data-i18n="hit"></span><svg class="spark" viewBox="0 0 64 22" aria-hidden="true" preserveAspectRatio="none"><path/></svg></div><strong id="hit"></strong><small id="ratio"></small><div id="diff-hit" class="change" hidden></div></div>
-  <div class="card metric-uncached"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-miss"/></svg><span data-i18n="uncached"></span><svg class="spark" viewBox="0 0 64 22" aria-hidden="true" preserveAspectRatio="none"><path/></svg></div><strong id="unc"></strong><small id="average"></small><div id="diff-uncached" class="change" hidden></div></div>
-  <div class="card metric-total"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-stack"/></svg><span data-i18n="total"></span><svg class="spark" viewBox="0 0 64 22" aria-hidden="true" preserveAspectRatio="none"><path/></svg></div><strong id="input"></strong><small id="sumHint"></small><div id="diff-total" class="change" hidden></div></div>
-  <div class="card metric-cached"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-cache"/></svg><span data-i18n="cached"></span><svg class="spark" viewBox="0 0 64 22" aria-hidden="true" preserveAspectRatio="none"><path/></svg></div><strong id="cache"></strong><small id="cachePct"></small><div id="diff-cached" class="change" hidden></div></div>
-</div>
 
+<div class="headline" id="sessionStats">
+  <div class="primary-stat">
+    <div class="mix-ring" id="sessionMix" aria-hidden="true"></div>
+    <div><span data-i18n="hit"></span><strong id="hit"></strong></div>
+  </div>
+  <div><span data-i18n="total"></span><strong id="input"></strong></div>
+  <div><span data-i18n="cached"></span><strong id="cache"></strong></div>
+  <div><span data-i18n="uncached"></span><strong id="unc"></strong></div>
+</div>
 <section id="chartPanel" class="box"><div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-chart"/></svg><span id="chartHeading">请求命中率</span></h2><div class="flex tools chart-tools"><div class="seg seg-sm" id="chartView"><button type="button" data-view="rate" data-i18n="viewRate" aria-pressed="true">命中率</button><button type="button" data-view="tokens" data-i18n="viewTokens" aria-pressed="false">输入量</button></div><button type="button" id="switches" hidden aria-pressed="false"></button><small id="legendRate"><span class="low">●</span> <span id="chartSignal"></span>　 <span class="green">┊</span> <span data-i18n="compaction">上下文压缩</span></small><small id="legendTokens" hidden><span class="low">┈</span> <span id="legendThreshold"></span>　 <span class="muted-dash">┈</span> <span id="legendWindow"></span></small></div></div><div class="chart"><canvas aria-describedby="brushHint" id="plot" tabindex="0" role="slider" aria-orientation="horizontal" aria-controls="details" aria-keyshortcuts="ArrowLeft ArrowRight Home End Enter Space" aria-label="按请求顺序绘制的缓存命中率折线图"></canvas><div id="emptyChart" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-chart"/></svg><span data-i18n="empty"></span></div><div id="tip" hidden></div></div><div class="flex note chart-caption"><span class="with-icon" id="brushHint"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-brush"/></svg><span data-i18n="brushHint"></span></span>
-<span id="liveRange" role="status"></span></div>
-<div class="flex info note"><div class="flex" id="latest"></div>
+<span id="liveRange" role="status"></span>
   <button type="button" id="locate" aria-controls="details"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-cross"/></svg><span data-i18n="locate"></span></button>
 </div>
+<details id="sessionTrends">
+  <summary><span data-i18n="usageTrends"></span><span id="trend" hidden></span></summary>
+  <div class="insight-body">
+<div class="cards">
+  <div class="card metric-hit"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-target"/></svg><span data-i18n="hit"></span><svg class="spark" viewBox="0 0 64 22" aria-hidden="true" preserveAspectRatio="none"><path/></svg></div><small id="rangeCount"></small><div id="diff-hit" class="change" hidden></div></div>
+  <div class="card metric-uncached"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-miss"/></svg><span data-i18n="uncached"></span><svg class="spark" viewBox="0 0 64 22" aria-hidden="true" preserveAspectRatio="none"><path/></svg></div><small id="average"></small><div id="diff-uncached" class="change" hidden></div></div>
+  <div class="card metric-total"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-stack"/></svg><span data-i18n="total"></span><svg class="spark" viewBox="0 0 64 22" aria-hidden="true" preserveAspectRatio="none"><path/></svg></div><small id="sumHint"></small><div id="diff-total" class="change" hidden></div></div>
+  <div class="card metric-cached"><div class="metric-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-cache"/></svg><span data-i18n="cached"></span><svg class="spark" viewBox="0 0 64 22" aria-hidden="true" preserveAspectRatio="none"><path/></svg></div><small id="cachePct"></small><div id="diff-cached" class="change" hidden></div></div>
+</div>
+    <div class="flex note" id="latest"></div>
+  </div>
+</details>
 <div id="excluded" class="note" hidden>
   <span id="excludedText" role="status"></span>
   <button type="button" id="reveal" data-i18n="clearFilter"></button>
@@ -221,10 +239,10 @@
 <section id="details" class="box"><div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-list"/></svg><span data-i18n="details">请求明细</span> <small id="size"></small></h2><div class="flex tools">
 <input id="rowSearch" type="search" data-placeholder="rowFilter" data-aria-label="rowFilter" autocomplete="off">
 <select id="rateBand" data-aria-label="rate"><option value="all" data-i18n="rateAll">全部命中率</option><option value="low">&lt; 50%</option><option value="mid">50–90%</option><option value="high">≥ 90%</option></select>
-<button type="button" id="editGroups" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-settings"/></svg><span data-i18n="editGroups"></span></button>
+<select id="rowSort" data-aria-label="details"><option value="time" data-i18n="time"></option><option value="miss" data-i18n="mostUncached"></option></select>
+<button type="button" id="editGroups" aria-haspopup="dialog" data-title="editGroups" data-aria-label="editGroups"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-settings"/></svg><span data-i18n="editGroups"></span></button>
 <button type="button" id="filterChip" hidden></button>
 <button type="button" id="exportCsv"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-export"/></svg><span data-i18n="export"></span></button>
-<select id="rowSort" data-aria-label="details"><option value="time" data-i18n="time"></option><option value="miss" data-i18n="mostUncached"></option></select>
 </div></div><div class="scroll"><table><thead><tr><th id="timeLabel"></th><th id="owner" data-i18n="agent" hidden></th><th data-i18n="input">输入</th><th data-i18n="deltaCol" data-title="deltaHint">较上一条</th><th data-i18n="cache">缓存</th><th data-i18n="miss">未缓存</th><th data-i18n="output">输出</th><th data-i18n="rate">命中率</th><th id="flagsHead" data-i18n="flag">标记</th><th id="detailsGroup" data-i18n="group"></th><th id="detailsExtra" data-i18n="estimate"></th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button type="button" id="prev" data-i18n="prev">上一页</button><small id="page"></small><button type="button" id="next" data-i18n="next">下一页</button></div></section>
 <details><summary data-i18n="help">如何看这些数字？</summary><p data-i18n="helpRate">命中率 = 区间缓存输入之和 ÷ 总输入之和。侧栏显示各会话累计值。低于 50% 会标为低命中，但不一定代表故障。图表横轴为请求顺序。</p><p data-i18n="helpWindow">最后一次请求输入是模型上报的请求量，不是实时上下文占用。压缩设定读自全局配置，不表示运行中的客户端已加载。压缩前后对比独立于上方区间筛选。</p><p data-i18n="helpUsage">只显示本机 sessions 中有用量记录的会话，优先使用 token_usage_record，旧日志按去重的 token_count 估算。没有中转站扣费数据，不估算余额。</p><p data-i18n="helpLocal">仅监听本机 127.0.0.1。前台每 10 秒检查日志，约 30 分钟无访问后服务自动退出。之后可双击「打开监控面板.cmd」重新打开。</p></details></div></main>
 <footer><div class="foot"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-lock"/></svg><span data-i18n="local">本机只读</span></div></footer>

@@ -581,8 +581,8 @@ function renderBreakdown(){
     list.append(b);
   }
 }
+function localDate(t){return new Date(t).toLocaleDateString('sv-SE')}
 function dateSpan(from,to){
-  const localDate=t=>new Date(t).toLocaleDateString('sv-SE');
   const day=localDate(from),end=localDate(to);
   return day===end?day:day+' – '+end;
 }
@@ -664,13 +664,22 @@ function render(){
   $('meta').replaceChildren(...models.map(name=>el('bdi',name,'badge')),summary);
   const periodKey=state.period==='today'?'today':state.period==='week'?'week7':state.period==='custom'?'custom':state.period===-1?'since':state.period===0?'all':state.period===10?'ten':state.period===50?'fifty':state.period===100?'hundred':'all';
   text('hit',pct(a.c,a.i));
+  $('sessionMix').hidden=!a.i;
+  $('sessionMix').style.setProperty('--cached-share',(a.i?100*a.c/a.i:0)+'%');
+  $('hit').classList.toggle('weak',!!a.i&&a.c/a.i<.5);
+  text('rangeCount',translate('records',num(a.n)));
   $('selection').hidden=!state.brush;
   if(state.brush){
     text('selectedRange',fmt(state.view[0][0])+' – '+fmt(state.view.at(-1)[0])+' · '+translate('records',num(a.n)));
     text('resetBrush','↶ '+translate(periodKey));
   }
-  const rangeLabel=state.period==='custom'&&state.customRange?.from&&Number.isFinite(state.customRange.to)
-    ?dateSpan(state.customRange.from,state.customRange.to):translate(periodKey);
+  let rangeLabel=translate(periodKey);
+  if(state.period==='custom'&&state.customRange){
+    const {from,to}=state.customRange;
+    if(!from)rangeLabel=translate('dateTo')+' '+localDate(to);
+    else if(!Number.isFinite(to))rangeLabel=translate('dateFrom')+' '+localDate(from);
+    else rangeLabel=dateSpan(from,to);
+  }
   text('ratio',state.brush?translate('records',num(a.n)):rangeLabel+(state.period===a.n?'':' · '+translate('records',num(a.n))));
   renderTrend(r,now);
   drawSparks(state.view);
@@ -1114,7 +1123,10 @@ async function load(target=state.key,mode=state.scope,period=state.overviewPerio
       if(state.key)history.replaceState(null,'','#'+(global?'overview':state.key));
       if(!global&&state.period===-1&&!d.cuts.length)state.period=50;
       groupSessions();sessions();render();
-      if(enterDetail)reveal($('detail'));
+      if(enterDetail){
+        closeRangeTools();
+        reveal($('detail'));
+      }
       if(switching&&global)reveal($('overview'));
       if(enterOverview){
         animateHistory();
@@ -1164,6 +1176,20 @@ function exportCsv(){
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 $('search').oninput=()=>{state.searchExpanded.clear();sessions()};$('sort').onchange=sessions;$('refresh').onclick=()=>load();
+function closeRangeTools(){
+  if($('rangeOptions').contains(document.activeElement))$('rangeTools').focus({preventScroll:true});
+  $('rangeTools').setAttribute('aria-expanded','false');
+  $('rangeOptions').hidden=true;
+  $('customRange').hidden=true;
+}
+$('rangeTools').onclick=()=>{
+  if(!$('rangeOptions').hidden)return closeRangeTools();
+  $('rangeOptions').hidden=false;
+  $('rangeTools').setAttribute('aria-expanded','true');
+};
+$('rangeTools').onkeydown=$('rangeOptions').onkeydown=e=>{
+  if(e.key==='Escape'&&!$('rangeOptions').hidden){e.preventDefault();closeRangeTools()}
+};
 $('period').onclick=e=>{
   const button=e.target.closest('button[data-n]');
   if(!button||button.disabled)return;
@@ -1172,8 +1198,8 @@ $('period').onclick=e=>{
     $('customRange').hidden=!$('customRange').hidden;
     if(!$('customRange').hidden){
       if(state.customRange){
-        $('rangeFrom').value=state.customRange.from>0?new Date(state.customRange.from).toLocaleDateString('sv-SE'):'';
-        $('rangeTo').value=Number.isFinite(state.customRange.to)?new Date(state.customRange.to).toLocaleDateString('sv-SE'):'';
+        $('rangeFrom').value=state.customRange.from>0?localDate(state.customRange.from):'';
+        $('rangeTo').value=Number.isFinite(state.customRange.to)?localDate(state.customRange.to):'';
       }
       $('rangeFrom').focus();
     }
@@ -1182,16 +1208,18 @@ $('period').onclick=e=>{
   state.brush=null;
   state.period=/^-?\d+$/.test(raw)?Number(raw):raw;
   state.page=0;
-  $('customRange').hidden=true;
+  closeRangeTools();
   render();
 };
 $('applyRange').onclick=()=>{
-  const f=$('rangeFrom').value,t=$('rangeTo').value;
+  let f=$('rangeFrom').value,t=$('rangeTo').value;
   if(!f&&!t)return;
-  let from=f?new Date(f+'T00:00:00').getTime():0;
-  let to=t?new Date(t+'T23:59:59.999').getTime():Infinity;
-  if(from>to){const swap=from;from=to;to=swap}
-  state.brush=null;state.customRange={from,to};state.period='custom';state.page=0;$('customRange').hidden=true;render();
+  if(f&&t&&f>t)[f,t]=[t,f];
+  const from=f?new Date(f+'T00:00:00').getTime():0;
+  const to=t?new Date(t+'T23:59:59.999').getTime():Infinity;
+  state.brush=null;state.customRange={from,to};state.period='custom';state.page=0;
+  closeRangeTools();
+  render();
 };
 $('filterChip').onclick=()=>filterRows('showAll');$('rowSearch').oninput=()=>{state.rowQuery=$('rowSearch').value;state.page=0;table()};$('rateBand').onchange=()=>{state.rateBand=$('rateBand').value;state.page=0;table()};$('rowSort').onchange=()=>{state.page=0;table()};$('prev').onclick=()=>{state.page--;table()};$('next').onclick=()=>{state.page++;table()};
 $('exportCsv').onclick=exportCsv;

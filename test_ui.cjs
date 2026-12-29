@@ -176,7 +176,21 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
     assert.equal($('rows').children.length,3);
 
     // Range switch: entire session keeps all 12 rows (10 per page).
+    const ranges = $('rangeTools');
+    const custom = document.querySelector('#period button[data-n="custom"]');
+    click(ranges);
+    click(custom);
+    $('rangeFrom').dispatchEvent(new window.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+    assert.equal(document.activeElement,ranges);
+    assert.equal($('rangeOptions').hidden,true);
+    assert.equal($('rows').children.length,3);
+    click(ranges);
     click(document.querySelector('#period button[data-n="0"]'));
+    assert.equal(ranges.getAttribute('aria-expanded'),'false');
+    assert.equal($('sessionTrends').open,false);
+    click($('sessionTrends').querySelector('summary'));
+    assert.match($('rangeCount').textContent,/12/);
+    click($('sessionTrends').querySelector('summary'));
     assert.match($('size').textContent, /12/);
     assert.equal($('rows').children.length, 10);
 
@@ -242,9 +256,20 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
     click(document.querySelector('#chartView [data-view="tokens"]'));
     pick(42);
     assert.match(current().title, /#1$/);
-    click(document.querySelector('#period button[data-n="custom"]'));
-    $('rangeFrom').value='2099-01-01';
+    click(ranges);
+    click(custom);
+    $('rangeFrom').value='2025-12-30';
+    $('rangeTo').value='2025-12-27';
     click($('applyRange'));
+    assert.match($('size').textContent,/12/);
+    assert.match(ranges.textContent,/2025-12-27.*2025-12-30/);
+    click(ranges);
+    click(custom);
+    $('rangeFrom').value='2099-01-01';
+    $('rangeTo').value='';
+    click($('applyRange'));
+    assert.match(ranges.textContent,/2099-01-01/);
+    assert.equal($('rangeOptions').hidden,true);
     assert.equal($('locate').disabled,true);
     assert.equal($('emptyChart').hidden,false);
     assert.equal(document.querySelectorAll('.spark:not([hidden])').length,0);
@@ -253,6 +278,7 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
     pick(42);
     assert.equal(current(),null);
     assert.equal($('excluded').hidden,true);
+    click(ranges);
     click(document.querySelector('#period button[data-n="10"]'));
     assert.equal($('locate').disabled,false);
     assert.equal($('plot').tabIndex,0);

@@ -174,14 +174,50 @@ aside h2{font-size:16px}
 body:has(#splitter.dragging){cursor:col-resize;user-select:none}
 
 #detail{min-width:0;container-type:inline-size}
-.intro{display:grid;grid-template-columns:minmax(0,1fr) fit-content(40%);align-items:center;gap:6px 12px;margin:0 0 16px}
-.intro .title-row{grid-column:1/-1}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) fit-content(50%);align-items:center;gap:12px 20px;margin:3px 0 18px}
+.session-heading{min-width:0}
+#meta{margin-top:6px;overflow-wrap:anywhere}
+#rangeTools,#sessionTrends summary{display:flex;gap:9px;align-items:center;overflow-wrap:anywhere;list-style:none;font-size:13px}
+#rangeTools{width:fit-content;min-width:0;max-width:100%;white-space:normal;padding:8px 13px;color:var(--active);background:var(--sub);border-radius:9px}
+#rangeTools::after,#sessionTrends summary::before{content:"";width:6px;height:6px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 2px 0;transition:transform var(--t-fast) var(--ease)}
+#rangeTools[aria-expanded=true]::after,#sessionTrends[open] summary::before{transform:rotate(225deg);margin-top:2px}
+#rangeOptions{grid-column:1/-1;min-width:0}
+#rangeOptions .custom-range{margin:10px 0 0}
+#scopeWrap{margin-bottom:16px}
+#sessionTrends{margin:12px 0 0;border-top:1px solid var(--line);padding-top:13px}
+#sessionTrends summary{flex-wrap:wrap}
+#sessionTrends summary:hover{color:var(--blue)}
+#sessionTrends .card{padding:6px 12px;background:none;box-shadow:none;border:0;border-radius:0}
+#sessionTrends .card+.card{border-inline-start:1px solid var(--line)}
+#sessionTrends .metric-label .icon{display:none}
+#sessionTrends .metric-label{color:var(--ink);margin-bottom:4px}
+#sessionTrends .change{font-size:12px}
+#sessionTrends #latest{margin:14px 0 0;overflow-wrap:anywhere}
+#sessionTrends #trend{font-size:12px;gap:4px}
+#sessionTrends #trend::before{content:"·";margin-inline-end:5px}
+#detail>.box{border:none}
+#detail .seg{border-color:transparent}
+#detail #locate{background:none;font-weight:500;padding:5px 0}
+#detail .chart-caption{margin-bottom:0}
+#details #editGroups span{display:none}
+#detail #chartPanel{margin-top:20px}
+#sessionStats .primary-stat strong{font-size:clamp(28px,3.8cqw,46px);color:var(--green);margin-top:2px;letter-spacing:-1.4px}
+#sessionStats #hit.weak{color:var(--low)}
+@media(prefers-reduced-motion:no-preference){#rangeOptions{animation:fade var(--t-fast) var(--ease)}}
+@container (max-width:720px){
+  #sessionTrends .card:nth-child(3){border:0}
+  #sessionTrends .card{padding:5px 7px}
+  .intro{grid-template-columns:minmax(0,1fr)}
+  #detail .control{max-width:100%;align-items:flex-start}
+  #detail .glabel{white-space:normal;overflow-wrap:anywhere;max-width:22%;padding-top:7px}
+  #detail .seg button{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:start}
+  #detail .chart-tools{max-width:100%;justify-content:flex-start}
+}
 #meta{justify-content:flex-start}
 #meta{display:flex;flex-wrap:wrap;gap:9px;font-size:13px;align-items:center}
 .badge{background:var(--hover);color:var(--active);font:12px/1.5 "Segoe UI",sans-serif;padding:2px 8px;border-radius:6px;unicode-bidi:plaintext;overflow-wrap:anywhere}
 .row,.flex,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .row,.flex{justify-content:space-between}
-.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-bottom:16px}
 .control{display:flex;align-items:center;gap:8px;min-width:0}
 .glabel{font-size:12px;color:var(--mut);white-space:nowrap}
 .seg{display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:3px;min-width:0}
@@ -222,7 +258,6 @@ body:has(#splitter.dragging){cursor:col-resize;user-select:none}
 .chart{position:relative}
 canvas{display:block;cursor:crosshair;width:100%;height:222px;touch-action:pan-y}
 #tip{position:absolute;top:22px;color:#fff;border:1px solid #3a4c66;background:#101a2bf5;border-radius:9px;pointer-events:none;line-height:1.8;font-size:12px;padding:9px 13px;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;direction:ltr}
-.info{justify-content:flex-start;gap:6px 18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
 
 #signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px}
 #signals button{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px;text-align:start;background:transparent;color:var(--mut);font-size:13px;border-radius:8px;overflow-wrap:anywhere}
@@ -350,8 +385,6 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
 @container (max-width:720px){
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card{padding:13px}
-  .intro{display:block}.intro #meta{margin-block-start:5px}
-  .intro #trend{justify-content:flex-start;margin-top:4px}
   .cards{gap:8px}
   .box{padding:14px}
   .seg button{padding:5px 8px;font-size:12px}
@@ -370,7 +403,6 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
 }
 @media(max-width:520px){
   .pref{grid-template-columns:1fr}
-  .controls{gap:8px 14px}
 }
 @media(forced-colors:active){
   .session.active,.seg [aria-pressed=true],#signals button[aria-pressed=true]{outline:1px solid Highlight}
