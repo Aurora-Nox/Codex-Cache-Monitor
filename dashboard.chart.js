@@ -450,7 +450,7 @@ function drawHistory(){
 function animateHistory(){
   if($('historyPanel').hidden)return;
   if(state.historyMetric==='hit')reveal(historyGraph);
-  else motion(historyGraph,[{'--rise':'0'},{'--rise':'1'}],350);
+  else motion(historyGraph,[{'--rise':'.82'},{'--rise':'1'}],240);
 }
 $('historyMode').onclick=e=>{
   const metric=e.target.closest('button[data-metric]')?.dataset.metric;

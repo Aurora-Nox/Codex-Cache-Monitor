@@ -440,7 +440,15 @@ test('overview opens by default, supports empty ranges and drills into the same 
       assert.equal(button.style.getPropertyValue('--slide-from'),'');
     };
     group('agents').click();
-    finishHighlight(group('agents'),'animationcancel');
+    // A stale cancellation from a previous choice cannot end its new slide.
+    const active=group('agents');
+    active.getAnimations=()=>[{animationName:'slide-choice',playState:'running'}];
+    const stale=new window.Event('animationcancel',{bubbles:true});
+    Object.defineProperty(stale,'animationName',{value:'slide-choice'});
+    active.dispatchEvent(stale);
+    assert.ok(active.classList.contains('sliding'));
+    active.getAnimations=()=>[];
+    finishHighlight(active,'animationcancel');
     assert.equal($('globalCount').textContent,'2');
     assert.match($('overviewRows').lastElementChild.textContent,/Researcher.*Demo Session/);
     assert.equal($('overviewRows').lastElementChild.querySelectorAll('bdi')[5].textContent,'3.1%');

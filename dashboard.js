@@ -152,7 +152,14 @@ function listLanguages(){
   $('noLanguage').hidden=!!choices.childElementCount;
   text('noLanguage',translate('language')+' · 0 / '+locales.length);
 }
-$('settingsButton').onclick=()=>{searchLanguage.value='';listLanguages();dialog.showModal();dialog.scrollTop=0;searchLanguage.focus({preventScroll:true})};
+$('settingsButton').onclick=()=>{
+  searchLanguage.value='';
+  listLanguages();
+  dialog.showModal();
+  dialog.scrollTop=0;
+  // Let narrow touch screens open the sheet without summoning a keyboard.
+  if(!matchMedia('(max-width:600px) and (pointer:coarse)').matches)searchLanguage.focus({preventScroll:true});
+};
 $('closeSettings').onclick=()=>dialog.close();
 searchLanguage.oninput=listLanguages;
 searchLanguage.onkeydown=e=>{
@@ -273,31 +280,49 @@ function ownerName(id){
   return s.root===id?translate('mainAgent'):sessionName(s);
 }
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const activeMotion=new Map();
+const systemColors=matchMedia('(forced-colors: active)');
 function motion(node,frames,duration){
   if(!node?.animate||reducedMotion.matches||document.hidden)return;
-  return node.animate(frames,{duration,easing:'cubic-bezier(.2,.7,.3,1)'});
+  activeMotion.get(node)?.cancel();
+  const effect=node.animate(frames,{duration,easing:'cubic-bezier(.2,.75,.25,1)'});
+  activeMotion.set(node,effect);
+  const clear=()=>{if(activeMotion.get(node)===effect)activeMotion.delete(node)};
+  effect.finished.then(clear,clear);
+  return effect;
 }
 function animateMix(ring){
   if(!ring.hidden)motion(ring,[{'--sweep':'0%'},{'--sweep':'100%'}],350);
 }
 function reveal(node){
-  motion(node,[{opacity:.48,transform:'translateY(3px)'},{opacity:1,transform:'none'}],180);
+  if(!reducedMotion.matches&&!activeMotion.has(node))
+    motion(node,[{opacity:.8,transform:'translateY(4px)'},{opacity:1,transform:'none'}],180);
 }
 // Measure the buttons, not the label length. Segments can wrap or run right to left.
 function selectSegment(group,next){
   const previous=group.querySelector('[aria-pressed=true]');
   if(previous===next&&next)return;
   const from=previous?.getBoundingClientRect();
+  // The pill can be between two buttons when the user reverses direction.
+  let left=from?.left,width=from?.width;
+  if(from?.width&&previous.classList.contains('sliding')&&typeof DOMMatrixReadOnly!=='undefined'){
+    const transform=getComputedStyle(previous,'::before').transform;
+    if(transform&&transform!=='none'){
+      const matrix=new DOMMatrixReadOnly(transform);
+      left+=matrix.e;
+      width*=matrix.a;
+    }
+  }
   if(previous)finishSlide(previous);
   for(const button of group.children){
     if(!button.classList.contains('back'))button.setAttribute('aria-pressed',String(button===next));
   }
-  if(!from?.width||!next||reducedMotion.matches)return;
+  if(!from?.width||!next||reducedMotion.matches||systemColors.matches)return;
   const to=next.getBoundingClientRect();
   if(!to.width||!to.height)return;
   // Keep the highlight on its own row when translated options wrap.
   const start=Math.abs(from.top-to.top)<2
-    ?'translateX('+(from.left-to.left)+'px) scaleX('+from.width/to.width+')'
+    ?'translateX('+(left-to.left)+'px) scaleX('+width/to.width+')'
     :'scaleX(.92)';
   next.style.setProperty('--slide-from',start);
   next.classList.add('sliding');
@@ -308,11 +333,16 @@ function finishSlide(button){
 }
 for(const event of /** @type {const} */ (['animationend','animationcancel'])){
   document.addEventListener(event,e=>{
-    if(e.animationName==='slide-choice')finishSlide(e.target);
+    if(e.animationName!=='slide-choice'||!(e.target instanceof HTMLButtonElement))return;
+    // An old cancel event may arrive after the same button has been chosen again.
+    if(e.target.getAnimations?.({subtree:true}).some(a=>'animationName' in a&&a.animationName==='slide-choice'&&a.playState==='running'))return;
+    finishSlide(e.target);
   });
 }
 reducedMotion.addEventListener?.('change',e=>{
-  if(e.matches)document.querySelectorAll('button.sliding').forEach(finishSlide);
+  if(!e.matches)return;
+  document.querySelectorAll('button.sliding').forEach(finishSlide);
+  for(const effect of activeMotion.values())effect.finish();
 });
 function selectSession(id,mode,bounds=null){
   state.brush=null;state.selectedRow="";state.page=0;state.filtered="showAll";$('rowSort').value='time';state.rowQuery='';state.rateBand='all';$('rowSearch').value='';$('rateBand').value='all';
