@@ -11,14 +11,42 @@ function updateChartUI(){
   text('legendThreshold',translate('threshold')+' '+(thr?num(thr):translate('unset')));
   text('legendWindow',translate('window')+' '+(win?num(win):'—'));
 }
+// Both the visual card and the slider description use the same request facts.
+function requestTip(r){
+  const m=diagnostics.metrics.get(r),notes=[];
+  if(state.chartView==='tokens'&&state.data.config.threshold)
+    notes.push(translate('shareThreshold',(100*r[1]/state.data.config.threshold).toFixed(0)+'%'));
+  const dt=diagnosticTitle(m);
+  if(dt)notes.push(dt);
+  if((m.weak||m.fall)&&m.reasons.length)notes.push(causeLine(r,m));
+  else if(m.modelSwitch)notes.push(translate('causeModel')+' · '+m.prevModel+' → '+r[4]);
+  return {
+    owner:r[5]?ownerName(r[5]):'',time:fmt(r[0]),rate:pct2(r[2],r[1]),low:m.weak||m.fall,
+    values:[[translate('input'),num(r[1])],[translate('cache'),num(r[2])],[translate('miss'),num(r[1]-r[2])]],
+    notes,action:'↵ '+translate('details')
+  };
+}
 function tipText(r){
-  const m=diagnostics.metrics.get(r);
-  let out=(r[5]?ownerName(r[5])+'\n':'')+`${fmt(r[0])}   ·   ${pct2(r[2],r[1])}\n${translate('input')} ${num(r[1])}　${translate('cache')} ${num(r[2])}\n${translate('miss')} ${num(r[1]-r[2])}`;
-  if(state.chartView==='tokens'&&state.data.config.threshold)out+='\n'+translate('shareThreshold',(100*r[1]/state.data.config.threshold).toFixed(0)+'%');
-  const dt=diagnosticTitle(m);if(dt)out+='\n'+dt;
-  if((m.weak||m.fall)&&m.reasons.length)out+='\n'+causeLine(r,m);
-  else if(m.modelSwitch)out+='\n'+translate('causeModel')+' · '+m.prevModel+' → '+r[4];
-  return out+'\n↵ '+translate('details');
+  const {owner,time,rate,values,notes,action}=requestTip(r);
+  return [owner,time+'   ·   '+rate,...values.map(pair=>pair.join(' ')),...notes,action].filter(Boolean).join('\n');
+}
+function renderRequestTip(r){
+  const {owner,time,rate,low,values,notes,action}=requestTip(r);
+  const head=el('div',null,'tip-head'),stats=el('div',null,'tip-values');
+  const percent=el('strong',rate,low?'low':'');
+  percent.dir='ltr';
+  head.append(el('bdi',time),percent);
+  for(const [name,value] of values){
+    const item=el('span',name);
+    item.append(el('bdi',value));
+    stats.append(item);
+  }
+  tip.replaceChildren(head);
+  if(owner)tip.append(el('bdi',owner));
+  tip.append(stats);
+  for(const note of notes)tip.append(el('div',note,'tip-note'));
+  tip.append(el('div',action,'tip-action'));
+  tip.hidden=false;
 }
 // Each pixel group represents a contiguous bucket of requests. Token lines
 // show the bucket mean; the hit rate is weighted by its input token count.
@@ -58,11 +86,11 @@ function draw(){
   const yv=v=>tokens?12+(h-43)*(1-v/top):12+(h-43)*(1-v);
   const Y=j=>tokens?yv(state.view[j][1]):yv(state.view[j][2]/state.view[j][1]);
   if(!N)return;
-  c.font='12px Segoe UI, sans-serif';c.fillStyle=color('mut');
+  c.font=w>650?'13px "Segoe UI", sans-serif':'12px "Segoe UI", sans-serif';c.fillStyle=color('mut');
   for(const f of [0,.25,.5,.75,1]){
     const v=tokens?top*f:f;
     c.setLineDash(f?[3,5]:[]);c.strokeStyle=color('line');c.beginPath();c.moveTo(42,yv(v));c.lineTo(w-12,yv(v));c.stroke();
-    c.fillText(tokens?short(Math.round(v)):(v*100)+'%',3,yv(v)+4);
+    c.fillText(tokens?short(Math.round(v)):(v*100)+'%',2,yv(v)+4,37);
   }
   c.setLineDash([]);
   const sameDay=fmt(state.view[0][0],false).slice(0,5)===fmt(state.view[N-1][0],false).slice(0,5)&&state.view[N-1][0]-state.view[0][0]<86400000;
@@ -144,8 +172,13 @@ function drawCursor(){
       c.arc(x(state.hover),Y(state.hover),size,0,7);c.fill();
     }
     if(N<=200){c.lineWidth=1.4;c.strokeStyle=color('panel');c.stroke()}
-    tip.hidden=false;tip.textContent=tipText(r);
-    tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(state.hover)+(x(state.hover)>w/2?-tip.offsetWidth-12:12)))+'px';
+    renderRequestTip(r);
+    // Keep the selected point and the controls below the chart unobstructed.
+    tip.classList.remove('below-plot');
+    const width=tip.offsetWidth,px=x(state.hover);
+    const below=w<600||width+12>Math.max(px,w-px)||tip.offsetHeight+8>plot.clientHeight;
+    tip.classList.toggle('below-plot',below);
+    tip.style.left=below?'':(px>w/2?px-width-12:px+12)+'px';
   }
   c.restore();
 }
@@ -380,9 +413,10 @@ function drawHistory(){
       paint('line',{x1:54,x2:54+w,y1:y(v),y2:y(v),class:'gridline'});
       paint('text',{x:47,y:y(v)+4,'text-anchor':'end'},rate?v+'%':compactNumber.format(v));
     }
-    const slots=Math.min(n,Math.max(2,Math.floor(w/70)));
-    for(let j=0;j<slots;j++){
-      const i=Math.round(j*(n-1)/(slots-1));
+    // Whole buckets keep tick intervals regular, including short and long DST days.
+    const capacity=Math.max(2,Math.floor(w/64));
+    const stride=[1,2,3,4,6,8,12,24].find(k=>Math.ceil(n/k)<=capacity) || Math.ceil(n/capacity);
+    for(let i=0;i<n;i+=stride){
       const label=historyStamp(i);
       paint('text',{x:Math.max(61,Math.min(width-20,x(i))),y:height-5,'text-anchor':'middle'},
         state.historyBounds.hourly?label.slice(0,5):label.slice(5));

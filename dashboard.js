@@ -361,7 +361,7 @@ function sessions(){
         meter.classList.add('changed');
       }
     }
-    b.classList.toggle('weak',rate<.5);
+    b.classList.toggle('weak',s.inp>0&&rate<.5);
     sub.append(el('span',value,'session-volume'),meter,el('b',pct(s.cache,s.inp)));
     b.setAttribute('aria-label',label+' · '+value+' · '+translate('rate')+' '+pct(s.cache,s.inp));
     b.append(head,sub);

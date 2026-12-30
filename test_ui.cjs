@@ -142,7 +142,15 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
     assert.equal($('page').textContent, '1 / 2');
     assert.match(current().title, /#1$/);
     $('rowSort').value = 'time';
-    key('End'); key('ArrowLeft'); key('Enter');
+    key('End');
+    assert.match($('tip').textContent,/Researcher/);
+    assert.equal($('tip').querySelector('.tip-head strong').textContent,'94.00%');
+    key('ArrowLeft');
+    assert.equal($('tip').querySelector('.tip-head .low').textContent,'35.00%');
+    assert.deepEqual(Array.from($('tip').querySelectorAll('.tip-values bdi'),e=>e.textContent),['2,000','700','1,300']);
+    assert.match($('plot').getAttribute('aria-valuetext'),/35\.00%[\s\S]*1,300/);
+    assert.doesNotMatch($('tip').textContent,/Researcher/);
+    key('Enter');
     assert.match(current().title, /#11$/);
     click($('locate'));
     assert.match(current().textContent, /Researcher/);
