@@ -318,44 +318,55 @@ function refreshHistoryTime(){
   const suffix=until===to?'':' · '+localClock(priorTo-1);
   text('previousDates',dateSpan(priorFrom,priorTo-1)+suffix);
 }
+// Shared controls stay in place as the user switches between the two panels.
+const insightToggles=[$('mixToggle'),$('previousToggle')];
+function showInsight(selected){
+  for(const button of insightToggles){
+    const open=button===selected;
+    button.setAttribute('aria-expanded',String(open));
+    $(button.getAttribute('aria-controls')).hidden=!open;
+  }
+}
+for(const button of insightToggles){
+  button.onclick=()=>showInsight(button.getAttribute('aria-expanded')==='true'?null:button);
+}
 function renderHistory(totals){
   const {series,previous}=state.data.overview;
   const available=!!(totals.n&&series?.length);
   const compare=available&&previous?.[0]>0;
   $('historyPanel').hidden=!available;
-  $('historyPrevious').hidden=!compare;
-  $('previousLabel').hidden=$('comparisons').hidden=!compare;
-  for(const b of document.querySelectorAll('#overview .change'))b.toggleAttribute('hidden',!compare);
+  $('previousToggle').hidden=!compare;
+  if(!available||(!compare&&!$('historyPrevious').hidden))showInsight(null);
   if(!available)return;
   if(compare){
+    text('previousCount',num(previous[0]));
     const current=[totals.n,totals.i,totals.c,totals.o];
     for(const [key,id] of Object.entries({input:'Input',miss:'Miss',output:'Output',hit:'Hit'})){
       const before=historyValue(previous,key);
-      const raw=historyValue(current,key)-before;
+      const now=historyValue(current,key);
+      const item=$('change'+id);
+      text('prior'+id,before==null?'—':key==='hit'?before.toFixed(1)+'%':num(before));
+      if(before==null||now==null){
+        item.className='';
+        item.textContent='—';
+        continue;
+      }
+      const raw=now-before;
       const d=key==='hit'?Number(raw.toFixed(1)):raw;
       const amount=key==='hit'?Math.abs(d).toFixed(1)+' '+translate('points'):num(Math.abs(d));
-      const baseline=key==='hit'?before.toFixed(1)+'%':num(before);
       const effect=key==='hit'?d:key==='miss'?-d:0;
-      const item=$('change'+id);
-      const badge=el('b',(d>0?'↑ ':d<0?'↓ ':'= ')+amount,effect>0?'green':effect<0?'low':'');
-      item.replaceChildren(badge);
-      item.title=translate('previous')+' · '+translate(historyLabels[key])+' '+baseline;
-      item.setAttribute('aria-label',item.title+' · '+badge.textContent);
-      item.tabIndex=0;
+      item.className=effect>0?'green':effect<0?'low':'';
+      item.textContent=(d>0?'↑ ':d<0?'↓ ':'= ')+amount;
     }
     refreshHistoryTime();
   }
   updateHistoryMode();
 }
 function updateHistoryMode(){
-  const metric=state.historyMetric,previous=state.data.overview.previous;
+  const metric=state.historyMetric;
   $('historyPanel').dataset.metric=metric;
   selectSegment($('historyMode'),$('historyMode').querySelector('[data-metric="'+metric+'"]'));
   historyPlot.setAttribute('aria-label',translate('usageTrends')+' · '+translate(historyLabels[metric]));
-  if(previous?.[0]){
-    const value=historyValue(previous,metric);
-    text('previousValue',translate('requests')+' '+num(previous[0])+' · '+translate(historyLabels[metric])+' '+(metric==='hit'?value.toFixed(1)+'%':num(value)));
-  }
   drawHistory();
 }
 function historyFocus(i){

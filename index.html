@@ -687,10 +687,6 @@ footer .icon{width:14px;height:14px}
 .headline strong[data-short] .exact{display:none}
 .headline strong[data-short]:is(:hover,:focus) .exact{display:inline;font-size:clamp(13px,1.6cqw,20px)}
 .headline strong[data-short]:is(:hover,:focus) .abbrev{display:none}
-.mix-key{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px}
-.mix-key i{width:8px;height:8px;border-radius:50%;background:var(--green)}
-.mix-key b{font-weight:500;color:var(--ink);direction:ltr;unicode-bidi:isolate}
-.miss-key i{background:var(--low)}
 .request-model{display:block;margin-top:2px;color:var(--mut);font-size:12px;font-weight:400;line-height:1.4;max-width:155px;white-space:normal;overflow-wrap:anywhere}
 #rows tr[aria-current] .request-model{color:inherit}
 #overviewGroup{flex-wrap:wrap}
@@ -755,38 +751,72 @@ button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
 #historyCursor{fill:var(--series);opacity:.08}
 #historyReadout>bdi{display:inline-flex;align-items:center;gap:8px}
 #historyReadout>bdi::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--series)}
-#historyReadout,#historyPrevious{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 18px;color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+#historyReadout{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 18px;color:var(--mut);font-size:13px;overflow-wrap:anywhere}
 #historyReadout bdi{color:var(--ink);font-weight:600;font-size:14px}
 #historyReadout span.selected bdi{color:var(--series)}
-#historyPrevious{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);gap:4px 12px}
-#historyPrevious span:last-child{margin-inline-start:auto}
-#overview .change{font-size:12px;overflow-wrap:anywhere}
-#overview .change b{direction:ltr;unicode-bidi:isolate}
 @container (max-width:620px){
   #historyMode{width:100%}
   #historyMode button{flex:1 1 auto}
   #historyGraph{height:175px}
   #historyReadout{gap:5px 12px}
   #historyReadout>bdi{width:100%}
-  #historyPrevious span:last-child{margin-inline-start:0}
 }
 
 
 /* Keep supporting figures accessible without competing with the active metric. */
-#insights summary,#sessionTrends summary,.analyses summary{
+#sessionTrends summary,.analyses summary{
   display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-height:24px;
   font-size:13px;overflow-wrap:anywhere;list-style:none
 }
-#insights summary::before,#sessionTrends summary::before,.analyses summary::before,#rankToggle::after,#rangeTools::after{
+.insight-tools button::after,#sessionTrends summary::before,.analyses summary::before,#rankToggle::after,#rangeTools::after{
   content:"";width:6px;height:6px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;
   transform:rotate(45deg);margin:-3px 2px 0;transition:transform var(--t-fast) var(--ease)
 }
-:is(#insights,#sessionTrends,.analyses details)[open]>summary::before,
+.insight-tools button[aria-expanded=true]::after,
+:is(#sessionTrends,.analyses details)[open]>summary::before,
 :is(#rankToggle,#rangeTools)[aria-expanded=true]::after{transform:translate(0,3px) rotate(225deg)}
-#insights summary:hover,#sessionTrends summary:hover,.analyses summary:hover{color:var(--blue)}
-#previousLabel::before{content:"·";margin-inline-end:12px}
+#sessionTrends summary:hover,.analyses summary:hover{color:var(--blue)}
+#insights{padding-top:10px;font-size:13px;color:var(--mut);overflow-wrap:anywhere}
+.insight-tools{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.insight-tools button{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:34px;padding:5px 12px;color:var(--mut);border:0;background:var(--soft);border-radius:10px;text-align:start;overflow-wrap:anywhere}
+.insight-tools button[aria-expanded=true]{color:var(--active);background:var(--sub);font-weight:500}
 .insight-body,.diagnosis-body{margin-top:var(--section-gap)}
-.mix-line,#comparisons{display:flex;flex-wrap:wrap;gap:7px 24px;align-items:center;margin-top:10px;font-size:13px;overflow-wrap:anywhere}
+#insights dl{display:grid;margin:0;gap:9px 18px;align-items:baseline}
+#insights :is(dt,dd){min-width:0}
+#insights dd{margin:0;color:var(--ink);font-weight:600;direction:ltr;unicode-bidi:isolate}
+#inputBreakdown{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:clamp(20px,4cqw,64px)}
+#insights :is(.request-averages,.mix-values){grid-template-columns:minmax(0,1fr) auto}
+.request-averages{border-inline-start:1px solid var(--row-line);padding-inline-start:clamp(20px,4cqw,64px)}
+.request-averages dd{text-align:right}
+.mix-bar{height:6px;border-radius:6px;margin-bottom:15px;background:var(--low);overflow:hidden}
+.mix-bar::before{content:"";display:block;width:var(--cached-share);height:100%;background:var(--green)}
+.mix-values dt{display:flex;align-items:center;gap:8px}
+.mix-values dt::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--green)}
+.mix-values dt:last-of-type::before{background:var(--low)}
+.mix-values dd{display:flex;text-align:right;justify-content:flex-end;gap:12px}
+.mix-values dd bdi:last-child{min-width:6ch;font-weight:400;color:var(--mut)}
+.prior-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 18px;margin-bottom:12px}
+.prior-meta span bdi{color:var(--ink);margin-inline-start:4px}
+.prior-direction{margin-inline-start:auto}
+.prior-direction i{display:inline-block;font-style:normal;margin-inline:3px}
+.prior-direction:dir(rtl) i{transform:scaleX(-1)}
+#comparisons{grid-template-columns:repeat(4,minmax(0,1fr))}
+#insights #comparisons dd{display:flex;flex-direction:column;gap:3px;margin-top:4px;font-size:16px}
+#comparisons dd span{font-size:13px;font-weight:500;color:var(--mut)}
+#comparisons dd .low{color:var(--low)}
+#comparisons dd .green{color:var(--green)}
+#comparisons:dir(rtl) dd{align-items:flex-end}
+@container(max-width:740px){
+  #inputBreakdown{grid-template-columns:1fr;gap:14px}
+  .request-averages{padding:12px 0 0;border:0;border-top:1px solid var(--row-line)}
+  #comparisons{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container(max-width:420px){
+  #insights dl{column-gap:8px}
+  .prior-direction{margin-inline-start:0}
+  .mix-values dd{gap:6px}
+  .insight-tools button{min-height:38px}
+}
 .analyses summary strong{font-size:14px;color:var(--ink)}
 #diagnosisSummary,#cutSummary{flex:1 1 240px;font-size:13px}
 #rankToggle{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;padding:6px 10px;color:var(--active);background:var(--soft);border:none}
@@ -923,23 +953,39 @@ button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
 <svg id="historyGraph" aria-hidden="true"></svg>
 </div>
 <div id="historyReadout"></div>
-<details id="insights">
-  <summary><span data-i18n="inputMix"></span><span id="previousLabel" data-i18n="previous"></span></summary>
-  <div class="insight-body">
-    <div class="mix-line"><span class="mix-key"><i></i><span data-i18n="cached"></span><b id="globalCached"></b></span>
-      <span class="mix-key miss-key"><i></i><span data-i18n="uncached"></span><b id="globalUncached"></b></span>
-      <span id="globalHitNote"></span></div>
-    <div class="mix-line"><span><span data-i18n="input"></span> · <span id="globalInputNote"></span></span>
-      <span><span data-i18n="output"></span> · <span id="globalOutputNote"></span></span></div>
-    <div id="historyPrevious" hidden><span data-i18n="previous"></span><bdi id="previousDates"></bdi><span id="previousValue"></span></div>
-    <div id="comparisons" hidden>
-      <span><span data-i18n="hit"></span> <span class="change" id="changeHit"></span></span>
-      <span><span data-i18n="total"></span> <span class="change" id="changeInput"></span></span>
-      <span><span data-i18n="output"></span> <span class="change" id="changeOutput"></span></span>
-      <span><span data-i18n="uncached"></span> <span class="change" id="changeMiss"></span></span>
-    </div>
+<div id="insights">
+  <div class="insight-tools">
+    <button type="button" id="mixToggle" aria-expanded="false" aria-controls="inputBreakdown" data-i18n="inputMix"></button>
+    <button type="button" id="previousToggle" aria-expanded="false" aria-controls="historyPrevious" data-i18n="previous" hidden></button>
   </div>
-</details>
+  <div id="inputBreakdown" class="insight-body" hidden>
+    <div class="mix-data">
+      <div class="mix-bar" aria-hidden="true" id="mixBar"></div>
+      <dl class="mix-values">
+        <dt data-i18n="cached"></dt><dd><bdi id="globalCached"></bdi><bdi id="cachedShare"></bdi></dd>
+        <dt data-i18n="uncached"></dt><dd><bdi id="globalUncached"></bdi><bdi id="uncachedShare"></bdi></dd>
+      </dl>
+    </div>
+    <dl class="request-averages">
+      <dt data-i18n="requests"></dt><dd id="globalHitNote"></dd>
+      <dt><span data-i18n="input"></span> · <span data-i18n="average"></span></dt><dd id="globalInputNote"></dd>
+      <dt><span data-i18n="output"></span> · <span data-i18n="average"></span></dt><dd id="globalOutputNote"></dd>
+    </dl>
+  </div>
+  <div id="historyPrevious" class="insight-body" hidden>
+    <div class="prior-meta">
+      <bdi id="previousDates"></bdi>
+      <span><span data-i18n="requests"></span> <bdi id="previousCount"></bdi></span>
+      <span class="prior-direction"><span data-i18n="previous"></span> <i aria-hidden="true">→</i> <span id="comparisonPeriod"></span></span>
+    </div>
+    <dl id="comparisons">
+      <div><dt data-i18n="hit"></dt><dd><bdi id="priorHit"></bdi><span id="changeHit"></span></dd></div>
+      <div><dt data-i18n="total"></dt><dd><bdi id="priorInput"></bdi><span id="changeInput"></span></dd></div>
+      <div><dt data-i18n="output"></dt><dd><bdi id="priorOutput"></bdi><span id="changeOutput"></span></dd></div>
+      <div><dt data-i18n="uncached"></dt><dd><bdi id="priorMiss"></bdi><span id="changeMiss"></span></dd></div>
+    </dl>
+  </div>
+</div>
 </section>
 <section class="box" id="breakdown">
 <div class="row"><div class="seg" id="overviewGroup" role="group" data-aria-label="scopeLabel">
@@ -1644,44 +1690,55 @@ function refreshHistoryTime(){
   const suffix=until===to?'':' · '+localClock(priorTo-1);
   text('previousDates',dateSpan(priorFrom,priorTo-1)+suffix);
 }
+// Shared controls stay in place as the user switches between the two panels.
+const insightToggles=[$('mixToggle'),$('previousToggle')];
+function showInsight(selected){
+  for(const button of insightToggles){
+    const open=button===selected;
+    button.setAttribute('aria-expanded',String(open));
+    $(button.getAttribute('aria-controls')).hidden=!open;
+  }
+}
+for(const button of insightToggles){
+  button.onclick=()=>showInsight(button.getAttribute('aria-expanded')==='true'?null:button);
+}
 function renderHistory(totals){
   const {series,previous}=state.data.overview;
   const available=!!(totals.n&&series?.length);
   const compare=available&&previous?.[0]>0;
   $('historyPanel').hidden=!available;
-  $('historyPrevious').hidden=!compare;
-  $('previousLabel').hidden=$('comparisons').hidden=!compare;
-  for(const b of document.querySelectorAll('#overview .change'))b.toggleAttribute('hidden',!compare);
+  $('previousToggle').hidden=!compare;
+  if(!available||(!compare&&!$('historyPrevious').hidden))showInsight(null);
   if(!available)return;
   if(compare){
+    text('previousCount',num(previous[0]));
     const current=[totals.n,totals.i,totals.c,totals.o];
     for(const [key,id] of Object.entries({input:'Input',miss:'Miss',output:'Output',hit:'Hit'})){
       const before=historyValue(previous,key);
-      const raw=historyValue(current,key)-before;
+      const now=historyValue(current,key);
+      const item=$('change'+id);
+      text('prior'+id,before==null?'—':key==='hit'?before.toFixed(1)+'%':num(before));
+      if(before==null||now==null){
+        item.className='';
+        item.textContent='—';
+        continue;
+      }
+      const raw=now-before;
       const d=key==='hit'?Number(raw.toFixed(1)):raw;
       const amount=key==='hit'?Math.abs(d).toFixed(1)+' '+translate('points'):num(Math.abs(d));
-      const baseline=key==='hit'?before.toFixed(1)+'%':num(before);
       const effect=key==='hit'?d:key==='miss'?-d:0;
-      const item=$('change'+id);
-      const badge=el('b',(d>0?'↑ ':d<0?'↓ ':'= ')+amount,effect>0?'green':effect<0?'low':'');
-      item.replaceChildren(badge);
-      item.title=translate('previous')+' · '+translate(historyLabels[key])+' '+baseline;
-      item.setAttribute('aria-label',item.title+' · '+badge.textContent);
-      item.tabIndex=0;
+      item.className=effect>0?'green':effect<0?'low':'';
+      item.textContent=(d>0?'↑ ':d<0?'↓ ':'= ')+amount;
     }
     refreshHistoryTime();
   }
   updateHistoryMode();
 }
 function updateHistoryMode(){
-  const metric=state.historyMetric,previous=state.data.overview.previous;
+  const metric=state.historyMetric;
   $('historyPanel').dataset.metric=metric;
   selectSegment($('historyMode'),$('historyMode').querySelector('[data-metric="'+metric+'"]'));
   historyPlot.setAttribute('aria-label',translate('usageTrends')+' · '+translate(historyLabels[metric]));
-  if(previous?.[0]){
-    const value=historyValue(previous,metric);
-    text('previousValue',translate('requests')+' '+num(previous[0])+' · '+translate(historyLabels[metric])+' '+(metric==='hit'?value.toFixed(1)+'%':num(value)));
-  }
   drawHistory();
 }
 function historyFocus(i){
@@ -2438,20 +2495,26 @@ function renderOverview(){
   const a=overviewTotals(items);
   text('overviewDate',dateSpan(from,to-1)+' · '+Intl.DateTimeFormat().resolvedOptions().timeZone);
   selectSegment($('overviewPeriod'),$('overviewPeriod').querySelector('[data-range="'+state.overviewPeriod+'"]'));
-  text('globalPeriodLabel',translate(({week:'week7',month:'days30'})[state.overviewPeriod]||state.overviewPeriod));
+  const rangeLabel=translate(({week:'week7',month:'days30'})[state.overviewPeriod]||state.overviewPeriod);
+  text('globalPeriodLabel',rangeLabel);
+  text('comparisonPeriod',rangeLabel);
   text('globalHit',pct(a.c,a.i));
   $('globalHit').classList.toggle('weak',!!a.i&&a.c/a.i<.5);
   metricValue('globalMiss',a.u);
   metricValue('globalInput',a.i);
   metricValue('globalOutput',a.o);
-  text('globalHitNote',translate('requests')+' · '+num(a.n));
+  text('globalHitNote',num(a.n));
   for(const [id,value] of Object.entries({globalInputNote:a.i,globalOutputNote:a.o})){
-    text(id,translate('average')+' '+(a.n?num(Math.round(value/a.n)):'—'));
+    text(id,a.n?num(Math.round(value/a.n)):'—');
   }
-  $('mix').hidden=!a.n;
-  $('mix').style.setProperty('--cached-share',(a.i?100*a.c/a.i:0)+'%');
-  text('globalCached',num(a.c)+' · '+pct(a.c,a.i));
-  text('globalUncached',num(a.u)+' · '+pct(a.u,a.i));
+  for(const id of ['mix','mixBar']){
+    $(id).hidden=!a.i;
+    $(id).style.setProperty('--cached-share',(a.i?100*a.c/a.i:0)+'%');
+  }
+  text('globalCached',num(a.c));
+  text('globalUncached',num(a.u));
+  text('cachedShare',pct(a.c,a.i));
+  text('uncachedShare',pct(a.u,a.i));
   renderHistory(a);
   renderBreakdown();
 }

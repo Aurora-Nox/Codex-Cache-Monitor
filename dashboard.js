@@ -635,20 +635,26 @@ function renderOverview(){
   const a=overviewTotals(items);
   text('overviewDate',dateSpan(from,to-1)+' · '+Intl.DateTimeFormat().resolvedOptions().timeZone);
   selectSegment($('overviewPeriod'),$('overviewPeriod').querySelector('[data-range="'+state.overviewPeriod+'"]'));
-  text('globalPeriodLabel',translate(({week:'week7',month:'days30'})[state.overviewPeriod]||state.overviewPeriod));
+  const rangeLabel=translate(({week:'week7',month:'days30'})[state.overviewPeriod]||state.overviewPeriod);
+  text('globalPeriodLabel',rangeLabel);
+  text('comparisonPeriod',rangeLabel);
   text('globalHit',pct(a.c,a.i));
   $('globalHit').classList.toggle('weak',!!a.i&&a.c/a.i<.5);
   metricValue('globalMiss',a.u);
   metricValue('globalInput',a.i);
   metricValue('globalOutput',a.o);
-  text('globalHitNote',translate('requests')+' · '+num(a.n));
+  text('globalHitNote',num(a.n));
   for(const [id,value] of Object.entries({globalInputNote:a.i,globalOutputNote:a.o})){
-    text(id,translate('average')+' '+(a.n?num(Math.round(value/a.n)):'—'));
+    text(id,a.n?num(Math.round(value/a.n)):'—');
   }
-  $('mix').hidden=!a.n;
-  $('mix').style.setProperty('--cached-share',(a.i?100*a.c/a.i:0)+'%');
-  text('globalCached',num(a.c)+' · '+pct(a.c,a.i));
-  text('globalUncached',num(a.u)+' · '+pct(a.u,a.i));
+  for(const id of ['mix','mixBar']){
+    $(id).hidden=!a.i;
+    $(id).style.setProperty('--cached-share',(a.i?100*a.c/a.i:0)+'%');
+  }
+  text('globalCached',num(a.c));
+  text('globalUncached',num(a.u));
+  text('cachedShare',pct(a.c,a.i));
+  text('uncachedShare',pct(a.u,a.i));
   renderHistory(a);
   renderBreakdown();
 }

@@ -124,23 +124,39 @@
 <svg id="historyGraph" aria-hidden="true"></svg>
 </div>
 <div id="historyReadout"></div>
-<details id="insights">
-  <summary><span data-i18n="inputMix"></span><span id="previousLabel" data-i18n="previous"></span></summary>
-  <div class="insight-body">
-    <div class="mix-line"><span class="mix-key"><i></i><span data-i18n="cached"></span><b id="globalCached"></b></span>
-      <span class="mix-key miss-key"><i></i><span data-i18n="uncached"></span><b id="globalUncached"></b></span>
-      <span id="globalHitNote"></span></div>
-    <div class="mix-line"><span><span data-i18n="input"></span> · <span id="globalInputNote"></span></span>
-      <span><span data-i18n="output"></span> · <span id="globalOutputNote"></span></span></div>
-    <div id="historyPrevious" hidden><span data-i18n="previous"></span><bdi id="previousDates"></bdi><span id="previousValue"></span></div>
-    <div id="comparisons" hidden>
-      <span><span data-i18n="hit"></span> <span class="change" id="changeHit"></span></span>
-      <span><span data-i18n="total"></span> <span class="change" id="changeInput"></span></span>
-      <span><span data-i18n="output"></span> <span class="change" id="changeOutput"></span></span>
-      <span><span data-i18n="uncached"></span> <span class="change" id="changeMiss"></span></span>
-    </div>
+<div id="insights">
+  <div class="insight-tools">
+    <button type="button" id="mixToggle" aria-expanded="false" aria-controls="inputBreakdown" data-i18n="inputMix"></button>
+    <button type="button" id="previousToggle" aria-expanded="false" aria-controls="historyPrevious" data-i18n="previous" hidden></button>
   </div>
-</details>
+  <div id="inputBreakdown" class="insight-body" hidden>
+    <div class="mix-data">
+      <div class="mix-bar" aria-hidden="true" id="mixBar"></div>
+      <dl class="mix-values">
+        <dt data-i18n="cached"></dt><dd><bdi id="globalCached"></bdi><bdi id="cachedShare"></bdi></dd>
+        <dt data-i18n="uncached"></dt><dd><bdi id="globalUncached"></bdi><bdi id="uncachedShare"></bdi></dd>
+      </dl>
+    </div>
+    <dl class="request-averages">
+      <dt data-i18n="requests"></dt><dd id="globalHitNote"></dd>
+      <dt><span data-i18n="input"></span> · <span data-i18n="average"></span></dt><dd id="globalInputNote"></dd>
+      <dt><span data-i18n="output"></span> · <span data-i18n="average"></span></dt><dd id="globalOutputNote"></dd>
+    </dl>
+  </div>
+  <div id="historyPrevious" class="insight-body" hidden>
+    <div class="prior-meta">
+      <bdi id="previousDates"></bdi>
+      <span><span data-i18n="requests"></span> <bdi id="previousCount"></bdi></span>
+      <span class="prior-direction"><span data-i18n="previous"></span> <i aria-hidden="true">→</i> <span id="comparisonPeriod"></span></span>
+    </div>
+    <dl id="comparisons">
+      <div><dt data-i18n="hit"></dt><dd><bdi id="priorHit"></bdi><span id="changeHit"></span></dd></div>
+      <div><dt data-i18n="total"></dt><dd><bdi id="priorInput"></bdi><span id="changeInput"></span></dd></div>
+      <div><dt data-i18n="output"></dt><dd><bdi id="priorOutput"></bdi><span id="changeOutput"></span></dd></div>
+      <div><dt data-i18n="uncached"></dt><dd><bdi id="priorMiss"></bdi><span id="changeMiss"></span></dd></div>
+    </dl>
+  </div>
+</div>
 </section>
 <section class="box" id="breakdown">
 <div class="row"><div class="seg" id="overviewGroup" role="group" data-aria-label="scopeLabel">

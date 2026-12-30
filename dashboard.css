@@ -686,10 +686,6 @@ footer .icon{width:14px;height:14px}
 .headline strong[data-short] .exact{display:none}
 .headline strong[data-short]:is(:hover,:focus) .exact{display:inline;font-size:clamp(13px,1.6cqw,20px)}
 .headline strong[data-short]:is(:hover,:focus) .abbrev{display:none}
-.mix-key{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px}
-.mix-key i{width:8px;height:8px;border-radius:50%;background:var(--green)}
-.mix-key b{font-weight:500;color:var(--ink);direction:ltr;unicode-bidi:isolate}
-.miss-key i{background:var(--low)}
 .request-model{display:block;margin-top:2px;color:var(--mut);font-size:12px;font-weight:400;line-height:1.4;max-width:155px;white-space:normal;overflow-wrap:anywhere}
 #rows tr[aria-current] .request-model{color:inherit}
 #overviewGroup{flex-wrap:wrap}
@@ -754,38 +750,72 @@ button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
 #historyCursor{fill:var(--series);opacity:.08}
 #historyReadout>bdi{display:inline-flex;align-items:center;gap:8px}
 #historyReadout>bdi::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--series)}
-#historyReadout,#historyPrevious{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 18px;color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+#historyReadout{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 18px;color:var(--mut);font-size:13px;overflow-wrap:anywhere}
 #historyReadout bdi{color:var(--ink);font-weight:600;font-size:14px}
 #historyReadout span.selected bdi{color:var(--series)}
-#historyPrevious{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);gap:4px 12px}
-#historyPrevious span:last-child{margin-inline-start:auto}
-#overview .change{font-size:12px;overflow-wrap:anywhere}
-#overview .change b{direction:ltr;unicode-bidi:isolate}
 @container (max-width:620px){
   #historyMode{width:100%}
   #historyMode button{flex:1 1 auto}
   #historyGraph{height:175px}
   #historyReadout{gap:5px 12px}
   #historyReadout>bdi{width:100%}
-  #historyPrevious span:last-child{margin-inline-start:0}
 }
 
 
 /* Keep supporting figures accessible without competing with the active metric. */
-#insights summary,#sessionTrends summary,.analyses summary{
+#sessionTrends summary,.analyses summary{
   display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-height:24px;
   font-size:13px;overflow-wrap:anywhere;list-style:none
 }
-#insights summary::before,#sessionTrends summary::before,.analyses summary::before,#rankToggle::after,#rangeTools::after{
+.insight-tools button::after,#sessionTrends summary::before,.analyses summary::before,#rankToggle::after,#rangeTools::after{
   content:"";width:6px;height:6px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;
   transform:rotate(45deg);margin:-3px 2px 0;transition:transform var(--t-fast) var(--ease)
 }
-:is(#insights,#sessionTrends,.analyses details)[open]>summary::before,
+.insight-tools button[aria-expanded=true]::after,
+:is(#sessionTrends,.analyses details)[open]>summary::before,
 :is(#rankToggle,#rangeTools)[aria-expanded=true]::after{transform:translate(0,3px) rotate(225deg)}
-#insights summary:hover,#sessionTrends summary:hover,.analyses summary:hover{color:var(--blue)}
-#previousLabel::before{content:"·";margin-inline-end:12px}
+#sessionTrends summary:hover,.analyses summary:hover{color:var(--blue)}
+#insights{padding-top:10px;font-size:13px;color:var(--mut);overflow-wrap:anywhere}
+.insight-tools{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.insight-tools button{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:34px;padding:5px 12px;color:var(--mut);border:0;background:var(--soft);border-radius:10px;text-align:start;overflow-wrap:anywhere}
+.insight-tools button[aria-expanded=true]{color:var(--active);background:var(--sub);font-weight:500}
 .insight-body,.diagnosis-body{margin-top:var(--section-gap)}
-.mix-line,#comparisons{display:flex;flex-wrap:wrap;gap:7px 24px;align-items:center;margin-top:10px;font-size:13px;overflow-wrap:anywhere}
+#insights dl{display:grid;margin:0;gap:9px 18px;align-items:baseline}
+#insights :is(dt,dd){min-width:0}
+#insights dd{margin:0;color:var(--ink);font-weight:600;direction:ltr;unicode-bidi:isolate}
+#inputBreakdown{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:clamp(20px,4cqw,64px)}
+#insights :is(.request-averages,.mix-values){grid-template-columns:minmax(0,1fr) auto}
+.request-averages{border-inline-start:1px solid var(--row-line);padding-inline-start:clamp(20px,4cqw,64px)}
+.request-averages dd{text-align:right}
+.mix-bar{height:6px;border-radius:6px;margin-bottom:15px;background:var(--low);overflow:hidden}
+.mix-bar::before{content:"";display:block;width:var(--cached-share);height:100%;background:var(--green)}
+.mix-values dt{display:flex;align-items:center;gap:8px}
+.mix-values dt::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--green)}
+.mix-values dt:last-of-type::before{background:var(--low)}
+.mix-values dd{display:flex;text-align:right;justify-content:flex-end;gap:12px}
+.mix-values dd bdi:last-child{min-width:6ch;font-weight:400;color:var(--mut)}
+.prior-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 18px;margin-bottom:12px}
+.prior-meta span bdi{color:var(--ink);margin-inline-start:4px}
+.prior-direction{margin-inline-start:auto}
+.prior-direction i{display:inline-block;font-style:normal;margin-inline:3px}
+.prior-direction:dir(rtl) i{transform:scaleX(-1)}
+#comparisons{grid-template-columns:repeat(4,minmax(0,1fr))}
+#insights #comparisons dd{display:flex;flex-direction:column;gap:3px;margin-top:4px;font-size:16px}
+#comparisons dd span{font-size:13px;font-weight:500;color:var(--mut)}
+#comparisons dd .low{color:var(--low)}
+#comparisons dd .green{color:var(--green)}
+#comparisons:dir(rtl) dd{align-items:flex-end}
+@container(max-width:740px){
+  #inputBreakdown{grid-template-columns:1fr;gap:14px}
+  .request-averages{padding:12px 0 0;border:0;border-top:1px solid var(--row-line)}
+  #comparisons{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container(max-width:420px){
+  #insights dl{column-gap:8px}
+  .prior-direction{margin-inline-start:0}
+  .mix-values dd{gap:6px}
+  .insight-tools button{min-height:38px}
+}
 .analyses summary strong{font-size:14px;color:var(--ink)}
 #diagnosisSummary,#cutSummary{flex:1 1 240px;font-size:13px}
 #rankToggle{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;padding:6px 10px;color:var(--active);background:var(--soft);border:none}

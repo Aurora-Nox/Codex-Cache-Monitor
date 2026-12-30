@@ -372,7 +372,7 @@ test('overview opens by default, supports empty ranges and drills into the same 
   data.rows[1][4]='';
   data.cuts=[];data.cutOwners=[];
   const input=data.rows.slice(1).reduce((v,r)=>v+r[1],0);
-  let fail=false;
+  let fail=false,prior=[1,1000,750,100];
   const dom=new JSDOM(html,{
     url:'http://127.0.0.1:18741/',runScripts:'dangerously',virtualConsole:new VirtualConsole(),
     beforeParse(window){
@@ -388,7 +388,7 @@ test('overview opens by default, supports empty ranges and drills into the same 
           const edges=url.searchParams.get('edges').split(',').map(Number);
           const series=edges.slice(1).map(()=>[0,0,0,0]);
           if(items.length)series[0]=[11,input,input/2,200];
-          const previous=[1,1000,750,100];
+          const previous=prior;
           const agents=items.length?[
             {id:ROOT,count:10,inp:input-500,cache:input/2-470,out:195,time:now},
             {id:SUB,count:1,inp:500,cache:470,out:5,time:now}
@@ -413,14 +413,40 @@ test('overview opens by default, supports empty ranges and drills into the same 
     assert.equal(window.localStorage.getItem('codex-cache-monitor.sidebarCollapsed'),'1');
     $('sideToggle').click();
     assert.equal($('sideToggle').getAttribute('aria-expanded'),'true');
-    assert.equal($('insights').open,false);
-    $('insights').querySelector('summary').click();
-    assert.equal($('insights').open,true);
+    assert.ok($('inputBreakdown').hidden&&$('historyPrevious').hidden);
+    $('mixToggle').click();
+    assert.equal($('inputBreakdown').hidden,false);
+    assert.equal($('cachedShare').textContent,'50.0%');
+    assert.equal($('globalHitNote').textContent,'11');
+    assert.equal($('globalOutputNote').textContent,'18');
+    $('previousToggle').click();
+    assert.equal($('mixToggle').getAttribute('aria-expanded'),'false');
+    assert.ok($('inputBreakdown').hidden&&!$('historyPrevious').hidden);
+    assert.equal($('priorInput').textContent,'1,000');
+    assert.equal($('previousCount').textContent,'1');
     assert.equal($('historyPanel').hidden,false);
     assert.equal($('changeHit').textContent,'↓ 25.0 pp');
     assert.equal($('changeOutput').textContent,'↑ 100');
     window.document.querySelector('[data-metric=hit]').click();
-    assert.match($('previousValue').textContent,/75.0%/);
+    assert.equal($('priorHit').textContent,'75.0%');
+    assert.equal($('priorMiss').textContent,'250');
+    prior=[1,0,0,0];
+    $('refresh').click();
+    await waitFor(()=>$('priorHit').textContent==='—');
+    assert.equal($('changeHit').textContent,'—');
+    assert.equal($('changeOutput').textContent,'↑ 200');
+    prior=[0,0,0,0];
+    $('refresh').click();
+    await waitFor(()=>$('previousToggle').hidden);
+    assert.equal($('previousToggle').getAttribute('aria-expanded'),'false');
+    assert.ok($('historyPrevious').hidden);
+    prior=[1,1000,750,100];
+    $('refresh').click();
+    await waitFor(()=>!$('previousToggle').hidden);
+    assert.ok($('historyPrevious').hidden);
+    $('previousToggle').click();
+    $('previousToggle').click();
+    assert.ok($('historyPrevious').hidden);
     $('historyPlot').dispatchEvent(new window.KeyboardEvent('keydown',{key:'End'}));
     assert.match($('historyReadout').textContent,/No matching/);
     $('historyPlot').dispatchEvent(new window.KeyboardEvent('keydown',{key:'Home'}));
@@ -466,7 +492,7 @@ test('overview opens by default, supports empty ranges and drills into the same 
     assert.equal($('globalHit').textContent,'—');
     assert.equal($('mix').hidden,true);
     assert.equal($('historyPanel').hidden,true);
-    assert.equal($('changeHit').hidden,true);
+    assert.ok($('previousToggle').hidden&&$('historyPrevious').hidden);
     range('today').click();
     await waitFor(()=>$('overviewRows').firstElementChild);
     fail=true;
