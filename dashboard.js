@@ -1042,8 +1042,10 @@ function table(rows=detailRows()){
     toggle.type='button';
     toggle.dataset.request=key;
     toggle.setAttribute('aria-expanded','false');
-    toggle.setAttribute('aria-label',[translate('details'),fmt(r[0]),r[5]?ownerName(r[5]):'',tr.title].filter(Boolean).join(' · '));
-    caption.append(el('bdi',fmt(r[0])),el('bdi',r[4]||translate('model'),'request-model'));
+    const model=r[4]||translate('model'),stamp=fmt(r[0]);
+    const transition=m.modelSwitch?m.prevModel+' → '+model:model;
+    toggle.setAttribute('aria-label',[transition,stamp,r[5]?ownerName(r[5]):'',translate('details')+' #'+m.n].filter(Boolean).join(' · '));
+    caption.append(el('bdi',model,'request-model'),el('bdi',stamp,'request-time'));
     toggle.append(caption);
     time.append(toggle);
     tr.append(time);

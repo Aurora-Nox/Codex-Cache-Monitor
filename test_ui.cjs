@@ -105,7 +105,12 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
     assert.equal($('page').textContent, '1 / 2');
     assert.equal($('owner').hidden, false);
     assert.deepEqual(Array.from($('meta').querySelectorAll('.badge'),x=>x.textContent),['gpt-6.2','gpt-6.3']);
-    assert.equal($('rows').firstElementChild.querySelector('.request-model').textContent,'gpt-6.3');
+    const firstRequest=$('rows').firstElementChild.querySelector('.request-toggle');
+    const modelLabel=firstRequest.querySelector('.request-model');
+    assert.equal(modelLabel.textContent,'gpt-6.3');
+    assert.ok(modelLabel.nextElementSibling.classList.contains('request-time'));
+    assert.match(modelLabel.nextElementSibling.textContent,/\d\d:\d\d:\d\d/);
+    assert.ok(firstRequest.getAttribute('aria-label').startsWith('gpt-6.3 · '));
     assert.match($('size').textContent, /12/);
 
     // The largest uncached anomaly is request 11. The chart can also
@@ -170,6 +175,7 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
     click($('switches'));
     assert.equal($('rows').children.length,1);
     assert.match($('rows').firstChild.title,/gpt-6.2 → gpt-6.3/);
+    assert.match($('rows').firstChild.querySelector('.request-toggle').getAttribute('aria-label'),/gpt-6.2 → gpt-6.3/);
     click($('switches'));
     // Brush an inclusive subrange. A generated click after release must not navigate.
     const drag = (type,x) => {

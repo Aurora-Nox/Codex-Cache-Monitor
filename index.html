@@ -329,6 +329,14 @@ td:last-child{font-weight:600}
 #rows .owner{direction:inherit;unicode-bidi:plaintext;color:var(--mut);max-width:180px;text-overflow:ellipsis;overflow:hidden}
 #rows td.flags{direction:inherit;font-weight:400;text-align:start;white-space:normal;max-width:180px;overflow-wrap:anywhere}
 #rows .request-toggle{display:flex;gap:12px;align-items:center;width:100%;border:0;padding:2px 4px;background:none;text-align:start;direction:inherit;overflow-wrap:anywhere;white-space:normal}
+.request-toggle>span{min-width:0}
+.request-model,.request-time{display:block;line-height:1.4}
+.request-model{font-size:15px;font-weight:600;max-width:26ch;overflow-wrap:anywhere}
+.request-time{font-size:12px;font-weight:400;color:var(--mut);margin-top:2px}
+@container(max-width:480px){
+  .request-model{font-size:14px}
+  .request-time{font-size:11px}
+}
 .request-toggle::before{content:"";width:6px;height:6px;border:solid var(--mut);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);flex:none;transition:transform var(--t-fast) var(--ease)}
 html[dir=rtl] .request-toggle::before{transform:rotate(135deg)}
 #rows .request-toggle[aria-expanded=true]::before{transform:rotate(45deg);border-color:var(--active)}
@@ -687,8 +695,6 @@ footer .icon{width:14px;height:14px}
 .headline strong[data-short] .exact{display:none}
 .headline strong[data-short]:is(:hover,:focus) .exact{display:inline;font-size:clamp(13px,1.6cqw,20px)}
 .headline strong[data-short]:is(:hover,:focus) .abbrev{display:none}
-.request-model{display:block;margin-top:2px;color:var(--mut);font-size:12px;font-weight:400;line-height:1.4;max-width:155px;white-space:normal;overflow-wrap:anywhere}
-#rows tr[aria-current] .request-model{color:inherit}
 #overviewGroup{flex-wrap:wrap}
 #overviewGroup button{white-space:normal;overflow-wrap:anywhere;justify-content:center;flex:1 1 auto;max-width:100%}
 #breakdown .flex{min-width:0;max-width:100%;overflow-wrap:anywhere}
@@ -2902,8 +2908,10 @@ function table(rows=detailRows()){
     toggle.type='button';
     toggle.dataset.request=key;
     toggle.setAttribute('aria-expanded','false');
-    toggle.setAttribute('aria-label',[translate('details'),fmt(r[0]),r[5]?ownerName(r[5]):'',tr.title].filter(Boolean).join(' · '));
-    caption.append(el('bdi',fmt(r[0])),el('bdi',r[4]||translate('model'),'request-model'));
+    const model=r[4]||translate('model'),stamp=fmt(r[0]);
+    const transition=m.modelSwitch?m.prevModel+' → '+model:model;
+    toggle.setAttribute('aria-label',[transition,stamp,r[5]?ownerName(r[5]):'',translate('details')+' #'+m.n].filter(Boolean).join(' · '));
+    caption.append(el('bdi',model,'request-model'),el('bdi',stamp,'request-time'));
     toggle.append(caption);
     time.append(toggle);
     tr.append(time);
