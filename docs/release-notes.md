@@ -1,12 +1,12 @@
-## V2.1.0
+## v2.1.1 · Aurora UI
 
-概览和会话分析共用一行核心指标。点击「会话」可收起侧栏，点击排行旁的数量可展开前五项之外的记录。选择会话标题旁的区间可切换日期，点击请求时间可查看完整标记、输入变化、输出和分组估算。
+概览和会话分析把核心指标与趋势图放在同一面板，侧栏突出当前会话和低命中率。请求提示卡按时间、命中率和用量分组，空间不足时移到图表下方。窄屏设备的设置与帮助改为底部面板。
 
-Overview and session analysis share a summary strip. Collapse the sidebar, expand the top five rankings or choose a range next to the session title. Select any request timestamp to inspect its flags, input changes, output and group estimates.
+快速切换选项时，高亮会从当前位置继续移动。开启系统减弱动效后，正在播放的过渡会直接结束。修正了用量图的时间刻度间隔，零输入会话也不再显示低命中提醒。
 
-本次还修复了自选日期填反时遗漏首尾记录的问题。单侧日期筛选会显示已选日期。Windows 窗口控制按钮已整合到顶栏。
+Overview and session analysis now group key metrics with their charts. The sidebar highlights the current session and low hit rates. Request tooltips move below the chart when space is tight. Settings and help open as bottom sheets on narrow displays.
 
-Reversed date ranges now include both full days. One-sided filters show their date, and Windows desktop controls are integrated into the top bar.
+Rapid filter changes now continue from the current highlight position. Switching on reduced motion finishes active transitions. Usage chart ticks are evenly spaced, and sessions with no input no longer show a low-hit warning.
 
 ## Windows 桌面版
 

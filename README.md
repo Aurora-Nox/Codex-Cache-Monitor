@@ -17,6 +17,8 @@
 
 **Windows 桌面版**　从 [Releases](https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/latest) 下载 `codex-cache-monitor-desktop-windows-x64.exe`。右键托盘图标可开启悬浮窗或设置每日用量提醒。Linux、macOS 和 Windows 也可使用浏览器版。
 
+在趋势图上移动指针，或用 Tab 聚焦图表后按左右方向键，查看每个时段或请求的用量。在会话分析中按 Enter 可定位到对应的请求明细。
+
 ![Codex Cache Monitor 中文界面截图（示意数据）](docs/screenshot.png)
 
 <details>

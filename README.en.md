@@ -17,6 +17,8 @@ A local-only dashboard for Codex session cache hit rates, uncached input and con
 
 **Windows desktop** — Download `codex-cache-monitor-desktop-windows-x64.exe` from [Releases](https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/latest). Right-click the tray icon to enable the floating monitor or daily alerts. Browser builds are available for Linux, macOS and Windows.
 
+Move the pointer over a chart or focus it with Tab and use the arrow keys to inspect usage. In session analysis, press Enter to locate the selected request in the table.
+
 ![Codex Cache Monitor dashboard, English UI (sample data)](docs/screenshot-en.png)
 
 <details>

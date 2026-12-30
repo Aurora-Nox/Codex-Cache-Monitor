@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-30
+
+### Changed
+
+- Overview and session analysis now show the key numbers and trend in one panel. The sidebar emphasizes the selected session and low hit rates.
+- Request tooltips group the timestamp, hit rate and token counts. They move below the chart when space is tight.
+- Settings and help open from the bottom on narrow screens. Touch users can open settings without activating the search field.
+
+### Fixed
+
+- Switching filters mid-animation continues from the current highlight position. Turning on reduced motion finishes active transitions.
+- Time labels on the usage chart now follow regular intervals. Sessions without input no longer get a low-hit warning.
+
 ## [2.1.0] - 2026-12-30
 
 ### Changed
@@ -139,7 +152,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Guard against rendering before the first API response arrives (e.g. `storage` events firing while `data` is still `null`).
 - Custom date panel re-opens with empty bounds for an open-ended range instead of showing a stale end date.
 
-[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v2.1.1...HEAD
+[2.1.1]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v2.1.1
 [2.1.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v2.1.0
 [2.0.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v2.0.0
 [1.5.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v1.5.0
