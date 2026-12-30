@@ -77,6 +77,7 @@ class Tray:
             self.icon.BalloonTipClicked += self.show
             self.open_item = self.item('打开监控面板', 'Open dashboard', self.show)
             self.hide_item = self.item('隐藏窗口', 'Hide window', self.hide)
+            self.menu.Items.Add(Forms.ToolStripSeparator())
             self.float_item = self.item('桌面悬浮窗', 'Floating monitor', self.toggle_float)
             self.pin_item = self.item('悬浮窗置顶', 'Always on top', self.toggle_pin)
             self.pin_item.Checked = state['pinned']
@@ -87,6 +88,9 @@ class Tray:
             self.start_item = self.item('登录时自动启动', 'Start at sign-in', self.toggle_startup)
             self.menu.Items.Add(Forms.ToolStripSeparator())
             self.exit_item = self.item('退出', 'Exit', self.quit)
+            if not Forms.SystemInformation.HighContrast:
+                from windows_menu import TrayMenuStyle
+                self.menu_style = TrayMenuStyle(self)
             self.menu.Opening += self.refresh
             self.icon.Visible = True
             form.FormClosing += self.closing

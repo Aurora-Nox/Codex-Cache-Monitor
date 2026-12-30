@@ -48,6 +48,30 @@ def exercise(folder, reopen):
                     invoke(lambda: result.append(getter()))
                     return result[0]
                 assert tray.icon.Visible
+
+                def check_menu():
+                    from System.Drawing import Point
+                    menu = tray.menu
+                    assert tray.icon.ContextMenuStrip == menu
+                    if tray.overlay:
+                        assert tray.overlay.form.ContextMenuStrip == menu
+                    area = tray.forms.Screen.FromControl(window.native).WorkingArea
+                    menu.Show(Point(area.Right - 2, area.Bottom - 2))
+                    try:
+                        assert menu.Visible and area.Contains(menu.Bounds)
+                        assert tray.hide_item.Enabled == window.native.Visible
+                        assert tray.pin_item.Checked == tray.state['pinned']
+                        assert tray.float_item.Checked == tray.state['floating']
+                        if not tray.forms.SystemInformation.HighContrast:
+                            assert menu.Region is not None and not menu.Region.IsVisible(0, 0)
+                            assert menu.BackColor == tray.menu_style.surface
+                            assert tray.open_item.Height == tray.menu_style.px(36)
+                            assert all(menu.ClientRectangle.Contains(item.Bounds) for item in menu.Items)
+                            assert len(tray.menu_style.keys) == 8
+                    finally:
+                        menu.Close()
+
+                invoke(check_menu)
                 wait_for(lambda: window.evaluate_js("!document.getElementById('windowControls').hidden"))
                 def caption_button(name):
                     window.evaluate_js(f"document.querySelector('[data-command={name}]').click()")
@@ -141,6 +165,8 @@ def exercise(folder, reopen):
                     assert tray.state['close_action'] == 'ask'
                     window.evaluate_js("document.querySelector('[data-theme-choice=dark]').click()")
                     wait_for(lambda: tray.dark)
+                    invoke(check_menu)
+                    print('Dashboard and overlay share a themed tray menu inside the work area', flush=True)
                     choose('cancel', True)
                     assert window.native.Visible and tray.state['close_action'] == 'ask'
                     choose('tray')
