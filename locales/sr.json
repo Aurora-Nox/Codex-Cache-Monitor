@@ -169,5 +169,9 @@
   "usageTrends": "Трендови коришћења",
   "agentRanking": "Ранг агената",
   "modelComparison": "Поређење модела",
-  "inputShare": "Удео улаза"
+  "inputShare": "Удео улаза",
+  "onClose": "Када се прозор затвори",
+  "askClose": "Увек питај",
+  "stayTray": "Остави у системској палети",
+  "exitApp": "Изађи из апликације"
 }

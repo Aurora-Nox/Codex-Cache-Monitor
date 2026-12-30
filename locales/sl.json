@@ -169,5 +169,9 @@
   "usageTrends": "Trendi uporabe",
   "agentRanking": "Lestvica agentov",
   "modelComparison": "Primerjava modelov",
-  "inputShare": "Delež vnosa"
+  "inputShare": "Delež vnosa",
+  "onClose": "Ko zaprem okno",
+  "askClose": "Vedno vprašaj",
+  "stayTray": "Obdrži v sistemski vrstici",
+  "exitApp": "Zapri aplikacijo"
 }

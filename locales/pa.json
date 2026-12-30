@@ -169,5 +169,9 @@
   "usageTrends": "ਵਰਤੋਂ ਦੇ ਰੁਝਾਨ",
   "agentRanking": "ਏਜੰਟ ਦਰਜਾਬੰਦੀ",
   "modelComparison": "ਮਾਡਲਾਂ ਦੀ ਤੁਲਨਾ",
-  "inputShare": "ਇਨਪੁੱਟ ਦਾ ਹਿੱਸਾ"
+  "inputShare": "ਇਨਪੁੱਟ ਦਾ ਹਿੱਸਾ",
+  "onClose": "ਵਿੰਡੋ ਬੰਦ ਕਰਨ ਵੇਲੇ",
+  "askClose": "ਹਰ ਵਾਰ ਪੁੱਛੋ",
+  "stayTray": "ਸਿਸਟਮ ਟ੍ਰੇ ਵਿੱਚ ਰੱਖੋ",
+  "exitApp": "ਐਪ ਬੰਦ ਕਰੋ"
 }

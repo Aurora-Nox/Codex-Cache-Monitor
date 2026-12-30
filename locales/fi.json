@@ -169,5 +169,9 @@
   "usageTrends": "Käytön kehitys",
   "agentRanking": "Agenttien sijoitukset",
   "modelComparison": "Mallivertailu",
-  "inputShare": "Osuus syötteestä"
+  "inputShare": "Osuus syötteestä",
+  "onClose": "Kun ikkuna suljetaan",
+  "askClose": "Kysy aina",
+  "stayTray": "Pidä ilmaisinalueella",
+  "exitApp": "Sulje sovellus"
 }

@@ -169,5 +169,9 @@
   "usageTrends": "Nutzungsverlauf",
   "agentRanking": "Agentenrangliste",
   "modelComparison": "Modellvergleich",
-  "inputShare": "Eingabeanteil"
+  "inputShare": "Eingabeanteil",
+  "onClose": "Beim Schließen des Fensters",
+  "askClose": "Immer nachfragen",
+  "stayTray": "Im Infobereich behalten",
+  "exitApp": "App beenden"
 }

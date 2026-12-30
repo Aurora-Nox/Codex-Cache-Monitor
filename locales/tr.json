@@ -169,5 +169,9 @@
   "usageTrends": "Kullanım eğilimleri",
   "agentRanking": "Ajan sıralaması",
   "modelComparison": "Model karşılaştırması",
-  "inputShare": "Girdi payı"
+  "inputShare": "Girdi payı",
+  "onClose": "Pencere kapatıldığında",
+  "askClose": "Her seferinde sor",
+  "stayTray": "Sistem tepsisinde tut",
+  "exitApp": "Uygulamadan çık"
 }

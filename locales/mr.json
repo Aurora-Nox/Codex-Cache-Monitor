@@ -169,5 +169,9 @@
   "usageTrends": "वापराचा कल",
   "agentRanking": "एजंट क्रमवारी",
   "modelComparison": "मॉडेल तुलना",
-  "inputShare": "इनपुटचा वाटा"
+  "inputShare": "इनपुटचा वाटा",
+  "onClose": "विंडो बंद करताना",
+  "askClose": "प्रत्येक वेळी विचारा",
+  "stayTray": "सिस्टम ट्रेमध्ये ठेवा",
+  "exitApp": "अ‍ॅप बंद करा"
 }

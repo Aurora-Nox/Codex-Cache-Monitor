@@ -169,5 +169,9 @@
   "usageTrends": "Trend penggunaan",
   "agentRanking": "Kedudukan ejen",
   "modelComparison": "Perbandingan model",
-  "inputShare": "Bahagian input"
+  "inputShare": "Bahagian input",
+  "onClose": "Apabila tetingkap ditutup",
+  "askClose": "Sentiasa tanya",
+  "stayTray": "Kekalkan dalam dulang sistem",
+  "exitApp": "Keluar daripada aplikasi"
 }

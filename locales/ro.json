@@ -169,5 +169,9 @@
   "usageTrends": "Tendințe de utilizare",
   "agentRanking": "Clasamentul agenților",
   "modelComparison": "Comparație modele",
-  "inputShare": "Pondere intrare"
+  "inputShare": "Pondere intrare",
+  "onClose": "La închiderea ferestrei",
+  "askClose": "Întreabă de fiecare dată",
+  "stayTray": "Păstrează în zona de notificare",
+  "exitApp": "Închide aplicația"
 }

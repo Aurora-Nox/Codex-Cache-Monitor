@@ -169,5 +169,9 @@
   "usageTrends": "Tendencias de uso",
   "agentRanking": "Clasificación de agentes",
   "modelComparison": "Comparar modelos",
-  "inputShare": "% de entrada"
+  "inputShare": "% de entrada",
+  "onClose": "Al cerrar la ventana",
+  "askClose": "Preguntar siempre",
+  "stayTray": "Mantener en la bandeja",
+  "exitApp": "Salir de la aplicación"
 }

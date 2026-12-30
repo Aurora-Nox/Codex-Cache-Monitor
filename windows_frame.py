@@ -94,13 +94,32 @@ def attach_frame(window, origin):
             maximized = current
             view.ExecuteScriptAsync(f'document.documentElement.classList.toggle("maximized", {str(current).lower()})')
 
+    def close_preference(value):
+        # Only the local dashboard can read or update the native tray policy.
+        result = []
+        def run():
+            tray = getattr(window, 'tray', None)
+            if not tray or not tray.icon.Visible or str(view.Source).split('#')[0] != origin + '/':
+                return
+            if value is not None and not tray.set_close_action(value):
+                return
+            result.append(tray.state['close_action'])
+        form.Invoke(Action(run))
+        return result[0] if result else None
+
+    window.expose(close_preference)
+
     def window_command(command):
         labels = {}
         def run():
             nonlocal maximized
             if not enabled or str(view.Source).split('#')[0] != origin + '/':
                 return
-            if command == 'labels':
+            if command in ('theme-dark', 'theme-light'):
+                tray = getattr(window, 'tray', None)
+                if tray:
+                    tray.dark = command == 'theme-dark'
+            elif command == 'labels':
                 user.GetSystemMenu.restype = wintypes.HMENU
                 menu = wintypes.HMENU(user.GetSystemMenu(hwnd, False))
                 for name, code in COMMANDS.items():

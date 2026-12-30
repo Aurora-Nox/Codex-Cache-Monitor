@@ -169,5 +169,9 @@
   "usageTrends": "Kasutustrendid",
   "agentRanking": "Agentide pingerida",
   "modelComparison": "Mudelite võrdlus",
-  "inputShare": "Sisendi osakaal"
+  "inputShare": "Sisendi osakaal",
+  "onClose": "Akna sulgemisel",
+  "askClose": "Küsi iga kord",
+  "stayTray": "Jäta süsteemisalve",
+  "exitApp": "Sulge rakendus"
 }

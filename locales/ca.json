@@ -169,5 +169,9 @@
   "usageTrends": "Tendències d’ús",
   "agentRanking": "Rànquing d’agents",
   "modelComparison": "Comparació de models",
-  "inputShare": "Quota d’entrada"
+  "inputShare": "Quota d’entrada",
+  "onClose": "En tancar la finestra",
+  "askClose": "Pregunta sempre",
+  "stayTray": "Mantén a la safata del sistema",
+  "exitApp": "Surt de l’aplicació"
 }

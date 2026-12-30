@@ -2,6 +2,8 @@
 
 Status values: **source** (English reference), **native-reviewed** (checked by a native speaker), **ai-reviewed** (AI pass against `docs/glossary.md`, not a native check), **machine-draft** (initial translation only).
 
+The Windows close preference adds four labels to all 60 locales (174 messages each). Translated labels are drafts pending native review. The native prompt follows the tray menu language.
+
 Version 1.5.0 has 170 messages per locale. The eleven new overview labels are drafts pending native review.
 
 Version 1.4.0 has 159 messages per locale. The nine additions (`locate`, `comfortable`, `dense`, `previous`, `brushHint`, `impactText`, `noDrops`, `returnTo`, `firstRequestHint`) and the renamed Graphite theme (`pseudoLight`) are drafts for native review. The snapshot below covers the original 150 messages.

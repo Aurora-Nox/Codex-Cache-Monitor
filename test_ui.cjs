@@ -88,6 +88,22 @@ test('dashboard DOM smoke: render, filters, theme, CSV export', async () => {
   try {
     await waitFor(() => $('title').textContent === 'Demo Session' && $('rows').children.length > 0);
     assert.equal($('detail').hidden, false);
+    assert.equal($('closePreference').hidden,true);
+    let preference='ask';
+    window.pywebview={api:{close_preference:async value=>{
+      if(value!==null)preference=value;
+      return preference;
+    }}};
+    window.dispatchEvent(new window.Event('pywebviewready'));
+    await waitFor(()=>!$('closePreference').hidden);
+    assert.equal($('closeAction').value,'ask');
+    $('closeAction').value='tray';
+    $('closeAction').dispatchEvent(new window.Event('change'));
+    await waitFor(()=>!$('closeAction').disabled);
+    assert.equal(preference,'tray');
+    preference='exit';
+    window.dispatchEvent(new window.Event('closepreferencechange'));
+    await waitFor(()=>$('closeAction').value==='exit');
     assert.equal($('welcome').hidden,true);
     assert.equal(document.querySelector('main').hidden,false);
     assert.equal(document.querySelectorAll('.card .spark path[d]').length,4);

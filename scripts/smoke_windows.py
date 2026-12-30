@@ -63,11 +63,36 @@ def check(binary, folder):
             time.sleep(0.25)
         assert len(handles) == 1, 'Expected one desktop form'
         subprocess.run([binary], check=True, env=env, timeout=30)
-        user.PostMessageW(handles[0], 0x0010, 0, 0)
+        # Use the same SC_CLOSE command as the title bar. A direct WM_CLOSE
+        # can be classified as external termination and skip the prompt.
+        main = handles[0]
+        user.PostMessageW(wintypes.HWND(main), 0x0112, 0xF060, 0)
+        for _ in range(100):
+            handles.clear()
+            user.EnumWindows(inspect, 0)
+            if any(hwnd != main for hwnd in handles):
+                break
+            time.sleep(0.1)
+        prompts = [hwnd for hwnd in handles if hwnd != main]
+        assert len(prompts) == 1, 'Expected one close prompt'
+        buttons = {}
+
+        @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+        def child(hwnd, _):
+            label = ctypes.create_unicode_buffer(128)
+            user.SendMessageW(wintypes.HWND(hwnd), 0x000D, len(label), label)
+            buttons[label.value] = hwnd
+            return True
+
+        user.EnumChildWindows(wintypes.HWND(prompts[0]), child, 0)
+        exit_button = next(h for name, h in buttons.items() if name in ('退出程序', 'Exit app'))
+        assert any(name in buttons for name in ('留在托盘', 'Keep in tray'))
+        user.PostMessageW(wintypes.HWND(exit_button), 0x00F5, 0, 0)
         assert proc.wait(timeout=30) == 0
         saved = json.loads(state.read_text('utf8'))
+        assert saved['close_action'] == 'ask'
         assert saved['port'] == port and not saved['token_alert'] and not saved['hit_alert']
-        print('Windows desktop launch, API, activation and clean shutdown passed')
+        print('Windows desktop launch, API, activation, close prompt and clean shutdown passed')
     finally:
         if proc.poll() is None:
             subprocess.run(['taskkill', '/PID', str(proc.pid), '/T', '/F'], check=False)

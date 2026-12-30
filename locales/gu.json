@@ -169,5 +169,9 @@
   "usageTrends": "વપરાશના વલણો",
   "agentRanking": "એજન્ટ ક્રમ",
   "modelComparison": "મોડેલની સરખામણી",
-  "inputShare": "ઇનપુટનો હિસ્સો"
+  "inputShare": "ઇનપુટનો હિસ્સો",
+  "onClose": "વિન્ડો બંધ કરતી વખતે",
+  "askClose": "દર વખતે પૂછો",
+  "stayTray": "સિસ્ટમ ટ્રેમાં રાખો",
+  "exitApp": "ઍપ બંધ કરો"
 }

@@ -169,5 +169,9 @@
   "usageTrends": "Mwenendo wa matumizi",
   "agentRanking": "Nafasi za mawakala",
   "modelComparison": "Ulinganisho wa modeli",
-  "inputShare": "Sehemu ya ingizo"
+  "inputShare": "Sehemu ya ingizo",
+  "onClose": "Dirisha linapofungwa",
+  "askClose": "Uliza kila wakati",
+  "stayTray": "Baki kwenye trei ya mfumo",
+  "exitApp": "Funga programu"
 }

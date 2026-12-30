@@ -169,5 +169,9 @@
   "usageTrends": "उपयोग के रुझान",
   "agentRanking": "एजेंट रैंकिंग",
   "modelComparison": "मॉडल की तुलना",
-  "inputShare": "इनपुट का हिस्सा"
+  "inputShare": "इनपुट का हिस्सा",
+  "onClose": "विंडो बंद करने पर",
+  "askClose": "हर बार पूछें",
+  "stayTray": "सिस्टम ट्रे में रखें",
+  "exitApp": "ऐप बंद करें"
 }

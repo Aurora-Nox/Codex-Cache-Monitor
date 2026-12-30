@@ -169,5 +169,9 @@
   "usageTrends": "Mga trend ng paggamit",
   "agentRanking": "Ranggo ng mga ahente",
   "modelComparison": "Paghahambing ng modelo",
-  "inputShare": "Bahagi ng input"
+  "inputShare": "Bahagi ng input",
+  "onClose": "Kapag isinara ang window",
+  "askClose": "Laging magtanong",
+  "stayTray": "Panatilihin sa system tray",
+  "exitApp": "Lumabas sa app"
 }

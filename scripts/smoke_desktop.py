@@ -40,6 +40,13 @@ def exercise(folder, reopen):
                 tray = window.tray
                 def invoke(action):
                     window.native.Invoke(Action(action))
+
+                def read_ui(getter):
+                    # WinForms properties such as Text can synchronously send a
+                    # window message. Read them on the thread that owns the form.
+                    result = []
+                    invoke(lambda: result.append(getter()))
+                    return result[0]
                 assert tray.icon.Visible
                 wait_for(lambda: window.evaluate_js("!document.getElementById('windowControls').hidden"))
                 def caption_button(name):
@@ -83,16 +90,16 @@ def exercise(folder, reopen):
                     invoke(tray.float_item.PerformClick)
                     overlay = tray.overlay
                     assert overlay.form.Visible and overlay.form.TopMost
-                    wait_for(lambda: overlay.total.Text == '463')
-                    assert overlay.rate.Text == '27.0%' and 'example' in overlay.model.Text
+                    wait_for(lambda: read_ui(lambda: overlay.total.Text) == '463')
+                    assert read_ui(lambda: overlay.rate.Text == '27.0%' and 'example' in overlay.model.Text)
                     path = next((folder / 'sessions').rglob('*.jsonl'))
                     event = dict(type='token_usage_record', timestamp=datetime.now(timezone.utc).isoformat(),
                                  payload=dict(response_id='next', model='second',
                                               usage=dict(input_tokens=100, cached_input_tokens=99, output_tokens=4)))
                     with path.open('a', encoding='utf-8') as stream:
                         stream.write(json.dumps(event) + '\n')
-                    wait_for(lambda: overlay.total.Text == '567')
-                    assert overlay.rate.Text == '39.9%' and 'second' in overlay.model.Text
+                    wait_for(lambda: read_ui(lambda: overlay.total.Text) == '567')
+                    assert read_ui(lambda: overlay.rate.Text == '39.9%' and 'second' in overlay.model.Text)
                     assert not window.native.Visible
                     invoke(tray.pin_item.PerformClick)
                     def reposition():
@@ -103,6 +110,55 @@ def exercise(folder, reopen):
                     print('Floating monitor updated while hidden, weighted hit rate and model passed', flush=True)
                     invoke(tray.open_item.PerformClick)
                     assert window.native.Visible
+                    def choose(action, remember=False):
+                        with patch.object(tray, 'error') as failed:
+                            caption_button('close')
+                            wait_for(lambda: failed.called or (tray.close_prompt is not None and tray.close_prompt.form.Visible))
+                            if failed.called:
+                                raise failed.call_args.args[0]
+                        def press():
+                            prompt = tray.close_prompt
+                            prompt.remember.Checked = remember
+                            getattr(prompt, action).PerformClick()
+                        invoke(press)
+                        wait_for(lambda: tray.close_prompt is None)
+
+                    def settings_action(value):
+                        window.evaluate_js(f'''
+                            (() => {{
+                                const action=document.getElementById("closeAction");
+                                action.value="{value}";
+                                action.dispatchEvent(new Event("change"));
+                            }})()
+                        ''')
+                        wait_for(lambda: tray.state['close_action'] == value and
+                                 window.evaluate_js("!document.getElementById('closeAction').disabled"))
+
+                    assert tray.state['close_action'] == 'ask'
+                    window.evaluate_js("document.querySelector('[data-theme-choice=dark]').click()")
+                    wait_for(lambda: tray.dark)
+                    choose('cancel', True)
+                    assert window.native.Visible and tray.state['close_action'] == 'ask'
+                    choose('tray')
+                    wait_for(lambda: not window.native.Visible)
+                    assert tray.state['close_action'] == 'ask'
+                    invoke(tray.open_item.PerformClick)
+                    choose('tray', True)
+                    wait_for(lambda: not window.native.Visible)
+                    assert tray.close_item.Checked
+                    invoke(tray.open_item.PerformClick)
+                    window.evaluate_js("document.getElementById('settingsButton').click()")
+                    wait_for(lambda: window.evaluate_js("!document.getElementById('closePreference').hidden && document.getElementById('closeAction').value==='tray'"))
+                    settings_action('exit')
+                    assert not tray.close_item.Checked
+                    settings_action('tray')
+                    assert tray.close_item.Checked
+                    invoke(tray.close_item.PerformClick)
+                    wait_for(lambda: window.evaluate_js("document.getElementById('closeAction').value==='ask'"))
+                    settings_action('tray')
+                    settings_action('ask')
+                    window.evaluate_js("document.getElementById('closeSettings').click()")
+                    print('Close prompt, cancel, once, remember and settings passed', flush=True)
                     invoke(tray.close_item.PerformClick)
                     caption_button('close')
                     wait_for(lambda: not window.native.Visible)

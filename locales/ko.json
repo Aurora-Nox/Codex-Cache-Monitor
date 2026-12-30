@@ -169,5 +169,9 @@
   "usageTrends": "사용량 추이",
   "agentRanking": "에이전트 순위",
   "modelComparison": "모델 비교",
-  "inputShare": "입력 비중"
+  "inputShare": "입력 비중",
+  "onClose": "창을 닫을 때",
+  "askClose": "항상 묻기",
+  "stayTray": "시스템 트레이에 유지",
+  "exitApp": "앱 종료"
 }

@@ -51,13 +51,13 @@ On Windows, open the locally built `dist/CodexCacheMonitorDesktop.exe`. The app 
 
 Click the Windows tray icon to open the dashboard or right-click for the menu. Check the taskbar overflow if the icon is hidden.
 
-- **Hide window** keeps the service running. Closing the window normally exits the app. Enable **Close to tray** to hide it on close. **Exit** stops the service.
+- When closing the window, choose **Keep in tray** or **Exit app**. Check **Remember my choice** to save the action. Change it anytime in **Settings → When closing the window**. Checking **Close to tray** in the tray menu enables background operation, and unchecking it restores **Ask every time**. The tray menu’s **Exit** always stops the service.
 - **Start at sign-in** is off by default. Enable it to start in the tray with `--background` at the next sign-in for the current Windows user. Uncheck it before moving or removing the app.
 - Enable **Floating monitor** in the tray menu. Drag to move it, right-click to change **Always on top**, double-click or click ↗ to open the dashboard, and click × to hide the widget. Visibility, position and pinning persist across launches.
 - While visible, the widget refreshes about every two seconds independently of dashboard filters and pause. It shows today's deduplicated input plus output across sessions in local time, cached input divided by total input, and the latest recorded model today (including subagents). An amber dot signals a read issue.
 - Open **Usage alerts…** from the tray. Enable a daily token threshold or a daily cache hit rate floor independently. Both start off, with suggested values of 1,000,000 tokens and 70%. Saving checks existing usage today. **Test notification** previews a Windows notification.
 - Alerts use the widget’s daily totals. When the widget is hidden, checks run about every 15 seconds, even with the dashboard hidden or paused. Exit stops all checks. Each rule fires once per local day across restarts and threshold edits. Simultaneous alerts are combined. Empty data and reported read errors skip the check. Windows notification settings can suppress banners.
-- The Windows tray menu, alerts and floating monitor use Chinese or English based on the system display language.
+- The Windows tray menu, close prompt, alerts and floating monitor use Chinese or English based on the system display language.
 
 To run from source, use a Python 3.13 virtual environment.
 

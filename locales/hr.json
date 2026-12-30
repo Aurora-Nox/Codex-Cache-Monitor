@@ -169,5 +169,9 @@
   "usageTrends": "Trendovi upotrebe",
   "agentRanking": "Poredak agenata",
   "modelComparison": "Usporedba modela",
-  "inputShare": "Udio ulaza"
+  "inputShare": "Udio ulaza",
+  "onClose": "Pri zatvaranju prozora",
+  "askClose": "Uvijek pitaj",
+  "stayTray": "Zadrži u području obavijesti",
+  "exitApp": "Zatvori aplikaciju"
 }

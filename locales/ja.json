@@ -169,5 +169,9 @@
   "usageTrends": "使用量の推移",
   "agentRanking": "エージェント順位",
   "modelComparison": "モデル比較",
-  "inputShare": "入力シェア"
+  "inputShare": "入力シェア",
+  "onClose": "ウィンドウを閉じるとき",
+  "askClose": "毎回確認する",
+  "stayTray": "タスクトレイに格納",
+  "exitApp": "アプリを終了"
 }

@@ -58,6 +58,8 @@ class Tray:
         self.usage = usage
         self.overlay = None
         self.exiting = False
+        self.close_prompt = None
+        self.dark = False
         self.chinese = language.lower().startswith('zh')
         self.menu = Forms.ContextMenuStrip()
         self.icon = Forms.NotifyIcon()
@@ -210,23 +212,85 @@ class Tray:
             self.error(error)
         self.refresh()
 
-    def toggle_close(self, *_):
-        self.state['close_to_tray'] = not self.close_item.Checked
+    def set_close_action(self, action):
+        if action not in ('ask', 'tray', 'exit'):
+            return False
+        previous = self.state['close_action']
+        if action == previous:
+            return True
+        self.state.update(close_action=action, close_to_tray=action == 'tray')
         try:
             self.save()
         except OSError as error:
-            self.state['close_to_tray'] = self.close_item.Checked
+            self.state.update(close_action=previous, close_to_tray=previous == 'tray')
             self.error(error)
-        self.close_item.Checked = self.state['close_to_tray']
+            return False
+        self.close_item.Checked = action == 'tray'
+        return True
+
+    def toggle_close(self, *_):
+        if self.set_close_action('ask' if self.close_item.Checked else 'tray'):
+            self.sync_close_preference()
+
+    def sync_close_preference(self):
+        # The tray can change the preference while Settings remains open.
+        if getattr(self.form, 'webview', None) and self.form.webview.CoreWebView2:
+            self.form.webview.ExecuteScriptAsync(
+                "window.dispatchEvent(new Event('closepreferencechange'))"
+            )
+
+    def ask_on_close(self):
+        from windows_close import ClosePrompt
+        self.show()
+        prompt = self.close_prompt = ClosePrompt(self)
+        try:
+            result = prompt.form.ShowDialog(self.form)
+            if self.exiting:
+                return 'exit'
+            if result == self.forms.DialogResult.Yes:
+                action = 'tray'
+            elif result == self.forms.DialogResult.No:
+                action = 'exit'
+            else:
+                return None
+            if prompt.remember.Checked:
+                if not self.set_close_action(action):
+                    return None
+                if action == 'tray':
+                    self.sync_close_preference()
+            return action
+        finally:
+            prompt.form.Dispose()
+            self.close_prompt = None
 
     def closing(self, sender, event):
-        if (not self.exiting and self.close_item.Checked and self.icon.Visible
-                and event.CloseReason == self.forms.CloseReason.UserClosing):
+        if (event.Cancel or self.exiting or not self.icon.Visible
+                or event.CloseReason != self.forms.CloseReason.UserClosing):
+            return
+        action = self.state['close_action']
+        if action == 'ask':
             event.Cancel = True
+            if self.close_prompt:
+                self.close_prompt.form.Activate()
+                return
+            try:
+                action = self.ask_on_close()
+            except Exception as error:
+                if sys.stderr:
+                    print(f'Close prompt unavailable: {error}', file=sys.stderr)
+                self.error(error)
+                return
+            if action is None:
+                return
+        event.Cancel = action == 'tray' and self.icon.Visible
+        if event.Cancel:
             self.hide()
 
     def quit(self, *_):
         self.exiting = True
+        if self.close_prompt:
+            self.close_prompt.form.DialogResult = self.forms.DialogResult.No
+            return
         self.form.Close()
 
     def dispose(self, *_):

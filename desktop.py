@@ -61,6 +61,11 @@ def read_state(path, screens):
         value = saved.get(key)
         return value if type(value) is int and low <= value <= high else default
 
+    # Old releases wrote false even when the user had never chosen a behavior.
+    close_action = saved.get('close_action')
+    if close_action not in ('ask', 'tray', 'exit'):
+        close_action = 'tray' if saved.get('close_to_tray') is True else 'ask'
+
     width = number('width', 1280, MIN_SIZE[0], 16384)
     height = number('height', 840, MIN_SIZE[1], 16384)
     if screens:
@@ -78,7 +83,7 @@ def read_state(path, screens):
                 pinned=saved.get('pinned') is not False,
                 left=number('left', None, -100000, 100000),
                 top=number('top', None, -100000, 100000),
-                close_to_tray=saved.get('close_to_tray') is True,
+                close_action=close_action, close_to_tray=close_action == 'tray',
                 port=number('port', DEFAULT_PORT, 1024, 65535))
 
 

@@ -169,5 +169,9 @@
   "usageTrends": "ব্যবহারের প্রবণতা",
   "agentRanking": "এজেন্ট র‍্যাঙ্কিং",
   "modelComparison": "মডেল তুলনা",
-  "inputShare": "ইনপুটের অংশ"
+  "inputShare": "ইনপুটের অংশ",
+  "onClose": "উইন্ডো বন্ধ করলে",
+  "askClose": "প্রতিবার জিজ্ঞাসা করুন",
+  "stayTray": "সিস্টেম ট্রেতে রাখুন",
+  "exitApp": "অ্যাপ বন্ধ করুন"
 }

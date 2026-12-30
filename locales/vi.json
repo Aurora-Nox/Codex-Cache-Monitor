@@ -169,5 +169,9 @@
   "usageTrends": "Xu hướng sử dụng",
   "agentRanking": "Xếp hạng tác tử",
   "modelComparison": "So sánh mô hình",
-  "inputShare": "Tỷ trọng đầu vào"
+  "inputShare": "Tỷ trọng đầu vào",
+  "onClose": "Khi đóng cửa sổ",
+  "askClose": "Luôn hỏi",
+  "stayTray": "Giữ ở khay hệ thống",
+  "exitApp": "Thoát ứng dụng"
 }

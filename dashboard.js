@@ -72,6 +72,7 @@ window.addEventListener('pywebviewready',async()=>{
   controls.hidden=false;
   root.classList.add('desktop');
   command('ready');
+  syncNativeTheme();
 },{once:true});
 try{state.paused=localStorage.getItem(pauseKey)==='1'}catch{}
 const packs=/*LANGUAGE_PACKS*/{};
@@ -125,6 +126,31 @@ function changeLanguage(){
   else{text('status',translate('loading'));text('welcomeTitle',translate('loading'))}
 }
 const dialog=$('settingsDialog'),searchLanguage=$('languageSearch'),choices=$('languageChoices');
+const closeAction=$('closeAction');
+let closeVersion=0;
+async function syncCloseAction(value=null){
+  const command=/** @type {any} */(window).pywebview?.api?.close_preference;
+  if(!command)return;
+  const version=++closeVersion;
+  closeAction.disabled=true;
+  try{
+    const saved=await command(value);
+    if(version!==closeVersion)return;
+    if(['ask','tray','exit'].includes(saved)){
+      closeAction.value=saved;
+      $('closePreference').hidden=false;
+    }else if(value!==null){
+      await syncCloseAction();
+    }else $('closePreference').hidden=true;
+  }catch{
+    if(version===closeVersion)$('closePreference').hidden=true;
+  }finally{
+    if(version===closeVersion)closeAction.disabled=false;
+  }
+}
+closeAction.onchange=()=>syncCloseAction(closeAction.value);
+window.addEventListener('closepreferencechange',()=>syncCloseAction());
+window.addEventListener('pywebviewready',()=>syncCloseAction(),{once:true});
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[_]/g,'-').trim();
 const languageNames=new Map();
 function displayName(code,lang){
@@ -155,6 +181,7 @@ function listLanguages(){
 $('settingsButton').onclick=()=>{
   searchLanguage.value='';
   listLanguages();
+  syncCloseAction();
   dialog.showModal();
   dialog.scrollTop=0;
   // Let narrow touch screens open the sheet without summoning a keyboard.
@@ -1107,9 +1134,17 @@ try{setDensity(localStorage.getItem(densityKey))}catch{setDensity(null)}
 
 const systemDark=matchMedia('(prefers-color-scheme: dark)');
 const theme=$('theme'), themeKey='codex-cache-monitor.theme';
+function syncNativeTheme(){
+  const root=document.documentElement;
+  if(root.classList.contains('desktop')){
+    const api=/** @type {any} */(window).pywebview?.api;
+    api?.window_command(root.dataset.theme==='light'?'theme-light':'theme-dark');
+  }
+}
 function applyTheme(){
   document.documentElement.dataset.theme=theme.value==='auto'
     ? (systemDark.matches?'dark':'light') : theme.value;
+  syncNativeTheme();
   for(const button of $('palettes').children){
     button.setAttribute('aria-pressed',String(button.dataset.themeChoice===theme.value));
   }

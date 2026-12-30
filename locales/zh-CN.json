@@ -169,5 +169,9 @@
   "usageTrends": "用量趋势",
   "agentRanking": "智能体排行",
   "modelComparison": "模型对比",
-  "inputShare": "输入占比"
+  "inputShare": "输入占比",
+  "onClose": "关闭窗口时",
+  "askClose": "每次询问",
+  "stayTray": "留在托盘",
+  "exitApp": "退出程序"
 }

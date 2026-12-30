@@ -64,6 +64,14 @@
 <button type="button" data-density="comfortable"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-grid"/></svg><span data-i18n="comfortable"></span></button>
 <button type="button" data-density="compact"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-dense"/></svg><span data-i18n="dense"></span></button>
 </div>
+<label id="closePreference" hidden>
+  <span data-i18n="onClose"></span>
+  <select id="closeAction">
+    <option value="ask" data-i18n="askClose"></option>
+    <option value="tray" data-i18n="stayTray"></option>
+    <option value="exit" data-i18n="exitApp"></option>
+  </select>
+</label>
 </div>
 <h3 class="with-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-globe"/></svg><span data-i18n="language"></span><small id="languageCount"></small></h3>
 <input id="languageSearch" type="search" data-placeholder="languageSearch" data-aria-label="languageSearch" autocomplete="off">

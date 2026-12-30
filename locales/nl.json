@@ -169,5 +169,9 @@
   "usageTrends": "Gebruikstrends",
   "agentRanking": "Ranglijst van agents",
   "modelComparison": "Modelvergelijking",
-  "inputShare": "Invoeraandeel"
+  "inputShare": "Invoeraandeel",
+  "onClose": "Bij sluiten van het venster",
+  "askClose": "Altijd vragen",
+  "stayTray": "In systeemvak houden",
+  "exitApp": "App afsluiten"
 }

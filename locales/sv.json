@@ -169,5 +169,9 @@
   "usageTrends": "Användningstrender",
   "agentRanking": "Agentrankning",
   "modelComparison": "Modelljämförelse",
-  "inputShare": "Andel av indata"
+  "inputShare": "Andel av indata",
+  "onClose": "När fönstret stängs",
+  "askClose": "Fråga varje gång",
+  "stayTray": "Behåll i meddelandefältet",
+  "exitApp": "Avsluta appen"
 }

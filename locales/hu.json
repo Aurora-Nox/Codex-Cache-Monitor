@@ -169,5 +169,9 @@
   "usageTrends": "Használati trendek",
   "agentRanking": "Ügynökök rangsora",
   "modelComparison": "Modellek összevetése",
-  "inputShare": "Bemeneti arány"
+  "inputShare": "Bemeneti arány",
+  "onClose": "Az ablak bezárásakor",
+  "askClose": "Kérdezzen rá mindig",
+  "stayTray": "Maradjon a tálcán",
+  "exitApp": "Kilépés az alkalmazásból"
 }

@@ -169,5 +169,9 @@
   "usageTrends": "用量趨勢",
   "agentRanking": "代理排名",
   "modelComparison": "模型比較",
-  "inputShare": "輸入佔比"
+  "inputShare": "輸入佔比",
+  "onClose": "關閉視窗時",
+  "askClose": "每次都問",
+  "stayTray": "留喺系統匣",
+  "exitApp": "退出程式"
 }

@@ -169,5 +169,9 @@
   "usageTrends": "Lietojuma tendences",
   "agentRanking": "Aģentu rangs",
   "modelComparison": "Modeļu salīdzinājums",
-  "inputShare": "Ievades daļa"
+  "inputShare": "Ievades daļa",
+  "onClose": "Aizverot logu",
+  "askClose": "Vienmēr jautāt",
+  "stayTray": "Atstāt sistēmas teknē",
+  "exitApp": "Iziet no lietotnes"
 }

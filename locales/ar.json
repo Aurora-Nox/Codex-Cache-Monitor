@@ -169,5 +169,9 @@
   "usageTrends": "اتجاهات الاستخدام",
   "agentRanking": "ترتيب الوكلاء",
   "modelComparison": "مقارنة النماذج",
-  "inputShare": "حصة الإدخال"
+  "inputShare": "حصة الإدخال",
+  "onClose": "عند إغلاق النافذة",
+  "askClose": "اسأل في كل مرة",
+  "stayTray": "الإبقاء في علبة النظام",
+  "exitApp": "إنهاء التطبيق"
 }

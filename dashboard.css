@@ -416,6 +416,9 @@ dialog[open]::backdrop{animation:fade var(--t-fast) var(--ease)}
 .pref{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:end;margin:20px 0;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);min-width:0}
 .field select{width:100%;color:var(--ink);min-height:38px}
+#closePreference{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;min-width:0;font-weight:600;overflow-wrap:anywhere}
+#closeAction{max-width:100%;min-height:38px;font-weight:400}
+@media(max-width:520px){#closeAction{width:100%}}
 #density{margin:0;width:100%;flex-wrap:wrap}
 #density button{flex:1 1 auto;justify-content:center;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 /* Keep the moving fill behind both labels, including when a translation wraps. */

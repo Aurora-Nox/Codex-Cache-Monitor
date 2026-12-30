@@ -169,5 +169,9 @@
   "usageTrends": "Usage trends",
   "agentRanking": "Agent ranking",
   "modelComparison": "Model comparison",
-  "inputShare": "Input share"
+  "inputShare": "Input share",
+  "onClose": "When closing the window",
+  "askClose": "Ask every time",
+  "stayTray": "Keep in tray",
+  "exitApp": "Exit app"
 }

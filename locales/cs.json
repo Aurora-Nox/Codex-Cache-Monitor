@@ -169,5 +169,9 @@
   "usageTrends": "Vývoj využití",
   "agentRanking": "Pořadí agentů",
   "modelComparison": "Srovnání modelů",
-  "inputShare": "Podíl vstupu"
+  "inputShare": "Podíl vstupu",
+  "onClose": "Při zavření okna",
+  "askClose": "Vždy se zeptat",
+  "stayTray": "Ponechat v oznamovací oblasti",
+  "exitApp": "Ukončit aplikaci"
 }
