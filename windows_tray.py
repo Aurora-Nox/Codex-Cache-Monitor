@@ -59,7 +59,7 @@ class Tray:
         self.overlay = None
         self.exiting = False
         self.close_prompt = None
-        self.dark = False
+        self.dark = self.graphite = False
         self.chinese = language.lower().startswith('zh')
         self.menu = Forms.ContextMenuStrip()
         self.icon = Forms.NotifyIcon()

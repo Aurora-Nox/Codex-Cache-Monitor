@@ -118,6 +118,10 @@ def exercise(folder, reopen):
                                 raise failed.call_args.args[0]
                         def press():
                             prompt = tray.close_prompt
+                            assert prompt.form.CancelButton == prompt.cancel
+                            assert prompt.form.AcceptButton == prompt.tray
+                            assert all(prompt.form.ClientRectangle.Contains(item.Bounds)
+                                       for item in prompt.form.Controls)
                             prompt.remember.Checked = remember
                             getattr(prompt, action).PerformClick()
                         invoke(press)

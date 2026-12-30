@@ -115,10 +115,11 @@ def attach_frame(window, origin):
             nonlocal maximized
             if not enabled or str(view.Source).split('#')[0] != origin + '/':
                 return
-            if command in ('theme-dark', 'theme-light'):
+            if command in ('theme-dark', 'theme-light', 'theme-gray'):
                 tray = getattr(window, 'tray', None)
                 if tray:
-                    tray.dark = command == 'theme-dark'
+                    tray.graphite = command == 'theme-gray'
+                    tray.dark = command != 'theme-light'
             elif command == 'labels':
                 user.GetSystemMenu.restype = wintypes.HMENU
                 menu = wintypes.HMENU(user.GetSystemMenu(hwnd, False))

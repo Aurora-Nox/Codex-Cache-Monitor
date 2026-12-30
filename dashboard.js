@@ -1138,7 +1138,7 @@ function syncNativeTheme(){
   const root=document.documentElement;
   if(root.classList.contains('desktop')){
     const api=/** @type {any} */(window).pywebview?.api;
-    api?.window_command(root.dataset.theme==='light'?'theme-light':'theme-dark');
+    api?.window_command('theme-'+root.dataset.theme);
   }
 }
 function applyTheme(){
