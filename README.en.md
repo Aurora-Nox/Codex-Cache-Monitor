@@ -80,9 +80,9 @@ The date range uses the browser’s local calendar, shown below the heading. The
 
 **Agent ranking and model comparison** separate usage by agent or by model. Select an agent to inspect only its own requests on the same dates. Model comparison groups requests across sessions by the model used for each request. Input share uses total input across the selected dates, regardless of sort order or page.
 
-**Model names** follow the selected dates, request range or chart selection. Each request shows its model below its timestamp. The monitor uses the usage record first, then the turn context, then Unknown model. A gateway may log an alias. The logs cannot verify the underlying model.
+**Model names** follow the selected dates, request range or chart selection. The first column shows the model name above the smaller request timestamp. The monitor uses the usage record first, then the turn context, then Unknown model. A gateway may log an alias. The logs cannot verify the underlying model.
 
-**Usage trends** show hourly totals for today and yesterday and daily totals for 7 or 30 days. Choose input, uncached input, output or hit rate. Hover, tap or use the arrow keys, Home and End on the focused chart to inspect a period. Expand the input breakdown below the chart for the request count and comparisons with the previous range.
+**Usage trends** show hourly totals for today and yesterday and daily totals for 7 or 30 days. Choose input, uncached input, output or hit rate. Hover, tap or use the arrow keys, Home and End on the focused chart to inspect a period. Open **Input breakdown** for cache shares, request count and per-request averages. When prior data exists, switch to **Previous range** for dates, prior values and changes. Select the open panel again to collapse it.
 
 ### Session analysis
 
@@ -91,7 +91,7 @@ The date range uses the browser’s local calendar, shown below the heading. The
 - **Select a range** by dragging horizontally on either chart. The totals, diagnosis and details update together. With the chart focused, use Shift + Left/Right, then Enter to apply or Esc to cancel. The ↶ button restores the original range.
 - **Switches and recovery**. Purple diamonds mark model changes within an agent. Click the legend to filter those requests. Expand the last compaction to see the benchmark and individual post-compaction hit rates.
 
-Select a request timestamp with a click, Enter or Space to see cached input, output, the change in input and all flags. Group labels and estimates appear here when available.
+Select a model name or timestamp with a click, Enter or Space to see cached input, output, the change in input and all flags. Group labels and estimates appear here when available.
 
 Click a chart point to jump to the matching detail page and highlight the request. With the chart focused, use the arrow keys or Home / End, then Enter or Space. If filters hide the request, **Clear filter** reveals it without changing the range or sort order.
 

@@ -1,12 +1,12 @@
-## v2.1.1 · Aurora UI
+## v2.1.2 · 关闭偏好与用量对比 / Close preferences and usage comparisons
 
-概览和会话分析把核心指标与趋势图放在同一面板，侧栏突出当前会话和低命中率。请求提示卡按时间、命中率和用量分组，空间不足时移到图表下方。窄屏设备的设置与帮助改为底部面板。
+- **Windows 桌面版**　点击 × 时可以选择留在托盘、退出程序或取消。勾选「记住我的选择」即可保存，在「设置 → 关闭窗口时」可改回「每次询问」。升级前已启用关闭到托盘的用户会保留原设置。
+- **全局概览**　「输入构成」和「上一时段」分别展开。前者展示缓存占比与每次平均用量，后者将上期读数和本期变化对齐。
+- **请求明细**　模型名移到首行，时间显示在下方。点击任一项即可展开详情。
 
-快速切换选项时，高亮会从当前位置继续移动。开启系统减弱动效后，正在播放的过渡会直接结束。修正了用量图的时间刻度间隔，零输入会话也不再显示低命中提醒。
-
-Overview and session analysis now group key metrics with their charts. The sidebar highlights the current session and low hit rates. Request tooltips move below the chart when space is tight. Settings and help open as bottom sheets on narrow displays.
-
-Rapid filter changes now continue from the current highlight position. Switching on reduced motion finishes active transitions. Usage chart ticks are evenly spaced, and sessions with no input no longer show a low-hit warning.
+- **Windows desktop**　Choose **Keep in tray**, **Exit app** or **Cancel** when closing the window. Save a choice or restore **Ask every time** in Settings. Existing close-to-tray preferences carry over.
+- **Overview**　Open **Input breakdown** for cache shares and per-request averages. Switch to **Previous range** for prior values and changes.
+- **Requests**　The model now appears above the timestamp. Select either to expand details.
 
 ## Windows 桌面版
 

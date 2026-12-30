@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.2] - 2026-12-30
+
+### Added
+
+- Windows desktop users can keep the monitor in the tray, exit, or cancel when closing the window. Remember a choice or change it later in Settings. Existing close-to-tray preferences carry over.
+
+### Changed
+
+- Input breakdown and previous range now open separately below the usage chart. The comparison shows each prior value alongside its change.
+- Request rows show the model name above the timestamp. Both open the same details.
+
+### Fixed
+
+- Missing comparison data hides the previous-range control. A hit rate with no input shows a dash instead of a misleading change.
+
 ## [2.1.1] - 2026-12-30
 
 ### Changed
@@ -152,7 +167,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Guard against rendering before the first API response arrives (e.g. `storage` events firing while `data` is still `null`).
 - Custom date panel re-opens with empty bounds for an open-ended range instead of showing a stale end date.
 
-[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v2.1.1...HEAD
+[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v2.1.2...HEAD
+[2.1.2]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v2.1.2
 [2.1.1]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v2.1.1
 [2.1.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v2.1.0
 [2.0.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v2.0.0
