@@ -428,6 +428,25 @@ test('overview opens by default, supports empty ranges and drills into the same 
     await waitFor(()=>!$('overview').hidden);
     assert.equal($('detail').hidden,true);
     assert.equal($('globalHit').textContent,'50.0%');
+    // Auto width follows the viewport. A keyboard override survives resizing until reset.
+    const handle=$('splitter'),widthKey='codex-cache-monitor.sidebarWidth';
+    const resize=width=>{
+      Object.defineProperty(window.document.documentElement,'clientWidth',{configurable:true,value:width});
+      window.dispatchEvent(new window.Event('resize'));
+    };
+    Object.defineProperty($('sidebar'),'offsetWidth',{configurable:true,get:()=>Number(handle.getAttribute('aria-valuenow'))});
+    const press=key=>handle.dispatchEvent(new window.KeyboardEvent('keydown',{key,bubbles:true}));
+    resize(1536);
+    assert.equal(handle.getAttribute('aria-valuenow'),'346');
+    press('ArrowLeft');
+    assert.equal(window.localStorage.getItem(widthKey),'338');
+    resize(1920);
+    assert.equal(handle.getAttribute('aria-valuenow'),'338');
+    press('Enter');
+    assert.equal(handle.getAttribute('aria-valuenow'),'354');
+    assert.equal(window.localStorage.getItem(widthKey),null);
+    resize(1280);
+    assert.equal(handle.getAttribute('aria-valuenow'),'306');
     assert.equal($('globalCount').textContent,'1');
     assert.equal($('rankToggle').hidden,true);
     $('sideToggle').click();

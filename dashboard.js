@@ -1167,17 +1167,19 @@ applyTheme();
 
 const splitter=$('splitter'), widthKey='codex-cache-monitor.sidebarWidth';
 const minWidth=Number(splitter.getAttribute('aria-valuemin'));
-const defaultWidth=Number(splitter.getAttribute('aria-valuenow'));
+const baseWidth=Number(splitter.getAttribute('aria-valuenow'));
+// Zero means adaptive. A saved width in pixels always takes precedence.
+const defaultWidth=()=>Math.max(baseWidth,Math.min(354,document.documentElement.clientWidth*.225));
 const maxWidth=()=>Math.min(480,Math.floor(document.documentElement.clientWidth*.36));
 const direction=()=>document.documentElement.dir==='rtl'?-1:1;
-state.preferredWidth=defaultWidth;state.drag=null;
 try{
   const width=Number(localStorage.getItem(widthKey));
   if(width>=minWidth&&width<=480)state.preferredWidth=width;
 }catch{}
 function sizeSidebar(width){
   const limit=Math.max(minWidth,maxWidth());
-  const value=Math.round(Math.min(limit,Math.max(minWidth,width)));
+  const requested=width===0?defaultWidth():width;
+  const value=Math.round(Math.min(limit,Math.max(minWidth,requested)));
   document.documentElement.style.setProperty('--sidebar',value+'px');
   splitter.setAttribute('aria-valuemax',limit);
   splitter.setAttribute('aria-valuenow',value);
@@ -1199,7 +1201,8 @@ splitter.onpointermove=e=>{
   if(e.pointerId===state.drag?.id)sizeSidebar(state.drag.width+direction()*(e.clientX-state.drag.x));
 };
 splitter.onpointerup=e=>{
-  if(e.pointerId===state.drag?.id)saveWidth(state.drag.width+direction()*(e.clientX-state.drag.x));
+  if(state.drag&&e.pointerId===state.drag.id&&e.clientX!==state.drag.x)
+    saveWidth(state.drag.width+direction()*(e.clientX-state.drag.x));
 };
 splitter.onlostpointercapture=e=>{
   if(e.pointerId!==state.drag?.id)return;
@@ -1207,10 +1210,16 @@ splitter.onlostpointercapture=e=>{
   splitter.classList.remove('dragging');
   sizeSidebar(state.preferredWidth);
 };
-splitter.ondblclick=()=>saveWidth(defaultWidth);
+function resetWidth(){
+  state.preferredWidth=0;
+  try{localStorage.removeItem(widthKey)}catch{}
+  sizeSidebar(state.preferredWidth);
+}
+splitter.ondblclick=resetWidth;
 splitter.onkeydown=e=>{
   const w=$('sidebar').offsetWidth, step=direction()*(e.shiftKey?32:8);
-  const keys={ArrowLeft:w-step,ArrowRight:w+step,Home:minWidth,End:maxWidth(),Enter:defaultWidth};
+  if(e.key==='Enter'){e.preventDefault();resetWidth();return}
+  const keys={ArrowLeft:w-step,ArrowRight:w+step,Home:minWidth,End:maxWidth()};
   if(Object.hasOwn(keys,e.key)){
     e.preventDefault();
     saveWidth(keys[e.key]);

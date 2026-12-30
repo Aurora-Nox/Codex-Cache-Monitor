@@ -113,7 +113,7 @@ header{background:var(--panel);border-bottom:1px solid var(--line)}
 }
 @media(max-width:720px){.desktop .bar #status{display:none}}
 @media(max-width:480px){.desktop .bar strong{display:none}#windowControls button{width:32px}}
-.bar,main,footer{max-width:1580px;margin-inline:auto;padding-inline:2.6%}
+.bar,main,footer{max-width:1580px;margin-inline:auto;padding-inline:min(2.6%,42px)}
 .bar{display:flex;align-items:center;gap:8px 10px;min-height:58px;flex-wrap:wrap;padding-block:9px}
 .bar button{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;white-space:nowrap;flex:none;max-width:100%;min-height:34px;color:var(--mut);background:transparent;border-color:transparent}
 .bar strong{font-size:18px;letter-spacing:-.3px}
@@ -150,6 +150,10 @@ aside .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:
 }
 aside h2{font-size:16px}
 #count{display:inline-block;background:var(--hover);color:var(--mut);font-size:12px;font-weight:500;line-height:19px;padding:0 7px;border-radius:6px;vertical-align:2px}
+@media(min-width:921px){
+  #sidebar:not(.collapsed) .row{container-type:inline-size}
+  #sidebar:not(.collapsed) #sort{width:clamp(104px,44cqw,122px)}
+}
 #sort{grid-area:1/2;justify-self:end;width:122px;font-size:12px;color:var(--mut);background:var(--soft);padding:5px 10px}
 #search{grid-column:1/-1;background:var(--soft);padding:8px 12px;padding-inline-start:33px;width:100%;font-size:13px}
 #search::placeholder{color:var(--mut)}
@@ -590,6 +594,9 @@ dialog .row>button:hover{color:var(--ink);background:var(--hover)}
   .glabel{max-width:22%}
 }
 :root[data-density=compact] main{margin-top:14px;gap:14px}
+@media(min-width:1280px){
+  :root[data-density=compact] footer{padding-block:6px 10px}
+}
 :root[data-density=compact] #splitter{inset-inline-end:-15px;width:14px}
 :root[data-density=compact]{--panel-pad:14px 16px;--panel-gap:12px;--section-gap:10px}
 :root[data-density=compact] .box{margin-top:12px;padding:var(--panel-pad)}
@@ -598,7 +605,7 @@ dialog .row>button:hover{color:var(--ink);background:var(--hover)}
 :root[data-density=compact] canvas{height:168px}
 :root[data-density=compact] #rows td,:root[data-density=compact] #details th{padding:6px 8px}
 :root[data-density=compact] #signals button{padding:6px 9px}
-:root[data-density=compact] #historyGraph{height:168px}
+:root[data-density=compact] #historyGraph{height:var(--compact-history-height,168px)}
 
 /* Range analysis */
 #selection,#trend,.chart-caption,#recoveryDetail{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut)}
@@ -751,6 +758,28 @@ button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
 #historyMode button{max-width:100%;white-space:normal;overflow-wrap:anywhere;justify-content:center}
 #historyPlot{margin:var(--section-gap) 0 8px;touch-action:pan-y;cursor:crosshair;border-radius:6px}
 #historyGraph{display:block;width:100%;height:clamp(175px,24vh,265px);overflow:visible}
+/* Limit growth by both axes. Narrow layouts retain their original chart height. */
+@container (min-width:880px){
+  #historyGraph{
+    --compact-history-height:clamp(168px,min(20cqw,24dvh,50dvh - 242px),260px);
+    height:clamp(175px,min(26cqw,30dvh,50dvh - 180px),300px);
+  }
+}
+@container (min-width:960px){
+  #overviewPeriod button{font-size:14px;padding:8px 16px}
+  #historyMode button,#overviewGroup button{font-size:14px;padding:6px 13px}
+  #breakdown select{font-size:13px}
+  #overview .headline{grid-template-columns:1.2fr repeat(3,minmax(0,1fr))}
+  #overview .headline .primary-stat strong{font-size:clamp(35px,3.65cqw,42px)}
+  #overview .mix-ring{width:clamp(54px,5.6cqw,66px)}
+  #breakdown .session-grid{
+    padding-inline:10px;
+    grid-template-columns:minmax(0,1.8fr) .6fr .89fr .89fr .79fr .68fr .96fr 12px;
+    column-gap:clamp(12px,1.55cqw,22px);
+  }
+  #overviewRows .session-grid{font-size:14px}
+  :root[data-density=compact] #overviewRows .session-grid{padding-block:clamp(8px,1.2dvh,13px)}
+}
 #historyGraph text{fill:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
 #historyGraph .gridline{stroke:var(--row-line);stroke-dasharray:3 4}
 #historyGraph .hist-bar{fill:var(--series);opacity:.63;transform-box:fill-box;transform-origin:bottom;transform:scaleY(var(--rise,1))}
@@ -3044,17 +3073,19 @@ applyTheme();
 
 const splitter=$('splitter'), widthKey='codex-cache-monitor.sidebarWidth';
 const minWidth=Number(splitter.getAttribute('aria-valuemin'));
-const defaultWidth=Number(splitter.getAttribute('aria-valuenow'));
+const baseWidth=Number(splitter.getAttribute('aria-valuenow'));
+// Zero means adaptive. A saved width in pixels always takes precedence.
+const defaultWidth=()=>Math.max(baseWidth,Math.min(354,document.documentElement.clientWidth*.225));
 const maxWidth=()=>Math.min(480,Math.floor(document.documentElement.clientWidth*.36));
 const direction=()=>document.documentElement.dir==='rtl'?-1:1;
-state.preferredWidth=defaultWidth;state.drag=null;
 try{
   const width=Number(localStorage.getItem(widthKey));
   if(width>=minWidth&&width<=480)state.preferredWidth=width;
 }catch{}
 function sizeSidebar(width){
   const limit=Math.max(minWidth,maxWidth());
-  const value=Math.round(Math.min(limit,Math.max(minWidth,width)));
+  const requested=width===0?defaultWidth():width;
+  const value=Math.round(Math.min(limit,Math.max(minWidth,requested)));
   document.documentElement.style.setProperty('--sidebar',value+'px');
   splitter.setAttribute('aria-valuemax',limit);
   splitter.setAttribute('aria-valuenow',value);
@@ -3076,7 +3107,8 @@ splitter.onpointermove=e=>{
   if(e.pointerId===state.drag?.id)sizeSidebar(state.drag.width+direction()*(e.clientX-state.drag.x));
 };
 splitter.onpointerup=e=>{
-  if(e.pointerId===state.drag?.id)saveWidth(state.drag.width+direction()*(e.clientX-state.drag.x));
+  if(state.drag&&e.pointerId===state.drag.id&&e.clientX!==state.drag.x)
+    saveWidth(state.drag.width+direction()*(e.clientX-state.drag.x));
 };
 splitter.onlostpointercapture=e=>{
   if(e.pointerId!==state.drag?.id)return;
@@ -3084,10 +3116,16 @@ splitter.onlostpointercapture=e=>{
   splitter.classList.remove('dragging');
   sizeSidebar(state.preferredWidth);
 };
-splitter.ondblclick=()=>saveWidth(defaultWidth);
+function resetWidth(){
+  state.preferredWidth=0;
+  try{localStorage.removeItem(widthKey)}catch{}
+  sizeSidebar(state.preferredWidth);
+}
+splitter.ondblclick=resetWidth;
 splitter.onkeydown=e=>{
   const w=$('sidebar').offsetWidth, step=direction()*(e.shiftKey?32:8);
-  const keys={ArrowLeft:w-step,ArrowRight:w+step,Home:minWidth,End:maxWidth(),Enter:defaultWidth};
+  if(e.key==='Enter'){e.preventDefault();resetWidth();return}
+  const keys={ArrowLeft:w-step,ArrowRight:w+step,Home:minWidth,End:maxWidth()};
   if(Object.hasOwn(keys,e.key)){
     e.preventDefault();
     saveWidth(keys[e.key]);

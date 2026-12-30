@@ -119,7 +119,7 @@ The sidebar groups sessions under the main session; totals include the main agen
 
 Open **Settings** to choose the time zone, display density and language. Select a theme preview to follow the system (default) or use Light, Dark or Graphite. Graphite preserves the previous pseudo-light preference.
 
-Select the Sessions heading to collapse the sidebar and the folder icon to expand it. The desktop layout remembers your choice. Drag the divider between the sidebar and charts to resize the sidebar; double-click to reset. With Tab on the divider, Left/Right adjust it and Enter resets it. Theme and sidebar width are remembered locally. On narrow screens the session list moves above the chart and starts collapsed; click the Sessions heading to expand.
+Select the Sessions heading to collapse the sidebar and the folder icon to expand it. The desktop layout remembers your choice. The sidebar adapts to the window width by default. Drag the divider to set a preferred width or double-click to restore automatic sizing. With Tab on the divider, Left/Right adjust it and Enter resets it. Theme and sidebar width are remembered locally. On narrow screens the session list moves above the chart and starts collapsed; click the Sessions heading to expand.
 
 Each sidebar row shows last activity and lifetime hit rate. Sorting by input or uncached input adds that total. Expanded groups list only subagents, while main/combined views are chosen through **Scope**. Hover the chart to inspect a single request.
 
