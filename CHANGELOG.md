@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.3] - 2026-12-30
+
+### Changed
+
+- The overview adapts its chart height, filters, metrics and ranking columns to wide windows. Dragging the divider preserves a preferred sidebar width. Double-click it or press Enter to resume automatic sizing.
+- The Windows tray and floating monitor share a themed menu with grouped commands, larger click targets, icons and right-aligned checkmarks. Starting in high contrast retains standard Windows menu styling.
+
 ## [2.1.2] - 2026-12-30
 
 ### Added
@@ -167,7 +174,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Guard against rendering before the first API response arrives (e.g. `storage` events firing while `data` is still `null`).
 - Custom date panel re-opens with empty bounds for an open-ended range instead of showing a stale end date.
 
-[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v2.1.2...HEAD
+[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v2.1.3...HEAD
+[2.1.3]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v2.1.3
 [2.1.2]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v2.1.2
 [2.1.1]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v2.1.1
 [2.1.0]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v2.1.0

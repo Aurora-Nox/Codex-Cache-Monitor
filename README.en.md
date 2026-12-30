@@ -49,7 +49,9 @@ The server listens on `http://127.0.0.1:18741/` by default. Drop `--open` to sta
 
 On Windows, open the locally built `dist/CodexCacheMonitorDesktop.exe`. The app requires Microsoft Edge WebView2 Runtime. Launching it again brings back the existing window. The app remembers its size and maximized state. The browser and desktop can run side by side with separate preferences.
 
-Click the Windows tray icon to open the dashboard or right-click for the menu. Check the taskbar overflow if the icon is hidden.
+Click the Windows tray icon to open the dashboard or right-click for the menu. Check the taskbar overflow if the icon is hidden. The tray and floating monitor share a menu that follows the dashboard’s light, dark or Graphite theme. Checkmarks on the right show which options are enabled.
+
+![Windows notification area menu in dark theme](docs/tray-menu-en.png)
 
 - When closing the window, choose **Keep in tray** or **Exit app**. Check **Remember my choice** to save the action. Change it anytime in **Settings → When closing the window**. Checking **Close to tray** in the tray menu enables background operation, and unchecking it restores **Ask every time**. The tray menu’s **Exit** always stops the service.
 - **Start at sign-in** is off by default. Enable it to start in the tray with `--background` at the next sign-in for the current Windows user. Uncheck it before moving or removing the app.

@@ -1,12 +1,12 @@
-## v2.1.2 · 关闭偏好与用量对比 / Close preferences and usage comparisons
+## v2.1.3 · 大屏布局与托盘菜单 / Wide layouts and tray menus
 
-- **Windows 桌面版**　点击 × 时可以选择留在托盘、退出程序或取消。勾选「记住我的选择」即可保存，在「设置 → 关闭窗口时」可改回「每次询问」。升级前已启用关闭到托盘的用户会保留原设置。
-- **全局概览**　「输入构成」和「上一时段」分别展开。前者展示缓存占比与每次平均用量，后者将上期读数和本期变化对齐。
-- **请求明细**　模型名移到首行，时间显示在下方。点击任一项即可展开详情。
+- **全局概览**　大屏下，趋势图会根据可用宽度和高度调整比例。核心指标、筛选按钮和排行榜间距同步优化。已手动调整的侧栏宽度会保留，双击分隔线即可恢复自动调整。
+- **Windows 桌面版**　托盘和悬浮窗的右键菜单跟随面板主题。常用操作按用途分组，点击区域更大，右侧勾选标记显示已开启的选项。启动时若系统启用了高对比度，菜单沿用 Windows 原生外观。
 
-- **Windows desktop**　Choose **Keep in tray**, **Exit app** or **Cancel** when closing the window. Save a choice or restore **Ask every time** in Settings. Existing close-to-tray preferences carry over.
-- **Overview**　Open **Input breakdown** for cache shares and per-request averages. Switch to **Previous range** for prior values and changes.
-- **Requests**　The model now appears above the timestamp. Select either to expand details.
+- **Overview**　The chart uses the available width and height on larger screens. Metrics, filters and rankings have more balanced spacing. Your preferred sidebar width is preserved. Double-click the divider to resume automatic sizing.
+- **Windows desktop**　The tray and floating monitor share a menu that follows the dashboard theme. Commands are grouped, with larger targets and checkmarks on the right. Starting the app in high contrast retains standard Windows styling.
+
+![Windows tray menu](https://raw.githubusercontent.com/Aurora-Nox/Codex-Cache-Monitor/v2.1.3/docs/tray-menu.png)
 
 ## Windows 桌面版
 
