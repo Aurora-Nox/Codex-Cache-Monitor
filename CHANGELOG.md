@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.4] - 2027-01-01
+
+### Changed
+
+- Windows usage alerts and the floating monitor now follow the dashboard theme. The alert window uses switches and aligned threshold fields.
+
+### Fixed
+
+- Narrow sidebars keep the selected sort label and arrow visible. The group editor makes room for request numbers, prices and translated headers. Settings align the time zone and density controls when labels wrap.
+- The close prompt's focus ring now surrounds only the checkbox during keyboard navigation. Alert fields and floating metrics keep their spacing at higher display scales.
+
 ## [2.1.3] - 2026-12-30
 
 ### Changed
@@ -174,7 +185,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Guard against rendering before the first API response arrives (e.g. `storage` events firing while `data` is still `null`).
 - Custom date panel re-opens with empty bounds for an open-ended range instead of showing a stale end date.
 
-[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v2.1.3...HEAD
+[Unreleased]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/compare/v2.1.4...HEAD
+[2.1.4]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v2.1.4
 [2.1.3]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v2.1.3
 [2.1.2]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v2.1.2
 [2.1.1]: https://github.com/Aurora-Nox/Codex-Cache-Monitor/releases/tag/v2.1.1

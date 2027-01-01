@@ -53,6 +53,17 @@ Click the Windows tray icon to open the dashboard or right-click for the menu. C
 
 ![Windows notification area menu in dark theme](docs/tray-menu-en.png)
 
+<details>
+<summary>Preview usage alerts and the floating monitor (sample data)</summary>
+
+Both windows follow the dashboard theme. Drag the alert title to reposition the window. Choose **Save** to apply your rules or use × or Esc to discard edits.
+
+![Usage alerts](docs/usage-alerts-en.png)
+
+![Floating monitor](docs/floating-monitor-en.png)
+
+</details>
+
 - When closing the window, choose **Keep in tray** or **Exit app**. Check **Remember my choice** to save the action. Change it anytime in **Settings → When closing the window**. Checking **Close to tray** in the tray menu enables background operation, and unchecking it restores **Ask every time**. The tray menu’s **Exit** always stops the service.
 - **Start at sign-in** is off by default. Enable it to start in the tray with `--background` at the next sign-in for the current Windows user. Uncheck it before moving or removing the app.
 - Enable **Floating monitor** in the tray menu. Drag to move it, right-click to change **Always on top**, double-click or click ↗ to open the dashboard, and click × to hide the widget. Visibility, position and pinning persist across launches.

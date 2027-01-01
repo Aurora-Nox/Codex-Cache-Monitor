@@ -7,7 +7,7 @@ from threading import Lock
 from urllib.parse import urlsplit, parse_qs
 from datetime import datetime
 
-__version__ = '2.1.3'
+__version__ = '2.1.4'
 FROZEN = bool(getattr(sys, 'frozen', False))
 
 

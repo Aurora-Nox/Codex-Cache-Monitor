@@ -1,12 +1,12 @@
-## v2.1.3 · 大屏布局与托盘菜单 / Wide layouts and tray menus
+## v2.1.4 · 用量提醒与界面对齐 / Usage alerts and layout fixes
 
-- **全局概览**　大屏下，趋势图会根据可用宽度和高度调整比例。核心指标、筛选按钮和排行榜间距同步优化。已手动调整的侧栏宽度会保留，双击分隔线即可恢复自动调整。
-- **Windows 桌面版**　托盘和悬浮窗的右键菜单跟随面板主题。常用操作按用途分组，点击区域更大，右侧勾选标记显示已开启的选项。启动时若系统启用了高对比度，菜单沿用 Windows 原生外观。
+- **Windows 桌面版**　用量提醒和悬浮窗跟随面板主题。提醒窗口的开关和阈值框在高缩放下保持对齐，悬浮窗的标签和数字有了独立间距。关闭弹窗的键盘焦点框只围住「记住我的选择」的复选框。
+- **全平台**　侧栏缩窄后仍可看到排序文字和箭头。分组编辑器为起止序号和价格留出更多空间，修复多语言表头溢出和设置页对齐问题。
 
-- **Overview**　The chart uses the available width and height on larger screens. Metrics, filters and rankings have more balanced spacing. Your preferred sidebar width is preserved. Double-click the divider to resume automatic sizing.
-- **Windows desktop**　The tray and floating monitor share a menu that follows the dashboard theme. Commands are grouped, with larger targets and checkmarks on the right. Starting the app in high contrast retains standard Windows styling.
+- **Windows desktop**　Usage alerts and the floating monitor follow the dashboard theme. Alert fields and floating metrics stay aligned at higher display scales. Keyboard focus in the close prompt now outlines the checkbox alone.
+- **All platforms**　Narrow sidebars keep the sort label and arrow visible. The group editor makes room for request numbers and prices. Long labels fit better in table headers and settings.
 
-![Windows tray menu](https://raw.githubusercontent.com/Aurora-Nox/Codex-Cache-Monitor/v2.1.3/docs/tray-menu.png)
+![Windows usage alerts](https://raw.githubusercontent.com/Aurora-Nox/Codex-Cache-Monitor/v2.1.4/docs/usage-alerts.png)
 
 ## Windows 桌面版
 
