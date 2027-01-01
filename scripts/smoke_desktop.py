@@ -147,6 +147,20 @@ def exercise(folder, reopen):
                             assert all(prompt.form.ClientRectangle.Contains(item.Bounds)
                                        for item in prompt.form.Controls)
                             prompt.remember.Checked = remember
+                            if not tray.forms.SystemInformation.HighContrast:
+                                # The focus cue belongs around the box, not the whole row.
+                                from System.Drawing import Bitmap
+                                check = prompt.remember
+                                assert check.Bounds.Left == prompt.tray.Bounds.Left
+                                assert check.Bounds.Right == prompt.tray.Bounds.Right
+                                assert check.Focus()
+                                with Bitmap(check.Width, check.Height) as image:
+                                    check.DrawToBitmap(image, check.ClientRectangle)
+                                    mid = check.Height // 2
+                                    assert image.GetPixel(1, mid).ToArgb() == prompt.form.BackColor.ToArgb()
+                                    # Check for the outer ring before the checkbox itself.
+                                    assert any(image.GetPixel(x, mid).ToArgb() != prompt.form.BackColor.ToArgb()
+                                               for x in range(2, round(check.Height * .2)))
                             getattr(prompt, action).PerformClick()
                         invoke(press)
                         wait_for(lambda: tray.close_prompt is None)

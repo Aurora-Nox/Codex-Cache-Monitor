@@ -64,7 +64,7 @@ class ClosePrompt:
         self.exit.AccessibleDescription = ('停止监控、悬浮窗和用量提醒' if zh else
                                            'Stop monitoring, the widget and alerts.')
         self.remember = add(Forms.CheckBox, '记住我的选择' if zh else 'Remember my choice',
-                            24, 232, 376, 40)
+                            18, 232, 388, 40)
         self.cancel = add(Forms.Button, '取消' if zh else 'Cancel', 366, 16, 40, 40)
         self.remember.AccessibleDescription = '可在设置中修改' if zh else 'Change in Settings'
         self.tray.DialogResult = Forms.DialogResult.Yes
@@ -114,26 +114,51 @@ class ClosePrompt:
                 for x, y, xx, yy in lines:
                     g.DrawLine(pen, px(x), px(y), px(xx), px(yy))
 
+        # Pointer clicks already have hover/pressed feedback. Restore focus
+        # cues on keyboard input, including Tab before WinForms moves focus.
+        keyboard = True
+
+        def input_mode(sender, event):
+            nonlocal keyboard
+            show = isinstance(event, Forms.PreviewKeyDownEventArgs)
+            if keyboard != show:
+                keyboard = show
+                sender.Invalidate()
+
         def paint(item, event):
             g = event.Graphics
             g.Clear(surface)
             g.SmoothingMode = SmoothingMode.AntiAlias
             hover = item.ClientRectangle.Contains(item.PointToClient(Forms.Cursor.Position))
             down = hover and item.Capture
-            ring = item.Focused
+            ring = keyboard and item.Focused
             if item == self.cancel:
                 fill(g, color('e4eaf1', '303b4b') if hover else color('f1f4f7', '222b38'),
                      5, 5, 30, 30, 15)
                 stroke(g, ink if hover else secondary, (15, 15, 25, 25), (25, 15, 15, 25))
             elif item == self.remember:
-                checked = self.remember.Checked
-                fill(g, accent if checked or hover else secondary, 2, 11, 18, 18, 5)
-                if checked:
-                    stroke(g, surface, (7, 20, 10, 23), (10, 23, 16, 17))
-                else:
-                    fill(g, surface, 4, 13, 14, 14, 4)
-                paint_text(g, item.Text, form.Font, ink, 27, 0, 40)
-                paint_text(g, item.AccessibleDescription, note_font, secondary, 374, 0, 40, right=True)
+                # Keep the whole row clickable but focus only the checkbox.
+                checked = item.Checked
+                side = px(18)
+                x, y = px(10), (item.Height - side) // 2
+                with rounded(x, y, side, side, px(5)) as box:
+                    if checked:
+                        with SolidBrush(accent) as brush:
+                            g.FillPath(brush, box)
+                        with Pen(surface, 1.7 * scale) as pen:
+                            pen.StartCap = pen.EndCap = LineCap.Round
+                            g.DrawLine(pen, x + px(5), y + px(9), x + px(8), y + px(12))
+                            g.DrawLine(pen, x + px(8), y + px(12), x + px(14), y + px(6))
+                    else:
+                        with Pen(accent if hover or ring else secondary, 1.5 * scale) as pen:
+                            g.DrawPath(pen, box)
+                if ring:
+                    gap = px(4)
+                    with rounded(x - gap, y - gap, side + 2 * gap, side + 2 * gap, px(8)) as focus:
+                        with Pen(accent, 1.5 * scale) as pen:
+                            g.DrawPath(pen, focus)
+                paint_text(g, item.Text, form.Font, ink, 36, 0, 40)
+                paint_text(g, item.AccessibleDescription, note_font, secondary, 380, 0, 40, right=True)
             else:
                 keep = item == self.tray
                 tint = accent if keep else secondary
@@ -154,10 +179,14 @@ class ClosePrompt:
                 paint_text(g, item.Text, label_font, ink, 68, 11, 25)
                 paint_text(g, item.AccessibleDescription, note_font, secondary, 68, 36, 23)
                 stroke(g, tint, (365, 31, 370, 36), (370, 36, 365, 41))
-            if ring:
-                radius = 14 if item.Height > px(50) else 9
-                with rounded(1, 1, item.Width - 2, item.Height - 2, px(radius)) as path, Pen(accent, 1.5 * scale) as pen:
-                    g.DrawPath(pen, path)
+            if ring and item != self.remember:
+                inset = max(1, px(1))
+                with Pen(accent, 1.5 * scale) as pen:
+                    if item == self.cancel:
+                        g.DrawEllipse(pen, inset, inset, item.Width - 2 * inset, item.Height - 2 * inset)
+                    else:
+                        with rounded(inset, inset, item.Width - 2 * inset, item.Height - 2 * inset, px(14)) as path:
+                            g.DrawPath(pen, path)
 
         def redraw(sender, _):
             sender.Invalidate()
@@ -169,6 +198,8 @@ class ClosePrompt:
             item.LostFocus += redraw
             item.MouseEnter += redraw
             item.MouseLeave += redraw
+            item.PreviewKeyDown += input_mode
+            item.MouseDown += input_mode
             item.MouseDown += redraw
             item.MouseUp += redraw
         self.remember.CheckedChanged += redraw
