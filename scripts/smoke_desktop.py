@@ -95,11 +95,28 @@ def exercise(folder, reopen):
                     from System import Decimal
                     assert not tray.timer.Enabled
                     with patch.object(tray, 'notify') as sent:
+                        # Dismissing an edited reminder must not enable it or send anything.
+                        window.native.BeginInvoke(Action(lambda: tray.alert_item.PerformClick()))
+                        wait_for(lambda: tray.settings is not None and tray.settings.form.Visible)
+
+                        def dismiss():
+                            settings = tray.settings
+                            settings.tokens.Checked = True
+                            getattr(settings, 'close', settings.form.CancelButton).PerformClick()
+
+                        invoke(dismiss)
+                        wait_for(lambda: tray.settings is None)
+                        assert not tray.state['token_alert'] and not sent.called
                         window.native.BeginInvoke(Action(lambda: tray.alert_item.PerformClick()))
                         wait_for(lambda: tray.settings is not None and tray.settings.form.Visible)
                         def enable():
                             settings = tray.settings
+                            for check, editor in ((settings.tokens, settings.limit), (settings.hit, settings.minimum)):
+                                assert not check.Checked and not editor.Enabled
+                                assert abs((check.Top + check.Bottom) - (editor.Top + editor.Bottom)) <= 1
+                                assert check.Right <= editor.Left
                             settings.tokens.Checked = settings.hit.Checked = True
+                            assert settings.limit.Enabled and settings.minimum.Enabled
                             settings.limit.Value = Decimal(463)
                             settings.minimum.Value = Decimal(40)
                             settings.test.PerformClick()
@@ -114,6 +131,9 @@ def exercise(folder, reopen):
                     invoke(tray.float_item.PerformClick)
                     overlay = tray.overlay
                     assert overlay.form.Visible and overlay.form.TopMost
+                    assert overlay.total_label.Bottom < overlay.total.Top
+                    assert overlay.rate_label.Bottom < overlay.rate.Top
+                    assert overlay.total.Bottom < overlay.track.Top < overlay.model.Top
                     wait_for(lambda: read_ui(lambda: overlay.total.Text) == '463')
                     assert read_ui(lambda: overlay.rate.Text == '27.0%' and 'example' in overlay.model.Text)
                     path = next((folder / 'sessions').rglob('*.jsonl'))
@@ -179,6 +199,11 @@ def exercise(folder, reopen):
                     assert tray.state['close_action'] == 'ask'
                     window.evaluate_js("document.querySelector('[data-theme-choice=dark]').click()")
                     wait_for(lambda: tray.dark)
+                    assert read_ui(lambda: tray.overlay.form.BackColor == tray.overlay.colors.surface)
+                    window.evaluate_js("document.querySelector('[data-theme-choice=light]').click()")
+                    wait_for(lambda: not tray.dark and read_ui(lambda: tray.overlay.form.BackColor.R == 255))
+                    window.evaluate_js("document.querySelector('[data-theme-choice=dark]').click()")
+                    wait_for(lambda: tray.dark and read_ui(lambda: tray.overlay.form.BackColor.R == 22))
                     invoke(check_menu)
                     print('Dashboard and overlay share a themed tray menu inside the work area', flush=True)
                     choose('cancel', True)

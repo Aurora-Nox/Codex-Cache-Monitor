@@ -120,6 +120,8 @@ def attach_frame(window, origin):
                 if tray:
                     tray.graphite = command == 'theme-gray'
                     tray.dark = command != 'theme-light'
+                    if tray.overlay:
+                        tray.overlay.apply_theme()
             elif command == 'labels':
                 user.GetSystemMenu.restype = wintypes.HMENU
                 menu = wintypes.HMENU(user.GetSystemMenu(hwnd, False))

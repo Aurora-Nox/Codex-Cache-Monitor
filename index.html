@@ -142,7 +142,10 @@ footer{color:var(--mut);font-size:12px;padding-block:6px 26px}
 main{display:grid;grid-template-columns:var(--sidebar,306px) minmax(0,1fr);margin-top:22px;gap:24px}
 aside,.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--panel-radius);min-width:0;box-shadow:var(--shadow)}
 aside{align-self:start;position:sticky;top:16px;padding:16px 12px 12px}
-aside .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0 8px 10px 4px;align-items:center;position:relative}
+/* Keep the sort affordance when the heading, count and selected label cannot share a line. */
+aside .row{display:flex;align-items:center;gap:8px;margin:0 4px 10px;position:relative}
+aside .row h2{max-width:100%;min-width:0}
+#sideToggle{max-width:100%;overflow-wrap:anywhere}
 @media(min-width:921px) and (forced-colors:none){
   aside{background:none;box-shadow:none;border-color:transparent;padding-top:3px}
   #sidebar :is(#sort,#search){background:var(--panel);border-color:transparent;border-radius:11px}
@@ -150,12 +153,9 @@ aside .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:
 }
 aside h2{font-size:16px}
 #count{display:inline-block;background:var(--hover);color:var(--mut);font-size:12px;font-weight:500;line-height:19px;padding:0 7px;border-radius:6px;vertical-align:2px}
-@media(min-width:921px){
-  #sidebar:not(.collapsed) .row{container-type:inline-size}
-  #sidebar:not(.collapsed) #sort{width:clamp(104px,44cqw,122px)}
-}
-#sort{grid-area:1/2;justify-self:end;width:122px;font-size:12px;color:var(--mut);background:var(--soft);padding:5px 10px}
-#search{grid-column:1/-1;background:var(--soft);padding:8px 12px;padding-inline-start:33px;width:100%;font-size:13px}
+#sort{margin-inline-start:auto;flex:0 0 auto;max-width:100%;field-sizing:content;font-size:12px;color:var(--mut);background:var(--soft);padding:5px 8px;gap:6px}
+#sort,#ruleOwner{white-space:normal;overflow-wrap:anywhere}
+#search{flex:0 0 100%;background:var(--soft);padding:8px 12px;padding-inline-start:33px;width:100%;font-size:13px}
 #search::placeholder{color:var(--mut)}
 .searchicon{position:absolute;inset-inline-start:10px;bottom:11px;color:var(--mut);pointer-events:none}
 #list{display:block;overflow:auto;overflow-x:hidden;max-height:max(180px,calc(100dvh - 236px));padding-inline-end:4px;scrollbar-gutter:stable}
@@ -451,21 +451,46 @@ dialog[open]::backdrop{animation:fade var(--t-fast) var(--ease)}
   #languageChoices{grid-template-columns:minmax(0,1fr)}
 }
 
-#rules{width:min(810px,95vw);max-height:90dvh;padding:22px}
+#rules{width:min(810px,96vw);max-height:90dvh;padding:clamp(14px,3vw,22px)}
+#ruleForm{container-type:inline-size}
+#ruleForm .row{flex-wrap:nowrap}
+#rulesTitle{min-width:0;overflow-wrap:anywhere}
+#cancelRules{flex:none}
+#ruleError:empty{display:none}
 #rules p{margin:12px 0;overflow-wrap:anywhere}
 #rulesScope{width:fit-content}
 #ruleRows>div{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)) minmax(0,1.6fr) auto;align-items:end;gap:9px;margin-bottom:12px}
-#ruleRows input{display:block;margin-top:4px;width:100%;font-size:13px;color:var(--ink)}
-#ruleRows label{font-size:12px;color:var(--mut);overflow-wrap:anywhere}
-#ruleRows button{height:34px;padding:6px 10px;font-size:13px}
+#ruleRows input{display:block;margin-top:4px;width:100%;font-size:13px;color:var(--ink);min-height:36px;border-radius:10px}
+#ruleRows label{min-width:0;font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+#ruleRows button{width:36px;height:36px;padding:0;background:var(--soft);border:0;border-radius:10px;font-size:18px;color:var(--mut)}
+#ruleRows button:hover{background:var(--hover);color:var(--ink)}
+#ruleRows input:focus-visible{border-color:var(--accent)}
+#rules :is(#ruleOwner,#addRange,button[type=submit]){min-height:36px;border-radius:10px;max-width:100%;overflow-wrap:anywhere}
+#ruleForm>.pager{margin-top:12px}
+@container (max-width:550px){
+  #ruleRows>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+  #ruleRows>div+div{border-top:1px solid var(--line);padding-top:14px}
+  #ruleRows label:first-child{grid-column:1/-1}
+  #ruleRows label:nth-child(4){grid-column:1/-1;grid-row:3;margin-inline-end:46px}
+  #ruleRows button{grid-column:2;grid-row:3;justify-self:end}
+  #ruleRows input{font-size:14px}
+  #ruleOwner{width:100%}
+}
 #ruleForm [type=submit]{background:var(--sub);color:var(--active);border-color:var(--edge);padding-inline:22px;font-size:13px}
 #ruleOwner{max-width:100%}
 .rule-index{max-height:150px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--soft);margin:0 0 14px;font-size:12px}
-.rule-index .ri{display:grid;grid-template-columns:56px 110px minmax(80px,1fr) 60px;gap:8px;padding:4px 10px;color:var(--mut);border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 25px}
+.rule-index .ri{display:grid;grid-template-columns:56px 110px minmax(0,1fr) minmax(90px,18%);gap:8px;padding:6px 10px;color:var(--mut);border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 25px}
+.rule-index .ri span{min-width:0;overflow-wrap:anywhere}
+.rule-index .ri:not(.head) span{direction:ltr;unicode-bidi:isolate}
+.rule-index .ri.head span{hyphens:auto}
+@container (max-width:420px){
+  .rule-index .ri{grid-template-columns:minmax(0,.68fr) minmax(0,1.25fr) minmax(0,1.42fr) minmax(0,1fr);align-items:center;gap:5px;padding-inline:7px}
+}
 .rule-index .ri:last-child{border-bottom:0}
 .rule-index .ri span:nth-child(2),.rule-index .ri span:nth-child(3),.rule-index .ri span:nth-child(4){text-align:right;font-variant-numeric:tabular-nums}
 .rule-index .ri.head{position:sticky;top:0;z-index:1;background:var(--panel);font-weight:500}
 .rule-index .ri span:first-child{color:var(--ink)}
+.rule-index:dir(rtl) .ri span:first-child{text-align:right}
 
 html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first-child{text-align:right}
 #rows td,.card strong,.session b,#page,#plot,.seg button b{direction:ltr;unicode-bidi:isolate}
@@ -490,13 +515,18 @@ html[dir=rtl] td,html[dir=rtl] th{text-align:left}html[dir=rtl] :is(td,th):first
   .bar{gap:8px}
   .bar strong{font-size:15px}
 }
-@media(max-width:520px){
+@media(max-width:600px){
   .pref{grid-template-columns:1fr}
+}
+@supports (grid-template-rows:subgrid){
+  @media(min-width:601px){
+    .pref>.field{display:grid;grid-row:1/3;grid-template-rows:subgrid;align-self:stretch}
+    .pref #density{grid-area:2/2;align-self:stretch}
+  }
 }
 @media(forced-colors:active){
   .session.active,#views [aria-pressed=true],.seg [aria-pressed=true],#signals button[aria-pressed=true]{outline:1px solid Highlight}
 }
-#ruleRows>div label{min-width:0}
 
 .custom-range{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:-6px 0 16px;padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:9px}
 .custom-range .field{min-width:150px}
@@ -555,7 +585,8 @@ dialog .row>button:hover{color:var(--ink);background:var(--hover)}
 .side-toggle::after{content:'▾';display:inline-block;font-size:12px;color:var(--mut);transition:transform var(--t-fast) var(--ease)}
 #sidebar.collapsed .side-toggle::after{transform:rotate(-90deg)}
 #sidebar.collapsed :is(#sideLifetime,#search,#sort,.searchicon,#list,#splitter){display:none}
-#sidebar.collapsed .row{margin:0;grid-template-columns:1fr}
+#sidebar.collapsed .row{margin:0;justify-content:center}
+#sidebar.collapsed h2{width:100%}
 #sidebar.collapsed{padding-bottom:10px}
 @media(min-width:921px){
   main:has(>#sidebar.collapsed){grid-template-columns:62px minmax(0,1fr)}
@@ -964,7 +995,7 @@ button.session-grid:after{content:'›';font-size:20px;color:var(--mut)}
 <button type="button" id="showOverview" aria-controls="overview" data-title="overview" data-aria-label="overview"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-grid"/></svg><span data-i18n="overview"></span></button>
 <button type="button" id="showSession" aria-controls="detail" data-title="sessionAnalysis" data-aria-label="sessionAnalysis"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-chart"/></svg><span data-i18n="sessionAnalysis"></span></button>
 </nav>
-<div class="row"><h2><button type="button" id="sideToggle" class="side-toggle" aria-expanded="true" aria-controls="list search sort" data-aria-label="sessions" data-title="sessions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-folder"/></svg><span data-i18n="sessions">会话</span> <small id="count"></small></button></h2><svg class="icon searchicon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-search"/></svg><input id="search" type="search" placeholder="搜索会话" data-placeholder="search" aria-label="搜索会话" data-aria-label="search"><select id="sort" aria-label="排列会话" data-aria-label="sort"><option value="time" data-i18n="recent">最近活跃</option><option value="unc" data-i18n="mostUncached">未缓存输入最多</option><option value="inp" data-i18n="mostInput">总输入最多</option><option value="rate" data-i18n="highest">命中率最高</option></select></div><div id="sideLifetime" class="note" data-i18n="lifetime"></div><div id="list"></div>
+<div class="row"><h2><button type="button" id="sideToggle" class="side-toggle" aria-expanded="true" aria-controls="list search sort" data-aria-label="sessions" data-title="sessions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-folder"/></svg><span data-i18n="sessions">会话</span> <small id="count"></small></button></h2><select id="sort" aria-label="排列会话" data-aria-label="sort"><option value="time" data-i18n="recent">最近活跃</option><option value="unc" data-i18n="mostUncached">未缓存输入最多</option><option value="inp" data-i18n="mostInput">总输入最多</option><option value="rate" data-i18n="highest">命中率最高</option></select><svg class="icon searchicon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-search"/></svg><input id="search" type="search" placeholder="搜索会话" data-placeholder="search" aria-label="搜索会话" data-aria-label="search"></div><div id="sideLifetime" class="note" data-i18n="lifetime"></div><div id="list"></div>
 <div id="splitter" role="separator" tabindex="0" aria-orientation="vertical"
      aria-controls="sidebar" data-aria-label="resizeSidebar" aria-valuemin="270"
      aria-valuemax="480" aria-valuenow="306"></div></aside>

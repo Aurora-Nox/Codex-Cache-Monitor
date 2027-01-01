@@ -1,12 +1,10 @@
 """Modal close chooser. Native controls retain focus, shortcuts and dialog results."""
-import ctypes
-
-from System.Drawing import Color, Font, FontStyle, GraphicsUnit, Pen, Region, Size, SolidBrush
+from System.Drawing import Color, Font, FontStyle, GraphicsUnit, Pen, Size, SolidBrush
 from System.Drawing.Text import TextRenderingHint
 from System.Drawing.Drawing2D import LineCap, SmoothingMode
 from System.Windows import Forms
 
-from windows_drawing import rounded
+from windows_drawing import fade_in, rounded, rounded_surface, surface_outline
 
 
 class ClosePrompt:
@@ -78,14 +76,10 @@ class ClosePrompt:
             return
 
         form.BackColor, form.ForeColor = surface, ink
-        with rounded(0, 0, form.Width, form.Height, px(20)) as edge:
-            form.Region = Region(edge)
+        rounded_surface(form, px, 20)
 
         def outline(_, event):
-            g = event.Graphics
-            g.SmoothingMode = SmoothingMode.AntiAlias
-            with rounded(0, 0, form.Width - 1, form.Height - 1, px(20)) as path, Pen(line) as pen:
-                g.DrawPath(pen, path)
+            surface_outline(event.Graphics, form, px, 20, line)
 
         form.Paint += outline
         label_font = Font(family, px(16), FontStyle.Bold, GraphicsUnit.Pixel)
@@ -204,29 +198,7 @@ class ClosePrompt:
             item.MouseUp += redraw
         self.remember.CheckedChanged += redraw
 
-        # SPI_GETCLIENTAREAANIMATION. High contrast uses standard controls above.
-        enabled = ctypes.c_int()
-        if (ctypes.windll.user32.SystemParametersInfoW(0x1042, 0, ctypes.byref(enabled), 0)
-                and enabled.value):
-            from System.Diagnostics import Stopwatch
-            timer = Forms.Timer()
-            timer.Interval = 15
-            clock = Stopwatch()
-
-            def fade(*_):
-                t = min(1, clock.ElapsedMilliseconds / 140)
-                form.Opacity = 1 - .32 * (1 - t) ** 3
-                if t >= 1:
-                    timer.Stop()
-
-            def start(*_):
-                clock.Start()
-                timer.Start()
-
-            form.Opacity = .68
-            timer.Tick += fade
-            form.Shown += start
-            form.Disposed += lambda *_: timer.Dispose()
+        fade_in(form)
 
         def cleanup(*_):
             label_font.Dispose()
